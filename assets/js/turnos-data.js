@@ -38,8 +38,8 @@
     sede4: [
       { nombre: "Sergio Alexander Vergara Aguirre", grupo: "Grupo Sede 4-2", horario: "8:00 a 20:00", hasta: "2026-09-20", nota: "Desde el 21/09/2026 rota en Sede 2 (Grupo Vía 40-1)." },
       // Ingresaron el 1 de octubre de 2026 (reemplazos aprobados por RQ), todos de día.
-      // Desde el 4 de noviembre rotan: Quelbys en Sede 4-1, Jean Carlos en Sede 4-2
-      // y Jesús Ángel en Sede 4-3 (Quelbys descansa el 3 de noviembre).
+      // Desde el 4 de noviembre rotan: Jesús Ángel en Sede 4-1, Jean Carlos en Sede 4-2
+      // y Quelbys en Sede 4-3 (Quelbys descansa el 3 de noviembre).
       { nombre: "Jean Carlos Orellano Ebratt", grupo: "Turno fijo de día", horario: "8:00 a 20:00", desde: "2026-10-01", hasta: "2026-11-03", nota: "Técnico mecánico de mantenimiento general." },
       { nombre: "Quelbys Alberto Sandoval Villarreal", grupo: "Turno fijo de día", horario: "8:00 a 20:00", desde: "2026-10-01", hasta: "2026-11-02", nota: "Técnico mecánico de mantenimiento general." },
       { nombre: "Jesús Ángel Ortiz Zarate", grupo: "Turno fijo de día", horario: "8:00 a 20:00", desde: "2026-10-01", hasta: "2026-11-03", nota: "Técnico electricista." },
