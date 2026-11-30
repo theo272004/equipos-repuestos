@@ -13,9 +13,9 @@
     sede4: {
       label: "Sede 4",
       groups: [
-        { name: "Grupo Sede 4-1", phase: "dia", members: ["Alexander Alberto Algarín Pacheco", "Jhon Alexander Pájaro Ariza", "Leonardo Santos Ramírez", { n: "José Luis Vargas Buitrago", hasta: "2026-10-18" }, "Donicel", { n: "José Luis Vargas Buitrago", desde: "2026-11-01" }, { n: "Quelbys Alberto Sandoval Villarreal", desde: "2026-11-04" }] },
+        { name: "Grupo Sede 4-1", phase: "dia", members: ["Alexander Alberto Algarín Pacheco", "Jhon Alexander Pájaro Ariza", "Leonardo Santos Ramírez", { n: "José Luis Vargas Buitrago", hasta: "2026-10-18" }, "Donicel", { n: "José Luis Vargas Buitrago", desde: "2026-11-01" }, { n: "Jesús Ángel Ortiz Zarate", desde: "2026-11-04" }] },
         { name: "Grupo Sede 4-2", phase: "noche", members: ["Bladimir Antonio Escorcia Santos", "Miguel Enrique De la Hoz Salcedo", "Andrés David Vega Ortiz", "Brayan Alexander Caro Mebarak", { n: "Sergio Alexander Vergara Aguirre", desde: "2026-11-01", hasta: "2026-11-03" }, { n: "Oscar de Jesús Martínez Martínez", desde: "2026-11-04" }, { n: "Jean Carlos Orellano Ebratt", desde: "2026-11-04" }] },
-        { name: "Grupo Sede 4-3", phase: "descanso", members: ["Luis Miguel Ruiz Bayuelo", "Diego Andrés Chacón Cano", "Yesid Alfredo Anaya Ramírez", { n: "Heiner Alcides Velásquez Mosquera", hasta: "2026-11-18" }, { n: "Sergio Alexander Vergara Aguirre", desde: "2026-11-04" }, { n: "Jesús Ángel Ortiz Zarate", desde: "2026-11-04" }] }
+        { name: "Grupo Sede 4-3", phase: "descanso", members: ["Luis Miguel Ruiz Bayuelo", "Diego Andrés Chacón Cano", "Yesid Alfredo Anaya Ramírez", { n: "Heiner Alcides Velásquez Mosquera", hasta: "2026-11-18" }, { n: "Sergio Alexander Vergara Aguirre", desde: "2026-11-04" }, { n: "Quelbys Alberto Sandoval Villarreal", desde: "2026-11-04" }] }
       ]
     },
     sede2: {
