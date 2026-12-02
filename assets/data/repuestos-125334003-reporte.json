@@ -1,0 +1,544 @@
+{
+ "generado": "2026-12-02",
+ "ficha": "eq-125334003",
+ "resumen": {
+  "filasDelCsv": 42,
+  "cargados": 40,
+  "yaExistian": 2,
+  "conCodigoDeAlmacen": 10,
+  "conVariosCandidatos": 18,
+  "sinCodigoDeAlmacen": 12,
+  "porTipo": {
+   "Seguidor de leva": 4,
+   "Chumacera": 1,
+   "Soporte con rodamientos": 2,
+   "Rodamiento": 29,
+   "Rodamiento axial": 4
+  },
+  "zonas": 12,
+  "repuestosPrevios": 19
+ },
+ "yaExistian": [
+  {
+   "fila": 22,
+   "codigoMarchesini": "C280006082",
+   "subconjunto": "M6A17102112",
+   "pagina": 79
+  },
+  {
+   "fila": 36,
+   "codigoMarchesini": "C280006082",
+   "subconjunto": "M6A29101114",
+   "pagina": 123
+  }
+ ],
+ "conCodigoDeAlmacen": [
+  {
+   "id": "c296510030-m6a08100231-p57",
+   "marchesini": "C296510030",
+   "cod": "741909011",
+   "origen": "referencia comercial (probable)",
+   "descripcion": "SEGUIDOR DE LEVA KR30-PP"
+  },
+  {
+   "id": "c296510030-m6a29101113-p121",
+   "marchesini": "C296510030",
+   "cod": "741909011",
+   "origen": "referencia comercial (probable)",
+   "descripcion": "SEGUIDOR DE LEVA KR30-PP"
+  },
+  {
+   "id": "c280060072-57p9r023-p31",
+   "marchesini": "C280060072",
+   "cod": "741901231",
+   "origen": "referencia comercial (probable)",
+   "descripcion": "RODAMIENTO DE BOLA REF 6007 ZZ"
+  },
+  {
+   "id": "c280060072-29p8r003-p39",
+   "marchesini": "C280060072",
+   "cod": "741901231",
+   "origen": "referencia comercial (probable)",
+   "descripcion": "RODAMIENTO DE BOLA REF 6007 ZZ"
+  },
+  {
+   "id": "c280619064-15518r011-p82",
+   "marchesini": "C280619064",
+   "cod": "741901308",
+   "origen": "referencia comercial (probable)",
+   "descripcion": "RODAMIENTO DE BOLA 61906 2RS"
+  },
+  {
+   "id": "c280006964-10315r003-p83",
+   "marchesini": "C280006964",
+   "cod": "741901016",
+   "origen": "referencia comercial (probable)",
+   "descripcion": "RODAMIENTO DE BOLA REF 696ZZ"
+  },
+  {
+   "id": "c280006964-m6a17102244-p93",
+   "marchesini": "C280006964",
+   "cod": "741901016",
+   "origen": "referencia comercial (probable)",
+   "descripcion": "RODAMIENTO DE BOLA REF 696ZZ"
+  },
+  {
+   "id": "c280619064-12020r007-p97",
+   "marchesini": "C280619064",
+   "cod": "741901308",
+   "origen": "referencia comercial (probable)",
+   "descripcion": "RODAMIENTO DE BOLA 61906 2RS"
+  },
+  {
+   "id": "c280060072-16521r009-p126",
+   "marchesini": "C280060072",
+   "cod": "741901231",
+   "origen": "referencia comercial (probable)",
+   "descripcion": "RODAMIENTO DE BOLA REF 6007 ZZ"
+  },
+  {
+   "id": "c283032042-m6a71202928-p145",
+   "marchesini": "C283032042",
+   "cod": "741901022",
+   "origen": "referencia comercial (probable)",
+   "descripcion": "RODAMIENTO DE BOLA REF 3204 2RS DOBLE HILERA"
+  }
+ ],
+ "conVariosCandidatos": [
+  {
+   "id": "c296510022-57p9r024-p30",
+   "tipo": "Seguidor de leva",
+   "marchesini": "C296510022",
+   "refComercialProbable": "KR 22 (con espárrago)",
+   "subconjunto": "57P9R024",
+   "pagina": 30,
+   "candidatos": [
+    [
+     "741909010",
+     "SEGUIDOR DE LEVA KR22-PP"
+    ],
+    [
+     "741909025",
+     "SEGUIDOR DE LEVA KR22PP McGILL"
+    ]
+   ]
+  },
+  {
+   "id": "c296510022-6m55100221-p33",
+   "tipo": "Seguidor de leva",
+   "marchesini": "C296510022",
+   "refComercialProbable": "KR 22 (con espárrago)",
+   "subconjunto": "6M55100221",
+   "pagina": 33,
+   "candidatos": [
+    [
+     "741909010",
+     "SEGUIDOR DE LEVA KR22-PP"
+    ],
+    [
+     "741909025",
+     "SEGUIDOR DE LEVA KR22PP McGILL"
+    ]
+   ]
+  },
+  {
+   "id": "c280060082-57p9r022-p27",
+   "tipo": "Rodamiento",
+   "marchesini": "C280060082",
+   "refComercialProbable": "6008",
+   "subconjunto": "57P9R022",
+   "pagina": 27,
+   "candidatos": [
+    [
+     "741901069",
+     "RODAMIENTO DE BOLA REF 6008ZZ"
+    ],
+    [
+     "741901088",
+     "RODAMIENTO DE BOLA REF 6008"
+    ]
+   ]
+  },
+  {
+   "id": "c280062042-6m55100221-p33",
+   "tipo": "Rodamiento",
+   "marchesini": "C280062042",
+   "refComercialProbable": "6204",
+   "subconjunto": "6M55100221",
+   "pagina": 33,
+   "candidatos": [
+    [
+     "741901011",
+     "RODAMIENTO DE BOLA REF 6204 ZZ"
+    ],
+    [
+     "741901055",
+     "RODAMIENTO DE BOLA REF 6204 2RS"
+    ],
+    [
+     "741901251",
+     "RODAMIENTO DE BOLA REF. 6204 2RS ROMI P16327"
+    ]
+   ]
+  },
+  {
+   "id": "c280062072-m6m11301721-p35",
+   "tipo": "Rodamiento",
+   "marchesini": "C280062072",
+   "refComercialProbable": "6207",
+   "subconjunto": "M6M11301721",
+   "pagina": 35,
+   "candidatos": [
+    [
+     "741901005",
+     "RODAMIENTO DE BOLA REF 6207 ZZ"
+    ],
+    [
+     "741901305",
+     "RODAMIENTO DE BOLA REF 6207 2RS"
+    ]
+   ]
+  },
+  {
+   "id": "c280062072-29p8r003-p39",
+   "tipo": "Rodamiento",
+   "marchesini": "C280062072",
+   "refComercialProbable": "6207",
+   "subconjunto": "29P8R003",
+   "pagina": 39,
+   "candidatos": [
+    [
+     "741901005",
+     "RODAMIENTO DE BOLA REF 6207 ZZ"
+    ],
+    [
+     "741901305",
+     "RODAMIENTO DE BOLA REF 6207 2RS"
+    ]
+   ]
+  },
+  {
+   "id": "c280060042-01412r028-p47",
+   "tipo": "Rodamiento",
+   "marchesini": "C280060042",
+   "refComercialProbable": "6004",
+   "subconjunto": "01412R028",
+   "pagina": 47,
+   "candidatos": [
+    [
+     "741901030",
+     "RODAMIENTO DE BOLA REF 6004 ZZ"
+    ],
+    [
+     "741901076",
+     "RODAMIENTO DE BOLA REF 6004 2RS"
+    ]
+   ]
+  },
+  {
+   "id": "c280062042-19p8r002-p58",
+   "tipo": "Rodamiento",
+   "marchesini": "C280062042",
+   "refComercialProbable": "6204",
+   "subconjunto": "19P8R002",
+   "pagina": 58,
+   "candidatos": [
+    [
+     "741901011",
+     "RODAMIENTO DE BOLA REF 6204 ZZ"
+    ],
+    [
+     "741901055",
+     "RODAMIENTO DE BOLA REF 6204 2RS"
+    ],
+    [
+     "741901251",
+     "RODAMIENTO DE BOLA REF. 6204 2RS ROMI P16327"
+    ]
+   ]
+  },
+  {
+   "id": "c280060052-10311r003-p76",
+   "tipo": "Rodamiento",
+   "marchesini": "C280060052",
+   "refComercialProbable": "6005",
+   "subconjunto": "10311R003",
+   "pagina": 76,
+   "candidatos": [
+    [
+     "741901038",
+     "RODAMIENTO DE BOLA REF 6005 ZZ"
+    ],
+    [
+     "741901253",
+     "RODAMIENTO DE BOLA REF. 6005-2RS ROMI P49515"
+    ]
+   ]
+  },
+  {
+   "id": "c280062042-21p9r011-p77",
+   "tipo": "Rodamiento",
+   "marchesini": "C280062042",
+   "refComercialProbable": "6204",
+   "subconjunto": "21P9R011",
+   "pagina": 77,
+   "candidatos": [
+    [
+     "741901011",
+     "RODAMIENTO DE BOLA REF 6204 ZZ"
+    ],
+    [
+     "741901055",
+     "RODAMIENTO DE BOLA REF 6204 2RS"
+    ],
+    [
+     "741901251",
+     "RODAMIENTO DE BOLA REF. 6204 2RS ROMI P16327"
+    ]
+   ]
+  },
+  {
+   "id": "c280060060-15518r011-p82",
+   "tipo": "Rodamiento",
+   "marchesini": "C280060060",
+   "refComercialProbable": "6006",
+   "subconjunto": "15518R011",
+   "pagina": 82,
+   "candidatos": [
+    [
+     "741901037",
+     "RODAMIENTO DE BOLA REF 6006 ZZ"
+    ],
+    [
+     "741901307",
+     "RODAMIENTO DE BOLA REF 6006 2RS"
+    ]
+   ]
+  },
+  {
+   "id": "c280060052-55p0r002-p86",
+   "tipo": "Rodamiento",
+   "marchesini": "C280060052",
+   "refComercialProbable": "6005",
+   "subconjunto": "55P0R002",
+   "pagina": 86,
+   "candidatos": [
+    [
+     "741901038",
+     "RODAMIENTO DE BOLA REF 6005 ZZ"
+    ],
+    [
+     "741901253",
+     "RODAMIENTO DE BOLA REF. 6005-2RS ROMI P49515"
+    ]
+   ]
+  },
+  {
+   "id": "c280060052-55p0r003-p87",
+   "tipo": "Rodamiento",
+   "marchesini": "C280060052",
+   "refComercialProbable": "6005",
+   "subconjunto": "55P0R003",
+   "pagina": 87,
+   "candidatos": [
+    [
+     "741901038",
+     "RODAMIENTO DE BOLA REF 6005 ZZ"
+    ],
+    [
+     "741901253",
+     "RODAMIENTO DE BOLA REF. 6005-2RS ROMI P49515"
+    ]
+   ]
+  },
+  {
+   "id": "c280060052-55p0r001-p88",
+   "tipo": "Rodamiento",
+   "marchesini": "C280060052",
+   "refComercialProbable": "6005",
+   "subconjunto": "55P0R001",
+   "pagina": 88,
+   "candidatos": [
+    [
+     "741901038",
+     "RODAMIENTO DE BOLA REF 6005 ZZ"
+    ],
+    [
+     "741901253",
+     "RODAMIENTO DE BOLA REF. 6005-2RS ROMI P49515"
+    ]
+   ]
+  },
+  {
+   "id": "c280060060-12020r007-p97",
+   "tipo": "Rodamiento",
+   "marchesini": "C280060060",
+   "refComercialProbable": "6006",
+   "subconjunto": "12020R007",
+   "pagina": 97,
+   "candidatos": [
+    [
+     "741901037",
+     "RODAMIENTO DE BOLA REF 6006 ZZ"
+    ],
+    [
+     "741901307",
+     "RODAMIENTO DE BOLA REF 6006 2RS"
+    ]
+   ]
+  },
+  {
+   "id": "c283032022-01620r027-p141",
+   "tipo": "Rodamiento",
+   "marchesini": "C283032022",
+   "refComercialProbable": "3202",
+   "subconjunto": "01620R027",
+   "pagina": 141,
+   "candidatos": [
+    [
+     "741901053",
+     "RODAMIENTO DE BOLA REF 3202ZZ DOBLE HILERA"
+    ],
+    [
+     "741901106",
+     "RODAMIENTO DE BOLA REF 3202 ZZ"
+    ]
+   ]
+  },
+  {
+   "id": "c280060042-m6a71202927-p144",
+   "tipo": "Rodamiento",
+   "marchesini": "C280060042",
+   "refComercialProbable": "6004",
+   "subconjunto": "M6A71202927",
+   "pagina": 144,
+   "candidatos": [
+    [
+     "741901030",
+     "RODAMIENTO DE BOLA REF 6004 ZZ"
+    ],
+    [
+     "741901076",
+     "RODAMIENTO DE BOLA REF 6004 2RS"
+    ]
+   ]
+  },
+  {
+   "id": "c282511050-6g44400122-p179",
+   "tipo": "Rodamiento axial",
+   "marchesini": "C282511050",
+   "refComercialProbable": "51105",
+   "subconjunto": "6G44400122",
+   "pagina": 179,
+   "candidatos": [
+    [
+     "741901317",
+     "RODAMIENTO DE BOLA SKF 51105 25mmX42mmX11mm"
+    ],
+    [
+     "741903118",
+     "RODAMIENTO DE BOLA AXIAL 51105 NSK"
+    ]
+   ]
+  }
+ ],
+ "sinCodigoDeAlmacen": [
+  {
+   "id": "c870700035-m6m11301721-p35",
+   "tipo": "Chumacera",
+   "marchesini": "C870700035",
+   "refComercialProbable": "Chumacera de brida (ver placa)",
+   "subconjunto": "M6M11301721",
+   "pagina": 35
+  },
+  {
+   "id": "19p8r002-m6a08100231-p57",
+   "tipo": "Soporte con rodamientos",
+   "marchesini": "19P8R002",
+   "refComercialProbable": "Bloque Marchesini",
+   "subconjunto": "M6A08100231",
+   "pagina": 57
+  },
+  {
+   "id": "21p9r011-m6a29101113-p121",
+   "tipo": "Soporte con rodamientos",
+   "marchesini": "21P9R011",
+   "refComercialProbable": "Bloque Marchesini",
+   "subconjunto": "M6A29101113",
+   "pagina": 121
+  },
+  {
+   "id": "c283032070-57p9r021-p28",
+   "tipo": "Rodamiento",
+   "marchesini": "C283032070",
+   "refComercialProbable": "3207",
+   "subconjunto": "57P9R021",
+   "pagina": 28
+  },
+  {
+   "id": "c283033032-09117r044-p49",
+   "tipo": "Rodamiento",
+   "marchesini": "C283033032",
+   "refComercialProbable": "3303",
+   "subconjunto": "09117R044",
+   "pagina": 49
+  },
+  {
+   "id": "c280618140-55p0r006-p71",
+   "tipo": "Rodamiento",
+   "marchesini": "C280618140",
+   "refComercialProbable": "61814",
+   "subconjunto": "55P0R006",
+   "pagina": 71
+  },
+  {
+   "id": "c282511030-15518r011-p82",
+   "tipo": "Rodamiento axial",
+   "marchesini": "C282511030",
+   "refComercialProbable": "51103",
+   "subconjunto": "15518R011",
+   "pagina": 82
+  },
+  {
+   "id": "c280042040-16522r001-p95",
+   "tipo": "Rodamiento",
+   "marchesini": "C280042040",
+   "refComercialProbable": "4204",
+   "subconjunto": "16522R001",
+   "pagina": 95
+  },
+  {
+   "id": "c282511030-12020r007-p97",
+   "tipo": "Rodamiento axial",
+   "marchesini": "C282511030",
+   "refComercialProbable": "51103",
+   "subconjunto": "12020R007",
+   "pagina": 97
+  },
+  {
+   "id": "c280619023-m6a23101321-p104",
+   "tipo": "Rodamiento",
+   "marchesini": "C280619023",
+   "refComercialProbable": "61902 o 61903",
+   "subconjunto": "M6A23101321",
+   "pagina": 104
+  },
+  {
+   "id": "c280619094-16521r009-p126",
+   "tipo": "Rodamiento",
+   "marchesini": "C280619094",
+   "refComercialProbable": "61909",
+   "subconjunto": "16521R009",
+   "pagina": 126
+  },
+  {
+   "id": "c282511020-15518r006-p129",
+   "tipo": "Rodamiento axial",
+   "marchesini": "C282511020",
+   "refComercialProbable": "51102",
+   "subconjunto": "15518R006",
+   "pagina": 129
+  }
+ ],
+ "nota": "Los «sin código de almacén» se crean con el DMM-225. Los de varios candidatos no se escogieron: elegir con el catálogo en la mano."
+}

@@ -7244,6 +7244,7 @@ const initialMachines = [
       // Secciones que se construyen con los valores que realmente tiene el equipo.
       const SP_CAMPOS = [
         { campo: "sistema", grupo: "Sistema" },
+        { campo: "tipo", grupo: "Tipo de repuesto" },
         { campo: "crit", grupo: "Criticidad" },
         { campo: "actividad", grupo: "Actividad" },
         { campo: "planSt", grupo: "Estado en el plan" }
