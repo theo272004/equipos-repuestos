@@ -215,8 +215,10 @@ function detectarSede(cuerpo, autor) {
 // Lo decide turnos-data.js con la hora del mensaje, lo que dice el encabezado
 // y el grupo de quien firma (el turno que de verdad trabajó ese grupo).
 function pistaDe(cuerpo) {
-  const head = String(cuerpo || "").replace(/\*/g, "").slice(0, 400);
-  return /\bnoche\b/i.test(head) ? "Noche" : /\bd[ií]as?\b|\bma[ñn]ana\b/i.test(head) ? "Día" : "";
+  const head = String(cuerpo || "").replace(/\*/g, "").slice(0, 400).replace(/\bbuen[oa]s\s+d[ií]as?\b/gi, "");
+  if (/\b20\s*:\s*00\s*[-a]\s*0?8\s*:\s*00\b/.test(head) || /\bnoche\b/i.test(head)) return "Noche";
+  if (/\b0?8\s*:\s*00\s*[-a]\s*20\s*:\s*00\b/.test(head) || /\bd[ií]as?\b|\bma[ñn]ana\b/i.test(head)) return "Día";
+  return "";
 }
 function turnoReal(msg) {
   const pista = msg.pista !== undefined ? msg.pista : pistaDe(msg.cuerpo);
@@ -364,7 +366,7 @@ function esRuido(r) {
   if (/^(lucho|don|ing)\b[^\n]{0,25}(buen[oa]s?|saludos)[^\n]{0,20}\n\s*el reporte de lo que se hizo/.test(de)) return true;
   // Solo renglones de estado ("Encapsulado: Disponible", "Sólidos: En limpieza"): ninguno describe un trabajo
   const lineas = de.split("\n").map((l) => l.trim()).filter(Boolean);
-  if (lineas.length && lineas.every((l) => /^[-•\s]*[^:]{1,40}:\s*[^:]{0,32}$/.test(l) && !/\bse\s|llamad|cambi|repar|instal|ajust|revis|falla|partid|pendiente/.test(l))) return true;
+  if (lineas.length && lineas.every((l) => /^[-•\s]*[^:]{1,40}:\s*[^:]{0,32}$/.test(l) && !/\bse\s|llamad|cambi|repar|instal|ajust|revis|falla|partid|pendiente|fabric|sold|suelda/.test(l))) return true;
   // Preguntas sueltas del grupo ("¿los limpiamos?")
   if (de.length < 60 && /\?\s*$/.test(de)) return true;
   if (/viejo querido|se nos escapan|^ya se soluciono|^gracias\b|^buen(os|as)? (dias|tardes|noches)\b[^\n]{0,30}$/.test(de)) return true;
