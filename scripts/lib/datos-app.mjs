@@ -46,7 +46,7 @@ export function turnoAnterior(t = turnoEnCurso()) {
 export function cargarDatosApp() {
   const ctx = { window: {}, console };
   vm.createContext(ctx);
-  for (const f of ["assets/js/mtto-data.js", "assets/js/reportes-data.js", "assets/js/turnos-data.js", "assets/js/centros-costo.js", "assets/js/reglas-pendientes.js"]) {
+  for (const f of ["assets/js/mtto-data.js", "assets/js/mtto-lector.js", "assets/js/reportes-data.js", "assets/js/turnos-data.js", "assets/js/centros-costo.js", "assets/js/reglas-pendientes.js"]) {
     const ruta = join(RAIZ, f);
     if (existsSync(ruta)) vm.runInContext(readFileSync(ruta, "utf8"), ctx, { filename: f });
   }
@@ -123,7 +123,7 @@ export function pendientesAbiertos(W, nube, regs) {
   }));
   return lista.map((p) => {
     const s = seg.get(p.id);
-    const estado = (s && s.estado) || p.estadoBase;
+    const estado = (s && s.estado) || (p.cierreAuto ? "cerrado" : p.estadoBase);
     const edad = p.fecha ? Math.max(0, Math.round((Date.parse(hoy) - Date.parse(p.fecha)) / 864e5)) : 0;
     return { ...p, estado, prioridad: (s && s.prioridad) || p.prioridad, responsable: (s && s.responsable) || "", edad, antiguo: edad > 30 && !s };
   }).filter((p) => p.estado !== "cerrado" && !p.antiguo)

@@ -106,13 +106,20 @@ function parseMensajes(texto) {
     .map((m) => ({ ...m, cuerpo: m.cuerpo.join("\n").replace(/\n{3,}/g, "\n\n").trim() }));
 }
 
-// Varios mensajes seguidos del mismo técnico en el mismo minuto son una sola entrada
-function agrupar(msgs) {
+// Varios mensajes seguidos del mismo técnico en el mismo minuto son una sola entrada.
+// Después de `desdeId` (el último reporte ya importado) también se juntan los que
+// llegan uno o dos minutos después sin que nadie escriba en medio: la lista de
+// equipos a las 9:23 y las novedades a las 9:24 son un solo reporte. Lo anterior
+// se agrupa como siempre para que los reportes ya cargados conserven su id.
+const minutosDe = (h) => Number(h.slice(0, 2)) * 60 + Number(h.slice(3, 5));
+function agrupar(msgs, desdeId = "") {
   const out = [];
   for (const m of msgs) {
     const prev = out[out.length - 1];
-    if (prev && prev.autor === m.autor && prev.fecha === m.fecha && prev.hora === m.hora) prev.cuerpo += "\n" + m.cuerpo;
-    else out.push({ ...m });
+    const mismo = prev && prev.autor === m.autor && prev.fecha === m.fecha;
+    const cerca = mismo && desdeId && idDe(prev) > desdeId && minutosDe(m.hora) - minutosDe(prev.ultHora) <= 2 && minutosDe(m.hora) >= minutosDe(prev.ultHora);
+    if (mismo && (prev.hora === m.hora || cerca)) { prev.cuerpo += "\n" + m.cuerpo; prev.ultHora = m.hora; }
+    else out.push({ ...m, ultHora: m.hora });
   }
   return out;
 }
@@ -129,6 +136,44 @@ const limpiarCuerpo = (c) => c
   .replace(/\[Reenviado\]\s*/gi, "")
   .replace(/ /g, " ")
   .trim();
+
+// Desde octubre de 2026 algunos reportes de la Sede 2 llegan con plantilla:
+//   *1. PRODUCCIÓN EN CURSO*  - *Blíster 5:* Dolorsin
+//   *2. NOVEDADES / TRABAJOS REALIZADOS*
+//   - *Blíster 5:*
+//       - Novedad: …   - Trabajo: …   - Estado: *Operativo.*
+// Se pasa a la forma de siempre (una línea por equipo y un párrafo por novedad)
+// para que el lector no tome "1. PRODUCCIÓN EN CURSO" por novedad ni deje sin
+// equipo los renglones "- Novedad: …". El texto original del reporte no cambia.
+function aplanarPlantilla(cuerpo) {
+  if (!/PRODUCCI[ÓO]N EN CURSO|NOVEDADES\s*\/\s*TRABAJOS|^\W*ENTREGA DE TURNO/i.test(cuerpo)) return cuerpo;
+  const out = [];
+  let enNov = false, bloque = null;
+  const cerrar = () => { if (bloque && !bloque.partes.length) bloque = null; if (bloque) { out.push(`${bloque.eq}: ${bloque.partes.join(" ")}`.trim(), ""); bloque = null; } };
+  for (const cruda of cuerpo.split("\n")) {
+    const l = cruda.replace(/\*/g, "").trim();
+    if (/^\d+\.\s*PRODUCCI[ÓO]N EN CURSO/i.test(l)) continue;
+    if (/^(?:\d+\.\s*)?(?:NOVEDADES|ACTIVIDADES\s+DE\s+MANTENIMIENTO|TRABAJOS\s+REALIZADOS)\b/i.test(l)) { cerrar(); enNov = true; out.push("", "NOVEDADES", ""); continue; }
+    if (enNov && /^(?:\d+\.\s*)?RECORRIDOS?\s*:?$/i.test(l)) { cerrar(); bloque = { eq: "Recorridos", partes: [] }; continue; }
+    if (/^\d+\.\s*(PENDIENTES?|OBSERVACIONES?|NOTAS?)\b/i.test(l)) { cerrar(); out.push("", l.replace(/^\d+\.\s*/, "") , ""); continue; }
+    if (!enNov) { if (!/^-?\s*Estado General\s*:/i.test(l)) out.push(l.replace(/^-\s*/, "")); continue; }
+    if (!l) continue;
+    const sub = l.match(/^-?\s*(Novedad|Trabajo|Estado|Pendiente|Nota|Observaci[oó]n)\s*:\s*(.*)$/i);
+    if (sub && bloque) {
+      const t = sub[2].replace(/^⚠️\s*/, "").trim();
+      if (!t) continue;
+      if (/^estado$/i.test(sub[1])) bloque.partes.push(/^sin novedad/i.test(t) ? "Sin novedad." : `Queda ${t.charAt(0).toLowerCase()}${t.slice(1)}`);
+      else if (/^pendiente$/i.test(sub[1])) bloque.partes.push(`Pendiente: ${t}`);
+      else bloque.partes.push(/[.!?]$/.test(t) ? t : t + ".");
+      continue;
+    }
+    const cab = l.match(/^-?\s*([^:]{2,60}):\s*(.*)$/);
+    if (cab && !sub) { cerrar(); bloque = { eq: cab[1].trim(), partes: cab[2] ? [cab[2]] : [] }; continue; }
+    if (bloque) bloque.partes.push(l.replace(/^-\s*/, "")); else out.push(l);
+  }
+  cerrar();
+  return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
 
 // ------------------------------------------------------ reglas de la app
 function cargarLector() {
@@ -201,6 +246,7 @@ const SKIP_EQUIPO = [
   /^[\s>*_\-=#]*s[oó]lidos?[\s\]#]*$/i, /^[\s>*_\-=#]*l[ií]quidos?[\s\]#]*$/i, /^l[ií]quido\s*$/i, /^s[oó]lidos?\s*$/i,
   /tanques?\s+de\s+fabricacion/i, /tanque\s+de\s+fabricaci/i, /preparaci[oó]n\s+de\s+solucion/i,
   /<se\s+edit/i, /^buen[oa]s?\b/i, /^reporte\b/i, /^\d{1,2}:\d{2}\s*(a|-)\s*\d{1,2}:\d{2}/,
+  /^entrega\s+de\s+turno/i, /^fecha\s*:/i, /^estado\s+general\s*:/i,
 ];
 
 const ES_PROSA = (l) =>
@@ -225,8 +271,10 @@ function parseLineaEquipo(l) {
   return null;
 }
 
+// Las marcas de WhatsApp (*negrita*, _cursiva_) no son parte de la novedad
+const sinMarcas = (t) => String(t || "").replace(/\*/g, "").replace(/(^|[\s(])_+(?=\S)/gm, "$1").replace(/(\S)_+(?=[\s:.,;)]|$)/gm, "$1");
 function partirNovedades(raw) {
-  const t = String(raw || "").replace(/\r/g, "").replace(/ /g, " ").trim();
+  const t = sinMarcas(raw).replace(/\r/g, "").replace(/ /g, " ").trim();
   if (!t) return [];
   const lineas = t.split("\n").map((l) => l.trim())
     .filter((l) => l && !/^[_=\-–—*#•·\s]+$/.test(l) && !/^noVEDADES?$/i.test(l.replace(/[^A-Za-z]/g, "")));
@@ -282,7 +330,7 @@ function parseEquipos(bloque) {
 
 function reporteDe(msg) {
   const cuerpo = limpiarCuerpo(msg.cuerpo);
-  const { bloqueEq, bloqueNov } = partirCuerpo(cuerpo);
+  const { bloqueEq, bloqueNov } = partirCuerpo(sinMarcas(aplanarPlantilla(cuerpo)));
   return {
     id: idDe(msg),
     fecha: msg.fecha,
@@ -314,6 +362,11 @@ function esRuido(r) {
   if (/^[^\n:]{1,40}(:|\n)\s*(montaje|limpieza|stand ?by|disponible|inspeccion|mtto|mantenimiento)\b[^\n]{0,45}$/.test(de) && !/\bse\s/.test(de)) return true;
   if (/^[^\n:]{1,40}:\s*area (limpia|disponible)\b/.test(de) && !/\bse\s/.test(de.replace(/\n[\s\S]*$/, ""))) return true;
   if (/^(lucho|don|ing)\b[^\n]{0,25}(buen[oa]s?|saludos)[^\n]{0,20}\n\s*el reporte de lo que se hizo/.test(de)) return true;
+  // Solo renglones de estado ("Encapsulado: Disponible", "Sólidos: En limpieza"): ninguno describe un trabajo
+  const lineas = de.split("\n").map((l) => l.trim()).filter(Boolean);
+  if (lineas.length && lineas.every((l) => /^[-•\s]*[^:]{1,40}:\s*[^:]{0,32}$/.test(l) && !/\bse\s|llamad|cambi|repar|instal|ajust|revis|falla|partid|pendiente/.test(l))) return true;
+  // Preguntas sueltas del grupo ("¿los limpiamos?")
+  if (de.length < 60 && /\?\s*$/.test(de)) return true;
   if (/viejo querido|se nos escapan|^ya se soluciono|^gracias\b|^buen(os|as)? (dias|tardes|noches)\b[^\n]{0,30}$/.test(de)) return true;
   return /no identificado/i.test(r.eq || "") && de.length < 25;
 }
@@ -334,13 +387,15 @@ const MTTO = W.MTTO;
 const R = MTTO.reglas;
 const reOper = new RegExp(R.operativo), rePend = new RegExp(R.pendiente);
 
-const msgs = agrupar(parseMensajes(leerChat(arg)).filter((m) => m.fecha >= DESDE));
+const ultimoYaImportado = (Array.isArray(W.REPORTES_TURNO) ? W.REPORTES_TURNO : []).reduce((max, r) => (r.id > max ? r.id : max), "");
+const msgs = agrupar(parseMensajes(leerChat(arg)).filter((m) => m.fecha >= DESDE), ultimoYaImportado);
 const entradas = [];
 for (const m of msgs) {
-  if (SUPERVISORES.test(m.autor)) continue;
+  // Un supervisor solo cuenta cuando reenvía el reporte de un técnico ("se recibió llamado…" dos o más veces)
+  if (SUPERVISORES.test(m.autor) && (m.cuerpo.match(/se (?:recibi[oó]|recibe|atiende|atendi[oó]) (?:un )?llamado/gi) || []).length < 2) continue;
   const cuerpo = limpiarCuerpo(m.cuerpo);
   if (!cuerpo) continue;
-  const lectura = L.leer(cuerpo);
+  const lectura = L.leer(aplanarPlantilla(cuerpo));
   if (!lectura.novedades.length && lectura.estados.length < 2) continue;
   entradas.push({ msg: { ...m, cuerpo }, lectura });
 }
@@ -356,7 +411,12 @@ const ultimoPrevio = previos.reduce((max, r) => (r.id > max ? r.id : max), "");
 for (const { msg, lectura } of entradas) {
   if (!cabeceraDeReporte(msg.cuerpo) && lectura.estados.length < 2) continue;
   if (idDe(msg) <= ultimoPrevio && !idsPreviosRep.has(idDe(msg)) && !cabeceraDeReporte(msg.cuerpo)) continue;
-  const r = reporteDe(msg);
+  let r = reporteDe(msg);
+  // Lo ya importado no se vuelve a partir (otro export del mismo chat agrupa los
+  // mensajes distinto y cambiaría equipos y novedades ya revisados): solo se
+  // actualiza quién firma (ahora con nombre), su turno, y se quitan las negritas.
+  const previo = !ids.has(r.id) && previos.find((p) => p.id === r.id);
+  if (previo) r = { ...previo, autor: r.autor, turno: r.turno, fechaTurno: r.fechaTurno, novedades: (previo.novedades || []).map((x) => sinMarcas(x).trim()).filter(Boolean) };
   let id = r.id, n = 2;
   while (ids.has(id)) id = `${r.id}-${n++}`;
   r.id = id;
@@ -428,15 +488,31 @@ if (!soloReportes) {
   H.registros = H.registros.filter((r) => !(r.src === "chat" && esRuido(r)));
   const quitadas = antesRuido - H.registros.length;
   if (reubicadas || quitadas) console.log(`Registro diario: ${reubicadas} novedades reubicadas de turno o sede, ${quitadas} quitadas por no ser novedad`);
+  // Un técnico que antes salía por su número ("Tecnico ...2880") y en este
+  // export ya sale con nombre es la misma persona: se deja un solo nombre.
+  const aliasTec = new Map();
+  for (const p of previos) {
+    const n = repPorId.get(p.id);
+    if (n && n.autor !== p.autor && /^Tecnico \.\.\./.test(tecnico(p.autor)) && !/^Tecnico \.\.\./.test(tecnico(n.autor))) aliasTec.set(tecnico(p.autor), tecnico(n.autor));
+  }
+  let renombradas = 0;
+  for (const r of H.registros) if (aliasTec.has(r.tec)) { r.tec = aliasTec.get(r.tec); renombradas++; }
+  if (renombradas) console.log(`Registro diario: ${renombradas} novedades con el técnico por nombre (${[...aliasTec].map(([a, b]) => `${a} → ${b}`).join(", ")})`);
   // Lo ya importado también se aclara: "Marzio" en la Sede 2 es la Marzio 2
   let aclaradas = 0;
   for (const r of H.registros) {
     const eq = L.porSede ? L.porSede(r.eq, r.s) : r.eq;
     if (eq !== r.eq) { r.eq = eq; r.ar = L.areaDe(eq); aclaradas++; }
   }
+  // Puertas, cerraduras, lámparas y taller no son fallas de máquina aunque el texto diga "se repara"
+  let locativas = 0;
+  for (const r of H.registros) {
+    if (r.src === "chat" && r.cat === "Máquina" && /^(Locativo \/ infraestructura|Iluminacion|Taller)$/.test(r.eq || "")) { r.cat = "Locativo"; locativas++; }
+  }
+  if (locativas) { console.log(`Registro diario: ${locativas} novedades locativas que figuraban como falla de máquina`); }
   if (aclaradas) console.log(`Registro diario: ${aclaradas} novedades con equipo "sin especificar" aclarado por sede`);
 
-  if (agregadas || nuevas.length || aclaradas || reubicadas || quitadas) {
+  if (agregadas || nuevas.length || aclaradas || reubicadas || quitadas || renombradas || locativas) {
     MTTO.hasta = hasta;
     MTTO.generado = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 16).replace("T", " ");
     const salidaM = join(raiz, "assets", "js", "mtto-data.js");

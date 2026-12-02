@@ -160,6 +160,7 @@
   const RE_PREVENTIVO = /\bMP\b|\bMANTENIMIENTO\s+PREVENTIVO\b|\bPARADA\s+PROGRAMADA\b|\bRUTINA\s+DE\s+(?:LUBRICACION|ENGRASE|INSPECCION)\b|\bLIMPIEZA\s+PROGRAMADA\b|\bCAMBIO\s+PROGRAMADO\b/;
   const RE_CORRECTIVO = /\bFALLA\b|\bDANO\b|\bDANAD\w*|\bPARTID\w*|\bROT[OA]S?\b|\bQUEMAD\w*|NO\s+(?:ARRANCA|SELLA|CORTA|DOSIFICA|DESTAPA|CALIENTA|FUNCIONA|PRENDE|GIRA)|\bSIN\s+REFRIGERACION\b|\bALARMA\b|\bFUGA\b|\bATASC\w*|\bATACAD\w*|\bTRABAD\w*|\bPEGAD\w*|\bDESALINEAD\w*|\bDESCALIBRAD\w*|\bDESGASTAD\w*|\bMALTRAT\w*|\bSUELT\w*|\bFLOJ\w*|\bVIBRACION\b|\bRUIDO\b|SE\s+REPARA|SE\s+CAMBIA|SE\s+CORRIGE|SE\s+AJUSTA\s+SENSOR|\bPURGA\b/;
 
+  const ES_LOCATIVO = /^(Locativo \/ infraestructura|Iluminacion|Taller)$/;
   function clasificarNovedad(eq, ar, tn) {
     const esEquipoProd = /BLISTER|FETTE|HUTTLIN|BOSH|NJP|MARZIO|RIMEK|STICK|MT11|CL\s*[1234]|CENTRO\s*LIQUIDOS|ENVASADORA|ETIQUETADORA|BOMBO|MEZCLADOR|PILOTLAB|GB\s*100|MB\s*432|MB\s*451|EVO|INTEGRA|MS\s*235|CB\s*550|RECUBRIDOR|TAMIZADORA|GRANULADOR|MICRONIZADOR/i.test(eq || "");
     if (RE_LOCATIVO.test(tn) && (!esEquipoProd || /ESCLUSA/i.test(tn))) {
@@ -176,7 +177,8 @@
       return { cat: "Operacional", tp: "Apoyo a producción" };
     }
     if (RE_CORRECTIVO.test(tn) || RE_AVERIA_FISICA.test(tn)) {
-      return { cat: "Máquina", tp: "Correctivo" };
+      // Una cerradura o una lámpara que "se repara" es un correctivo, pero no una falla de máquina
+      return { cat: ES_LOCATIVO.test(eq || "") ? "Locativo" : "Máquina", tp: "Correctivo" };
     }
     const tipos = etiquetas(tn, TIPOS);
     const tp = tipos.find((t) => t !== "Correctivo" || !/LLAMAD/i.test(tn)) || tipos[0] || "Otro";

@@ -199,7 +199,9 @@
       p.seg = s || null;
       if (s && s.estado) {
         p.estado = s.estado;
-      } else if (p.posibleCierre) {
+      } else if (p.cierreAuto) {
+        // Solo lo seguro: la máquina que quedó parada volvió a operar. Un trabajo
+        // concreto (repuesto, montaje, revisión) lo cierra una persona.
         p.estado = "cerrado";
         p.cerradoEn = p.posibleCierre.fecha;
       } else {

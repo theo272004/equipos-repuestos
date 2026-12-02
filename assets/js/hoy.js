@@ -46,16 +46,27 @@
     return { ok: false };
   }
 
-  // Máquinas y servicios críticos parados por una falla o pendiente en los últimos 5 días
+  // Máquinas y servicios críticos que siguen parados por una falla (últimos 5 días).
+  // Parada es que la ÚLTIMA novedad de la máquina la deje detenida ("queda máquina
+  // detenida", "fuera de servicio"…) y que ningún reporte de turno posterior la
+  // traiga produciendo. Antes bastaba con que la última novedad dijera "pendiente"
+  // o faltara un repuesto: una Fette en producción con "pendiente entregar el
+  // cargador" salía como parada. Eso es un pendiente, y va en Pendientes.
   function paradasPorFalla() {
     if (!S()) return [];
+    const RP = window.REGLAS_PEND;
+    const cuando = (r) => (RP ? RP.momento(r) : r.f + " " + (r.hr || r.hi || ""));
     const hoy = N.hoy();
     const desde = N.sumaDias(hoy, -5);
     const ultima = new Map();
     S().registros().filter((r) => r && !r.borrado && r.f >= desde && (r.cat === "Máquina" || r.cat === "Apoyo crítico" || /bomba de vac[íi]o|compresor|chiller/i.test(r.de || "")) && (!vista.sede || r.s === vista.sede))
-      .sort((a, b) => (a.f + (a.hr || a.hi || "")).localeCompare(b.f + (b.hr || b.hi || "")))
+      .sort((a, b) => cuando(a).localeCompare(cuando(b)))
       .forEach((r) => ultima.set(`${r.s}|${r.eq || r.de.slice(0, 30)}`, r));
-    return [...ultima.values()].filter((r) => r.ef === "Pendiente" || r.frep === 1 || (/parada|fuera de servicio|averiada|bloqueada|se da[ñn]a.*pendiente/i.test(r.de || "") && r.ef !== "Operativo")).sort((a, b) => (b.f + (b.hr || "")).localeCompare(a.f + (a.hr || "")));
+    const reParada = RP ? RP.RE_PARADA : /fuera de servicio|queda (?:m[aá]quina|equipo) detenid/i;
+    return [...ultima.values()]
+      .filter((r) => r.det === true || r.det === "Sí" ? r.ef !== "Operativo" : (reParada.test(r.de || "") && r.ef !== "Operativo"))
+      .filter((r) => !(RP && RP.produceDespues(r.eq, r.s, cuando(r))))
+      .sort((a, b) => cuando(b).localeCompare(cuando(a)));
   }
 
   function saludo() {
