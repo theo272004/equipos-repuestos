@@ -568,12 +568,12 @@
           </div>
           <div class="alm-sugerencias">
             <span class="alm-sugerencias__tit">B&uacute;squedas r&aacute;pidas:</span>
-            <button type="button" class="alm-sug-btn" data-alm-sug="rodamiento">&curren; Rodamientos</button>
-            <button type="button" class="alm-sug-btn" data-alm-sug="correa">&sim; Correas</button>
-            <button type="button" class="alm-sug-btn" data-alm-sug="sensor">&#9737; Sensores</button>
-            <button type="button" class="alm-sug-btn" data-alm-sug="valvula">&#9881; V&aacute;lvulas</button>
-            <button type="button" class="alm-sug-btn" data-alm-sug="cuchilla">&#9986; Cuchillas</button>
-            <button type="button" class="alm-sug-btn" data-alm-sug="empaque">&#9678; Retenes y empaques</button>
+            <button type="button" class="alm-sug-btn" data-alm-sug="rodamiento">Rodamientos</button>
+            <button type="button" class="alm-sug-btn" data-alm-sug="correa">Correas</button>
+            <button type="button" class="alm-sug-btn" data-alm-sug="sensor">Sensores</button>
+            <button type="button" class="alm-sug-btn" data-alm-sug="valvula">V&aacute;lvulas</button>
+            <button type="button" class="alm-sug-btn" data-alm-sug="cuchilla">Cuchillas</button>
+            <button type="button" class="alm-sug-btn" data-alm-sug="empaque">Retenes y empaques</button>
           </div>
         </div>`;
     }
