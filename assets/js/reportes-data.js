@@ -6641,9 +6641,9 @@ window.REPORTES_TURNO = [
     ],
     "novedades": [
       ".",
-      "*GB-100 : presenta problemas de malformación se ajusta presión de aire comprimido, luego llamado por falta de grafilado se ajusta plancha queda maquina operativa.",
-      "*Marzio2. : llamado por falta de grafilado en mordazas horizontales se realizan ajustes, queda ok",
-      "*Cl1: molesta el destape se ajusta el bloque de destape y se revisa la alineacion esta ok, se hace seguimiento durante el turno"
+      "GB-100 : presenta problemas de malformación se ajusta presión de aire comprimido, luego llamado por falta de grafilado se ajusta plancha queda maquina operativa.",
+      "Marzio2. : llamado por falta de grafilado en mordazas horizontales se realizan ajustes, queda ok",
+      "Cl1: molesta el destape se ajusta el bloque de destape y se revisa la alineacion esta ok, se hace seguimiento durante el turno"
     ],
     "texto": "Reporte turno 10\n2026/08/23\n\nBlister 3 :  montaje ferbin\nGb-100: densimet\nFabricación1: suprefluxforte \nEnvasadora 1: suprefluxforte \nEtiqueteadora 1: suprefluxforte \nCD-40: stand by\nCl1: orlistat \nRonchy: desarrollo\nMarzio 2 :  esomed \nStick pack 3: stand by\nColimatic: ferrimed plus\n‐-------------------------------------\n\nNOVEDADES.\n\n*GB-100 : presenta problemas de malformación se ajusta presión de aire comprimido, luego llamado por falta de grafilado se ajusta plancha queda maquina operativa.\n\n*Marzio2. : llamado por falta de grafilado en mordazas horizontales se realizan ajustes, queda ok\n\n*Cl1: molesta el destape se ajusta el bloque de destape y se revisa la alineacion esta ok, se hace seguimiento durante el turno"
   },
@@ -19422,12 +19422,12 @@ window.REPORTES_TURNO = [
     ],
     "novedades": [
       "cd 40, se realiza mantenimiento al rodamientos y se limpia filtro de la trampa ok",
-      "*Centro líquidos 1, se cambia una de la boquilla cortas de los  dosificadores y se cambia tornillo m6 inox que sujeta el bloque de las boquillas se encontraba en mal estado",
-      "* Esclusa de Piso técnico del horno, se recoge basura y se asegura escalera en el taller",
-      "*Se voltearon ollas de bombos que se encuentra en la parte de atrás por estancamiento de agua lluvias ok",
-      "*Micronizado, se cambia cerradura de pomo",
-      "*Se traslada tanque de preparación y soluciones de microgranulos al piso rojo, por manchas amarillas en el interior y patas del tanque",
-      "*pisos técnico lado B -C , se  cambiaron velas LED y se limpiaron tapas hermética ok",
+      "Centro líquidos 1, se cambia una de la boquilla cortas de los  dosificadores y se cambia tornillo m6 inox que sujeta el bloque de las boquillas se encontraba en mal estado",
+      "Esclusa de Piso técnico del horno, se recoge basura y se asegura escalera en el taller",
+      "Se voltearon ollas de bombos que se encuentra en la parte de atrás por estancamiento de agua lluvias ok",
+      "Micronizado, se cambia cerradura de pomo",
+      "Se traslada tanque de preparación y soluciones de microgranulos al piso rojo, por manchas amarillas en el interior y patas del tanque",
+      "pisos técnico lado B -C , se  cambiaron velas LED y se limpiaron tapas hermética ok",
       "Se instala tornillería en  Apertura de descarga en  mezclador horizontal",
       "Adecuación electrica en tamisadora, cambio de caja y guardamotor",
       "Se instala termocupla en centro líquido Selladora CL 1, secadora de cápsulas"
@@ -22990,8 +22990,8 @@ window.REPORTES_TURNO = [
     ],
     "novedades": [
       "Se atiende llamado en empaque en la máquina Colimatic se cuadra el foil ya que el operador está incapacitado, se deja funcionando",
-      "*selladora centro líquido, se reemplaza correa dentada ref T5 -525",
-      "*GB 100, se recibe equipo detenido por problemas con el cilindro principal de las pinzas de arrastre,se cambiaron interiores del embolo , se hacen prueba",
+      "selladora centro líquido, se reemplaza correa dentada ref T5 -525",
+      "GB 100, se recibe equipo detenido por problemas con el cilindro principal de las pinzas de arrastre,se cambiaron interiores del embolo , se hacen prueba",
       "Se atiende llamado en la marzio La mordaza horizontal presenta problemas ya que después de cierto tiempo se afloja y esto provoca que los sachef no queden bien sellados se detecta que le hace falta un prisionero se le instala y queda funcionando también se detecta que la base que sostiene todas las mordazas tiene un tornillo partido y esto genera que quede mal el sellado",
       "La máquina marzio trabajo así Pero hay que extraer el resto del tornillo que quedó adentro",
       "Terminando turno Se atiende llamado en empaque la colimatic se bajó la presión para poder subir las pestañas y se le corrigió el folio ya que se había salido, quedó funcionando!",
@@ -23218,8 +23218,8 @@ window.REPORTES_TURNO = [
       "Se realiza limpieza a la trampa de la bomba CD 40",
       "Se realiza limpieza a tanque mezclador móvil de granulado",
       "Se realiza recorrido en las bombas, manejadoras y umas .",
-      "*Se continúa con la instalación de parte electrica para Aire Acondicionado Central para Oficinas.",
-      "*Se realizó recorrido a bombas de agua fría, UMAS Retornos y Extracciones en pisos técnicos."
+      "Se continúa con la instalación de parte electrica para Aire Acondicionado Central para Oficinas.",
+      "Se realizó recorrido a bombas de agua fría, UMAS Retornos y Extracciones en pisos técnicos."
     ],
     "texto": "Turno de la mañana sede 2 \n\nRecubrimiento #4, se soltó tubería del aire comprimido, se cambiaron accesorios y se fija unidad de mantenimiento\n\nGranulador #3, se le coloca cordón trenzado 1/4 al eje\n\nGB 100, se cuadra el paso , queda operativa la máquina\n\nSe realiza instalación de tubería y cableado para manejadora en el tercer piso \n\nSe apoya al operador de la Marzio para desmontar la tolva\n\nSe realiza ajuste en el alimentador de la blíster 5 \n\nSe realiza limpieza a la trampa de la bomba CD 40 \n\nSe realiza limpieza a tanque mezclador móvil de granulado \n\nSe realiza recorrido en las bombas, manejadoras y umas .\n\n*Se continúa con la instalación de parte electrica para Aire Acondicionado Central para Oficinas.\n\n*Se realizó recorrido a bombas de agua fría, UMAS Retornos y Extracciones en pisos técnicos."
   },
@@ -24881,6 +24881,41 @@ window.REPORTES_TURNO = [
     "texto": "[REPORTE DE TURNO SEDE 4 ]     \n    \n*2026/10/18\n\n* TURNO #\n*******************\n\n[ÁREA DE SÓLIDOS]\n\n>Bin: \n>Bosch: \n>NJP2: montaje de fumarato >\n>NJP1: limpieza \n>NJP3:esomeprazol >\n>MB 432: acetaminofén >\n>Blíster #8:valclomed >\n>Integra 320: Losartan \n>Estuchadora#1: Losartan >\n>Blíster #9: propranolol \n>MB 451: omeprazol \n>Estuchadora#2: omeprazol \n>Schmucker:flextril c \n>Marzio#4:esomed \n>Marzio#5: congestex \n>R400: limpieza \n>Sólidos: dimoflax >\n>R200:\n>CB 550: gelimed \n>Fette 1010:\n>fette 2020#1: dimoflax \n>Fette 2020#2:\n>Rimex: ibuprofeno+ iosina \n>Pilot lab:dimoflax \n>Huttlin 400: limpieza \n>Huttlin 600: flextril \n>Bombo 300#1: \n>Bombo 300 #2:\n\n             \n\n[ÁREA DE LÍQUIDOS:]\n\n>CL #2: dolorsin fem \n>CL #3:\n>CL #4: ácido \n>Blíster #2:aerovial \n>tangues de fabricacion liquidos:\n>Tangue de fabricación centro líquido:\n>Envasadora #2: \n>Etiquetadora#2:\n>Envasadora#3:pepred >\n>Etiquetadora#3: pepred>\n>Marchesine MT1100: limpieza y montaje >\n>Blíster #3: congestex max >\n\nNOVEDADES:\n\nBlíster#3: se apoya durante el turno por detalles en formación paso y sonido extraño en la estación de formación,se realizan ajustes se realiza lubricacion trabajando y se bajo presión de aire en la estación de formado ( seguir bajo observación.\n\nMT 1100: se realiza instalación de sensor de tolva de purga, se fabrica pin partió de la base de  válvula, se realiza montaje de válvula reparada, se realiza cambio de mangueras en mal estado ( pendiente realizar pruebas de la válvula reparada si da la dosis).\n\nEnvasado #3: llamado porque la cuba no estába cargado se realiza ajuste ok, Después hacen un segundo llamado porque se revientan los cauchos en la estacion de tapado de frascos se realiza el cambio y luego llaman nuevamente porque esa misma estación se había caído el cabezal y no debajo subir con el tornillo sin fin, se entrega turno entrante para que revise la causa del porque no sube.\n\nEtiquetadora #3: la chequeadora de peso estaba presentando problemas con el rechazo se ajusta presión de expulsión se hacen pruebas ok.\n\nSólidos: de fabrican dos mallas #16.\n\nEstuchadora #1: llamado por ruido de  rose en el robot, se revisa se encuentra tapa mal montada se corrige queda ok.\n\nLlamado final del turno hay que cerrar la cadena del transportador de estuches, se entrega a turno entrante( nota piñón esta en estado y la tiene rosca partida la base).\n\nMB 432: estaba presentando falla con la tele camara #3 bulino se ajusta presión de rodillos y se ajustan parámetros se hacen pruebas queda ok.\n\nNJP3: llamado por alarma de nivel de aceite se revisa se encuentra bajo nivel se repone se entrega a producción.\n\nNJP2: llamado a final del porque estaba presentando problemas con el destape se revisa vacío alineación se ajusta y se alinea magazine se hacen pruebas. ( Queda pendiente verificar dos estaciones que eran presentando todavía problemas).\n\nBlíster 8: Se atiende llamado porque el PVC queda pegado en la estación de formado causando la perdida del paso de la maquina, se realizó purga del sistema de refrigeración, se calibra túnel de calefacción este mismo se aleja de la estación de formado, se ajusta temperatura y por último se trata de aislar el formato de formado con respecto al túnel de calefacción ya que este no viene con refrigeración de agua fría y la transferencia de calor del túnel superaba la tranferencia de refrigeración del formato, quedando operativa. \n\nSe traslado bomba de trasvase para realizar la limpieza de los tanques nuevos"
   },
   {
+    "id": "rt-20261019-2010",
+    "fecha": "2026-10-19",
+    "hora": "20:10",
+    "autor": "Sergio Vergara Electricista",
+    "sede": "Sede 2",
+    "turno": "Grupo Vía 40-1 · Día",
+    "fechaTurno": "2026-10-19",
+    "equipos": [
+      {
+        "equipo": "Blíster 5",
+        "producto": "= Dolorsin fem"
+      },
+      {
+        "equipo": "GB 100",
+        "producto": "= Esomeprazol"
+      },
+      {
+        "equipo": "granulador",
+        "producto": "#3, se cambiaron ruedas que se encontraban en mal estado"
+      }
+    ],
+    "novedades": [
+      "Almacén, puertas corredizas , se arreglan rieles y se lubrican rodachina y se cambian riel del piso a una de las puertas",
+      "Blíster 5, debido a una fluctuación a final  del  turno de noche, la máquina se bloqueó el motor principal, se liberó el freno y se resete el equipo ok",
+      "Se limpia tanque de agua fría de preparación y soluciones de centro líquido del piso rojo",
+      "Se cambia rodamiento vertical en el bloque del lote  en la blíster 5 También Se ajusta tablero de control y botón de parada de emergencia",
+      "Envasadora 1 se ajusta tablero de control y se instala perilla del potenciómetro, se instala tapa lateral",
+      "Instalación de caja para guarda motor de la tamizadora",
+      "Se realiza desmontaje de cableado 4x12awg y se instala cableado 4x10awg para tomacorrientes 220V en el área del mezclador horizontal",
+      "Revisión y desmonte del motor de la extracción de recubrimiento #10 y Micronizado, presenta  atascaniento en rodamientos  y se le realizará revision de embobinado.",
+      "Recorrido a bombas de agua  fria  y equipos en pisos técnicos."
+    ],
+    "texto": "Turno de la mañana sede 2 \n\nBlíster 5 = Dolorsin fem \n\nGB 100 = Esomeprazol\n\n*granulador #3, se cambiaron ruedas que se encontraban en mal estado \n\n*Almacén, puertas corredizas , se arreglan rieles y se lubrican rodachina y se cambian riel del piso a una de las puertas \n\n*Blíster 5, debido a una fluctuación a final  del  turno de noche, la máquina se bloqueó el motor principal, se liberó el freno y se resete el equipo ok\n\n*Se limpia tanque de agua fría de preparación y soluciones de centro líquido del piso rojo\n\nSe cambia rodamiento vertical en el bloque del lote  en la blíster 5 \nTambién Se ajusta tablero de control y botón de parada de emergencia \n\nEnvasadora 1 se ajusta tablero de control y se instala perilla del potenciómetro, se instala tapa lateral\n\nInstalación de caja para guarda motor de la tamizadora \n\nSe realiza desmontaje de cableado 4x12awg y se instala cableado 4x10awg para tomacorrientes 220V en el área del mezclador horizontal\n\n*Revisión y desmonte del motor de la extracción de recubrimiento #10 y Micronizado, presenta  atascaniento en rodamientos  y se le realizará revision de embobinado. \n\n*Recorrido a bombas de agua  fria  y equipos en pisos técnicos."
+  },
+  {
     "id": "rt-20261019-2307",
     "fecha": "2026-10-19",
     "hora": "23:07",
@@ -25203,6 +25238,36 @@ window.REPORTES_TURNO = [
       "Se fabrican 2 mallas para el granulador"
     ],
     "texto": "Grupo 1\n2026/10/20\n\nBlíster #2:irtal de 5 MG \nBlíster #3:aerovial \nMT 1100:superflux \nEnvasado #2: acetaminofén \nEnvasado#3:preprep \nCl#2: dolor sin \nCl4: limpieza\nNJP #3: limpieza \nNJP #1: congestex\nNJP#2: multi vitamínico \nHuttil 40:dimoflax \nHuttil 400: esomeprazol \nHuttil 600:flextril \nFette 2020 #1: limpieza \nFette: 1010:montaje \nFette 2020 #2: acetaminofén \nMarzio#4:esomed \nMarzio#5: congestex \nCb550: gelimed\nR400: dimoflax \nSólidos:dimoflax \nEvo: omeprazol \nBlíster#9: esomeprazol \nIntegra:ferrimed \nBlíster: dimoflax\n\n*NOVEDADES*\n*MARZIO4 :* Se ajusta la posición de la foto celda y se le da reset a esta misma ya que se encontraba tomando una mala lectura y también se ajusta el tornillo de corrección.\n*BLISTER 8:* Se atiende llamado porque se parte 3 espárragos en la estación de formado, se le entrego al turno entrante para que continúe.\n*Schmucker:* Llamado por mal corte en la cuchilla central, se limpia y se trata de afilar un poco, queda pendiente probar.\n*Huttlin 600:* se recibe llamado porque equipo no subía la temperatura se revisa se encuentra que las válvulas de vapor no estaban siendo accionadas se hace revisión eléctricamente no se encuentra anomalías  se verifica en pantalla y se encuentra a la armada la válvula de descarga se resetea se hacen pruebas okay. \n*MT 1100:* se realiza desmontaje limpieza y lubricación de las cuchillas y se ajusta la cuchilla de la abre fácil. \n*Envasado #2:* llamado por problemas por torque de frasco se revisa se hacen ajustes se baja más la base para que realice mayor torque se hacen pruebas pero uno o dos frascos salen con el torque bajo seguro tiene esa novedad. \n*Estuchadora #1*: se recibe equipo para realizar montaje de piezas roscas reparadas y soldadura de pieza se cambian los piñones se realiza montaje de la pieza se hacen pruebas de apertura y cierre okay se entrega a turno entrante para terminar de colocar unas tapas y cambiar dos palitos partidos\n\nSe fabrican 2 mallas para el granulador"
+  },
+  {
+    "id": "rt-20261020-2128",
+    "fecha": "2026-10-20",
+    "hora": "21:28",
+    "autor": "Sergio Vergara Electricista",
+    "sede": "Sede 2",
+    "turno": "Grupo Vía 40-1 · Día",
+    "fechaTurno": "2026-10-20",
+    "equipos": [
+      {
+        "equipo": "Blíster 5",
+        "producto": "dolorsin fem"
+      },
+      {
+        "equipo": "BG 100",
+        "producto": "= Deslodedex duo"
+      },
+      {
+        "equipo": "Marzio",
+        "producto": "=  Esomeprazol"
+      }
+    ],
+    "novedades": [
+      "Se realiza instalación de tomacorriente 220V",
+      "Se desmonta motor  de ascensor bobinado en corto Se instala motor de reserva y se le  reemplaza cableado viejo por uno nuevo queda operativo",
+      "Se atiende llamado en la blíster 5 puerta de seguridad desajustada, se corrige y queda funcionando",
+      "Se realiza recorrido por las  bombas de agua  fria  y equipos en los pisos técnicos"
+    ],
+    "texto": "Turno de la mañana sede 2 \n\nBlíster 5 dolorsin fem \n\nBG 100 = Deslodedex duo\n\nMarzio =  Esomeprazol \n\nSe realiza instalación de tomacorriente 220V \n\nSe desmonta motor  de ascensor bobinado en corto \nSe instala motor de reserva y se le  reemplaza cableado viejo por uno nuevo queda operativo \n\nSe atiende llamado en la blíster 5 puerta de seguridad desajustada, se corrige y queda funcionando\n\nSe realiza recorrido por las  bombas de agua  fria  y equipos en los pisos técnicos"
   },
   {
     "id": "rt-20261020-2132",
@@ -25672,6 +25737,28 @@ window.REPORTES_TURNO = [
       "Se lubrica estera de almacen."
     ],
     "texto": "Reporte turno \nSede 2\n\nBlíster 5 dolorsinfen\nGb 100 deslodex \nSólidos carbamazepina\nRomchi naproxeno+ caefina\nCl dispax\nEnvasadora1 cannepi\nMarzzio esomed \nColimatic ferrimed \n\nNovedades \n\n*colimatic, se arman y se lubrican sistema de mordazas, arrastre y se colocan guardas , se revisa equipo con ayuda del ingeniero Frank, se observa que el piñón de la caja de levas mecánicas estaba suelto,  se aprieta el prisionero y se cuadra sellado transversal, se realizan pruebas con blíster ok, se le hace entrega al operador del turno.\n\nGb 100 se brinda acompañamiento por frenado de cilindro del avance se desmontan se despega. Se ajusta presión y se busca paso nuevamente.\n\nAscensor se brinda acompañamiento a contratista se ajusta freno se realizan prueba y se ajusta sensores \n\nRomchi se recibe maquina detenida por problemas en sensores de puerta se observa que estaba con suciedad debido a eso estaba saliendo la alarma se limpia queda operativa \n\nSe cambian luminaria de area de almacén se reporta dos lámparas en mal estado.\n\nSe lubrica estera de almacen."
+  },
+  {
+    "id": "rt-20261022-1003",
+    "fecha": "2026-10-22",
+    "hora": "10:03",
+    "autor": "Sergio Vergara Electricista",
+    "sede": "Sede 2",
+    "turno": "Grupo Vía 40-1 · Noche",
+    "fechaTurno": "2026-10-21",
+    "equipos": [],
+    "novedades": [
+      "Se atiende llamado en empaque la máquina Colimatic,  el foil se salió de la guía y no se estaba sellando a las 20:40 se entregó",
+      "Se atiende llamado en el ascensor porque en el primer piso la puerta estaba pegada y no se podía cerrar, se corrige falla y queda operativa",
+      "Luego se atiende otro llamado en la Simatic ya que se había perdido el paso y los blíster estaban siendo pisado por la selladora, realice una llamada a Samir y por medio de la videollamada se corrigió la falla También el sensor del lote no estaba expulsado tinta se corrige y queda operativa la máquina a las 23:00",
+      "Se instala tubo led 2x18W en el pasillo del ascensor primer piso",
+      "Se realiza cambio de interruptor en cuarto eléctrico del ascensor",
+      "Se realiza adecuación en coraza de un motor en la parte interna de la conexión estaba suelta la contra tuerca del conector liqid tight",
+      "Se requiere 6  drivers de 18W para lámpara cuadrada de las pequeñas ya que en área blanca donde está la esclusa de la ronchi y centro líquido están dañadas",
+      "Se realiza recorrido a las bombas de agua fría, y a los equipos de refrigeración en los pisos técnicos",
+      "1 paquete de conector tipo resorte"
+    ],
+    "texto": "Sede 2 turno de la noche \n\nSe atiende llamado en empaque la máquina Colimatic,  el foil se salió de la guía y no se estaba sellando a las 20:40 se entregó \n\nSe atiende llamado en el ascensor porque en el primer piso la puerta estaba pegada y no se podía cerrar, se corrige falla y queda operativa \n\nLuego se atiende otro llamado en la Simatic ya que se había perdido el paso y los blíster estaban siendo pisado por la selladora, realice una llamada a Samir y por medio de la videollamada se corrigió la falla \nTambién el sensor del lote no estaba expulsado tinta se corrige y queda operativa la máquina a las 23:00 \n\nSe instala tubo led 2x18W en el pasillo del ascensor primer piso  \n\nSe realiza cambio de interruptor en cuarto eléctrico del ascensor\n\nSe realiza adecuación en coraza de un motor en la parte interna de la conexión estaba suelta la contra tuerca del conector liqid tight \n\nSe requiere 6  drivers de 18W para lámpara cuadrada de las pequeñas ya que en área blanca donde está la esclusa de la ronchi y centro líquido están dañadas\n\nSe realiza recorrido a las bombas de agua fría, y a los equipos de refrigeración en los pisos técnicos \n\n1 paquete de conector tipo resorte"
   },
   {
     "id": "rt-20261023-0805",
@@ -26836,6 +26923,43 @@ window.REPORTES_TURNO = [
     "texto": "Buenas noches \nReporte de turno \nSD 4 \n\nCTL4 ácido valproico \n\nBlíster 2 Diclofenac \n\nEnvasadora3 azeflu \n\nNJP 2 omeprazol \n\nFette 2020#2 Acetaminofén \n\nFette 2020#1 limpieza \n\nCB550 colágeno \n\nNJP 3 omeprazol \n\nMS235 flextril \n\nMB 432 congestex \n\nIntegra Losartan \n\nBlíster5 funzal \n\nMB EVO Acetaminofén \n\nMarzio5 Novabell\n\nMarzio4 esomed \n\nR400 Dimoflax \n\nCTL 2 Dolorsinfen \n\nEnvasadora2 ziped\n\nHuttlin 400 Esomeprazol\n\n Nota\nBlíster 3 se baja estación de formado por ruido se encuentra resorte partido y eje polea con desgaste cuña desgastada se hace cuña nueva con buen ajuste y se remplaza resorte de monta se hacen pruebas queda ok \n\nMT 1100 se realiza mantenimiento a sistema de corte se cambian tornillos y resortes de abra facil con su tuerca original se cambian cuchillas y sufridera la máquina estaba en limpieza no se pudo probar queda pendiente \n\nHuttlin 600 se limpia captador de polvo  estaba totalmente mente lleno de entrega a producción\n\nBlíster-8 se atiende llamado porque los pines de la plancha de sellado no entraba en la plancha enfriamiento, se encuentra resto de un pin partido dentro de la plancha de enfriamiento, se retira y queda equipo operativo.\n\nEnvasadora 3:\nMaquina no mandaba alarma de cuba.\nSe encuentra terminal de señal de llenado de cuba en falso contacto \nSe ajusta frecuencia del VDF en proporción con el llenado de la máquina.\n\nSe ajustan sensores por error en teste de frascos buenos.\n\nSe entrega a operadores\n\nBlister#2\nSe recibe llamado de operador por perdida de paso.\n\nPvc se estaba pegando en la estación de formado.\nSe quitan calzas y se ajusta presión de arandelas cóncavas  de la estación..Se busca paso Se entrega a operador\n\nCTL2 se Atiende llamado por fuga de producto se evidencia que es por los eyectores se cambian los oring queda ok\n\nETIQUETADORA ENVASE 2\nse recibe llamado por lote borroso, se realiza desmonte de equipo codificador, se limpia completamente, también se baja base del equipo codificador y base de la sufridera, se rectifican roscas M6, se instala nueva tornillería para los soportes del equipo, se coloca caucho de la sufridera un poco más abajo y se adhiere con goma, se realiza montaje y ajustes finales realizando prueba de funcionamiento y se deja equipo habilitado."
   },
   {
+    "id": "rt-20261025-2055",
+    "fecha": "2026-10-25",
+    "hora": "20:55",
+    "autor": "Sergio Vergara Electricista",
+    "sede": "Sede 2",
+    "turno": "Grupo Vía 40-1 · Día",
+    "fechaTurno": "2026-10-25",
+    "equipos": [
+      {
+        "equipo": "Blíster 5",
+        "producto": "dolorsin fem"
+      },
+      {
+        "equipo": "Gb100",
+        "producto": "Deslodex"
+      },
+      {
+        "equipo": "CL",
+        "producto": "orlistat"
+      }
+    ],
+    "novedades": [
+      "Fabricación  Humena",
+      "se llevaron para sede 4 acrilicos nuevo de la selladora de centro líquido #3 y se instalan guarda con marco inoxidable para centro líquido 2 .",
+      "Recubrimiento #3, Se pule piso reparado y se pinta con pintura epóxica  ok.",
+      "Garita de vigilancia, se instala tapa hermética a toma y se coloca tapa del interruptor doble",
+      "Se realiza cambio de luces pilotos en fabricación 3",
+      "Se realiza cambio de guardamotor y caja protectora en tamizadora en área recubrimiento 3",
+      "Se procede a inspeccionar controlador y cableado en área de  centro líquido, no se le metió mano ya que el personal operativo estaba trabajando en la máquina y no se podía parar producción!!",
+      "Ya se le hizo el reporte al  personal de mantenimiento de la noche",
+      "Se realiza mantenimiento a extractor ( trampa ) de la marzio",
+      "Se realiza revisión y limpieza a la UMA del Segundo piso. Se remplaza filtración de 35% y 85%, limpieza de drenaje . Equipo quedando en funcionamiento.",
+      "En horas de la mañana se va fluido electrico, vuelve en unas horas por trabajos externos. Se reinician bombas de agua fria, UMAS, extracciones todo quedando en funcionamiento en turno."
+    ],
+    "texto": "Sede 2 turno de la mañana \n\nBlíster 5 dolorsin fem \n\nGb100 Deslodex \n\nCL orlistat \n\nFabricación  Humena\n\n*se llevaron para sede 4 acrilicos nuevo de la selladora de centro líquido #3 y se instalan guarda con marco inoxidable para centro líquido 2 .\n\nRecubrimiento #3, Se pule piso reparado y se pinta con pintura epóxica  ok.\n\nGarita de vigilancia, se instala tapa hermética a toma y se coloca tapa del interruptor doble\n\nSe realiza cambio de luces pilotos en fabricación 3 \n\nSe realiza cambio de guardamotor y caja protectora en tamizadora en área recubrimiento 3 \n\nSe procede a inspeccionar controlador y cableado en área de  centro líquido, no se le metió mano ya que el personal operativo estaba trabajando en la máquina y no se podía parar producción!!\n\nYa se le hizo el reporte al  personal de mantenimiento de la noche\n\nSe realiza mantenimiento a extractor ( trampa ) de la marzio\n\n*Se realiza revisión y limpieza a la UMA del Segundo piso. Se remplaza filtración de 35% y 85%, limpieza de drenaje . Equipo quedando en funcionamiento.\n\n*En horas de la mañana se va fluido electrico, vuelve en unas horas por trabajos externos. Se reinician bombas de agua fria, UMAS, extracciones todo quedando en funcionamiento en turno."
+  },
+  {
     "id": "rt-20261026-0812",
     "fecha": "2026-10-26",
     "hora": "08:12",
@@ -27055,6 +27179,49 @@ window.REPORTES_TURNO = [
       "Blíster #9: se abre la estación de sellado, y se coloca pin  que se salió de las caracolas ( guías de PVC )."
     ],
     "texto": "*REPORTE* *DE* *TURNO* \n *GRUPO 1 NOCHE*\n *SEDE* *4* \n- *CL2:* DISPONIBLE \n- *CL4:* DOLORSIN \n- *MT 1100:* SUPERFLUIX esperando solución.\n- *BLÍSTER 3:* FERBIN\n- *BLÍSTER 2 :* DISPONIBLE \n- *ENVASADO 3:* AZEFLU \n- *CL3:* DISPONIBLE \n- *ENVASADO 2:* MONTAJE\n- *BIN BLENDER:* Flumixol\n- *BOSCH:* DISPONIBLE \n- *NJP1:* DISPONIBLE \n- *NJP2:* ESOMED\n- *NJP3:* OMEPRAZOL\n- *PILOT LAB:* LIMPIEZA \n- *MB 432:* CONGESTEX\n- *BLÍSTER 8:* FUNZALL\n- *SCHMUCKER:* FLECTRIL\n- *Blíster 9:* COLTRIM\n- *INTEGRA 320:* LOSARTAN\n- *R200:* COLTRIM\n- *MB 451 EVO:* CRONOFEM\n- *MARZIO 5:* DISPONIBLE \n- *HUTTLIN 600:* FLEXTRIL \n- *R400:* DIMOFLAX\n- *BOMBO 300:* DISPONIBLE \n- *MARZIO 4:* ESOMED\n- *HUTTLIN 400:* ESOMEPRAZOL\n- *RIMEK:* COLTRIM\n- *FETTE 1010:* COMESTOX\n- *FETTE 2020 2:* ACETAMINOFEN\n- *FETTE 2020 1:* DISPONIBLE \n- *CB 550:* GELIMED\n*NOVEDADES:*\n*BLISTER 3:* Se ajusta túnel de calefacción y se calibra estacion de sellado, equipo S/N en el turno.\n*T:60 mn aprox*\n*NJP3:* LLamado por domos en cápsulas, se limpia filtros (colector de polvo), se alinea magazine y base de succión, equipo operativo.\n*T:120 mn aprox*\n*NJP1:* Equipo presenta falla en expulsión de capsulas y estación #6 no alinea, se cambian ejes doblados de segmento porta tapa, se lubrica estación de expulsión y se alinea torreta modular, equipo operativo.\n*T:7Hrs aprox*\n*Marzio 4:* llamado por problemas de tamaño y paso se revisa se encuentra mal cuadrado el equipo se proceso a realizar ajustes generales se hacen pruebas se entrega a producción ( 120 minutos).\n*Fette 2020#1:* se cambia el conector de la máquina para la conexión del desempolvar se instalo y se hacen pruebas.\n*Envasado #3:* llamado porque equipo estaba dañado los frascos se realizan ajustes de cuadre y se ajusta velocidad del equipo se hacen pruebas ok. \nDespués otro llamado porque no cargaba la cuba se realiza revisión se encuentra tangue lleno de espuma y poco producto y la bomba había cogido aire, se realiza cambio de tanque se hacen pruebas ok.(180 minutos).\n*Tanques de fabricación #1:* llamado porqué no podía utilizar agua por alarma presente, se revisa se encuentra alarma el generador de ozono se reinicio se entrego( 30 minutos).\n*ESTUCHADORA EVO;* LLamado por falla en 2da inserción de blísters, se posiciona sensor de cilindro, equipo operativo.\n*T:50mn aprox*\n\nBlíster #9: se abre la estación de sellado, y se coloca pin  que se salió de las caracolas ( guías de PVC )."
+  },
+  {
+    "id": "rt-20261026-2051",
+    "fecha": "2026-10-26",
+    "hora": "20:51",
+    "autor": "Sergio Vergara Electricista",
+    "sede": "Sede 2",
+    "turno": "Grupo Vía 40-1 · Día",
+    "fechaTurno": "2026-10-26",
+    "equipos": [
+      {
+        "equipo": "Blister 5",
+        "producto": "no trabajo"
+      },
+      {
+        "equipo": "Gb100",
+        "producto": "Dispax"
+      },
+      {
+        "equipo": "CL",
+        "producto": "orlistat 120mh"
+      },
+      {
+        "equipo": "Fabricación 1",
+        "producto": "soluciones salina ( Humenas )"
+      },
+      {
+        "equipo": "Envasadora 1",
+        "producto": "Humenas"
+      }
+    ],
+    "novedades": [
+      "Empaque, se cambia panel LED de 30×120 en esclusa de materiales de almacén",
+      "Se termina y se entrega humidificador a producción",
+      "Recubrimiento #3, se le hace entrega el área que se encontraba en mantenimiento al supervisor",
+      "Se fabrica y se instala filtración para retorno  Sólido 08A, para evitar paso de producto hacia la UMA.",
+      "LImpieza de filtración 35% para la Unidad Manejadora de Sólidos 08A, equipo quedando en funcionamiento.",
+      "Se presenta fluctuación de Voltaje en horas de la tarde. Se procede a reiniciar equips en pisos técnicos y Bombas de agua helada, se deja en turno todo funcionando.",
+      "Se instala lámpara en esclusa de la ronchi",
+      "Se atiende llamado en la GB 100 se estaba mal formando el PVC, presentaba filtración el blíster y también el troquel no hacia el corte donde se debia, también las pinzas estaban pegadas  se procede a hacer los ajustes, se le hace mantenimiento a las pinzas, se ajusta las sufrideras para que el lote se pudiera leer, Se corrige las guías. La máquina queda operativa",
+      "Se atiende llamado en CL El acrílico de descarte de capsulas se procede a trasladar de sede 4 para instalar aquí en sede 2"
+    ],
+    "texto": "Sede 2 turno de la mañana \n\nBlister 5 no trabajo \n\nGb100 Dispax \n\nCL orlistat 120mh\n\nFabricación 1 soluciones salina ( Humenas )  \n\nEnvasadora 1 Humenas \n\n*Empaque, se cambia panel LED de 30×120 en esclusa de materiales de almacén \n\n*Se termina y se entrega humidificador a producción \n\n*Recubrimiento #3, se le hace entrega el área que se encontraba en mantenimiento al supervisor\n\n*Se fabrica y se instala filtración para retorno  Sólido 08A, para evitar paso de producto hacia la UMA.\n\n*LImpieza de filtración 35% para la Unidad Manejadora de Sólidos 08A, equipo quedando en funcionamiento.\n\n*Se presenta fluctuación de Voltaje en horas de la tarde. Se procede a reiniciar equips en pisos técnicos y Bombas de agua helada, se deja en turno todo funcionando.\n\nSe instala lámpara en esclusa de la ronchi \n\nSe atiende llamado en la GB 100 se estaba mal formando el PVC, presentaba filtración el blíster y también el troquel no hacia el corte donde se debia, también las pinzas estaban pegadas  se procede a hacer los ajustes, se le hace mantenimiento a las pinzas, se ajusta las sufrideras para que el lote se pudiera leer, Se corrige las guías. La máquina queda operativa\n\nSe atiende llamado en CL El acrílico de descarte de capsulas se procede a trasladar de sede 4 para instalar aquí en sede 2"
   },
   {
     "id": "rt-20261027-0836",
@@ -27883,6 +28050,39 @@ window.REPORTES_TURNO = [
       "CLIQUIDOS #2 Se recibe llamado por alarma de temperatura en la llenadora de cápsulas y el equipo estaba bloqueado, se llega al sitio y se revisa todo el sistema eléctrico encontrándose sin novedad, se evidencian 2 opciones deshabilitadas desde la pantalla lo cual no dejaba resetear la alarma y dar marcha, se habilitan las opciones y se deja máquina habilitada."
     ],
     "texto": "REPORTE MAQUINAS TURNO #2\nSEDE 4\n20:00 - 08:00\n\nSOLIDOS\nBIN: acetaminofén \nBOSHC: Diclofenac\nNJP #2: esomeprazol \nNJP #1: stamby \nNJP #3: omeprazol \nPILOT LAB: dimoflax \nSCMUKER: flextril c\nBLISTER #9: serecor\nMB 432: vitamina A\nINTEGRA: limpieza \nBLISTER #8: stamby\nMARCHESINI EVO: nifedipino\nR200: naproxeno \nR400: naproxeno+cafeína \nMARZIO #4: esomed\nMARZIO #5: myosop\nCB 550: gelimed \nHUTTLIN 600: limpieza \nHUTTLIN 400: mtto\nRIMEK: stamby\nFETTE 2020-2: acetaminofén \nFETTE 1010: dimoflax \nFETTE 2020-1: sitagliptina\n\nLÍQUIDO \nENVASADORA #2: supreflux forte\nENVASADORA #3: limpieza \nCLIQUIDO #2: dolorsin fen\nCLIQUIDO #3: stamby\nCLIQUIDO #4: montaje ácido valproico\nMT 1100: stamby\nBLISTER #2: stamby\nBLISTER #3: ferbin\n______________________________________________\n                       NOVEDADES \nR200\nSe explota manguera de producto de bomba peristatica, Se baja boquilla y se encuentra vía depósito obstrucción. Se desarma y se encuentra aguja sin empaque por lo que el aire retornaba al bomba, Se corrige y se entrega a operadora.\n\nBLISTER #8 \nse recibe llamado por mal formcion\n 11;23  de recibir notificación por falta de PVC\n 01:15 llega PVC pero no es el adecuado \nSe hace orden para cambio de formato a muestra médica.\n\nBLÍSTER #9 \nse atiende llamado porque la plancha de sellado se salía de su lugar al sellar, se encontró cavidad de la entrada de los pines de plancha de enfriamiento en mal estado, se hizo ajuste y queda equipo operativo.\n\nINTEGRA \nSe realiza cambio de manguera rota del cargador.\nse realiza ajuste de sensibilidad en uno de los sensores del cargador debido a que se estaba llenando mucho y rompía las cápsulas, se deja equipo operativo.\n\nNJP #3 \nse atiende llamado porque se apagó el equipo, se encontraron dos guarda motores disparados y el breaker principal, también se encuentra conector de la bomba de vacío quemado, se baja el conector y se conecta directo, quedando el equipo operativo.\n\nCLIQUIDOS #2\nSe recibe llamado por alarma de temperatura en la llenadora de cápsulas y el equipo estaba bloqueado, se llega al sitio y se revisa todo el sistema eléctrico encontrándose sin novedad, se evidencian 2 opciones deshabilitadas desde la pantalla lo cual no dejaba resetear la alarma y dar marcha, se habilitan las opciones y se deja máquina habilitada."
+  },
+  {
+    "id": "rt-20261029-1853",
+    "fecha": "2026-10-29",
+    "hora": "18:53",
+    "autor": "Sergio Vergara Electricista",
+    "sede": "Sede 2",
+    "turno": "Grupo Vía 40-1 · Noche",
+    "fechaTurno": "2026-10-28",
+    "equipos": [
+      {
+        "equipo": "2026 / 10 / 29",
+        "producto": ""
+      },
+      {
+        "equipo": "Centro",
+        "producto": "líquido = orlistat"
+      },
+      {
+        "equipo": "Envasadora 1",
+        "producto": "limpieza"
+      },
+      {
+        "equipo": "Blíster 5",
+        "producto": "máquina presenta problemas en el avance en el sellado y el soplado se cuadra problemas de filtración y se cambian resortes de troquel no se pudo cuadrar el avance la máquina presenta un problema sopla en dos pulsos"
+      }
+    ],
+    "novedades": [
+      "En la GB 100 llamado por mal grafilado se ajusta queda máquina operativa",
+      "Se atiende llamado en recubrimiento 2 hay un bombo móvil que estaba con el giro invertido, se ajusta y queda girando en sentido horario",
+      "En fábricacion 1 Se realiza adecuación electrica en motor mezclador de los tanques, se cambia cableado de alimentación 4x10 AWG se instala bloque de terminales con capacidad para 5 hp, se le instala terminales y coraza, se ajusta tomacorrientes 220v se le aplica silicona para evitar filtración, también se cambia tomacorrientes 32A.                                                             En fábricacion 3 se realiza montaje de motor en tanque mezclador"
+    ],
+    "texto": "Turno de la noche \nSede 2 \n2026 / 10 / 29 \n\nCentro líquido = orlistat \n\nEnvasadora 1 limpieza \n\nBlíster 5 máquina presenta problemas en el avance en el sellado y el soplado se cuadra problemas de filtración y se cambian resortes de troquel no se pudo cuadrar el avance la máquina presenta un problema sopla en dos pulsos\n\nEn la GB 100 llamado por mal grafilado se ajusta queda máquina operativa\n\nSe atiende llamado en recubrimiento 2 hay un bombo móvil que estaba con el giro invertido, se ajusta y queda girando en sentido horario\n\nEn fábricacion 1 \nSe realiza adecuación electrica en motor mezclador de los tanques, se cambia cableado de alimentación 4x10 AWG se instala bloque de terminales con capacidad para 5 hp, se le instala terminales y coraza, se ajusta tomacorrientes 220v se le aplica silicona para evitar filtración, también se cambia tomacorrientes 32A.                                                             En fábricacion 3 se realiza montaje de motor en tanque mezclador"
   },
   {
     "id": "rt-20261029-2012",
@@ -29115,6 +29315,160 @@ window.REPORTES_TURNO = [
     "novedades": [
       "/ TRABAJOS REALIZADOS",
       "- Sólidos: Se fabrica malla #16 para granulador. - Blíster 3: Se atiende llamado por mal formación. Solucionado, equipo operativo. - Blíster 8 (B8): Se repara cilindro del alimentador, tenía tornillo M6 partido en el eje. Se repara y equipo queda operativo. - Schmucker: Llamado por arruga en el sobre 6, se realizan ajustes, mejora. Se sigue trabajando. - Planta de Agua de Líquidos: Llamado porque iban a fabricar y no había agua purificada. Se verifica, se encuentra planta alarmada y bajo nivel del tanque de agua. Se reinicia, se trata de dar arranque nuevamente pero no se logra, está realizando proceso de regeneración. - CB550: Se realiza cambio de tornillo del cilindro en las mordazas verticales (45 minutos). - Blíster 2: Se repara la rosca del lote (20 minutos). - CL2: Se reemplaza racor del cilindro del bloque destape de cápsulas (30 minutos)."
+    ],
+    "texto": "*REPORTE DE TURNO - GRUPO 1 NOCHE*\n*SEDE 4*\n\n*EQUIPOS / LÍNEAS*\n\n- *CL2:* Dolorsin Fem\n- *CL4:* Ferbin\n- *MT 1100:* Superfluix\n- *Blíster 3:* Lipogras\n- *Blíster 2:* Flectadol\n- *Envasado 3:* Limpieza\n- *CL3:* Disponible\n- *Envasado 2:* Montaje Supreflux\n- *Bin Blender:* Acetaminofén\n- *Bosch:* Disponible\n- *NJP1:* Ferrimed\n- *NJP2:* Inspección tabletas - Disponible\n- *NJP3:* Esperando resultados\n- *Pilot Lab:* Limpieza\n- *MB 432:* Congestex\n- *Blíster 8:* Naproflash\n- *Schmucker:* Flectril\n- *Blíster 9:* Tamsecox\n- *Integra 320:* Disponible\n- *R200:* Adol Pro\n- *MB 451 EVO:* Acetaminofén\n- *Marzio 5:* Congestex\n- *Huttlin 600:* Flextril\n- *R400:* Dimoflax\n- *Bombo 300:* Disponible\n- *Marzio 4:* Esomed\n- *Huttlin 400:* Mantenimiento\n- *Rimek:* Sertralina\n- *Fette 1010:* Limpieza\n- *Fette 2020 2:* Acetaminofén\n- *Fette 2020 1:* Aprix\n- *CB 550:* Gelimed\n\n*NOVEDADES / TRABAJOS REALIZADOS*\n\n- *Sólidos:* Se fabrica malla #16 para granulador.\n- *Blíster 3:* Se atiende llamado por mal formación. Solucionado, equipo operativo.\n- *Blíster 8 (B8):* Se repara cilindro del alimentador, tenía tornillo M6 partido en el eje. Se repara y equipo queda operativo.\n- *Schmucker:* Llamado por arruga en el sobre 6, se realizan ajustes, mejora. Se sigue trabajando.\n- *Planta de Agua de Líquidos:* Llamado porque iban a fabricar y no había agua purificada. Se verifica, se encuentra planta alarmada y bajo nivel del tanque de agua. Se reinicia, se trata de dar arranque nuevamente pero no se logra, está realizando proceso de regeneración.\n- *CB550:* Se realiza cambio de tornillo del cilindro en las mordazas verticales (45 minutos).\n- *Blíster 2:* Se repara la rosca del lote (20 minutos).\n- *CL2:* Se reemplaza racor del cilindro del bloque destape de cápsulas (30 minutos)."
+  },
+  {
+    "id": "rt-20261102-0805",
+    "fecha": "2026-11-02",
+    "hora": "08:05",
+    "autor": "+57 323 3643481",
+    "sede": "Sede 4",
+    "turno": "Grupo 4-1 · Noche",
+    "fechaTurno": "2026-11-01",
+    "equipos": [
+      {
+        "equipo": "EQUIPOS",
+        "producto": "/ LÍNEAS"
+      },
+      {
+        "equipo": "CL2",
+        "producto": "Dolorsin Fem"
+      },
+      {
+        "equipo": "CL4",
+        "producto": "Ferbin"
+      },
+      {
+        "equipo": "MT 1100",
+        "producto": "Superfluix"
+      },
+      {
+        "equipo": "Blíster 3",
+        "producto": "Lipogras"
+      },
+      {
+        "equipo": "Blíster 2",
+        "producto": "Flectadol"
+      },
+      {
+        "equipo": "Envasado 3",
+        "producto": "Limpieza"
+      },
+      {
+        "equipo": "CL3",
+        "producto": "Disponible"
+      },
+      {
+        "equipo": "Envasado 2",
+        "producto": "Montaje Supreflux"
+      },
+      {
+        "equipo": "Bin Blender",
+        "producto": "Acetaminofén"
+      },
+      {
+        "equipo": "Bosch",
+        "producto": "Disponible"
+      },
+      {
+        "equipo": "NJP1",
+        "producto": "Ferrimed"
+      },
+      {
+        "equipo": "NJP2",
+        "producto": "Inspección tabletas - Disponible"
+      },
+      {
+        "equipo": "NJP3",
+        "producto": "Esperando resultados"
+      },
+      {
+        "equipo": "Pilot Lab",
+        "producto": "Limpieza"
+      },
+      {
+        "equipo": "MB 432",
+        "producto": "Congestex"
+      },
+      {
+        "equipo": "Blíster 8",
+        "producto": "Naproflash"
+      },
+      {
+        "equipo": "Schmucker",
+        "producto": "Flectril"
+      },
+      {
+        "equipo": "Blíster 9",
+        "producto": "Tamsecox"
+      },
+      {
+        "equipo": "Integra 320",
+        "producto": "Disponible"
+      },
+      {
+        "equipo": "R200",
+        "producto": "Adol Pro"
+      },
+      {
+        "equipo": "MB 451 EVO",
+        "producto": "Acetaminofén"
+      },
+      {
+        "equipo": "Marzio 5",
+        "producto": "Congestex"
+      },
+      {
+        "equipo": "Huttlin 600",
+        "producto": "Flextril"
+      },
+      {
+        "equipo": "R400",
+        "producto": "Dimoflax"
+      },
+      {
+        "equipo": "Bombo 300",
+        "producto": "Disponible"
+      },
+      {
+        "equipo": "Marzio 4",
+        "producto": "Esomed"
+      },
+      {
+        "equipo": "Huttlin 400",
+        "producto": "Mantenimiento"
+      },
+      {
+        "equipo": "Rimek",
+        "producto": "Sertralina"
+      },
+      {
+        "equipo": "Fette 1010",
+        "producto": "Limpieza"
+      },
+      {
+        "equipo": "Fette 2020 2",
+        "producto": "Acetaminofén"
+      },
+      {
+        "equipo": "Fette 2020 1",
+        "producto": "Aprix"
+      },
+      {
+        "equipo": "CB 550",
+        "producto": "Gelimed"
+      }
+    ],
+    "novedades": [
+      "Sólidos: Se fabrica malla #16 para granulador.",
+      "Blíster 3: Se atiende llamado por mal formación. Solucionado, equipo operativo.",
+      "Blíster 8 (B8): Se repara cilindro del alimentador, tenía tornillo M6 partido en el eje. Se repara y equipo queda operativo.",
+      "Schmucker: Llamado por arruga en el sobre 6, se realizan ajustes, mejora. Se sigue trabajando.",
+      "Planta de Agua de Líquidos: Llamado porque iban a fabricar y no había agua purificada. Se verifica, se encuentra planta alarmada y bajo nivel del tanque de agua. Se reinicia, se trata de dar arranque nuevamente pero no se logra, está realizando proceso de regeneración.",
+      "CB550: Se realiza cambio de tornillo del cilindro en las mordazas verticales (45 minutos).",
+      "Blíster 2: Se repara la rosca del lote (20 minutos).",
+      "CL2: Se reemplaza racor del cilindro del bloque destape de cápsulas (30 minutos)."
     ],
     "texto": "*REPORTE DE TURNO - GRUPO 1 NOCHE*\n*SEDE 4*\n\n*EQUIPOS / LÍNEAS*\n\n- *CL2:* Dolorsin Fem\n- *CL4:* Ferbin\n- *MT 1100:* Superfluix\n- *Blíster 3:* Lipogras\n- *Blíster 2:* Flectadol\n- *Envasado 3:* Limpieza\n- *CL3:* Disponible\n- *Envasado 2:* Montaje Supreflux\n- *Bin Blender:* Acetaminofén\n- *Bosch:* Disponible\n- *NJP1:* Ferrimed\n- *NJP2:* Inspección tabletas - Disponible\n- *NJP3:* Esperando resultados\n- *Pilot Lab:* Limpieza\n- *MB 432:* Congestex\n- *Blíster 8:* Naproflash\n- *Schmucker:* Flectril\n- *Blíster 9:* Tamsecox\n- *Integra 320:* Disponible\n- *R200:* Adol Pro\n- *MB 451 EVO:* Acetaminofén\n- *Marzio 5:* Congestex\n- *Huttlin 600:* Flextril\n- *R400:* Dimoflax\n- *Bombo 300:* Disponible\n- *Marzio 4:* Esomed\n- *Huttlin 400:* Mantenimiento\n- *Rimek:* Sertralina\n- *Fette 1010:* Limpieza\n- *Fette 2020 2:* Acetaminofén\n- *Fette 2020 1:* Aprix\n- *CB 550:* Gelimed\n\n*NOVEDADES / TRABAJOS REALIZADOS*\n\n- *Sólidos:* Se fabrica malla #16 para granulador.\n- *Blíster 3:* Se atiende llamado por mal formación. Solucionado, equipo operativo.\n- *Blíster 8 (B8):* Se repara cilindro del alimentador, tenía tornillo M6 partido en el eje. Se repara y equipo queda operativo.\n- *Schmucker:* Llamado por arruga en el sobre 6, se realizan ajustes, mejora. Se sigue trabajando.\n- *Planta de Agua de Líquidos:* Llamado porque iban a fabricar y no había agua purificada. Se verifica, se encuentra planta alarmada y bajo nivel del tanque de agua. Se reinicia, se trata de dar arranque nuevamente pero no se logra, está realizando proceso de regeneración.\n- *CB550:* Se realiza cambio de tornillo del cilindro en las mordazas verticales (45 minutos).\n- *Blíster 2:* Se repara la rosca del lote (20 minutos).\n- *CL2:* Se reemplaza racor del cilindro del bloque destape de cápsulas (30 minutos)."
   },
@@ -33465,6 +33819,61 @@ window.REPORTES_TURNO = [
     "texto": "Reporte turno \nSede 2 \n\nBlíster 5 \nVitamina c\n\nGb100\nDensimet \n\nEnvasadora 1 \nFerbin jarabe \n\nEtiqueteadora 1 \nFerbin jarabe \n\nCentro líquido 1 \nDolorsin fem\n\nNovedades \nGb100\n- presenta perdida de avance , se corrige en varias ocasiones.\n- problemas de filtración, se corrige.\n- maltrato en alveolo en estación de formado, se baja velocidad a la máquina , para continuar con el proceso de producción.\n  Se entrega a turno       entrante  para continuar ajustes.\n\nBlíster 5 \nLlamado por perdida de paso , se ajusta túnel de calefacción, equipo termina lote .\n\nMezclador en v \nSe realiza cambio de empaque, se entrega a producción.\n\nSe instala lámpara en escalera entrada del comedor.\n\nRecubrimiento 10\nSe recibe llamado por bomba graco , se encuentra motor pegado , se ajusta y se deja en funcionamiento."
   },
   {
+    "id": "rt-20261117-2122",
+    "fecha": "2026-11-17",
+    "hora": "21:22",
+    "autor": "+57 301 7510864",
+    "sede": "Sede 2",
+    "turno": "Grupo Vía 40-3 · Día",
+    "fechaTurno": "2026-11-17",
+    "equipos": [
+      {
+        "equipo": "Blíster 5",
+        "producto": ""
+      },
+      {
+        "equipo": "Vitamina",
+        "producto": "c"
+      },
+      {
+        "equipo": "Gb100",
+        "producto": ""
+      },
+      {
+        "equipo": "Densimet",
+        "producto": ""
+      },
+      {
+        "equipo": "Envasadora",
+        "producto": "1"
+      },
+      {
+        "equipo": "Ferbin",
+        "producto": "jarabe"
+      },
+      {
+        "equipo": "Etiqueteadora",
+        "producto": "1"
+      },
+      {
+        "equipo": "Centro",
+        "producto": "líquido 1"
+      },
+      {
+        "equipo": "Dolorsin",
+        "producto": "fem"
+      }
+    ],
+    "novedades": [
+      "Gb100 - presenta perdida de avance , se corrige en varias ocasiones. - problemas de filtración, se corrige. - maltrato en alveolo en estación de formado, se baja velocidad a la máquina , para continuar con el proceso de producción. Se entrega a turno       entrante  para continuar ajustes.",
+      "Blíster 5 Llamado por perdida de paso , se ajusta túnel de calefacción, equipo termina lote .",
+      "Mezclador en v Se realiza cambio de empaque, se entrega a producción.",
+      "Se instala lámpara en escalera entrada del comedor.",
+      "Recubrimiento 10 Se recibe llamado por bomba graco , se encuentra motor pegado , se ajusta y se deja en funcionamiento."
+    ],
+    "texto": "Reporte turno \nSede 2 \n\nBlíster 5 \nVitamina c\n\nGb100\nDensimet \n\nEnvasadora 1 \nFerbin jarabe \n\nEtiqueteadora 1 \nFerbin jarabe \n\nCentro líquido 1 \nDolorsin fem\n\nNovedades \nGb100\n- presenta perdida de avance , se corrige en varias ocasiones.\n- problemas de filtración, se corrige.\n- maltrato en alveolo en estación de formado, se baja velocidad a la máquina , para continuar con el proceso de producción.\n  Se entrega a turno       entrante  para continuar ajustes.\n\nBlíster 5 \nLlamado por perdida de paso , se ajusta túnel de calefacción, equipo termina lote .\n\nMezclador en v \nSe realiza cambio de empaque, se entrega a producción.\n\nSe instala lámpara en escalera entrada del comedor.\n\nRecubrimiento 10\nSe recibe llamado por bomba graco , se encuentra motor pegado , se ajusta y se deja en funcionamiento."
+  },
+  {
     "id": "rt-20261118-0930",
     "fecha": "2026-11-18",
     "hora": "09:30",
@@ -33599,6 +34008,112 @@ window.REPORTES_TURNO = [
       "- RIMEK, el operario reporta corto circuito del equipo, encendió el equipo y luego de unos segundos se apagaba, se reviso y se encontró cable del potenciómetro suelto y cable abierto en salida del variador. Y sensor de seguridad de la puerta no estaba sensando - desempolvador de la njp2, no encendía, se reviso y se encontró que el final de carrera del equipo no se encontraba actuando por qué la tapa de dónde se encuentra piloneria estaba mal posiciónado"
     ],
     "texto": "EQUIPOS OPERATIVOS SEDE 4 T# \n\n*LIQUIDOS*\n\n*•BLISTER 3: DISPONIBLE \n*•CL4 : ACIDO VALPROICO\n\n*•BLISTER2: LIBRE\n*•MT: DISPONIBLE \n*•LIQUIDOS 3: METASPRAY SOLUCIÓN \n*•CL2 : DISPONIBLE \n*•EMBASADORA 2: SUPERFLUX\n\n*SOLIDOS*\n\n*•BIN: DISPONIBLE \n*•BOSH: DISPONIBLE\n*•NJP2 : PRAMATOL\n*•NJP1 : CONGESTEX \n*•NJP3 : OMEPRAZOL \n*•PILOTBLAB HUYTLIN40: LIMPIEZA \n*•SCHMUKER: FLEXTRIL\n*•BLISTER #9: ESOMEPRAZOL \n*•BLISTER #6 MB432: CRONOFEN \n*•BLISTER #4 INTEGRA320: LOSARTAN \n*•BLISTER #8: CRANESMED\n*•EVOBLISTER 7: FERBIN\n*•MARZIO #4 : ESOMED\n*•HUTTLIN 600: FLEXTRIL\n*•R200: DISPONIBLE \n*•R400: DISPONIBLE \n*•MARZIO 1: DISPONIBLE \n*•HUTTLIN 400: DISPONIBLE \n*•RIMEK: SERTRALIN \n*•FETE1010: OSAPROCINA \n*•FETTE20202: ACETAMINOFÉN \n*•FETTE20201: DISPONIBLE \n*•CB550: GELYMED\n____________________\n       NOVEDADES\n\n- Bombos se restablecen ya que el cable de comunicación de la pantalla de variador se encuentra débil y toca cambiarlo, o buscar conector para cortar y ponchar la parte maltratada del cable que produce falso contacto.\n\n- RIMEK, el operario reporta corto circuito del equipo, encendió el equipo y luego de unos segundos se apagaba, se reviso y se encontró cable del potenciómetro suelto y cable abierto en salida del variador. Y sensor de seguridad de la puerta no estaba sensando\n \n- desempolvador de la njp2, no encendía, se reviso y se encontró que el final de carrera del equipo no se encontraba actuando por qué la tapa de dónde se encuentra piloneria estaba mal posiciónado"
+  },
+  {
+    "id": "rt-20261118-2002",
+    "fecha": "2026-11-18",
+    "hora": "20:02",
+    "autor": "Sergio Vergara Electricista",
+    "sede": "Sede 4",
+    "turno": "Grupo Vía 40-1 · Día",
+    "fechaTurno": "2026-11-18",
+    "equipos": [
+      {
+        "equipo": "Bin",
+        "producto": "acetaminofén"
+      },
+      {
+        "equipo": "NJP2",
+        "producto": "pragmaten"
+      },
+      {
+        "equipo": "NJP1",
+        "producto": "congestex"
+      },
+      {
+        "equipo": "Huttlin 40",
+        "producto": "Nifedipino"
+      },
+      {
+        "equipo": "MS235",
+        "producto": "flextril"
+      },
+      {
+        "equipo": "Blíster 9",
+        "producto": "Esomeprazol"
+      },
+      {
+        "equipo": "MB 432",
+        "producto": "cronofen"
+      },
+      {
+        "equipo": "Blíster 8",
+        "producto": "tranexmed"
+      },
+      {
+        "equipo": "MB",
+        "producto": "EVO ferbin"
+      },
+      {
+        "equipo": "Marzio5",
+        "producto": "Esomed"
+      },
+      {
+        "equipo": "Huttlin 600",
+        "producto": "flextril"
+      },
+      {
+        "equipo": "Rimed",
+        "producto": "sertralina"
+      },
+      {
+        "equipo": "Huttlin 400",
+        "producto": "Nifedipino"
+      },
+      {
+        "equipo": "Fette 1010",
+        "producto": "oxaprozina"
+      },
+      {
+        "equipo": "Blíster 2",
+        "producto": "funex"
+      },
+      {
+        "equipo": "Envasadora3",
+        "producto": "mestaspray"
+      },
+      {
+        "equipo": "CTL4",
+        "producto": "ácido valproico"
+      },
+      {
+        "equipo": "Blíster 3",
+        "producto": "Diclofenac"
+      }
+    ],
+    "novedades": [
+      "Se realiza Limpieza de rejillas pasillo área blanca sólido",
+      "Instalación de guarda de cadena en Blíster 8",
+      "Se realiza mantenimiento en blíster 9 Limpieza, engrase, instalación de acrílico para prueba de PVC nuevo, mantenimiento a tablero eléctrico y ajuste de tornilleria",
+      "( Nota: después del mantenimiento se atiende llamado por parte del operador ya que las resistencias de la plancha y sellando no estaba calentando, se atiende novedad y junto con los ingresos se detecta la falla. la regleta que uno los negativos de los relé estaba haciendo un falso contacto, se desmonta regleta y se ajusta de una manera que haga un mejor contacto, la Blíster 9 queda operativa sus resistencias.",
+      "NJP 2 se brinda apoyo en cuadre de defectos",
+      "Blíster 8 se atiende llamado por qué se sale la cadena de la banda transportadora se encuentran blíster atascados se colocan cadena nuevamente y se le coloca la guarda por qué no la tenía queda ok",
+      "Fette 2020#2 se busca fusible mecánico de filomat se instala se hacen pruebas queda ok",
+      "Se realiza adecuación electrica en tablero de mezclador móvil",
+      "Se realiza instalación de clavija macho en desempolvador y queda armado en fette 2020-2",
+      "Se realiza adecuación en sensor de estera ya que accidentalmente se hundió el sensor y el visor se extravio",
+      "Montaje y prueba de fusible mecánico fette2020 ll. Verificado queda ok",
+      "MARZIO #1",
+      "Se realiza mantenimiento al tablero eléctrico y se organiza un poco el cableado, se pone en marcha la máquina y se evidencia buen funcionamiento.",
+      "Se instala rele 5 pines y se conecta sensor para alimentación del cable del equipo codificador.",
+      "Se realiza instalación de sensor fotoeléctrico y se realiza cableado y conexion en el tablero de la máquina.",
+      "Se instala lámpara led dentro del sistema del eje de levas para dar más visibilidad al momento de realizar algún mantenimiento, se coloca selector 2 posiciones para prender y apagar la lámpara.",
+      "Queda pendiente",
+      "para mañana desmontar estera y sacar el sensor y ponerle el visor",
+      "Instalar la clavija hembra en la fette que va a quedar fija",
+      "Blíster 8 se atiende llamado a las 19:00 por se parte esparrago de sellado se desmonta plancha y se entrega a turno entrante para extraer y reemplazar"
+    ],
+    "texto": "Buenas tardes \nReporte de turno día \nSD 4\nBin acetaminofén \nNJP2 pragmaten \nNJP1 congestex \nHuttlin 40 Nifedipino \nMS235 flextril \nBlíster 9 Esomeprazol \nMB 432 cronofen \nBlíster 8 tranexmed\nMB EVO ferbin \nMarzio5 Esomed\nHuttlin 600 flextril \nRimed sertralina\nHuttlin 400 Nifedipino \nFette 1010 oxaprozina \nBlíster 2 funex\nEnvasadora3 mestaspray\nCTL4 ácido valproico \nBlíster 3 Diclofenac\n\nNovedades \n\nSe realiza Limpieza de rejillas pasillo área blanca sólido\n\nInstalación de guarda de cadena en Blíster 8\n\nSe realiza mantenimiento en blíster 9 Limpieza, engrase, instalación de acrílico para prueba de PVC nuevo, mantenimiento a tablero eléctrico y ajuste de tornilleria \n( Nota: después del mantenimiento se atiende llamado por parte del operador ya que las resistencias de la plancha y sellando no estaba calentando, se atiende novedad y junto con los ingresos se detecta la falla. la regleta que uno los negativos de los relé estaba haciendo un falso contacto, se desmonta regleta y se ajusta de una manera que haga un mejor contacto, la Blíster 9 queda operativa sus resistencias.\n\nNJP 2 se brinda apoyo en cuadre de defectos \n\nBlíster 8 se atiende llamado por qué se sale la cadena de la banda transportadora se encuentran blíster atascados se colocan cadena nuevamente y se le coloca la guarda por qué no la tenía queda ok \n\nFette 2020#2 se busca fusible mecánico de filomat se instala se hacen pruebas queda ok\n\nSe realiza adecuación electrica en tablero de mezclador móvil \n\nSe realiza instalación de clavija macho en desempolvador y queda armado en fette 2020-2 \n\nSe realiza adecuación en sensor de estera ya que accidentalmente se hundió el sensor y el visor se extravio \n\nMontaje y prueba de fusible mecánico fette2020 ll. Verificado queda ok\n\nMARZIO #1\nSe realiza mantenimiento al tablero eléctrico y se organiza un poco el cableado, se pone en marcha la máquina y se evidencia buen funcionamiento.\nSe instala rele 5 pines y se conecta sensor para alimentación del cable del equipo codificador.\nSe realiza instalación de sensor fotoeléctrico y se realiza cableado y conexion en el tablero de la máquina.\nSe instala lámpara led dentro del sistema del eje de levas para dar más visibilidad al momento de realizar algún mantenimiento, se coloca selector 2 posiciones para prender y apagar la lámpara.\n\n            Queda pendiente \n\npara mañana desmontar estera y sacar el sensor y ponerle el visor \n\nInstalar la clavija hembra en la fette que va a quedar fija\n\nBlíster 8 se atiende llamado a las 19:00 por se parte esparrago de sellado se desmonta plancha y se entrega a turno entrante para extraer y reemplazar"
   },
   {
     "id": "rt-20261118-2028",
@@ -33872,6 +34387,111 @@ window.REPORTES_TURNO = [
       "Se coloco manómetro de 0 a 100 psi bomba agua fría #25"
     ],
     "texto": "Reporte turno \n2026/11/19\n\nBlister 5 : dolorsin fem\nGb-100: densimet\nFabricación1: suprefluxforte \nEnvasadora1: suprefluxforte \nEtiqueteadora : suprefluxforte \nCl1: dolorsin fem\nRonchy: tadalafilo \nMarzio: myosop\nColimatic: ferrimed plus \n\n--------------------------------------\nNovedades:\n\nLlamado en fabricacion 2 , porque no abría valvula de asiento para que ingresara vapor se rcisa y se encuentra falso contacto en pt-100 se corrige queda operativa.\n\nBlister 5: llamado porque alimentador no mandaba capsula.se encuentra mangera de vibrador mal desactivada, se corrige queda ok.\n\nEnvasadora 1: llamado para subir velocidad a grafadora queda ok. \n\n* se coloca piloto en puertas de ascensor para indicar cuando este cerrada \n\n*cd 40, se limpia el filtro y la trampa de la bomba de vacío ok \n\n*Se instalan 3 lámparas de sobreponer, escalera y pasillo de vestier hombres \n\n*Se coloco manómetro de 0 a 100 psi bomba agua fría #25"
+  },
+  {
+    "id": "rt-20261119-1941",
+    "fecha": "2026-11-19",
+    "hora": "19:41",
+    "autor": "Sergio Vergara Electricista",
+    "sede": "Sede 4",
+    "turno": "Grupo Vía 40-1 · Día",
+    "fechaTurno": "2026-11-19",
+    "equipos": [
+      {
+        "equipo": "BIN",
+        "producto": "nifedipino"
+      },
+      {
+        "equipo": "NJP 2",
+        "producto": "multi vitamínico"
+      },
+      {
+        "equipo": "NJP 1",
+        "producto": "congestex"
+      },
+      {
+        "equipo": "NJP 3",
+        "producto": "LIMPIEZA"
+      },
+      {
+        "equipo": "Smuker",
+        "producto": "FLEXTRIL"
+      },
+      {
+        "equipo": "Blíster 9",
+        "producto": "ESOMEPRAZOL"
+      },
+      {
+        "equipo": "MB 432",
+        "producto": "limpieza y después congestex"
+      },
+      {
+        "equipo": "Blíster 8",
+        "producto": "#4 Losartan"
+      },
+      {
+        "equipo": "R200",
+        "producto": "sertralina"
+      },
+      {
+        "equipo": "MB",
+        "producto": "EVO limpieza"
+      },
+      {
+        "equipo": "Marzio5",
+        "producto": "Esomed"
+      },
+      {
+        "equipo": "R 400",
+        "producto": "Oxaprocina"
+      },
+      {
+        "equipo": "Huttlin 600",
+        "producto": "Esomeprazol"
+      },
+      {
+        "equipo": "Huttlin 400",
+        "producto": "X"
+      },
+      {
+        "equipo": "Fette",
+        "producto": "2020-2 Acetaminofén 500mg"
+      },
+      {
+        "equipo": "Fette 1010",
+        "producto": "Oxaprocina"
+      },
+      {
+        "equipo": "CB 550.",
+        "producto": "X"
+      },
+      {
+        "equipo": "Envasadora2",
+        "producto": "supreflux"
+      },
+      {
+        "equipo": "Envasadora3",
+        "producto": "X"
+      },
+      {
+        "equipo": "CTL4",
+        "producto": "ácido valproico"
+      },
+      {
+        "equipo": "Blíster 3",
+        "producto": "sintergia institucional"
+      }
+    ],
+    "novedades": [
+      "Blíster 8 Se extrae camisa de rodamientos lineales y se ingresan los nuevos se encuentra tornillo pin partido se lleva a mecanizado para extraer y perforar",
+      "R 400 Se atiende llamado por bajo volumen de aire se bajan los filtros se limpia captador de polvo y se montan unos limpios pendiente limpiar  filtros También se presentan alarma 252U1 válvula de entrada  el posicionador  se alarmaba estaba mandando una. Señal errónea se le busca la posición nuevamente queda trabajando",
+      "Se realiza traslado de merma desde el piso técnico del HUTTLIN 400 y el pasillo de kic-p hasta el centro de acopio.",
+      "NJP 1 se atiende llamado por desajuste, se desmonta  torreta y se  alimian magazines, dosificadores y formatos instalados se entrega a operadores",
+      "Desmontaje e instalación de rodamientos de estación",
+      "CB 550                                   Se realiza cambio de correas de arrastre de la máquina, se montan 2 correas nuevas y se realiza prueba de funcionamiento, se requiere realizar pruebas con la máquina en producción para ver cómo trabajan las correas.",
+      "Se atiende llamado en la oficina de supervisores porque se estaba filtrada el agua a la oficina, se encuentra el problema, el cuarto de aseo tiene una fuga en los lados de la coladera y esa agua  está cayendo en el piso y se filtra a la oficina, se realiza limpieza y se le aplica silicona para sellar fuga"
+    ],
+    "texto": "Buenos días \nReporte de turno dia  SD 4 \n\nBIN nifedipino \n\nNJP 2 multi vitamínico \n\nNJP 1 congestex\n\nNJP 3 LIMPIEZA \n\nSmuker FLEXTRIL\n\nBlíster 9 ESOMEPRAZOL \n\nMB 432 limpieza y después congestex  \n\nBlíster 8  #4 Losartan \n\nR200 sertralina \n\nMB EVO limpieza \n\nMarzio5 Esomed  \n\nR 400  Oxaprocina \n\nHuttlin 600 Esomeprazol \n\nHuttlin 400  X \n \n\nFette 2020-2 Acetaminofén 500mg\n\nFette 1010 Oxaprocina \n\nCB 550.  X \n\nEnvasadora2  supreflux \n\nEnvasadora3  X \n\nCTL4 ácido valproico \n\nBlíster 3 sintergia institucional \n\nNota\n\nBlíster 8 Se extrae camisa de rodamientos lineales y se ingresan los nuevos se encuentra tornillo pin partido se lleva a mecanizado para extraer y perforar\n\nR 400 Se atiende llamado por bajo volumen de aire se bajan los filtros se limpia captador de polvo y se montan unos limpios pendiente limpiar  filtros \nTambién se presentan alarma 252U1 válvula de entrada  el posicionador  se alarmaba estaba mandando una. Señal errónea se le busca la posición nuevamente queda trabajando\n\nSe realiza traslado de merma desde el piso técnico del HUTTLIN 400 y el pasillo de kic-p hasta el centro de acopio.\n\nNJP 1 se atiende llamado por desajuste, se desmonta  torreta y se  alimian magazines, dosificadores y formatos instalados se entrega a operadores\n\nDesmontaje e instalación de rodamientos de estación\n\nCB 550                                   Se realiza cambio de correas de arrastre de la máquina, se montan 2 correas nuevas y se realiza prueba de funcionamiento, se requiere realizar pruebas con la máquina en producción para ver cómo trabajan las correas.\n\nSe atiende llamado en la oficina de supervisores porque se estaba filtrada el agua a la oficina, se encuentra el problema, el cuarto de aseo tiene una fuga en los lados de la coladera y esa agua  está cayendo en el piso y se filtra a la oficina, se realiza limpieza y se le aplica silicona para sellar fuga"
   },
   {
     "id": "rt-20261120-0734",
@@ -34666,6 +35286,37 @@ window.REPORTES_TURNO = [
       "Lámpara de recubrimiento 4, área de esclusa con driver en mal estado , pendiente el reemplazo , no hay en existencia."
     ],
     "texto": "Reporte turno \nSede 2 \n\nBlíster 5 \nDolorsin fem \n\nFabricación 1 \nSupreflux forte \n\nEnvasadora 1 supreflux forte \n\nNovedades \n\nmezclador horizontal, se recibe malla #18 suelta por dos extremos, se le quitan puntos de soldadura al aro  para meter la malla luego se suelda con inoxidable y se pulen puntos y se le entrega a producción.\n\nTamizadoras, se suelda la base de la rueda delantera , se encontró suelta , queda ok .\n\nTamizadoras #15, se coloca clavija de 32A.\n\nSe deja en funcionamiento luz piloto de puerta abierta en ascensor 2 piso.\n\nSe realiza trabajo en codificado de blíster 5, por números borrosos queda ok.\n\nSe coloca luz piloto en área de horno , presencia de flujo motor blower. \n\nSe encuentra tapa de selladora de centro líquido dónde va ubicada la gelatina con bisagras en mal estado , pendiente el reemplazo.\n\nLámpara de recubrimiento 4, área de esclusa con driver en mal estado , pendiente el reemplazo , no hay en existencia."
+  },
+  {
+    "id": "rt-20261123-0904",
+    "fecha": "2026-11-23",
+    "hora": "09:04",
+    "autor": "+57 312 7212941",
+    "sede": "Sede 2",
+    "turno": "Grupo Vía 40-2 · Noche",
+    "fechaTurno": "2026-11-22",
+    "equipos": [
+      {
+        "equipo": "Blíster 5",
+        "producto": "dolorsinfen"
+      },
+      {
+        "equipo": "Marzzio",
+        "producto": "myiosop"
+      },
+      {
+        "equipo": "Colimatic",
+        "producto": "ferrimed"
+      }
+    ],
+    "novedades": [
+      "Blíster 5 se Atiende llamado por atascamiento de máquina se observa tornillo en estación de formado, se procede a desatascar se desmontan planchas ( plancha inferior se realiza cambio quedo en mal estado. plancha Superior se rellena maltrato  se realiza prueba y queda trabajando se hace seguimiento a máquina queda trabajando.",
+      "Marzzio se atiende llamado por problemas en impresora por alarma de ribbon en bajo se reinicia impresora y queda operativa. Se ajusta cuchilla",
+      "Cd40 se realiza limpieza de filtró y trampa de bomba de vacío.",
+      "Recorrido a bomba de aguas frias y umas",
+      "Se atiende llamado por breaker disparado de tamque 4 se reinicia y queda operativa"
+    ],
+    "texto": "Reporte de turno\nSede 2 \n\nBlíster 5 dolorsinfen \nMarzzio myiosop \nColimatic ferrimed \n\nNovedades \n\nBlíster 5 se Atiende llamado por atascamiento de máquina se observa tornillo en estación de formado, se procede a desatascar se desmontan planchas ( plancha inferior se realiza cambio quedo en mal estado. plancha Superior se rellena maltrato  se realiza prueba y queda trabajando se hace seguimiento a máquina queda trabajando.\n\nMarzzio se atiende llamado por problemas en impresora por alarma de ribbon en bajo se reinicia impresora y queda operativa. Se ajusta cuchilla \n\nCd40 se realiza limpieza de filtró y trampa de bomba de vacío.\n\nRecorrido a bomba de aguas frias y umas \n\nSe atiende llamado por breaker disparado de tamque 4 se reinicia y queda operativa"
   },
   {
     "id": "rt-20261123-1141",
@@ -36702,6 +37353,24 @@ window.REPORTES_TURNO = [
     "texto": "Reporte turno \nSede 2\n\nBlíster 5 \nDolorsin fem \n\nNovedades \n\nrecubrimiento 5, esclusa de materiales, se cambia panel LED 22×22 \n\nCentro liquido esclusa de materiales, se cambia panel LED 22×22 \n\nPesaje #2, se coloca gato nuevo en la puerta de la  esclusa de personal interna.\n\nBomba de vacío marzio\nSe realiza sistema eléctrico , se instala acometida de alimentación de voltaje y del motor , se coloca breker y contactor.\n\nBlíster 5 \nSe corrige mal formación, se calibra túnel de calefacción.\n\nSe instala pieza de acrílico , se le colocan tornillos nuevos , dónde va ubicada manguera del cargador.\n\nSensor de alimentación de cápsulas , se encontró en mal estado , pendiente el reemplazo.\n\nSe instala tubo flexible en recubrimiento 10\n\nPendiente revisar desagües tapados de micronizado y recubrimiento 8."
   },
   {
+    "id": "rt-20261130-0859",
+    "fecha": "2026-11-30",
+    "hora": "08:59",
+    "autor": "+57 312 7212941",
+    "sede": "Sede 2",
+    "turno": "Grupo Vía 40-2 · Noche",
+    "fechaTurno": "2026-11-29",
+    "equipos": [],
+    "novedades": [
+      "Se ajusta gato de centró líquido",
+      "Se saca  basura de segundo piso",
+      "Cd 40 Se limpia filtró  de bomba y trampa.",
+      "Recorrido de bomba de agua frias y uma",
+      "Se limpian rejillas y se pintan techo manchados"
+    ],
+    "texto": "Reporte de turno \nSede 2\n\nNovedades \n\nSe ajusta gato de centró líquido \n\nSe saca  basura de segundo piso \n\nCd 40 Se limpia filtró  de bomba y trampa.\n\nRecorrido de bomba de agua frias y uma \n\nSe limpian rejillas y se pintan techo manchados"
+  },
+  {
     "id": "rt-20261130-0934",
     "fecha": "2026-11-30",
     "hora": "09:34",
@@ -37185,5 +37854,848 @@ window.REPORTES_TURNO = [
       "Etiquetadora #1, se coloca caucho en sufridera la etiqueta se subía y salía torcida ok"
     ],
     "texto": "Reporte turno \n2026/12/01\n\nBlister 5 : stand by\nGb-100: stand by\nFabricación1: sispra\nEnvasadora1: sispra\nEtiqueteadora : sispra\nCl1: stand by\nRonchy: naproxeno \nMarzio: stand by \nColimatic: stand by\n\n--------------------------------------\nNovedades:\n\nEnvasado1: llamado para cambio de resortes de la grafadora, se alinean formatos por estar desfasados.\n\n*Se repara cerradura de puerta de materiales empaque.\n\n*recubrimiento #6, se instala gato en la puerta esclusa de materiales, también se le aprietan tornillos de las bisagras \n\n*Se instalan tapas hermética, se aprieta tornillos de manijas de las puertas y se cambió toma corriente 110v en mal estado \n\n*Tamizadoras #28, se saca de área blanca y se baja al piso rojo, por base de la rueda partida , se coloca base nueva y se pinta de gris alta temperatura \n\n*Etiquetadora #1, se coloca caucho en sufridera la etiqueta se subía y salía torcida ok"
+  },
+  {
+    "id": "rt-20261201-2020",
+    "fecha": "2026-12-01",
+    "hora": "20:20",
+    "autor": "Sergio Vergara Electricista",
+    "sede": "Sede 4",
+    "turno": "Grupo Vía 40-1 · Día",
+    "fechaTurno": "2026-12-01",
+    "equipos": [
+      {
+        "equipo": "BIN",
+        "producto": "limpieza"
+      },
+      {
+        "equipo": "Bosch",
+        "producto": "omeprazol"
+      },
+      {
+        "equipo": "NJP 2",
+        "producto": "X"
+      },
+      {
+        "equipo": "NJP 1",
+        "producto": "X"
+      },
+      {
+        "equipo": "NJP 3",
+        "producto": "nifedipino 24h"
+      },
+      {
+        "equipo": "Smuker",
+        "producto": "Flextril"
+      },
+      {
+        "equipo": "Blíster 9",
+        "producto": "propranolol"
+      },
+      {
+        "equipo": "MB 432",
+        "producto": "Fluoxetina 20mg"
+      },
+      {
+        "equipo": "Blíster  #4",
+        "producto": "limpieza"
+      },
+      {
+        "equipo": "R200",
+        "producto": "colestol"
+      },
+      {
+        "equipo": "Uhlmann blíster 8",
+        "producto": "dimoflash comercial"
+      },
+      {
+        "equipo": "MB",
+        "producto": "EVO  acetaminofén"
+      },
+      {
+        "equipo": "Marzio5",
+        "producto": "X"
+      },
+      {
+        "equipo": "Marzio 1",
+        "producto": "X"
+      },
+      {
+        "equipo": "R 400",
+        "producto": "limpieza"
+      },
+      {
+        "equipo": "Huttlin 600",
+        "producto": "Flextril"
+      },
+      {
+        "equipo": "Huttlin 400",
+        "producto": "limpieza"
+      },
+      {
+        "equipo": "Fette",
+        "producto": "2020-2 acetaminofén"
+      },
+      {
+        "equipo": "Fette 2020",
+        "producto": "acetaminofén"
+      },
+      {
+        "equipo": "Fette 1010",
+        "producto": "Esomeprazol"
+      },
+      {
+        "equipo": "CB 550.",
+        "producto": "Gelimed"
+      },
+      {
+        "equipo": "Envasadora2",
+        "producto": "supreflux"
+      },
+      {
+        "equipo": "CTL1",
+        "producto": "naproxeno"
+      },
+      {
+        "equipo": "FABRICACIÓN 1",
+        "producto": "supreflux forte"
+      },
+      {
+        "equipo": "FABRICACIÓN 2",
+        "producto": "supreflux forte"
+      },
+      {
+        "equipo": "CTL2",
+        "producto": "ibuprofeno"
+      },
+      {
+        "equipo": "Envasadora3",
+        "producto": "x"
+      },
+      {
+        "equipo": "Stick",
+        "producto": "pack  supreflux forte sachets"
+      },
+      {
+        "equipo": "Blíster 2",
+        "producto": "flectadol"
+      },
+      {
+        "equipo": "CTL 3",
+        "producto": "ácido Ácido valproicp"
+      },
+      {
+        "equipo": "Blíster 3",
+        "producto": "ferbin"
+      }
+    ],
+    "novedades": [
+      "Se realiza  mantenimiento a chiller deshabilitado y se limpia  tanque se lava con cloro por qué olía a podrido se hace el proceso de recirculación y se va cambiando el agua este proceso se hace Hasta quedar el tanque limpio se prende el chiller la temperatura llega a lo deseado se va dejar el chiller prendido recirculando para ver si se mantiene  y no se congela o se dispara hasta el monteto está trabajando bien",
+      "Se habilita el desempolvador  con unos teflones viejos pero este tambor no casa en este desempovaldor y los otros dos están en las otras áreas sucios",
+      "Blíster 3 , se atendió llamado por espárrago  partido, se extrae y se cambia por  uno nuevo, se cambia la arandela partida, montaje y  calibración estación  de formado. Se entrega al operario y queda operativa",
+      "NJP3.  LLaman por falta de aspiración; ( informa el operario que  en proceso de limpieza absorbe un guante y deja de funcionar). Se llega al piso técnico a revisar, si se evidencia la obstrucción se sondea tuberia que da en operación.",
+      "MT1100 se atiende llamado porque se parte de seguro de válvula, se observa que la válvula no entra por completo y queda inclinada por el diámetro del pin, se ajusta diámetro del pin y se repara el seguro, se monta y queda ok (pendiente hacerle seguimiento turno entrante ya que el equipo arranca en el turno de amanecida)",
+      "INTEGRA se realiza cambio de manguera de uno de los cargadores debido a que estaba rota, se deja máquina operativa.",
+      "Se atiende llamado en la envasadora 2 El eje que sostiene el plato metálico estaba caído, se acomoda el eje y se ajustan los prisioneros Queda trabajando",
+      "Se atiende llamado en fabricación 1 el agitador 4 se apagó repentinamente comenta el operador que ya le ha pasado otras veces, se iba a revisar Pero no se pudo hacer ya que están en proceso de supreflux forte y era delicado trabajar allí.",
+      "En el área de la garita de los vigilantes se procede a cambiar tomacorrientes dañado queda listo",
+      "Se atiende llamado en la fette 1010 ya que el fusible de PVC estaba atascado y no se podía desacoplar, se realiza el desmonte del cargador y se observa el fusible de PVC partido en la parte superior del acople, se lleva el fusible y el cargador al taller para revisar",
+      "Se atiende llamado en el mezclador horizontal ya que se necesitan unas mallas #14 y 16 Se le hacen 3 mallas #14 y se entregan la #16 no se tiene en este taller, queda pendiente para traerlo de sede 2",
+      "CTRL 4 Se atiende llamado por que los discos de sellado no giran, se encuentran prisionero del acople del servomotor desajustado, se baja el servo, se ajusta y queda operativo.",
+      "MS-235 Se atiende llamado por arruga en lamido, se observa que hay una pedazo de laminado reventado obstruyendo el paso del laminado nuevo, se retira y queda equipo operativo (pendiente cuchillas verticales están perdiendo filo)",
+      "FETTE 1010 Se desmonta cargador por dañó en acople eje fusible, se destapa y se evidencian rodamientos en mal estado y piñones con juego en los ejes, se dejan piezas en el taller"
+    ],
+    "texto": "Buenos días \nReporte de turno noche   SD 4 \n\nBIN limpieza  \n\nBosch omeprazol \n\nNJP 2 X\n\nNJP 1 X\n\nNJP 3 nifedipino 24h \n\nSmuker  Flextril \n\nBlíster 9 propranolol \n\nMB 432  Fluoxetina 20mg\n\nBlíster  #4 limpieza   \n\nR200    colestol \n\nUhlmann blíster 8 dimoflash comercial \n\n MB EVO  acetaminofén \n\nMarzio5 X \n\nMarzio 1 X\n\nR 400  limpieza \n\nHuttlin 600   Flextril \n\nHuttlin 400  limpieza\n \n\nFette 2020-2 acetaminofén \n\nFette 2020 acetaminofén \n\nFette 1010 Esomeprazol  \n\nCB 550.  Gelimed \n\nEnvasadora2  supreflux \n\nCTL1 naproxeno \n\nFABRICACIÓN 1  supreflux forte \n\nFABRICACIÓN 2 supreflux forte \n\nCTL2 ibuprofeno \n\nEnvasadora3 x\n\nStick pack  supreflux forte sachets\n\nBlíster 2 flectadol \n\nCTL 3 ácido Ácido valproicp\n  \n\nBlíster 3 ferbin  \n\nNota\n\nSe realiza  mantenimiento a chiller deshabilitado y se limpia  tanque se lava con cloro por qué olía a podrido se hace el proceso de recirculación y se va cambiando el agua este proceso se hace Hasta quedar el tanque limpio se prende el chiller la temperatura llega a lo deseado se va dejar el chiller prendido recirculando para ver si se mantiene  y no se congela o se dispara hasta el monteto está trabajando bien\n\nSe habilita el desempolvador  con unos teflones viejos pero este tambor no casa en este desempovaldor y los otros dos están en las otras áreas sucios\n\nBlíster 3 , se atendió llamado por espárrago  partido, se extrae y se cambia por  uno nuevo, se cambia la arandela partida, montaje y  calibración estación  de formado. Se entrega al operario y queda operativa\n\nNJP3.  LLaman por falta de aspiración;\n ( informa el operario que  en proceso de limpieza absorbe un guante y deja de funcionar).\nSe llega al piso técnico a revisar, si se evidencia la obstrucción se sondea tuberia que da en operación.\n\nMT1100 se atiende llamado porque se parte de seguro de válvula, se observa que la válvula no entra por completo y queda inclinada por el diámetro del pin, se ajusta diámetro del pin y se repara el seguro, se monta y queda ok (pendiente hacerle seguimiento turno entrante ya que el equipo arranca en el turno de amanecida)\n\nINTEGRA \nse realiza cambio de manguera de uno de los cargadores debido a que estaba rota, se deja máquina operativa.\n\nSe atiende llamado en la envasadora 2 \nEl eje que sostiene el plato metálico estaba caído, se acomoda el eje y se ajustan los prisioneros\nQueda trabajando \n\nSe atiende llamado en fabricación 1 el agitador 4 se apagó repentinamente comenta el operador que ya le ha pasado otras veces, se iba a revisar Pero no se pudo hacer ya que están en proceso de supreflux forte y era delicado trabajar allí. \n\nEn el área de la garita de los vigilantes se procede a cambiar tomacorrientes dañado queda listo \n\nSe atiende llamado en la fette 1010 ya que el fusible de PVC estaba atascado y no se podía desacoplar, se realiza el desmonte del cargador y se observa el fusible de PVC partido en la parte superior del acople, se lleva el fusible y el cargador al taller para revisar \n\nSe atiende llamado en el mezclador horizontal ya que se necesitan unas mallas #14 y 16 \n Se le hacen 3 mallas #14 y se entregan la #16 no se tiene en este taller, queda pendiente para traerlo de sede 2\n\nCTRL 4 Se atiende llamado por que los discos de sellado no giran, se encuentran prisionero del acople del servomotor desajustado, se baja el servo, se ajusta y queda operativo.\n\nMS-235 Se atiende llamado por arruga en lamido, se observa que hay una pedazo de laminado reventado obstruyendo el paso del laminado nuevo, se retira y queda equipo operativo (pendiente cuchillas verticales están perdiendo filo)\n\nFETTE 1010 \nSe desmonta cargador por dañó en acople eje fusible, se destapa y se evidencian rodamientos en mal estado y piñones con juego en los ejes, se dejan piezas en el taller"
+  },
+  {
+    "id": "rt-20261202-0800",
+    "fecha": "2026-12-02",
+    "hora": "08:00",
+    "autor": "Jhon",
+    "sede": "Sede 4",
+    "turno": "Grupo 4-1 · Noche",
+    "fechaTurno": "2026-12-01",
+    "equipos": [
+      {
+        "equipo": "CL4",
+        "producto": "Ácido valprohico"
+      },
+      {
+        "equipo": "CL3",
+        "producto": "Disponible"
+      },
+      {
+        "equipo": "CL2",
+        "producto": "Naproxeno"
+      },
+      {
+        "equipo": "Stick Pack 4",
+        "producto": "Superflux"
+      },
+      {
+        "equipo": "Blíster 2",
+        "producto": "Flectadol"
+      },
+      {
+        "equipo": "Blíster 3",
+        "producto": "Ferbin"
+      },
+      {
+        "equipo": "Envasadora 3",
+        "producto": "Disponible"
+      },
+      {
+        "equipo": "Envasadora 2",
+        "producto": "Limpieza"
+      },
+      {
+        "equipo": "Bin",
+        "producto": "Myosop"
+      },
+      {
+        "equipo": "Bosch",
+        "producto": "Omeprazol"
+      },
+      {
+        "equipo": "NJP1",
+        "producto": "Disponible"
+      },
+      {
+        "equipo": "NJP2",
+        "producto": "Disponible"
+      },
+      {
+        "equipo": "NJP3",
+        "producto": "Nifedipino"
+      },
+      {
+        "equipo": "MB 432",
+        "producto": "Fluoxetina"
+      },
+      {
+        "equipo": "Integra 320",
+        "producto": "Limpieza"
+      },
+      {
+        "equipo": "MB 451",
+        "producto": "Cronofen"
+      },
+      {
+        "equipo": "Blíster 9",
+        "producto": "Propanolol"
+      },
+      {
+        "equipo": "Blíster 8",
+        "producto": "Dimoflax"
+      },
+      {
+        "equipo": "Schmucker",
+        "producto": "Flextril C"
+      },
+      {
+        "equipo": "CB 550",
+        "producto": "Gelimed"
+      },
+      {
+        "equipo": "Marzio 5",
+        "producto": "Disponible"
+      },
+      {
+        "equipo": "Marzio 4",
+        "producto": "Disponible"
+      },
+      {
+        "equipo": "R400",
+        "producto": "Limpieza"
+      },
+      {
+        "equipo": "R200",
+        "producto": "Limpieza"
+      },
+      {
+        "equipo": "Huttlin 600",
+        "producto": "Flextril C"
+      },
+      {
+        "equipo": "Huttlin 400",
+        "producto": "Ibuprofeno"
+      },
+      {
+        "equipo": "Huttlin 40",
+        "producto": "Limpieza"
+      },
+      {
+        "equipo": "Bombo 300",
+        "producto": "Disponible"
+      },
+      {
+        "equipo": "Rimek",
+        "producto": "Disponible"
+      },
+      {
+        "equipo": "Fette 1010",
+        "producto": "Esomeprazol"
+      },
+      {
+        "equipo": "Fette 2020 2",
+        "producto": "Acetaminofén"
+      },
+      {
+        "equipo": "Fette 2020 1",
+        "producto": "Acetaminofén"
+      }
+    ],
+    "novedades": [
+      "MT1100: Se colabora en el montaje de válvulas dosificadora.",
+      "INTEGRA 320: Se desbloquea equipo, el mismo no accedía en pantalla.",
+      "•Se reinicia las plantas de agua por  fluctuación.",
+      "•Banda de codificado no arrancaba se revisa se habilita se hacen pruebas se entregan a producción.",
+      "•Se realiza limpieza al  cargador de flete 1010, se necesita dos rodamientos 6004. fusible se encuentra partido 80 % se pego con Loctite.",
+      "•Se recibe llamado en B2",
+      "Por malformación",
+      "El operario dice que por espárrago partido",
+      "Se realiza verificación y los espárragos están bien problemas en el agua fría (chiller)",
+      "PLANTA GENERAL: Falla de energía por 50 mn, regresando a las 12:40 presentando perdida de condiciones en todas las áreas, sin solucionarse, Tec. K-CAPS se encuentran actualmente trabajando en los tableros de piso técnico."
+    ],
+    "texto": "REPORTE DE TURNO\n         GRUPO 1\n      2026-12-02\n           sede 4\n \nCL4: Ácido valprohico \nCL3: Disponible\nCL2: Naproxeno \nStick Pack 4: Superflux \nBlíster 2: Flectadol\nBlíster 3: Ferbin\nEnvasadora 3: Disponible \nEnvasadora 2: Limpieza \nBin: Myosop\nBosch: Omeprazol\nNJP1: Disponible \nNJP2: Disponible \nNJP3: Nifedipino \nMB 432: Fluoxetina \nIntegra 320: Limpieza \nMB 451: Cronofen\nBlíster 9: Propanolol\nBlíster 8: Dimoflax\nSchmucker: Flextril C\nCB 550: Gelimed\nMarzio 5: Disponible \nMarzio 4: Disponible\nR400: Limpieza \nR200: Limpieza \nHuttlin 600: Flextril C\nHuttlin 400: Ibuprofeno \nHuttlin 40: Limpieza \nBombo 300: Disponible \nBombo 300: Disponible \nRimek:  Disponible \nFette 1010: Esomeprazol \nFette 2020 2: Acetaminofén \nFette 2020 1: Acetaminofén\nNOVEDADES:\nMT1100: Se colabora en el montaje de válvulas dosificadora.\nINTEGRA 320: Se desbloquea equipo, el mismo no accedía en pantalla.\n•Se reinicia las plantas de agua por  fluctuación.\n•Banda de codificado no arrancaba se revisa se habilita se hacen pruebas se entregan a producción.\n•Se realiza limpieza al  cargador de flete 1010, se necesita dos rodamientos 6004. fusible se encuentra partido 80 % se pego con Loctite.\n•Se recibe llamado en B2 \nPor malformación \nEl operario dice que por espárrago partido\nSe realiza verificación y los espárragos están bien problemas en el agua fría (chiller)\nPLANTA GENERAL: Falla de energía por 50 mn, regresando a las 12:40 presentando perdida de condiciones en todas las áreas, sin solucionarse, Tec. K-CAPS se encuentran actualmente trabajando en los tableros de piso técnico."
+  },
+  {
+    "id": "rt-20261202-0908",
+    "fecha": "2026-12-02",
+    "hora": "09:08",
+    "autor": "+57 301 7510864",
+    "sede": "Sede 2",
+    "turno": "Grupo Vía 40-3 · Noche",
+    "fechaTurno": "2026-12-01",
+    "equipos": [
+      {
+        "equipo": "Envasadora",
+        "producto": "1"
+      },
+      {
+        "equipo": "Sisprad",
+        "producto": ""
+      },
+      {
+        "equipo": "Etiqueteadora",
+        "producto": "1"
+      }
+    ],
+    "novedades": [
+      "Áreas fueras de condiciones por fluctuación de voltaje, se encienden bombas de agua fría y unidades manejadors de aire.",
+      "Bomba 26 , presenta problemas para tomar ceba , queda pendiente revisar el cheque .",
+      "Etiqueteadora llamado porque no calentaba la resistencia se realizan ajustes en cableado del controlador, queda en funcionamiento.",
+      "Planta de agua Se recibe llamado por bajo nivel en tanque principal, se realizan ajustes y se deja planta de agua en funcionamiento.",
+      "Recubrimiento 2 Bombo no sube ni baja , se ajusta bobina de freno."
+    ],
+    "texto": "Reporte turno \nSede 2\n\nEnvasadora 1 \nSisprad\n\nEtiqueteadora 1 \nSisprad\n\nNovedades \nÁreas fueras de condiciones por fluctuación de voltaje, se encienden bombas de agua fría y unidades manejadors de aire.\n\nBomba 26 , presenta problemas para tomar ceba , queda pendiente revisar el cheque .\n\nEtiqueteadora llamado porque no calentaba la resistencia se realizan ajustes en cableado del controlador, queda en funcionamiento.\n\nPlanta de agua \nSe recibe llamado por bajo nivel en tanque principal, se realizan ajustes y se deja planta de agua en funcionamiento.\n\nRecubrimiento 2\nBombo no sube ni baja , se ajusta bobina de freno."
+  },
+  {
+    "id": "rt-20261202-2119",
+    "fecha": "2026-12-02",
+    "hora": "21:19",
+    "autor": "+57 312 7212941",
+    "sede": "Sede 2",
+    "turno": "Grupo Vía 40-2 · Día",
+    "fechaTurno": "2026-12-02",
+    "equipos": [
+      {
+        "equipo": "Blíster 5",
+        "producto": "dolorsinfen"
+      },
+      {
+        "equipo": "Cd 40",
+        "producto": "actin"
+      }
+    ],
+    "novedades": [
+      "Blíster 5 se realiza montaje de alimentador se evidencia problemas con sensor del alimentador, se realiza cambio y se adecua. Se adecua y queda operativa",
+      "Se ajusta freno del desebobinado del foil porque presentaba alarma",
+      "Se cambia coraza a tanque móvil",
+      "Se cambia tapa en mal estádo de toma corriente 110 de blíster 5. Solicitar tapas.",
+      "Se realiza limpieza a filtración paa la Unidad Manejadora  de Inspección Centro Líquidos.",
+      "Limpieza filtración para la UMA de Microgránulos lado A.",
+      "Se remplazan cortinas de aire en áreas de segundo piso entrada al escensor y  la del tercer piso entrada al ascensor. Quedan pendientes  para el día de mañana la instalción de su alimatación electrica.",
+      "Recorridos a los pisos técnicos equipos y a bonbas de agia fría."
+    ],
+    "texto": "Reporte de turno \nSede 2\n\nBlíster 5 dolorsinfen \nCd 40 actin \n\nNovedades \n\nBlíster 5 se realiza montaje de alimentador se evidencia problemas con sensor del alimentador, se realiza cambio y se adecua. Se adecua y queda operativa \n\nSe ajusta freno del desebobinado del foil porque presentaba alarma\n\nSe cambia coraza a tanque móvil \n\nSe cambia tapa en mal estádo de toma corriente 110 de blíster 5.\nSolicitar tapas.\n\nSe realiza limpieza a filtración paa la Unidad Manejadora  de Inspección Centro Líquidos.\n\nLimpieza filtración para la UMA de Microgránulos lado A.\n\nSe remplazan cortinas de aire en áreas de segundo piso entrada al escensor y  la del tercer piso entrada al ascensor. Quedan pendientes  para el día de mañana la instalción de su alimatación electrica.\n\nRecorridos a los pisos técnicos equipos y a bonbas de agia fría."
+  },
+  {
+    "id": "rt-20261203-0748",
+    "fecha": "2026-12-03",
+    "hora": "07:48",
+    "autor": "@alfonsoorozco10",
+    "sede": "Sede 2",
+    "turno": "Grupo Vía 40-1 · Noche",
+    "fechaTurno": "2026-12-02",
+    "equipos": [
+      {
+        "equipo": "Blister 5",
+        "producto": "dolorsin fem"
+      },
+      {
+        "equipo": "Gb-100",
+        "producto": "colestox 40mg"
+      },
+      {
+        "equipo": "Fabricación1",
+        "producto": "suprefluxforte"
+      },
+      {
+        "equipo": "Envasadora1",
+        "producto": "suprefluxforte"
+      },
+      {
+        "equipo": "Etiqueteadora",
+        "producto": "suprefluxforte"
+      },
+      {
+        "equipo": "Cl1",
+        "producto": "stand by"
+      },
+      {
+        "equipo": "Ronchy",
+        "producto": "stand by"
+      },
+      {
+        "equipo": "Marzio",
+        "producto": "stand by"
+      },
+      {
+        "equipo": "Colimatic",
+        "producto": "stand by"
+      }
+    ],
+    "novedades": [
+      "Gb-100: llamado por problemas de formación,  esta rompiendo se ajustan parametros y presion, trabaja, un rata y luego presenta rotó, continuar realizando ajustes.",
+      "Blister 5: presenta mal formacion y estiramiento de pvc se calibra el tunel y se calibra estación de formado.",
+      "Envasado 1: presenta problemas en uno de los inyectores, se cambian empaques a los cheques, y se ajustas jeringa."
+    ],
+    "texto": "Reporte turno \n2026/12/03\n\nBlister 5 : dolorsin fem \nGb-100: colestox 40mg\nFabricación1: suprefluxforte \nEnvasadora1: suprefluxforte \nEtiqueteadora : suprefluxforte \nCl1: stand by\nRonchy: stand by\nMarzio: stand by \nColimatic: stand by\n\n--------------------------------------\n\nNovedades:\n\nGb-100: llamado por problemas de formación,  esta rompiendo se ajustan parametros y presion, trabaja, un rata y luego presenta rotó, continuar realizando ajustes.\n\nBlister 5: presenta mal formacion y estiramiento de pvc se calibra el tunel y se calibra estación de formado.\n\nEnvasado 1: presenta problemas en uno de los inyectores, se cambian empaques a los cheques, y se ajustas jeringa."
+  },
+  {
+    "id": "rt-20261203-0826",
+    "fecha": "2026-12-03",
+    "hora": "08:26",
+    "autor": "Sandoval Mecanico",
+    "sede": "Sede 4",
+    "turno": "Noche",
+    "fechaTurno": "2026-12-02",
+    "equipos": [
+      {
+        "equipo": "NJP 2",
+        "producto": "multivitamínic"
+      },
+      {
+        "equipo": "NJP 3",
+        "producto": "Nifedipino"
+      },
+      {
+        "equipo": "MS 235",
+        "producto": "flextril"
+      },
+      {
+        "equipo": "MB 432",
+        "producto": "Fluoxetina"
+      },
+      {
+        "equipo": "Integra",
+        "producto": "ferrimed"
+      },
+      {
+        "equipo": "Blíster 8",
+        "producto": "Dimoflax"
+      },
+      {
+        "equipo": "MB",
+        "producto": "EVO Acetaminofén"
+      },
+      {
+        "equipo": "Huttlin 600",
+        "producto": "limpieza"
+      },
+      {
+        "equipo": "R200",
+        "producto": "limpieza"
+      },
+      {
+        "equipo": "CB 550",
+        "producto": "colágeno"
+      },
+      {
+        "equipo": "Fette2020#2",
+        "producto": "acetaminofén"
+      },
+      {
+        "equipo": "Fette 1010",
+        "producto": "Esomeprazol"
+      },
+      {
+        "equipo": "Fette",
+        "producto": "2020#1 Acetaminofén"
+      },
+      {
+        "equipo": "Envasadora2",
+        "producto": "supreflux"
+      },
+      {
+        "equipo": "Envasadora3",
+        "producto": "fluticasona"
+      },
+      {
+        "equipo": "MT 1100",
+        "producto": "supreflux"
+      },
+      {
+        "equipo": "CTL4",
+        "producto": "ácido valproico"
+      },
+      {
+        "equipo": "Blíster 3",
+        "producto": "ferbin"
+      },
+      {
+        "equipo": "CTL2",
+        "producto": "Naproxeno"
+      }
+    ],
+    "novedades": [
+      ".",
+      "NJP 3 se atiende llamado por qué no estaban destapando las cápsulas se alinea bloque de destape y se encuentra una fuga de vacío queda ok",
+      "CTL 2 se atiende llamado por qué se estaba frenando la selladora se encuentra  transportadores chocando con la base de la entrega de cápsulas se despega unos 2 mililitros queda ok",
+      "INTEGRA BLÍSTER #4 se atiende llamado por ruptura de manguera de uno de los cargadores, se realiza el desmontaje y cambio de manguera siliconada, se ayuda en cuadre de caída de cápsulas queda ok",
+      "Se atiende llamado en los bombos, el operador informa que el granulador no encendía, se revisa el equipo y se observa que estaba el guardamotor disparado, se procede a realizar retorqueo en tornilleria y se restablece el guardamotor",
+      "Se atiende llamado en la integra  el operador informa que la protección de la bomba de vacío se dispara, se procede a revisar el voltaje de alimentación y habia voltaje normal en el guardamotor, luego se procede a revisar la bomba y se observa que las paletas de grafeno están desgastadas y una se encuentra encuestada y por eso no arranca la bomba, se procede a limpiar y cambiar las paletas de grafeno, luego se prueba la bomba de vacío y queda funcionando.",
+      "Granulador. Se fabrican 2 unidades de mallas # 16 2 unidades de mallas #14 se hacen entregas al operario",
+      "Blíster 8 se atiende llamado por qué se estaba fregando la banda transportadora y salía el lote mal codificado Sale tremenda pestaña no corta bn la cuchilla Smucker.  Se atiende llamado por mal corte del pliego y se desmonta para cambiar o afilar",
+      "Sale tremenda pestaña no corta bn la cuchilla",
+      "Rejilla h400",
+      "Limpieza y recolección de merma en el H600- H400"
+    ],
+    "texto": "Buenos Días \nReporte de turno \nSD4\nNJP 2 multivitamínic \nNJP 3 Nifedipino \nMS 235 flextril \nMB 432 Fluoxetina\nIntegra ferrimed \nBlíster 8 Dimoflax \nMB EVO Acetaminofén\nHuttlin 600 limpieza \nR200 limpieza \nCB 550 colágeno \nFette2020#2 acetaminofén \nFette 1010 Esomeprazol \nFette 2020#1 Acetaminofén \nEnvasadora2 supreflux \nEnvasadora3 fluticasona \nMT 1100 supreflux \nCTL4 ácido valproico \nBlíster 3 ferbin \nCTL2 Naproxeno\n\nNOVEDADES.\n\nNJP 3 se atiende llamado por qué no estaban destapando las cápsulas se alinea bloque de destape y se encuentra una fuga de vacío queda ok \n\nCTL 2 se atiende llamado por qué se estaba frenando la selladora se encuentra  transportadores chocando con la base de la entrega de cápsulas se despega unos 2 mililitros queda ok\n\nINTEGRA BLÍSTER #4\nse atiende llamado por ruptura de manguera de uno de los cargadores, se realiza el desmontaje y cambio de manguera siliconada, se ayuda en cuadre de caída de cápsulas queda ok\n\nSe atiende llamado en los bombos, el operador informa que el granulador no encendía, se revisa el equipo y se observa que estaba el guardamotor disparado, se procede a realizar retorqueo en tornilleria y se restablece el guardamotor \n\nSe atiende llamado en la integra  el operador informa que la protección de la bomba de vacío se dispara, se procede a revisar el voltaje de alimentación y habia voltaje normal en el guardamotor, luego se procede a revisar la bomba y se observa que las paletas de grafeno están desgastadas y una se encuentra encuestada y por eso no arranca la bomba, se procede a limpiar y cambiar las paletas de grafeno, luego se prueba la bomba de vacío y queda funcionando.\n\nGranulador. Se fabrican 2 unidades de mallas # 16\n2 unidades de mallas #14 se hacen entregas al operario\n\nBlíster 8 se atiende llamado por qué se estaba fregando la banda transportadora y salía el lote mal codificado\nSale tremenda pestaña no corta bn la cuchilla\n Smucker.  Se atiende llamado por mal corte del pliego y se desmonta para cambiar o afilar\n\nSale tremenda pestaña no corta bn la cuchilla\n\n\n Rejilla h400\n\n Limpieza y recolección de merma en el H600- H400"
+  },
+  {
+    "id": "rt-20261203-1951",
+    "fecha": "2026-12-03",
+    "hora": "19:51",
+    "autor": "BLADIMIR",
+    "sede": "Sede 4",
+    "turno": "Grupo 4-2 · Día",
+    "fechaTurno": "2026-12-03",
+    "equipos": [
+      {
+        "equipo": "MÁQUINA| PRODUCTO / ESTADO",
+        "producto": ""
+      },
+      {
+        "equipo": "CENTRO",
+        "producto": "LÍQUIDO 4| Ácido valproico"
+      },
+      {
+        "equipo": "BLISTER",
+        "producto": "3| Disponible"
+      },
+      {
+        "equipo": "BLISTER",
+        "producto": "2| Ferbin"
+      },
+      {
+        "equipo": "MT| Disponible",
+        "producto": ""
+      },
+      {
+        "equipo": "ENVASADORA",
+        "producto": "3| Fluticasona"
+      },
+      {
+        "equipo": "CENTRO",
+        "producto": "LÍQUIDO 2| Naproxeno"
+      },
+      {
+        "equipo": "ENVASADORA",
+        "producto": "2| Limpieza"
+      },
+      {
+        "equipo": "BIN| Fosfomicina",
+        "producto": ""
+      },
+      {
+        "equipo": "BOSCH| Nifedipino",
+        "producto": ""
+      },
+      {
+        "equipo": "NJP",
+        "producto": "2| Multivitamínico"
+      },
+      {
+        "equipo": "NJP",
+        "producto": "1| Congestex"
+      },
+      {
+        "equipo": "PAILOT| Limpieza",
+        "producto": ""
+      },
+      {
+        "equipo": "NJP",
+        "producto": "3| Nifedipino"
+      },
+      {
+        "equipo": "SMUKER| Flextril",
+        "producto": ""
+      },
+      {
+        "equipo": "BLISTER",
+        "producto": "9| Propranolol"
+      },
+      {
+        "equipo": "BLISTER",
+        "producto": "6| Fluoxetina"
+      },
+      {
+        "equipo": "BLISTER",
+        "producto": "4| Limpieza"
+      },
+      {
+        "equipo": "BLISTER| Clotril",
+        "producto": ""
+      },
+      {
+        "equipo": "R 200| Naproxeno",
+        "producto": ""
+      },
+      {
+        "equipo": "R 400| Limpieza",
+        "producto": ""
+      },
+      {
+        "equipo": "BLISTER",
+        "producto": "EVO| Cronofen"
+      },
+      {
+        "equipo": "MARSIO",
+        "producto": "5| Miosop"
+      },
+      {
+        "equipo": "HÜTLIN 600| Esomeprazol",
+        "producto": ""
+      },
+      {
+        "equipo": "MARSIO| Limpieza",
+        "producto": ""
+      },
+      {
+        "equipo": "HÜTLIN 400| Limpieza",
+        "producto": ""
+      },
+      {
+        "equipo": "RIMEX| Limpieza",
+        "producto": ""
+      },
+      {
+        "equipo": "FETTE",
+        "producto": "2020-2| Acetaminofén"
+      },
+      {
+        "equipo": "FETTE",
+        "producto": "1010| Esomeprazol"
+      },
+      {
+        "equipo": "FETTE",
+        "producto": "2020-1| Limpieza"
+      },
+      {
+        "equipo": "Schmucker",
+        "producto": ""
+      }
+    ],
+    "novedades": [
+      "Se habilita sistema de corte y se fabrica pin guía para el mismo sistema, se deja operativa",
+      "BOSH",
+      "Se atiende llamado por pines de soplado de capsula , se cambia 8 pines y se recupera pines faltantes , se entrega a producción para que haga prueba",
+      "Se realiza limpieza en piso técnico del Pilot se sacó chatarra al centro de acopio",
+      "Marzio 5 se atiende llamado porque el tren de mordazas de sellado superior está atascado se evidencia que tuerca del tornillo sin fin está partido operador comenta que lo paso de torque se desarma sistema y se lleva a taller el paso del tornillo es diferente a todos los que tenemos se suelda una tuerca y se entrega a turno entrante para armar sistema",
+      "Cb 550 llamado por sellado vertical deficiente se ajusta queda ok",
+      "BOSCH: Se reporta ausencia de tensión en los tomacorrientes. Se identifica que uno de ellos presentaba falso contacto, por lo que se ajustan las conexiones eléctricas y se verifica la presencia de voltaje, confirmando el correcto funcionamiento.",
+      "BOSCH: Se reporta que los botadores de cápsulas no conformes se encontraban doblados. Se reemplazan los que presentaban mayor deterioro y se enderezan los demás. Durante las pruebas se observa que, debido a la deformación, algunos botadores rozan con las estaciones después de subir. Se realizan los ajustes necesarios para minimizar el roce. Se entrega la máquina para continuar con el armado y acondicionamiento del equipo. Se recomienda hacer seguimiento a su comportamiento durante el funcionamiento."
+    ],
+    "texto": "REPORTE DE TURNO (día)\nFecha: 03 de diciembre de 2026\n\nMÁQUINA| PRODUCTO / ESTADO\nCENTRO LÍQUIDO 4| Ácido valproico\nBLISTER 3| Disponible\nBLISTER 2| Ferbin\nMT| Disponible\nENVASADORA 3| Fluticasona\nCENTRO LÍQUIDO 2| Naproxeno\nENVASADORA 2| Limpieza\nBIN| Fosfomicina\nBOSCH| Nifedipino\nNJP 2| Multivitamínico\nNJP 1| Congestex\nPAILOT| Limpieza\nNJP 3| Nifedipino\nSMUKER| Flextril\nBLISTER 9| Propranolol\nBLISTER 6| Fluoxetina\nBLISTER 4| Limpieza\nBLISTER| Clotril\nR 200| Naproxeno\nR 400| Limpieza\nBLISTER EVO| Cronofen\nMARSIO 5| Miosop\nHÜTLIN 600| Esomeprazol\nMARSIO| Limpieza\nHÜTLIN 400| Limpieza\nRIMEX| Limpieza\nFETTE 2020-2| Acetaminofén\nFETTE 1010| Esomeprazol\nFETTE 2020-1| Limpieza\n\nSchmucker\nSe habilita sistema de corte y se fabrica pin guía para el mismo sistema, se deja operativa \n\nBOSH \nSe atiende llamado por pines de soplado de capsula , se cambia 8 pines y se recupera pines faltantes , se entrega a producción para que haga prueba\n\nSe realiza limpieza en piso técnico del Pilot se sacó chatarra al centro de acopio \n\nMarzio 5 se atiende llamado porque el tren de mordazas de sellado superior está atascado se evidencia que tuerca del tornillo sin fin está partido operador comenta que lo paso de torque se desarma sistema y se lleva a taller el paso del tornillo es diferente a todos los que tenemos se suelda una tuerca y se entrega a turno entrante para armar sistema \n\nCb 550 llamado por sellado vertical deficiente se ajusta queda ok \n\nBOSCH: Se reporta ausencia de tensión en los tomacorrientes. Se identifica que uno de ellos presentaba falso contacto, por lo que se ajustan las conexiones eléctricas y se verifica la presencia de voltaje, confirmando el correcto funcionamiento.\nBOSCH: Se reporta que los botadores de cápsulas no conformes se encontraban doblados. Se reemplazan los que presentaban mayor deterioro y se enderezan los demás. Durante las pruebas se observa que, debido a la deformación, algunos botadores rozan con las estaciones después de subir. Se realizan los ajustes necesarios para minimizar el roce. Se entrega la máquina para continuar con el armado y acondicionamiento del equipo. Se recomienda hacer seguimiento a su comportamiento durante el funcionamiento."
+  },
+  {
+    "id": "rt-20261203-2256",
+    "fecha": "2026-12-03",
+    "hora": "22:56",
+    "autor": "+57 312 7212941",
+    "sede": "Sede 2",
+    "turno": "Grupo Vía 40-2 · Día",
+    "fechaTurno": "2026-12-03",
+    "equipos": [
+      {
+        "equipo": "Gb 100",
+        "producto": "colextox 40"
+      },
+      {
+        "equipo": "Envasadora 1",
+        "producto": "supreflux"
+      }
+    ],
+    "novedades": [
+      "Se instalan las alimentaciones electricas de las 2 cortinas  De aire del segundo y tercer piso de  microgranulos, ambos equipos quedando en funcionamiento, también se les instala la marquilla.",
+      "recorrido a los pisos tecnicos y bombas de sgua fria.",
+      "Se llevó chatarra para el centro de acopio  asignado por personal del medio ambiente",
+      "Gb 100 atiende llamado por problemas de malformación se ajusta altura de punzones, se ajustan presiones y tiempo de maquina en varias ocasiones pero no se  mantenía se entrega a turno entrante.",
+      "Se frena desembobinador de rollo de pvc se encuentra servomotor frenado se desarma se limpia y se evidencia piñón en mal estádo se realiza cambio.",
+      "Cd 40 se limpia bomba de vacío y trampa de vacío."
+    ],
+    "texto": "Reporte de turno \nSede 2 \n\nGb 100 colextox 40\nEnvasadora 1 supreflux \n\nNovedades \n\n*Se instalan las alimentaciones electricas de las 2 cortinas  De aire del segundo y tercer piso de  microgranulos, ambos equipos quedando en funcionamiento, también se les instala la marquilla.\n\n*recorrido a los pisos tecnicos y bombas de sgua fria.\n\nSe llevó chatarra para el centro de acopio  asignado por personal del medio ambiente\n\nGb 100 atiende llamado por problemas de malformación se ajusta altura de punzones, se ajustan presiones y tiempo de maquina en varias ocasiones pero no se  mantenía se entrega a turno entrante.\n\nSe frena desembobinador de rollo de pvc se encuentra servomotor frenado se desarma se limpia y se evidencia piñón en mal estádo se realiza cambio.\n\nCd 40 se limpia bomba de vacío y trampa de vacío."
+  },
+  {
+    "id": "rt-20261204-0817",
+    "fecha": "2026-12-04",
+    "hora": "08:17",
+    "autor": "Sergio Vergara Electricista",
+    "sede": "Sede 4",
+    "turno": "Grupo Vía 40-1 · Noche",
+    "fechaTurno": "2026-12-03",
+    "equipos": [
+      {
+        "equipo": "BIN",
+        "producto": "foxfamicina"
+      },
+      {
+        "equipo": "BOSHC",
+        "producto": "stamby"
+      },
+      {
+        "equipo": "NJP #2",
+        "producto": "limpieza"
+      },
+      {
+        "equipo": "NJP #1",
+        "producto": "congestex"
+      },
+      {
+        "equipo": "NJP #3",
+        "producto": "nifenipino"
+      },
+      {
+        "equipo": "PILOT LAB",
+        "producto": "stamby"
+      },
+      {
+        "equipo": "SCMUKER",
+        "producto": "flextril c"
+      },
+      {
+        "equipo": "BLISTER #9",
+        "producto": "propranolo"
+      },
+      {
+        "equipo": "MB 432",
+        "producto": "fluoxetina"
+      },
+      {
+        "equipo": "INTEGRA",
+        "producto": "ferimet"
+      },
+      {
+        "equipo": "BLISTER #8",
+        "producto": "coltrin"
+      },
+      {
+        "equipo": "MARCHESINI EVO",
+        "producto": "acetaminofén"
+      },
+      {
+        "equipo": "R200",
+        "producto": "limpieza"
+      },
+      {
+        "equipo": "R400",
+        "producto": "limpieza"
+      },
+      {
+        "equipo": "MARZIO #4",
+        "producto": "stamby"
+      },
+      {
+        "equipo": "MARZIO #5",
+        "producto": "myosop"
+      },
+      {
+        "equipo": "CB 550",
+        "producto": "gelimet"
+      },
+      {
+        "equipo": "HUTTLIN 600",
+        "producto": "limpieza"
+      },
+      {
+        "equipo": "HUTTLIN 400",
+        "producto": "stamby"
+      },
+      {
+        "equipo": "RIMEK",
+        "producto": "impecio de tableta"
+      },
+      {
+        "equipo": "FETTE 2020-2",
+        "producto": "stamby"
+      },
+      {
+        "equipo": "FETTE 1010",
+        "producto": "esomeprazol"
+      },
+      {
+        "equipo": "FETTE 2020-1",
+        "producto": "stamby"
+      },
+      {
+        "equipo": "ENVASADORA #2",
+        "producto": "suprefulx"
+      },
+      {
+        "equipo": "ENVASADORA #3",
+        "producto": "fluticasona"
+      },
+      {
+        "equipo": "CLIQUIDO #2",
+        "producto": "stamby"
+      },
+      {
+        "equipo": "CLIQUIDO #3",
+        "producto": "stamby"
+      },
+      {
+        "equipo": "CLIQUIDO #4",
+        "producto": "ácido valproico"
+      },
+      {
+        "equipo": "MT 1100",
+        "producto": "limpiezas"
+      },
+      {
+        "equipo": "BLISTER #2",
+        "producto": "stamby"
+      },
+      {
+        "equipo": "BLISTER #3",
+        "producto": "naproflax"
+      }
+    ],
+    "novedades": [
+      "MARZIO#5. Se instala la pieza soldada del turno anterior, se calibra fotocelda, se verifica el tamaño del sobre y se deja al operario.",
+      "MT 1100. Se cambia seguro de la válvula dañada y se deja confirmada con el operador queda ok para su operación.",
+      "Envasadora #3 se atiende llamando en el área del orientador por falla del motor 3 se revisa y se reinicia el equipo queda operativo.",
+      "BIN. se atiende por presencia de rodamientos en el piso, se revisa el equipo y se  encuentra.",
+      "Tornillo sin fin partido Ruedas del mezclador dañadas",
+      "Se comienza con el desmonte del equipo para su reparación",
+      "Se atiende llamado en la blíster 4 integra el operador informa que la presión de soldadura y está baja se revisa y se hace un mantenimiento a las manguera de presión luego se prueba y se revisa de que la presión que muestra la pantalla y el manómetro estén similares de 6.5 psi se regula y queda operativa",
+      "Se atiende llamado en la blíster 3 porque el blíster estaba presentando filtración se procede a ajustar plancha y se verifica la temperatura estaba en 185 C°",
+      "También se realiza adecuación en manguera de presión de aire, que realiza el descarte de los blíster  se había partido.",
+      "Se realiza mantenimiento a filtros del R200 solo se limpiaron 4 mientras se presentaba algún llamado en plata.",
+      "Se atiende llamado en mezclador horizontal me avisa el operador  que se había disparado y no arrancaba el motor, yo hago la inspección realizo ajuste de tornillos y se observa que el selector de modo carga estaba en off Procedo a activarlo y queda operativo el equipo.",
+      "Se instalan conectores metálicos superiores en la estuchadora"
+    ],
+    "texto": "REPORTE MAQUINAS TURNO #2\nSEDE 4\n20:00 - 08:00\n\nSOLIDOS\nBIN: foxfamicina \nBOSHC: stamby \nNJP #2: limpieza \nNJP #1: congestex\nNJP #3: nifenipino\nPILOT LAB:  stamby \nSCMUKER: flextril c\nBLISTER #9: propranolo\nMB 432: fluoxetina\nINTEGRA: ferimet\nBLISTER #8: coltrin\nMARCHESINI EVO:  acetaminofén \nR200: limpieza \nR400: limpieza \nMARZIO #4: stamby \nMARZIO #5: myosop\nCB 550: gelimet\nHUTTLIN 600: limpieza \nHUTTLIN 400:  stamby \nRIMEK: impecio de tableta\nFETTE 2020-2: stamby \nFETTE 1010: esomeprazol \nFETTE 2020-1:  stamby \n\nLÍQUIDO \nENVASADORA #2:  suprefulx\nENVASADORA #3: fluticasona\nCLIQUIDO #2: stamby \nCLIQUIDO #3: stamby \nCLIQUIDO #4:  ácido valproico\nMT 1100: limpiezas \nBLISTER #2 stamby \nBLISTER #3:  naproflax \n________________\n                       NOVEDADES\n\nMARZIO#5. Se instala la pieza soldada del turno anterior, se calibra fotocelda, se verifica el tamaño del sobre y se deja al operario.\n\nMT 1100. Se cambia seguro de la válvula dañada y se deja confirmada con el operador queda ok para su operación.\n\nEnvasadora #3 se atiende llamando en el área del orientador por falla del motor 3 se revisa y se reinicia el equipo queda operativo.\n\nBIN. se atiende por presencia de rodamientos en el piso, se revisa el equipo y se  encuentra.\n\nTornillo sin fin partido\nRuedas del mezclador dañadas \n\nSe comienza con el desmonte del equipo para su reparación\n\nSe atiende llamado en la blíster 4 integra el operador informa que la presión de soldadura y está baja se revisa y se hace un mantenimiento a las manguera de presión luego se prueba y se revisa de que la presión que muestra la pantalla y el manómetro estén similares de 6.5 psi se regula y queda operativa \n\nSe atiende llamado en la blíster 3 porque el blíster estaba presentando filtración se procede a ajustar plancha y se verifica la temperatura estaba en 185 C°\n\nTambién se realiza adecuación en manguera de presión de aire, que realiza el descarte de los blíster  se había partido. \n\nSe realiza mantenimiento a filtros del R200 solo se limpiaron 4 mientras se presentaba algún llamado en plata.\n\nSe atiende llamado en mezclador horizontal me avisa el operador  que se había disparado y no arrancaba el motor, yo hago la inspección realizo ajuste de tornillos y se observa que el selector de modo carga estaba en off \nProcedo a activarlo y queda operativo el equipo.\n\nSe instalan conectores metálicos superiores en la estuchadora"
   }
 ];
