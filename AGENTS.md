@@ -30,6 +30,9 @@ Usa siempre el CLI (`npm run mtto`) o la bóveda `obsidian-mtto/` antes de abrir
   - `export-fracttal/ots-para-legalizar-fracttal.csv`
   - `export-fracttal/resumen-alistamiento-fracttal.csv`
 - **Servidor MCP (conexión en vivo con Firebase):** `mcp/` (`mcp/stdio.mjs` para uso local; ver `mcp/README.md`).
+- **Bóveda Privada Oficial en Obsidian (`../Mantenimiento` — repo privado `theo272004/mantenimiento-farmacapsulas`):**
+  - Contiene `cerebro/00_INDICE_CEREBRO.md` (gobierno `DMM-*`, cruce Fracttal One `406` equipos, auditoría ISO, `TAREAS_Y_BACKLOG.md`) y `Farmacapsulas/`.
+  - Cuando existe localmente `../Mantenimiento`, `npm run sync` espeja automáticamente la red generada en `../Mantenimiento/red-planta/` sin tocar `cerebro/` ni `.obsidian/`. Nunca copiar documentos internos de `../Mantenimiento/cerebro/` o `Y:\` hacia este repositorio público.
 
 ## Comandos del Entorno
 

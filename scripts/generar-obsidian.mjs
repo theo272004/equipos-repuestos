@@ -14,7 +14,7 @@
 //  Uso: node scripts/generar-obsidian.mjs
 // ============================================================================
 
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync, cpSync } from "node:fs";
 import { join, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
@@ -739,3 +739,17 @@ console.log(`   - repuestos-bom.csv (${csvRepuestos.length} filas)`);
 console.log(`   - pendientes-y-hallazgos.csv (${csvPendientes.length} filas)`);
 console.log(`   - resumen-alistamiento-fracttal.csv (${csvResumen.length} filas)`);
 console.log(`   - ots-para-legalizar-fracttal.csv (${colaFracttalRows.length} filas)`);
+
+// 13. Si existe la bóveda privada hermana ../Mantenimiento (mantenimiento-farmacapsulas),
+//     espejar allí las carpetas de la red (00-Inicio..05-Manuales) sin tocar su .obsidian/ ni cerebro/.
+const BOVEDA_PRIVADA = join(RAIZ, "..", "Mantenimiento");
+if (existsSync(join(BOVEDA_PRIVADA, ".git"))) {
+  const destino = join(BOVEDA_PRIVADA, "red-planta");
+  mkdirSync(destino, { recursive: true });
+  for (const sub of ["00-Inicio", "01-Equipos", "02-Zonas", "03-Repuestos", "04-Mantenimientos", "05-Manuales"]) {
+    const destSub = join(destino, sub);
+    if (existsSync(destSub)) rmSync(destSub, { recursive: true, force: true });
+    cpSync(join(VAULT, sub), destSub, { recursive: true });
+  }
+  console.log(`✅ Espejada red de planta en bóveda privada: ${destino}`);
+}
