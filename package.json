@@ -10,6 +10,8 @@
     "bump": "node scripts/bump-assets.mjs",
     "mtto": "node scripts/agente-mtto.mjs",
     "importar-chat": "node scripts/importar-ultimo-chat.mjs",
+    "planes": "node scripts/generar-planes-accion.mjs",
+    "cruce-fracttal": "node scripts/cruce-fracttal.mjs",
     "test:mcp": "npm --prefix mcp test",
     "dev": "python3 -m http.server 8765"
   }
