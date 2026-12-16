@@ -1,0 +1,16 @@
+{
+  "name": "equipos-repuestos-mtto",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Entorno operativo de mantenimiento Farmacápsulas (Web App + Obsidian + Fracttal + Agentes)",
+  "scripts": {
+    "sync": "node scripts/sync-entorno.mjs",
+    "check": "node scripts/sync-entorno.mjs --solo-check",
+    "obsidian": "node scripts/generar-obsidian.mjs",
+    "bump": "node scripts/bump-assets.mjs",
+    "mtto": "node scripts/agente-mtto.mjs",
+    "importar-chat": "node scripts/importar-ultimo-chat.mjs",
+    "test:mcp": "npm --prefix mcp test",
+    "dev": "python3 -m http.server 8765"
+  }
+}

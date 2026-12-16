@@ -37,3 +37,19 @@ __pycache__/
 
 mcp/node_modules/
 node_modules/
+
+# Entorno de agentes y memoria Obsidian (sí se versionan en GitHub)
+!AGENTS.md
+!CLAUDE.md
+!.agents/
+!.agents/**
+!obsidian-mtto/
+!obsidian-mtto/**
+!export-fracttal/
+!export-fracttal/**
+!mcp/README.md
+
+# Chats crudos exportados de WhatsApp (nunca subir al repo público)
+chats-importados/*.zip
+chats-importados/*.txt
+!chats-importados/README.md

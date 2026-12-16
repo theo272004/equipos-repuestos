@@ -823,11 +823,19 @@ ${buildMachineContext(machine)}`;
                 const isCompleta = !m.fromRegistry;
                 const descSecundaria = m.name !== m.model ? m.name : (m.area || "");
                 const subtitulo = [cod ? `Cód: ${cod}` : "", descSecundaria].filter(Boolean).join(" · ");
+                const z = window.ZONAS_MTTO ? window.ZONAS_MTTO.analizarEquipo(m) : null;
+                const ePlan = typeof equipoDeMachine === "function" ? equipoDeMachine(m) : null;
+                const sinStockEq = (ePlan && Array.isArray(ePlan.r)) ? ePlan.r.filter((r) => r.cod && Number(r.e) === 0).length : 0;
+                const zBadge = z && z.resumen.conPendiente > 0
+                  ? `<span class="eq-mbadge eq-mbadge--warn">${z.resumen.conPendiente} zona${z.resumen.conPendiente === 1 ? "" : "s"} por revisar</span>`
+                  : (z && z.resumen.atacadas > 0 ? `<span class="eq-mbadge eq-mbadge--ok">${z.resumen.atacadas}/${z.resumen.total} zonas</span>` : "");
+                const sBadge = sinStockEq > 0 ? `<span class="eq-mbadge eq-mbadge--bad">${sinStockEq} sin stock</span>` : "";
                 return `<button class="eq-fila ${isCompleta ? "is-completa" : ""}" type="button" role="listitem" data-id="${planEsc(m.id)}" onclick="openDetail('${planEsc(m.id)}')">
                   <span class="eq-fila__img">${m.image ? `<img src="${planEsc(m.image)}" alt="" loading="lazy">` : ic("equipos")}</span>
                   <span class="eq-fila__t">
                     <b>${planEsc(m.model || m.name)}</b>
                     <small>${planEsc(subtitulo)}</small>
+                    ${(zBadge || sBadge) ? `<span class="eq-fila__mbadges">${zBadge}${sBadge}</span>` : ""}
                   </span>
                   <span class="eq-fila__c">${cod ? `<code>${planEsc(cod)}</code>` : ""}</span>
                   <span class="eq-fila__s">${planEsc([sede, tipo].filter(Boolean).join(" · "))}</span>
@@ -863,8 +871,17 @@ ${buildMachineContext(machine)}`;
         if (sub) sub.textContent = `${s.total} equipos · ${s.completas.length} con ficha completa`;
 
         const seg = (k, opciones) => `<div class="ux-seg">${opciones.map(([v, t]) => `<button type="button" data-hf="${k}:${v}" class="${homeFiltro[k] === v ? "is-on" : ""}" onclick="homeFiltrar('${k}', '${v}')">${t}</button>`).join("")}</div>`;
+        const zPlanta = window.ZONAS_MTTO && typeof window.ZONAS_MTTO.resumenPlanta === "function" ? window.ZONAS_MTTO.resumenPlanta() : null;
+        const abRes = window.ABASTECIMIENTO && typeof window.ABASTECIMIENTO.resumen === "function" ? window.ABASTECIMIENTO.resumen() : null;
 
         root.innerHTML = `
+          ${(zPlanta || abRes) ? `
+            <div class="eq-unif-strip">
+              ${zPlanta ? `<button type="button" class="eq-unif-btn is-warn" onclick="window.goZonas?.()"><strong>${zPlanta.equiposConPendiente} equipos</strong> con zonas por revisar · ${zPlanta.zonasAtacadas} atacadas OK →</button>` : ""}
+              ${abRes ? `<button type="button" class="eq-unif-btn is-bad" onclick="window.goAlmacen?.({ filtro: 'pedir' })"><strong>${abRes.sinPedidoUrgente.length} repuestos</strong> sin stock ni pedido →</button>` : ""}
+              <button type="button" class="eq-unif-btn" onclick="window.goIndicadores?.()">Ver Indicadores y Fallas →</button>
+            </div>
+          ` : ""}
           <div class="eq-filtros">
             ${seg("sede", [["", "Todas"], ["Sede 4", "Sede 4"], ["Planta 2", "Planta 2"]])}
             ${seg("tipo", [["", "Todos"], ["Proceso", "Proceso"], ["Auxiliar", "Auxiliar"]])}

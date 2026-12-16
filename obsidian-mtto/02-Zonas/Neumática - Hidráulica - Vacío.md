@@ -1,0 +1,64 @@
+---
+tipo: zona
+zona: "Neumática / Hidráulica / Vacío"
+equipos_atacados: 0
+equipos_pendientes: 1
+equipos_sin_registro: 43
+tags: [zona, pendiente]
+---
+
+# Zona: Neumática / Hidráulica / Vacío
+
+> Nodo transversal de la planta · [[MOC-Planta|← Mapa de Planta]]
+
+## ⚠️ Equipos con pendiente en esta zona (1)
+- [[75354001 - Planta de Agua]] (2026-11-01): PLANTA DE AGUA SOLIDO
+Se ajusta BOP y se cierra puerta de tablero eléctrico.
+Se desacopla impulsor de bomba de presión. Se corrige y se hace seguimiento. S/N
+
+## ✅ Equipos ya atacados en esta zona (0)
+_Ninguno registrado aún._
+
+## ⬜ Equipos donde falta atacar esta zona (43)
+- [[17370005 - Bomba de Vacio Qualicaps#2]]
+- [[17370007 - Bomba de Vacio Selladora CL#2]]
+- [[125334007 - Chequeadora de Peso CS100]]
+- [[125334004 - Chequeadora de Peso Mettler Linea MARCHESINI Líquidos]]
+- [[17336010 - Codificadora Hitachi #2]]
+- [[134303001 - Columna Elevadora Mezcladora de Bines 1200L]]
+- [[17365008 - Desempolvador Gratex 2]]
+- [[17365006 - Desempolvador JFP-110A]]
+- [[17334009 - Encelofanadora Vertical CB550]]
+- [[17334006 - Envasadora de Líquidos #2]]
+- [[125334005 - Etiquetadora SL-F220 MARCHESINI]]
+- [[16336008 - Impresora Flexografica]]
+- [[16336009 - Impresora Flexografica 2]]
+- [[125334003 - Máquina Llenadora y Tapadora MARCHESINI]]
+- [[125334002 - Máquina Sopladora de Envase MARCHESINI]]
+- [[17303001 - Mezclador de # 2 300KG]]
+- [[125334001 - Orientador de Envase MARCHESINI]]
+- [[122354001 - Planta de Agua # 2]]
+- [[122354002 - Planta de Agua # 3]]
+- [[17304003 - Selladora Secadora de Capsulas Qcaps2]]
+- [[17304004 - Selladora Secadora de Capsulas QCAPS4]]
+- [[16330025 - Tamizadora Weston # 25]]
+- [[16330003 - Tamizadora Weston # 3]]
+- [[16330004 - Tamizadora Weston # 4]]
+- [[16330009 - Tamizadora Weston # 9]]
+- [[17370004 - Bomba de Vacio Qualicaps#1]]
+- [[17370006 - Bomba de Vacio Selladora CL#1]]
+- [[17336009 - Codificadora INK JET Hitachi UX-B160WP]]
+- [[17334004 - Envasadora para Linea de FAB-ENV Liquidos]]
+- [[17367002 - Etiquetadora Envolvente #2]]
+- [[17329007 - Horno de Secado STC]]
+- [[17303003 - Mezclador en V]]
+- [[17304001 - Selladora Secadora de Capsulas Qcaps1]]
+- [[16330001 - Tamizadora Weston # 1]]
+- [[130302112 - Tanque 400L Fab-centro Liquido]]
+- [[17303007 - Tanque de Procesamiento de Jarabe # 2]]
+- [[17366001 - Codificadora Laser #1 VJ3020]]
+- [[17366002 - Codificadora Laser #2 VJ3020]]
+- [[17366003 - Codificadora Laser #3 VJ3020]]
+- [[17329001 - Horno de Secado # 1]]
+
+_...y 3 equipos más._

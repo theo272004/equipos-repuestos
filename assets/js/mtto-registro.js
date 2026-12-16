@@ -202,6 +202,7 @@
 
   window.MTTO_STORE = {
     registros, horas, equiposSede, areaDe, estadosTurno, hoy, sumaDias,
+    guardarRegistro,
     alCambiar: (f) => oyentes.add(f),
     irA: (fecha) => goRegistro({ fecha }),
   };

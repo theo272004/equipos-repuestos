@@ -469,6 +469,31 @@
     const ultimas = regs.slice().sort((p, q) => (q.f + (q.hi || q.hr || "")).localeCompare(p.f + (p.hi || p.hr || ""))).slice(0, 15);
     const machList = typeof machines !== "undefined" ? machines : (window.machines || []);
     const fichaId = info.fi || (machList.find((m) => m.model?.toLowerCase() === nombre.toLowerCase() || m.name?.toLowerCase() === nombre.toLowerCase() || m.id?.toLowerCase() === nombre.toLowerCase())?.id);
+    const machObj = fichaId ? machList.find((m) => m.id === fichaId) : null;
+    const zEq = machObj && window.ZONAS_MTTO ? window.ZONAS_MTTO.analizarEquipo(machObj) : null;
+    const abEq = machObj && window.ABASTECIMIENTO ? window.ABASTECIMIENTO.deEquipo(machObj) : null;
+    const bloqueUnificadoEq = (zEq || (abEq && abEq.agotados.length)) ? `
+      <div class="ki-panel ki-maq-unif">
+        <div class="ki-maq-unif__head">
+          <h4>Estado unificado: zonas intervenidas y repuestos</h4>
+          ${machObj ? `<button type="button" class="ux-btn ux-btn--sm" onclick="window.ZONAS_MTTO?.abrirModalRegistro('${esc(machObj.id)}')">+ Registrar zona</button>` : ""}
+        </div>
+        ${zEq ? `
+          <p class="ux-small ux-mute" style="margin:4px 0 8px"><strong>${zEq.resumen.atacadas}</strong> atacadas OK · <strong>${zEq.resumen.conPendiente}</strong> por revisar · <strong>${zEq.resumen.sinRegistro}</strong> sin registro · Fracttal ${zEq.fracttal.pct}%</p>
+          <div class="zm-mrow__zones" style="margin-bottom:${abEq && abEq.agotados.length ? "10px" : "0"}">
+            ${zEq.zonas.map((z) => `<span class="zm-zpill zm-zpill--${z.estado}" title="${esc(z.pendientes[0]?.texto || z.ultimaFecha || "Sin registro")}"><i></i><span>${esc(z.nombre)}</span>${z.ultimaFecha ? `<small>${esc(z.ultimaFecha.slice(5))}</small>` : ""}</span>`).join("")}
+          </div>
+        ` : ""}
+        ${abEq && abEq.agotados.length ? `
+          <div class="ki-maq-unif__stock">
+            <span class="ab-status ab-status--critico">${abEq.agotados.length} repuesto${abEq.agotados.length === 1 ? "" : "s"} sin stock en plan</span>
+            <div class="ki-maq-unif__reps">
+              ${abEq.agotados.slice(0, 4).map((r) => `<span class="ki-maq-rep"><b>${esc(r.desc.slice(0, 34))}${r.desc.length > 34 ? "…" : ""}</b> <small>(${esc(r.cod)})</small> <button type="button" class="zm-link" data-ab-pedir="${esc(r.cod)}">Pedir</button></span>`).join("")}
+            </div>
+          </div>
+        ` : ""}
+      </div>
+    ` : "";
     return `<section class="ki-det ki-det--maq" id="kiDetalle">
       <div class="ki-det__head">
         <button type="button" class="mt-ico" data-ki="quitar" data-k="eq" aria-label="Quitar filtro">←</button>
@@ -487,6 +512,7 @@
           ${metrica("Faltó repuesto", nf(a.frep, 0), "para atender la falla", null, "", fil("frep", "1"))}
         </aside>
         <div class="ki-det__main">
+          ${bloqueUnificadoEq}
           <div class="ki-duo ki-duo--in">
             <div class="ki-panel"><h4>Fallas y horas por semana</h4>${tendencia(regs, res.d, res.h)}</div>
             <div class="ki-panel"><h4>Modos de falla</h4>${barrasH(contar(regs.filter(esFalla), (r) => r.fa || "Sin clasificar").slice(0, 10), { k: "fa", color: "var(--ki-bad-bar)", vacio: "Sin fallas." })}</div>
@@ -588,6 +614,47 @@
     </aside>`;
   }
 
+  function bloqueCentroUnificado(res) {
+    const Z = window.ZONAS_MTTO;
+    const AB = window.ABASTECIMIENTO;
+    const zPlanta = Z && typeof Z.resumenPlanta === "function" ? Z.resumenPlanta() : null;
+    const ab = AB && typeof AB.resumen === "function" ? AB.resumen() : null;
+    const t = res.total;
+    return `
+      <section class="ki-unif">
+        <div class="ki-unif-kpis">
+          <div class="zm-kpi">
+            <span>Fallas y paro del periodo</span>
+            <strong>${nf(t.fallas, 0)} fallas</strong>
+            <small>${hh(t.hPar)} de parada · ${t.pend} con pendiente</small>
+          </div>
+          ${zPlanta ? `
+            <button type="button" class="zm-kpi zm-kpi--ok ki-kpi-btn" data-ab-go="zonas">
+              <span>Cobertura de zonas</span>
+              <strong>${zPlanta.zonasAtacadas} atacadas</strong>
+              <small>${zPlanta.zonasPendientes} por revisar en ${zPlanta.equiposConPendiente} equipos</small>
+            </button>
+          ` : ""}
+          ${ab ? `
+            <button type="button" class="zm-kpi zm-kpi--warn ki-kpi-btn" data-ab-go="almacen-pedir">
+              <span>Stock crítico / Compras</span>
+              <strong>${ab.sinPedidoUrgente.length} en cero</strong>
+              <small>sin pedido · ${ab.comprasResumen.atrasadas} compras atrasadas</small>
+            </button>
+          ` : ""}
+          ${zPlanta ? `
+            <button type="button" class="zm-kpi zm-kpi--accent ki-kpi-btn" data-ab-go="zonas">
+              <span>Alistamiento Fracttal</span>
+              <strong>${zPlanta.listosFracttal} equipos</strong>
+              <small>≥80% listos · ${ab ? ab.consumoRegular.length + " ítems consumo regular" : ""}</small>
+            </button>
+          ` : ""}
+        </div>
+        ${AB ? AB.renderBannerAlertas({ compacto: false, idPrefix: "ki" }) : ""}
+      </section>
+    `;
+  }
+
   function seccionDocumentacion() {
     if (typeof machines === "undefined" || typeof PLAN_EQUIPOS === "undefined") return "";
     const total = machines.length;
@@ -677,6 +744,8 @@
       </header>
       ${chips()}
 
+      ${bloqueCentroUnificado(res)}
+
       <h3 class="ki-sec">Indicadores por sede</h3>
       <div class="ki-sedes">${res.sedes.map(bloqueSede).join("")}</div>
 
@@ -701,6 +770,8 @@
       </div>
 
       <div class="ki-panel ki-panel--calor"><h4>Mapa de calor · fallas por máquina y semana</h4>${mapaCalor(res)}</div>
+
+      ${window.ABASTECIMIENTO ? `<h3 class="ki-sec">Abastecimiento y consumo regular de repuestos <small>rotación histórica y alertas de reposición</small></h3>${window.ABASTECIMIENTO.renderPanelConsumo({ limite: 10, containerId: "kiConsumo" })}` : ""}
 
       ${seccionDocumentacion()}
 

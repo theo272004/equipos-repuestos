@@ -122,14 +122,15 @@
     const ult = R.length ? R.map((r) => r.fecha + " " + r.hora).sort().pop() : "";
     const inv = window.INVENTARIO ? window.INVENTARIO.frescura() : { texto: "—" };
     return `<section class="ux-card">
-      <div class="ux-card__head"><div><h2 class="ux-card__title">${ic("capas")}De cuándo son los datos</h2><p class="ux-card__sub">Lo que viene del chat de WhatsApp se importa con los scripts del repositorio; lo demás llega en vivo por la nube.</p></div></div>
+      <div class="ux-card__head"><div><h2 class="ux-card__title">${ic("capas")}De cuándo son los datos</h2><p class="ux-card__sub">Puedes subir un chat nuevo directo aquí (al instante para todo el taller) o consolidarlo en el repositorio.</p></div>
+        <button class="ux-btn ux-btn--primary ux-btn--sm" type="button" data-aj="subir-chat">${ic("subir", "ic--sm")}Subir chat (.zip)</button></div>
       <div class="aj-col">
         <div class="aj-col__row">${marcaEstado("ok")}<span>Histórico del chat en el Registro diario<small>${esc(M.desde || "")} a ${esc(M.hasta || "")} · generado ${esc(M.generado || "")}</small></span><span class="ux-small">${esc(N.fmt.num((M.hist && M.hist.registros.length) || 0))} novedades</span></div>
         <div class="aj-col__row">${marcaEstado("ok")}<span>Reportes de turno del chat<small>último: ${esc(ult)}</small></span><span class="ux-small">${R.length} reportes</span></div>
         <div class="aj-col__row">${marcaEstado(inv.estado === "fresco" ? "ok" : "error")}<span>Inventario del almacén (RE356)<small>${esc(inv.texto)}</small></span><button class="ux-btn ux-btn--sm" type="button" data-go="almacen">Cargar</button></div>
       </div>
       <details style="margin-top:12px"><summary class="ux-small ux-strong" style="cursor:pointer">Cómo actualizar lo del chat</summary>
-        <ol class="aj-steps" style="margin-top:12px"><li>En WhatsApp: grupo <b>Mtto Medicamentos</b> → Más → Exportar chat → sin archivos.</li><li>En el PC: <code>node scripts/importar-reportes-whatsapp.mjs "chat.zip"</code>. Actualiza los reportes de turno y agrega al Registro diario las novedades nuevas (solo lo posterior a la última importación).</li><li>Subir los cambios del repositorio. Con el formulario de turno esto hace falta cada vez menos.</li></ol>
+        <ol class="aj-steps" style="margin-top:12px"><li>En WhatsApp: grupo <b>Mtto Medicamentos</b> → Más → Exportar chat → sin archivos (descarga un <code>.zip</code>).</li><li>Pulsa <b>Subir chat (.zip)</b> aquí arriba (o en <b>Turno → Reportes</b>) para cargarlo en vivo al Registro diario y Reportes.</li><li>Si quieres dejarlo fijo en el repositorio y Obsidian, copia el <code>.zip</code> en la carpeta <code>chats-importados/</code> y corre <code>npm run importar-chat</code>.</li></ol>
       </details>
     </section>`;
   }
@@ -176,6 +177,7 @@
       if (!b) return;
       const a = b.dataset.aj;
       if (a === "probar") probarTodo();
+      else if (a === "subir-chat") window.CHAT_IMPORTER?.abrir();
       else if (a === "copiar-reglas") {
         try {
           const txt = await fetch("firestore.rules", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(); return r.text(); });

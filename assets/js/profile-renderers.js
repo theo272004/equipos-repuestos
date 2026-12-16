@@ -120,6 +120,8 @@ function dt(machine, campo) {
           <section class="profile-panel" data-profile-panel="spares">${renderSparesPanel(machine)}</section>
 
           <section class="profile-panel" data-profile-panel="maintenance">
+            <div id="zonasMaquina">${window.ZONAS_MTTO ? window.ZONAS_MTTO.renderEnFicha(machine) : ""}</div>
+            <div class="panel-split"></div>
             <div id="inspMaquina">${renderInspMaquina(machine)}</div>
             ${(machine.maintenanceTasks ?? []).length ? '<div class="panel-split"></div>' + renderMaintenancePanel(machine) : ""}
             ${procDe(machine) ? '<div class="panel-split"></div>' + renderProcedimientosPanel(machine) : ""}

@@ -541,6 +541,37 @@
     </section>`;
   }
 
+  function tarjetaZonasResumen() {
+    const Z = window.ZONAS_MTTO;
+    if (!Z || typeof Z.resumenPlanta !== "function") return "";
+    const r = Z.resumenPlanta();
+    return `<section class="ux-card hy-zonas-card">
+      <div class="ux-card__head">
+        <div>
+          <h2 class="ux-card__title">${ic("capas")}Cobertura de zonas y Fracttal</h2>
+          <p class="ux-card__sub">${r.zonasAtacadas} atacadas OK · ${r.zonasPendientes} por revisar · ${r.listosFracttal} listos Fracttal</p>
+        </div>
+        <button class="ux-link" type="button" data-hy="zonas">Ver mapa completo →</button>
+      </div>
+      ${r.topPendientes.length ? `
+        <ul class="hy-ag__lista">
+          ${r.topPendientes.map((p) => `
+            <li>
+              <button class="hy-ag is-warn" type="button" data-hy="ficha-mtto" data-v="${esc(p.id)}">
+                <span class="hy-ag__ico is-warn">${ic("alerta")}</span>
+                <span class="hy-ag__txt">
+                  <b>${esc(p.nombre)} · ${p.pendientesCount} zona${p.pendientesCount === 1 ? "" : "s"} por revisar</b>
+                  <small>${esc(p.primeraPendiente.slice(0, 95))}${p.primeraPendiente.length > 95 ? "…" : ""}</small>
+                </span>
+                <span class="hy-ag__chev">${ic("der", "ic--sm")}</span>
+              </button>
+            </li>
+          `).join("")}
+        </ul>
+      ` : `<div class="ux-empty" style="padding:18px"><span class="ux-empty__ico">${ic("check")}</span><h4>Sin zonas pendientes por revisar</h4></div>`}
+    </section>`;
+  }
+
   function buscarFichaId(eqNombre, sede) {
     if (!eqNombre) return null;
     const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -824,6 +855,8 @@
         ${kpi({ ico: "pendientes", n: ab.length, titulo: "Pendientes", pie: alta ? `<span class="hy-rojo">${alta} prioridad alta</span>` : "ninguno urgente", go: "pendientes" })}
       </div>
 
+      ${window.ABASTECIMIENTO ? `<div class="hy-abajo">${window.ABASTECIMIENTO.renderBannerAlertas({ compacto: true, idPrefix: "hy" })}</div>` : ""}
+
       <div class="ux-grid ux-grid--main">
         ${tarjetaEstado(A)}
         <div class="ux-stack">
@@ -841,6 +874,11 @@
       <div class="hy-abajo">${tarjetasPesan(A)}</div>
 
       <div class="hy-abajo">${tarjetaAgenda()}</div>
+
+      <div class="hy-abajo hy-unificado">
+        ${window.ABASTECIMIENTO ? window.ABASTECIMIENTO.renderPanelConsumo({ limite: 6, containerId: "hyConsumo" }) : ""}
+        ${tarjetaZonasResumen()}
+      </div>
     </div>
     ${renderSheet()}`;
     window.SHELL?.animarNumeros(raiz);
@@ -912,6 +950,12 @@
       else if (a === "inspeccionar") window.inspAbrirForm?.(v);
       else if (a === "pedir") window.goAlmacen?.({ q: b.dataset.cod || "", destino: nombreEq(v) });
       else if (a === "ficha") irAFicha(v);
+      else if (a === "zonas") window.goZonas?.();
+      else if (a === "compras") window.goCompras?.();
+      else if (a === "ficha-mtto") {
+        window.openDetail?.(v);
+        setTimeout(() => document.querySelector('[data-profile-tab="maintenance"]')?.click(), 60);
+      }
       window.scrollTo({ top: 0, behavior: "auto" });
     });
     raiz.addEventListener("submit", (e) => {

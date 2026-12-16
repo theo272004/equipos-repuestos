@@ -91,6 +91,7 @@
     reportes: { t: "Reportes de turno", pt: "Reportes", g: "Turno", ico: "reportes", go: (o) => window.goReportes?.(o && o.id) },
     diario: { t: "Calendario", pt: "Calendario", g: "Turno", ico: "calendario", go: () => window.goDiario?.() },
     seguimiento: { t: "Seguimiento del mantenimiento", pt: "Seguimiento", g: "Mantenimiento", ico: "llave", badge: "sbMtto", go: (o) => window.goSeguimiento?.(o) },
+    zonas: { t: "Mapa de Zonas y Fracttal", pt: "Zonas y Fracttal", g: "Mantenimiento", ico: "capas", go: (o) => window.goZonas?.(o) },
     insp: { t: "Inspecciones", pt: "Inspecciones", g: "Mantenimiento", ico: "insp", go: () => window.goInsp?.() },
     pendientes: { t: "Pendientes", pt: "Pendientes", g: "Mantenimiento", ico: "pendientes", badge: "sbPendientes", go: (o) => window.goPendientes?.(o) },
     tasks: { t: "Tareas", pt: "Tareas", g: "Mantenimiento", ico: "tareas", badge: "sbTareas", go: () => window.goTasks?.() },
@@ -105,7 +106,7 @@
   const PESTANAS = {};
   Object.entries(VISTAS).forEach(([k, v]) => { if (!v.oculta) (PESTANAS[v.g] = PESTANAS[v.g] || []).push(k); });
   const seccionDe = (v) => (VISTAS[v] || {}).g;
-  const ALIAS = { inicio: "hoy", tareas: "tasks", inspecciones: "insp", equipos: "home", equipo: "detail", turno: "turnos", personal: "turnos", calendario: "diario", historial: "solicitudes", mantenimiento: "seguimiento" };
+  const ALIAS = { inicio: "hoy", tareas: "tasks", inspecciones: "insp", equipos: "home", equipo: "detail", turno: "turnos", personal: "turnos", calendario: "diario", historial: "solicitudes", mantenimiento: "seguimiento", fracttal: "zonas", cobertura: "zonas" };
   const nombreVista = (v) => ALIAS[v] || v;
 
   let actual = null;

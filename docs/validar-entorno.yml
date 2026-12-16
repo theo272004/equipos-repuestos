@@ -1,0 +1,22 @@
+name: Validar entorno de mantenimiento
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validar sintaxis JS y scripts
+        run: node scripts/sync-entorno.mjs --solo-check
+      - name: Regenerar bóveda Obsidian y CSVs Fracttal
+        run: node scripts/generar-obsidian.mjs
+      - name: Probar servidor MCP
+        run: cd mcp && npm ci && npm test

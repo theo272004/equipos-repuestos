@@ -148,6 +148,7 @@
         </div>
         <div class="section-actions">
           <span class="counter">${lista.length} reportes</span>
+          <button type="button" class="ux-btn ux-btn--primary ux-btn--sm" data-rp="subir-chat">${window.IC ? window.IC("subir", "ic--sm") : ""}Subir chat (.zip)</button>
         </div>
       </div>
       <div class="rp-filtros">
@@ -185,6 +186,8 @@
       } else if (b.dataset.rp === "cerrar") {
         vista.abierto = "";
         render();
+      } else if (b.dataset.rp === "subir-chat") {
+        window.CHAT_IMPORTER?.abrir();
       }
     });
     raiz.addEventListener("change", (e) => {
