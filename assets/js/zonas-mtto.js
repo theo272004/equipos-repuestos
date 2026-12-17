@@ -1030,12 +1030,18 @@
   });
 
   // ----------------------------------------------------- vista & hooks
+  let zonasRenderedStamp = "";
   function goZonas() {
     if (typeof views !== "undefined" && !views.zonas) {
       views.zonas = document.getElementById("zonasView");
     }
     if (typeof setView === "function") setView("zonas");
-    renderVistaGlobal();
+    const root = document.getElementById("zonasRoot");
+    const st = stampDatos();
+    if (zonasRenderedStamp !== st || !root || !root.innerHTML) {
+      renderVistaGlobal();
+      zonasRenderedStamp = st;
+    }
     window.scrollTo({ top: 0, behavior: "auto" });
   }
 

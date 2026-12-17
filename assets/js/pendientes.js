@@ -629,14 +629,21 @@
 
   function esVisible() { return document.getElementById("pendientesView")?.classList.contains("is-active"); }
 
+  let pendDirty = true;
+  N.on("pendientes", () => { pendDirty = true; });
   function goPendientes(op) {
     views.pendientes = views.pendientes || document.getElementById("pendientesView");
-    if (op && op.abrir) vista.abierto = op.abrir;
-    if (op && op.filtro !== undefined) vista.filtro = op.filtro;
-    if (op && op.sede !== undefined) vista.sede = op.sede;
+    let cambio = false;
+    if (op && op.abrir) { vista.abierto = op.abrir; cambio = true; }
+    if (op && op.filtro !== undefined && vista.filtro !== op.filtro) { vista.filtro = op.filtro; cambio = true; }
+    if (op && op.sede !== undefined && vista.sede !== op.sede) { vista.sede = op.sede; cambio = true; }
     setView("pendientes");
-    calcular();
-    render();
+    const raiz = document.getElementById("pendientesRoot");
+    if (pendDirty || cambio || !raiz || !raiz.innerHTML) {
+      calcular();
+      render();
+      pendDirty = false;
+    }
     enlazar();
     pintarHoja();
     saveUiState({ activeView: "pendientes" });

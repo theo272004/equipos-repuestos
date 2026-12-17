@@ -49,6 +49,13 @@
   let borrador = conFijos(cargar(BORRADOR, null) || nuevoBorrador());
   let historial = cargar(HISTORIAL, []);
   let cache = { inv: null, m: null, lista: [] };
+  let almDirty = true;
+  function hayDe(it) {
+    if (it._hay === undefined) {
+      it._hay = planPlain([it.cod, it.desc, it._dp && it._dp !== it.desc ? it._dp : "", it.ub, it.sitios.map((s) => `${s.alm}/${s.ub} ${s.alm} ${s.ub}`).join(" "), it.equipos.map((e) => `${e.n} ${e.c}`).join(" ")].join(" "));
+    }
+    return it._hay;
+  }
 
   function cargar(k, def) { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v ?? def; } catch (e) { return def; } }
   function guardar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -154,7 +161,7 @@
     items.forEach((it) => {
       compras(it, R, sabe);
       const dp = descPlan.get(it.cod);
-      it.hay = planPlain([it.cod, it.desc, dp && dp !== it.desc ? dp : "", it.ub, it.sitios.map((s) => `${s.alm}/${s.ub} ${s.alm} ${s.ub}`).join(" "), it.equipos.map((e) => `${e.n} ${e.c}`).join(" ")].join(" "));
+      if (dp) it._dp = dp;
       it.bajoMin = it.enBodega && it.min > 0 && (it.exist ?? 0) < it.min;
       it.fam = it.m ? it.m.fam : -1;
       it.otraArea = !!(it.m && it.m.grupo === "otro");
@@ -218,7 +225,7 @@
     if (eqs.length) {
       const cods = new Set(eqs.map((e) => e.c));
       lista = lista.filter((it) => it.equipos.some((e) => cods.has(e.c)));
-    } else if (tokens.length) lista = lista.filter((it) => tokens.every((t) => it.hay.includes(t)));
+    } else if (tokens.length) lista = lista.filter((it) => tokens.every((t) => hayDe(it).includes(t)));
     else if (!vista.filtro && (vista.fam === "" || vista.fam === "mtto")) return { lista: [], eqs };
     // Por comprar: primero lo que se acaba antes; lo que no tiene consumo (solo
     // esta bajo el minimo) al final. En camino: lo que llega antes.
@@ -1437,18 +1444,23 @@
     views.almacen = views.almacen || document.getElementById("almacenView");
     window.MAESTRO?.cargar({ reintentar: true });
     window.PRESUPUESTO?.asegurarDatos();
+    let cambioOp = false;
     if (op && typeof op === "object") {
-      if (op.q !== undefined) { vista.q = String(op.q); vista.todo = false; vista.limite = 60; }
-      if (op.filtro !== undefined) vista.filtro = op.filtro;
-      if (op.destino && !borrador.destino) { borrador.destino = op.destino; completarCausas(); }
-      if (op.nota && !borrador.observaciones) borrador.observaciones = String(op.nota).slice(0, OBS_MAX);
-      if (op.solicitud) { vista.resaltar = op.solicitud; vista.histTodo = true; }
-      guardarBorrador();
+      if (op.q !== undefined) { vista.q = String(op.q); vista.todo = false; vista.limite = 60; cambioOp = true; }
+      if (op.filtro !== undefined) { vista.filtro = op.filtro; cambioOp = true; }
+      if (op.destino && !borrador.destino) { borrador.destino = op.destino; completarCausas(); cambioOp = true; }
+      if (op.nota && !borrador.observaciones) { borrador.observaciones = String(op.nota).slice(0, OBS_MAX); cambioOp = true; }
+      if (op.solicitud) { vista.resaltar = op.solicitud; vista.histTodo = true; cambioOp = true; }
+      if (cambioOp) guardarBorrador();
     }
     // Una solicitud concreta vive en el Historial: se va directo, sin pasar por aquí
     if (op && op.solicitud) { goSolicitudes({ solicitud: op.solicitud }); return; }
     setView("almacen");
-    render();
+    const raiz = document.getElementById("almRoot");
+    if (almDirty || cambioOp || !raiz || !raiz.innerHTML) {
+      render();
+      almDirty = false;
+    }
     enlazar();
     saveUiState({ activeView: "almacen" });
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -1529,7 +1541,7 @@
 
   window.goAlmacen = goAlmacen;
   window.almMarcarEntregada = (id) => ponerEstado(id, "entregada");
-  window.almRenderSiVisible = () => { if (!esVisible()) return; cache = { inv: null, m: null, lista: [] }; pintarFuente(); pintarResultados(); pintarSolicitud(); };
+  window.almRenderSiVisible = () => { cache = { inv: null, m: null, lista: [] }; almDirty = true; if (!esVisible()) return; pintarFuente(); pintarResultados(); pintarSolicitud(); almDirty = false; };
   window.almSolicitudes = () => historial;
   window.almTipos = TIPOS;
 

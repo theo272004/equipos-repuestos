@@ -860,13 +860,21 @@
 
   function esVisible() { return document.getElementById("indicadoresView")?.classList.contains("is-active"); }
 
+  let indDirty = true;
   // op: filtros de entrada, p. ej. { eq: "Sede 4|NJP 2" } o { fa: "Sellado / mordazas" }
   function goIndicadores(op) {
     document.body.classList.remove("mx-lock");
-    if (op && typeof op === "object") { vista.f = {}; Object.entries(op).forEach(([k, v]) => { if (FILTROS[k] && v) vista.f[k] = v; }); vista.pagina = 0; }
+    let cambio = false;
+    if (op && typeof op === "object" && Object.keys(op).some((k) => FILTROS[k] && op[k])) {
+      vista.f = {}; Object.entries(op).forEach(([k, v]) => { if (FILTROS[k] && v) vista.f[k] = v; }); vista.pagina = 0; cambio = true;
+    }
     views.indicadores = views.indicadores || document.getElementById("indicadoresView");
     setView("indicadores");
-    render();
+    const raiz = document.getElementById("indicadoresRoot");
+    if (indDirty || cambio || !raiz || !raiz.innerHTML) {
+      render();
+      indDirty = false;
+    }
     enlazar();
     saveUiState({ activeView: "indicadores" });
     const foco = op && (op.eq || op.area) ? document.getElementById("kiDetalle") : null;
@@ -877,5 +885,5 @@
   window.mttoCalcular = calcular; // para pruebas
   views.indicadores = document.getElementById("indicadoresView");
   document.querySelector('[data-nav-view="indicadores"]')?.addEventListener("click", () => goIndicadores());
-  S.alCambiar(() => { if (esVisible()) render(); });
+  S.alCambiar(() => { indDirty = true; if (esVisible()) { render(); indDirty = false; } });
 })();

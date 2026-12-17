@@ -333,12 +333,18 @@
     });
   }
 
+  let cmRendered = false;
   function goCompras(op) {
     views.compras = views.compras || document.getElementById("comprasView");
     setView("compras");
-    if (op && op.tab) vista.tab = op.tab;
-    if (op && op.filtro) vista.filtro = op.filtro;
-    render();
+    let cambio = false;
+    if (op && op.tab && vista.tab !== op.tab) { vista.tab = op.tab; cambio = true; }
+    if (op && op.filtro && vista.filtro !== op.filtro) { vista.filtro = op.filtro; cambio = true; }
+    const raiz = document.getElementById("comprasRoot");
+    if (!cmRendered || cambio || !raiz || !raiz.innerHTML) {
+      render();
+      cmRendered = true;
+    }
     enlazar();
     saveUiState({ activeView: "compras" });
     window.scrollTo({ top: 0, behavior: "auto" });

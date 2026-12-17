@@ -982,14 +982,16 @@
   }
 
   function esVisible() { return document.getElementById("hoyView")?.classList.contains("is-active"); }
+  let hoyDirty = true;
   let t = null;
   const repintar = () => {
+    hoyDirty = true;
     if (!esVisible()) return;
     clearTimeout(t);
     t = setTimeout(() => {
       if (!esVisible()) return;
-      if (typeof requestAnimationFrame === "function") requestAnimationFrame(render);
-      else render();
+      if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => { render(); hoyDirty = false; });
+      else { render(); hoyDirty = false; }
     }, 350);
   };
   N.on("pendientes", repintar);
@@ -1001,7 +1003,11 @@
   function goHoy() {
     views.hoy = views.hoy || document.getElementById("hoyView");
     setView("hoy");
-    render();
+    const raiz = document.getElementById("hoyRoot");
+    if (hoyDirty || !raiz || !raiz.innerHTML) {
+      render();
+      hoyDirty = false;
+    }
     enlazar();
     saveUiState({ activeView: "hoy" });
     window.scrollTo({ top: 0, behavior: "auto" });

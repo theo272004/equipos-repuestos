@@ -141,12 +141,10 @@
 
     const el = typeof views !== "undefined" ? views[v] : null;
     if (el && (v !== actual || id)) {
-      el.classList.remove("is-entering");
-      void el.offsetWidth;
       el.classList.add("is-entering");
-      entrandoHasta = Date.now() + 700;
+      entrandoHasta = Date.now() + 250;
       clearTimeout(el._salida);
-      el._salida = setTimeout(() => el.classList.remove("is-entering"), 900);
+      el._salida = setTimeout(() => el.classList.remove("is-entering"), 160);
     }
 
     const params = new URLSearchParams();
@@ -318,7 +316,7 @@
       const dec = Number(el.dataset.dec || 0);
       const pre = el.dataset.pre || "";
       const t0 = performance.now();
-      const dur = 750;
+      const dur = 200;
       const paso = (t) => {
         const k = Math.min(1, (t - t0) / dur);
         const e = 1 - Math.pow(1 - k, 3);

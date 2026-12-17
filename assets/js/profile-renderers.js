@@ -1119,11 +1119,17 @@ function dt(machine, campo) {
         soporte.hidden = !mostrar;
       }
 
+      let tnLastKey = "";
       function goTurnos() {
         setView("turnos");
         const campo = document.getElementById("tnFecha");
         if (campo && !campo.value) campo.value = bogotaToday();
-        renderTurnos();
+        const key = `${campo ? campo.value : ""}|${tnSede}|${tnTurno}|${window.innerWidth < 720 ? "m" : "d"}`;
+        const grid = document.getElementById("tnShiftGrid");
+        if (key !== tnLastKey || !grid || !grid.innerHTML) {
+          renderTurnos();
+          tnLastKey = key;
+        }
         saveUiState({ activeView: "turnos" });
         window.scrollTo({ top: 0, behavior: "auto" });
       }
@@ -1970,7 +1976,11 @@ function dt(machine, campo) {
 
       function goHome() {
         setView("home");
-        renderHome();
+        const dash = document.getElementById("homeDash");
+        if (!dash || !dash.innerHTML || window._homeDirty) {
+          renderHome();
+          window._homeDirty = false;
+        }
         // En el celular no se enfoca: abriría el teclado encima de la portada.
         if (window.matchMedia("(pointer: fine)").matches) homeSearch.focus({ preventScroll: true });
         saveUiState({ activeView: "home" });
