@@ -524,9 +524,8 @@
   window.addEventListener("online", pintarConexion);
   window.addEventListener("offline", pintarConexion);
   document.getElementById("tbSync")?.addEventListener("click", () => ir("ajustes"));
-  // Revisión discreta de permisos al abrir: así el aviso aparece aunque nadie
-  // haya intentado guardar todavía.
-  setTimeout(() => { N.COLECCIONES.forEach((c) => N.probar(c.id)); }, 1800);
+  // Las colecciones activas reportan su estado automáticamente al conectar;
+  // el diagnóstico completo de las 16 colecciones corre solo al abrir Ajustes.
 
 
 

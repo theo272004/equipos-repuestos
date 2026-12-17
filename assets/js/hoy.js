@@ -994,6 +994,7 @@
   };
   N.on("pendientes", repintar);
   N.on("presupuesto", repintar);
+  N.on("inventario", repintar);
   N.on("usuario", repintar);
   window.MTTO_STORE?.alCambiar(repintar);
 

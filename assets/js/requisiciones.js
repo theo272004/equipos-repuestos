@@ -174,7 +174,7 @@ window.REQUISICIONES = (function () {
 
   return {
     de, cargar, subirNube, suscribir, frescura, norm,
-    get cargado() { return Object.keys(porCodigo).length > 0; },
+    get cargado() { for (const _ in porCodigo) return true; return false; },
     get estado() { return { ...estado }; },
     get nube() { return { ...nube }; },
     get todo() { return porCodigo; },

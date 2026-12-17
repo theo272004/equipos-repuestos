@@ -70,8 +70,9 @@
 
   function resumen(force = false) {
     const inv = window.INVENTARIO;
-    const invStamp = `${inv?.cargado ? 1 : 0}:${inv?.frescura?.()?.texto || ""}`;
-    if (!force && cacheRes && invStamp === cacheInvStamp && (Date.now() - cacheAt) < 30000) {
+    const invSt = inv && inv.estado;
+    const invStamp = invSt ? `${invSt.articulos || 0}:${invSt.actualizado || ""}` : "0:";
+    if (!force && cacheRes && invStamp === cacheInvStamp && (Date.now() - cacheAt) < 120000) {
       return cacheRes;
     }
 

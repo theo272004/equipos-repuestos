@@ -30,17 +30,81 @@ window.INVENTARIO = (function () {
   let nube = vacio();
   let local = vacio();
   let conexion = { conectado: false, error: "" };
+  let nubeCount = 0;
+  let localCount = 0;
+  let activoCache = nube;
+
+  function recalcActivo() {
+    nubeCount = Object.keys(nube.porCodigo).length;
+    localCount = Object.keys(local.porCodigo).length;
+    nube.estado.articulos = nubeCount;
+    local.estado.articulos = localCount;
+    const tN = Date.parse(nube.estado.actualizado) || 0;
+    const tL = Date.parse(local.estado.actualizado) || 0;
+    activoCache = (localCount > 0 && (nubeCount === 0 || tL > tN)) ? local : nube;
+  }
+
+  // IndexedDB para la copia de la nube (5.000+ artículos superan el límite de 5 MB de localStorage)
+  const IDB_NAME = "fc-inventario-cache";
+  const IDB_STORE = "kv";
+  let idbProm = null;
+  function abrirIDB() {
+    if (typeof indexedDB === "undefined") return Promise.resolve(null);
+    if (!idbProm) {
+      idbProm = new Promise((resolve) => {
+        try {
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(IDB_STORE)) req.result.createObjectStore(IDB_STORE); };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+    }
+    return idbProm;
+  }
+  function idbLeer(clave) {
+    return abrirIDB().then((db) => !db ? null : new Promise((resolve) => {
+      try {
+        const tx = db.transaction(IDB_STORE, "readonly");
+        const req = tx.objectStore(IDB_STORE).get(clave);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      } catch (e) { resolve(null); }
+    }));
+  }
+  function idbGuardar(clave, dato) {
+    return abrirIDB().then((db) => !db ? false : new Promise((resolve) => {
+      try {
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put(dato, clave);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch (e) { resolve(false); }
+    }));
+  }
 
   function leer(clave) {
     try { const g = JSON.parse(localStorage.getItem(clave) || "{}"); return { porCodigo: g.porCodigo || {}, estado: { ...vacio().estado, ...(g.estado || {}) } }; }
     catch (e) { return vacio(); }
   }
   function guardar(clave, dato) {
+    if (clave === CLAVE_NUBE) {
+      idbGuardar(clave, dato);
+      return true;
+    }
     try { localStorage.setItem(clave, JSON.stringify(dato)); return true; }
-    catch (e) { console.warn("[Inventario] no cupo en el almacenamiento del navegador:", e); return false; }
+    catch (e) { idbGuardar(clave, dato); return false; }
   }
   nube = leer(CLAVE_NUBE);
   local = leer(CLAVE_LOCAL);
+  recalcActivo();
+  const idbListo = idbLeer(CLAVE_NUBE).then((g) => {
+    if (g && g.porCodigo && Object.keys(g.porCodigo).length > nubeCount) {
+      nube = { porCodigo: g.porCodigo, estado: { ...vacio().estado, ...(g.estado || {}) } };
+      recalcActivo();
+      repintar();
+    }
+  });
 
   // El codigo interno se normaliza igual que en el lector (lector-inventario.mjs):
   // el Excel del portal a veces lo entrega como numero y el plan como texto.
@@ -65,19 +129,12 @@ window.INVENTARIO = (function () {
     };
   }
 
-  // Manda el conjunto mas reciente de los dos que haya.
-  function activo() {
-    const tN = Date.parse(nube.estado.actualizado) || 0;
-    const tL = Date.parse(local.estado.actualizado) || 0;
-    const hayN = Object.keys(nube.porCodigo).length > 0;
-    const hayL = Object.keys(local.porCodigo).length > 0;
-    if (hayL && (!hayN || tL > tN)) return local;
-    return nube;
-  }
+  // Manda el conjunto mas reciente de los dos que haya (O(1) usando referencia cacheada).
+  function activo() { return activoCache; }
 
   function de(cod) {
     const k = norm(cod);
-    return k ? activo().porCodigo[k] || null : null;
+    return k ? activoCache.porCodigo[k] || null : null;
   }
 
   function diasDesdeActualizacion() {
@@ -100,6 +157,7 @@ window.INVENTARIO = (function () {
       window.renderPlanIfVisible?.();
       window.renderFichaSiVisible?.();
       window.almRenderSiVisible?.();
+      window.NUCLEO?.emitir("inventario");
     } catch (e) { console.error("[Inventario] repintando:", e); }
   }
 
@@ -109,6 +167,7 @@ window.INVENTARIO = (function () {
     const ahora = new Date().toISOString();
     filas.forEach((f) => { const k = norm(f.cod); if (k) porCodigo[k] = registro({ ...f, actualizado: ahora }, k); });
     local = { porCodigo, estado: { actualizado: ahora, articulos: Object.keys(porCodigo).length, origen: "archivo", archivo: meta.archivo || "" } };
+    recalcActivo();
     const cupo = guardar(CLAVE_LOCAL, local);
     repintar();
     return { articulos: local.estado.articulos, guardado: cupo };
@@ -170,6 +229,7 @@ window.INVENTARIO = (function () {
 
   function olvidarLocal() {
     local = vacio();
+    recalcActivo();
     try { localStorage.removeItem(CLAVE_LOCAL); } catch (e) {}
     repintar();
   }
@@ -205,10 +265,10 @@ window.INVENTARIO = (function () {
         porCodigo[k] = r;
       });
       nube.porCodigo = porCodigo;
-      nube.estado.articulos = Object.keys(porCodigo).length;
       nube.estado.origen = "miportal";
       nube.estado.actualizado = sello || nube.estado.actualizado;
       nube.estado.sello = sello || "";
+      recalcActivo();
       conexion = { conectado: true, error: "" };
       guardar(CLAVE_NUBE, nube);
       window.NUCLEO?.marcar("inventario", "ok");
@@ -225,30 +285,31 @@ window.INVENTARIO = (function () {
       console.log("[Inventario] Sin nube: se usa lo ultimo que quedo en este navegador.");
       return;
     }
-    // Sello de la última carga (puente de MiPortal o archivo compartido desde la app)
-    cloud.db.collection("inventario_meta").doc("estado").onSnapshot((doc) => {
-      const v = doc.exists ? doc.data() : null;
-      const sello = (v && v.actualizado) || "";
-      const hayCopia = Object.keys(nube.porCodigo).length > 0;
-      conexion = { conectado: true, error: "" };
-      if (!hayCopia || (sello && sello !== nube.estado.sello)) bajarColeccion(sello);
-      else repintar();
-    }, (err) => {
-      conexion = { conectado: false, error: err && err.code ? err.code : "error" };
-      console.error("[Inventario] meta:", err);
-      // Sin sello no se sabe si cambió: solo se baja si este navegador no tiene copia
-      if (!Object.keys(nube.porCodigo).length && err && err.code !== "resource-exhausted") bajarColeccion("");
-      repintar();
+    // Esperar a leer la copia local de IndexedDB antes de consultar la nube,
+    // para evitar bajar 5.000 documentos innecesariamente en cada recarga.
+    idbListo.then(() => {
+      cloud.db.collection("inventario_meta").doc("estado").onSnapshot((doc) => {
+        const v = doc.exists ? doc.data() : null;
+        const sello = (v && v.actualizado) || "";
+        const hayCopia = nubeCount > 0;
+        conexion = { conectado: true, error: "" };
+        if (!hayCopia || (sello && sello !== nube.estado.sello)) bajarColeccion(sello);
+        else repintar();
+      }, (err) => {
+        conexion = { conectado: false, error: err && err.code ? err.code : "error" };
+        console.error("[Inventario] meta:", err);
+        if (!nubeCount && err && err.code !== "resource-exhausted") bajarColeccion("");
+        repintar();
+      });
     });
   }
 
   return {
     de, norm, frescura, diasDesdeActualizacion, suscribir, cargarLocal, olvidarLocal, subirNube,
-    // Hay inventario cargado: distingue "el portal no lista esta pieza"
-    // (probablemente agotada) de "todavia no hay portal".
-    get cargado() { return Object.keys(activo().porCodigo).length > 0; },
-    get estado() { return { ...activo().estado, ...conexion, articulos: Object.keys(activo().porCodigo).length }; },
-    get todo() { return activo().porCodigo; },
-    get fuente() { const a = activo(); return Object.keys(a.porCodigo).length ? (a === local ? "archivo" : "nube") : ""; },
+    // O(1): sin Object.keys() en cada consulta
+    get cargado() { return (activoCache === local ? localCount : nubeCount) > 0; },
+    get estado() { const n = activoCache === local ? localCount : nubeCount; return { ...activoCache.estado, ...conexion, articulos: n }; },
+    get todo() { return activoCache.porCodigo; },
+    get fuente() { const n = activoCache === local ? localCount : nubeCount; return n > 0 ? (activoCache === local ? "archivo" : "nube") : ""; },
   };
 })();
