@@ -12,7 +12,7 @@ tags: [zona, pendiente]
 > Nodo transversal de la planta · [[MOC-Planta|← Mapa de Planta]]
 
 ## ⚠️ Equipos con pendiente en esta zona (1)
-- [[17334017 - Encelofanadora Marchesini MS235]] (2026-11-26): MS235 Se ayuda en cuadre de máquina y termina lote están montado otro se recomienda bajar brazo de mordazas por qué tienen los bujes desgastados y el brazo está caído por eso tenemos problemas con el lote · SCHMUCKER: Se buscan brazos de sellado en mecanizado externo, se desarman y arman nuevamente, se realiza limpieza y lubricación, se procede a montarlo en equipo, con resistencias, se realizan todas las conexiones eléctricas y neumáticas, quedando pendiente montar planchas de sellado (nuevas) y realizar pruebas de funcionamiento.
+- [[17334017 - Encelofanadora Marchesini MS235]] (2026-12-16): MS235 Se ayuda en cuadre de máquina y termina lote están montado otro se recomienda bajar brazo de mordazas por qué tienen los bujes desgastados y el brazo está caído por eso tenemos problemas con el lote · SCHMUCKER: Se buscan brazos de sellado en mecanizado externo, se desarman y arman nuevamente, se realiza limpieza y lubricación, se procede a montarlo en equipo, con resistencias, se realizan todas las conexiones eléctricas y neumáticas, quedando pendiente montar planchas de sellado (nuevas) y realizar pruebas de funcionamiento.
 
 ## ✅ Equipos ya atacados en esta zona (0)
 _Ninguno registrado aún._

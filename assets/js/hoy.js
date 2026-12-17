@@ -165,12 +165,22 @@
   }
   const nombrePeriodo = () => (vista.periodo === "7" ? "últimos 7 días" : N.fmt.mes(N.hoy().slice(0, 7)));
 
-  function analisis() {
+  function analisis(paradasList) {
     const { desde, hasta, dias } = rango();
     const regs = S() ? S().registros().filter((r) => r && !r.borrado && r.f >= desde && r.f <= hasta && (!vista.sede || r.s === vista.sede)) : [];
-    const orden = (a, b) => (a.f + (a.hr || a.hi || "")).localeCompare(b.f + (b.hr || b.hi || ""));
     const maq = regs.filter((r) => r.cat === "Máquina" && r.tp === "Correctivo" && !sinEq.test(r.eq || ""));
-    const paradas = new Set(paradasPorFalla().map((r) => `${r.s}|${r.eq}`));
+    const paradasArr = Array.isArray(paradasList) ? paradasList : paradasPorFalla();
+    const paradas = new Set(paradasArr.map((r) => `${r.s}|${r.eq}`));
+
+    const ultPorEq = new Map();
+    for (let i = 0; i < regs.length; i++) {
+      const r = regs[i];
+      if (r.cat !== "Máquina" || !r.eq) continue;
+      const k = `${r.s}|${r.eq}`;
+      const ts = `${r.f}${r.hr || r.hi || ""}`;
+      const prev = ultPorEq.get(k);
+      if (!prev || ts >= prev.ts) ultPorEq.set(k, { ts, r });
+    }
 
     const porEq = new Map();
     maq.forEach((r) => {
@@ -182,7 +192,7 @@
     });
     const equipos = [...porEq.entries()].map(([k, x]) => {
       // El estado lo da el último registro de máquina de ese equipo
-      const ult = regs.filter((r) => r.eq === x.eq && r.s === x.s && r.cat === "Máquina").sort(orden).pop() || {};
+      const ult = (ultPorEq.get(k) && ultPorEq.get(k).r) || {};
       const parada = paradas.has(k);
       const estado = parada ? { k: "parada", t: "Parada", tono: "bad" }
         : ult.ef === "Pendiente" ? { k: "pend", t: "Pendiente", tono: "bad" }
@@ -834,7 +844,7 @@
     const ab = P ? P.abiertos().filter((p) => !vista.sede || !p.sede || p.sede === vista.sede) : [];
     const alta = ab.filter((p) => p.prioridad === "alta").length;
     const paradas = paradasPorFalla();
-    const A = analisis();
+    const A = analisis(paradas);
 
     raiz.innerHTML = `<div class="ux-page ux-seq">
       <div class="ux-head">
@@ -973,7 +983,15 @@
 
   function esVisible() { return document.getElementById("hoyView")?.classList.contains("is-active"); }
   let t = null;
-  const repintar = () => { if (!esVisible()) return; clearTimeout(t); t = setTimeout(render, 200); };
+  const repintar = () => {
+    if (!esVisible()) return;
+    clearTimeout(t);
+    t = setTimeout(() => {
+      if (!esVisible()) return;
+      if (typeof requestAnimationFrame === "function") requestAnimationFrame(render);
+      else render();
+    }, 350);
+  };
   N.on("pendientes", repintar);
   N.on("presupuesto", repintar);
   N.on("usuario", repintar);

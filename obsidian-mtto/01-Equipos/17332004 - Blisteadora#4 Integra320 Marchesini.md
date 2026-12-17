@@ -35,7 +35,7 @@ T: 60 mn aprox · Cambio de pie |
 Se adjunta imágenes, se requiere reparar y pedir repuestos URGENTE!!! |
 | [[Ejes, levas y transmisión]] | ✅ Atacada | 2026-11-30 | ESTUCHADORA INTEGRA
 Se realiza instalación de los ejes magnético y el estator de motor lineal tubular en la es |
-| [[Codificado y empaque]] | ⚠️ Por revisar | 2026-12-09 | **Falta:** ESTUCHADORA INTEGRA: Cambio de formato, Llamado porque volanta (apertura banda alimentadora, blísters), no accionaba en ninguno de los sentidos, se procede a desarmar sistemas, encontrándose alojamiento (piñón angular de movimiento) partido, se da apertura de banda de forma manual, se comienza a armar nuevamente, se entrega a turno entrante continuar con alineación de ambas bandas.
+| [[Codificado y empaque]] | ⚠️ Por revisar | 2026-12-10 | **Falta:** ESTUCHADORA INTEGRA: Cambio de formato, Llamado porque volanta (apertura banda alimentadora, blísters), no accionaba en ninguno de los sentidos, se procede a desarmar sistemas, encontrándose alojamiento (piñón angular de movimiento) partido, se da apertura de banda de forma manual, se comienza a armar nuevamente, se entrega a turno entrante continuar con alineación de ambas bandas.
 Se adjunta imágenes, se requiere reparar y pedir repuestos URGENTE!!!; ESTUCHADORA INTEGRA
 Se desmonta la base del piñon que habré y cierra la banda transportadora de los estuches por qué estaba partida se suelda se rellena la rosca y se hace nuevamente queda para montar.; Estuchadora #1: se recibe equipo para realizar montaje de piezas roscas reparadas y soldadura de pieza se cambian los piñones se realiza montaje de la pieza se hacen pruebas de apertura y cierre okay se entrega a turno entrante para terminar de colocar unas tapas y cambiar dos palitos partidos; ESTUCHADORA INTEGRA :
 Se recibe llamado por sobre cargar en los empujadores Se hace inspección y se nota que la cuña que va en la parte inferior  se partió y el enpujador queda trabado
@@ -44,7 +44,8 @@ Equipo operativo
 ⚠️no hay repuesto; Estuchadora integra
 Se solda tornillo especial ya que se partió el cuadre del equipo , se deja para que termine cuadre el operario |
 | [[Neumática, vacío y calefacción]] | ✅ Atacada | 2026-12-03 | Se atiende llamado en la blíster 4 integra el operador informa que la presión de soldadura y está baja se revi |
-| [[Eléctrico, sensores y HMI]] | ✅ Atacada | 2026-12-02 | Se atiende llamado en la integra  el operador informa que la protección de la bomba de vacío se dispara, se pr |
+| [[Eléctrico, sensores y HMI]] | ✅ Atacada | 2026-12-16 | - MB Integra 320:
+Se acompaña a contratista durante casi todo el turno por entrega de interfaz de equipo de pl |
 
 ## 🔧 Repuestos del Equipo (15)
 

@@ -15,7 +15,7 @@ tags: [zona]
 _Ninguno con pendiente abierto._
 
 ## ✅ Equipos ya atacados en esta zona (1)
-- [[17334017 - Encelofanadora Marchesini MS235]] — último mtto: **2026-11-26**
+- [[17334017 - Encelofanadora Marchesini MS235]] — último mtto: **2026-12-16**
 
 ## ⬜ Equipos donde falta atacar esta zona (10)
 - [[125334006 - Chequeadora de Peso Estuchadora MA50-N]]

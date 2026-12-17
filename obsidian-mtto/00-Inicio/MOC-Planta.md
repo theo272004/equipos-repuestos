@@ -21,8 +21,8 @@ tags: [inicio, moc, planta]
 
 ## ⚠️ Equipos con zonas pendientes por revisar (11)
 - [[17333005 - Encapsuladora BOSCH GKF 2600]] — ⚠️ 7 pendiente(s) · ✅ 1 atacadas · ⬜ 0 sin tocar
+- [[Blíster 8 - Blíster 8]] — ⚠️ 7 pendiente(s) · ✅ 2 atacadas · ⬜ 0 sin tocar
 - [[17332003 - Blisteadora#3 B1240 Uhlmann]] — ⚠️ 6 pendiente(s) · ✅ 3 atacadas · ⬜ 0 sin tocar
-- [[Blíster 8 - Blíster 8]] — ⚠️ 6 pendiente(s) · ✅ 3 atacadas · ⬜ 0 sin tocar
 - [[17334017 - Encelofanadora Marchesini MS235]] — ⚠️ 5 pendiente(s) · ✅ 1 atacadas · ⬜ 0 sin tocar
 - [[Blíster 9 - Blíster 9]] — ⚠️ 5 pendiente(s) · ✅ 4 atacadas · ⬜ 0 sin tocar
 - [[75354001 - Planta de Agua]] — ⚠️ 3 pendiente(s) · ✅ 2 atacadas · ⬜ 0 sin tocar
@@ -35,7 +35,7 @@ tags: [inicio, moc, planta]
 ## ✅ Equipos con historial de zonas atacadas (18)
 - [[17332004 - Blisteadora#4 Integra320 Marchesini]] (`blistera`) — ✅ 7 · ⚠️ 2 · 🔧 15 repuestos · Fracttal 83%
 - [[17332003 - Blisteadora#3 B1240 Uhlmann]] (`blistera`) — ✅ 3 · ⚠️ 6 · 🔧 33 repuestos · Fracttal 83%
-- [[Blíster 8 - Blíster 8]] (`blistera`) — ✅ 3 · ⚠️ 6 · 🔧 0 repuestos · Fracttal 50%
+- [[Blíster 8 - Blíster 8]] (`blistera`) — ✅ 2 · ⚠️ 7 · 🔧 0 repuestos · Fracttal 50%
 - [[Blíster 9 - Blíster 9]] (`blistera`) — ✅ 4 · ⚠️ 5 · 🔧 0 repuestos · Fracttal 50%
 - [[17333005 - Encapsuladora BOSCH GKF 2600]] (`encapsuladora`) — ✅ 1 · ⚠️ 7 · 🔧 37 repuestos · Fracttal 83%
 - [[17334017 - Encelofanadora Marchesini MS235]] (`ensobradora`) — ✅ 1 · ⚠️ 5 · 🔧 13 repuestos · Fracttal 100%
@@ -53,7 +53,7 @@ tags: [inicio, moc, planta]
 - [[17333009 - 17333009]] (`general`) — ✅ 1 · ⚠️ 0 · 🔧 0 repuestos · Fracttal 50%
 
 ## 🗺️ Zonas principales de planta
-- [[Eléctrico, sensores y HMI]] — ✅ 6 · ⚠️ 2
+- [[Eléctrico, sensores y HMI]] — ✅ 5 · ⚠️ 3
 - [[Estación de formado]] — ✅ 3 · ⚠️ 4
 - [[Ejes, levas y transmisión]] — ✅ 5 · ⚠️ 2
 - [[Estación de sellado]] — ✅ 3 · ⚠️ 3

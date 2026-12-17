@@ -12,8 +12,8 @@ tags: [zona, pendiente]
 > Nodo transversal de la planta · [[MOC-Planta|← Mapa de Planta]]
 
 ## ⚠️ Equipos con pendiente en esta zona (1)
-- [[Blíster 8 - Blíster 8]] (2026-11-27): Blíster 8 se atiende llamado por qué se sube la temperatura de plancha de sellado se encuentra termocupla partida se toma la de la blíster 2 y se coloca en la blíster 8 para habilitar el equipo se extrae rosca partida
-Nota se busca una en SD 2 pendiente montar en blíster 2
+- [[Blíster 8 - Blíster 8]] (2026-12-13): Blíster 8 se atiende llamado por qué se sube la temperatura de plancha de sellado se encuentra termocupla partida se toma la de la blíster 2 y se coloca en la blíster 8 para habilitar el equipo se extrae rosca partida
+Nota se busca una en SD 2 pendiente montar en blíster 2 · BLÍSTER 8: LLamado por cargador universal dejo de funcionar, se revisan electroválvulas, señal de PLC, no activa el cargador, se desmonta el mismo para montar bandejas y continuar con el proceso, quedando pendiente revisar.
 
 ## ✅ Equipos ya atacados en esta zona (5)
 - [[17332004 - Blisteadora#4 Integra320 Marchesini]] — último mtto: **2026-12-03**

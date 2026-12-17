@@ -12,7 +12,7 @@ tags: [zona, pendiente]
 > Nodo transversal de la planta · [[MOC-Planta|← Mapa de Planta]]
 
 ## ⚠️ Equipos con pendiente en esta zona (1)
-- [[17334017 - Encelofanadora Marchesini MS235]] (2026-11-25): SCHMUCKER: Se deja equipo detenido para que continúe revisando turno entrante, sensor de taca no da lectura correcta, equipo se alarma, se programa nuevamente pero persiste la falla.
+- [[17334017 - Encelofanadora Marchesini MS235]] (2026-12-16): SCHMUCKER: Se deja equipo detenido para que continúe revisando turno entrante, sensor de taca no da lectura correcta, equipo se alarma, se programa nuevamente pero persiste la falla.
 
 ## ✅ Equipos ya atacados en esta zona (0)
 _Ninguno registrado aún._

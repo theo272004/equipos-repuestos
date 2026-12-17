@@ -14,9 +14,9 @@ tags: [zona, pendiente]
 ## ⚠️ Equipos con pendiente en esta zona (3)
 - [[17332004 - Blisteadora#4 Integra320 Marchesini]] (2026-12-02): ESTUCHADORA INTEGRA: Cambio de formato, Llamado porque volanta (apertura banda alimentadora, blísters), no accionaba en ninguno de los sentidos, se procede a desarmar sistemas, encontrándose alojamiento (piñón angular de movimiento) partido, se da apertura de banda de forma manual, se comienza a armar nuevamente, se entrega a turno entrante continuar con alineación de ambas bandas.
 Se adjunta imágenes, se requiere reparar y pedir repuestos URGENTE!!!
-- [[Blíster 8 - Blíster 8]] (2026-12-08): .Blíster 8
-Se atiende llamado por problemas de formación se hacen ajuste del túnel y de formato de soplado sin tener éxito, se cuadra velocidad y se cambian guías por qué el aveolo queda muy justo , se cambia espárrago pero sigue presentado la novedad , se deja para turno entrante
-- [[Blíster 9 - Blíster 9]] (2026-11-07): BLÍSTER 9: Equipo presenta quemadura de alveolos aleatoria durante el turno, se cambiaron guías de PVC y falla persiste, se sugiere quitar pines en estación de sellado inferior, para corregir la tolerancia requerida en los alveolos.
+- [[Blíster 8 - Blíster 8]] (2026-12-13): .Blíster 8
+Se atiende llamado por problemas de formación se hacen ajuste del túnel y de formato de soplado sin tener éxito, se cuadra velocidad y se cambian guías por qué el aveolo queda muy justo , se cambia espárrago pero sigue presentado la novedad , se deja para turno entrante · BLÍSTER 8: LLamado por cargador universal dejo de funcionar, se revisan electroválvulas, señal de PLC, no activa el cargador, se desmonta el mismo para montar bandejas y continuar con el proceso, quedando pendiente revisar.
+- [[Blíster 9 - Blíster 9]] (2026-12-12): BLÍSTER 9: Equipo presenta quemadura de alveolos aleatoria durante el turno, se cambiaron guías de PVC y falla persiste, se sugiere quitar pines en estación de sellado inferior, para corregir la tolerancia requerida en los alveolos.
 
 ## ✅ Equipos ya atacados en esta zona (2)
 - [[17332005 - Blisteadora#5 UPS300Rent]] — último mtto: **2026-11-08**

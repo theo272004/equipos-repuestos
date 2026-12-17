@@ -1,8 +1,8 @@
 ---
 tipo: zona
 zona: "Eléctrico, sensores y HMI"
-equipos_atacados: 6
-equipos_pendientes: 2
+equipos_atacados: 5
+equipos_pendientes: 3
 equipos_sin_registro: 16
 tags: [zona, pendiente]
 ---
@@ -11,7 +11,7 @@ tags: [zona, pendiente]
 
 > Nodo transversal de la planta · [[MOC-Planta|← Mapa de Planta]]
 
-## ⚠️ Equipos con pendiente en esta zona (2)
+## ⚠️ Equipos con pendiente en esta zona (3)
 - [[17333005 - Encapsuladora BOSCH GKF 2600]] (2026-10-16): Bosch se atiende llamado por qué la columna elevadora no sube con peso y sin peso si sube además de eso el operador colocó más de tres veces la clave incorrecta y bloqueo la pantalla s revisa la columna motor se desatencióna las cadenas por qué estaban muy tensionadas   se entrega a turno entrante
 - [[17332003 - Blisteadora#3 B1240 Uhlmann]] (2026-11-25): BLISTER 3: Se corrige posición de palpador, equipo iniciará en turno de día.
 Se cambia cajas partidas,guarda motor y clavija en mal estado de los tanques de móviles del huttlin 400.
@@ -19,13 +19,13 @@ Pendiente corregir tamizadara está trabajando.
 Pendiente corregir fugas de agua de área de utensilios y area de gelimed nose pudo realizar el trabajo debido que la planta de agua está bajo llave y no tenemos acceso a ella y ninguno de los supervisores en turno tienen la llave. · BLISTER #3: se atiende llamado porque se freno banda del troquel se realiza limpieza y lubricación se entrega a producción.( 30 minutos).
 Se habilito toma de 110v del área de envasado #2. Pendiente  instalación de 220 se necesita 20 metros de cable #12.( 120 minutos).
 Chequeaadora de peso de envasado #3: se ajusta sensor por problemas en el descarte. ( 20 minutos). · Blíster 3 palpador táctil se está encontrando muy seguido sin la guarda y el sensor de forma horizontal hoy se encontró con dos tornillos hacer seguimiento en cada turno para saber quien lo hace
+- [[Blíster 8 - Blíster 8]] (2026-12-13): BLÍSTER 8: LLamado por cargador universal dejo de funcionar, se revisan electroválvulas, señal de PLC, no activa el cargador, se desmonta el mismo para montar bandejas y continuar con el proceso, quedando pendiente revisar.
 
-## ✅ Equipos ya atacados en esta zona (6)
-- [[17332004 - Blisteadora#4 Integra320 Marchesini]] — último mtto: **2026-12-02**
+## ✅ Equipos ya atacados en esta zona (5)
+- [[17332004 - Blisteadora#4 Integra320 Marchesini]] — último mtto: **2026-12-16**
 - [[17332005 - Blisteadora#5 UPS300Rent]] — último mtto: **2026-11-08**
 - [[17332009 - Blisteadora #7 MARCHESINI EVO MB451]] — último mtto: **2026-08-04**
 - [[17333007 - Encapsuladora NJP 1200-2]] — último mtto: **2026-09-02**
-- [[Blíster 8 - Blíster 8]] — último mtto: **2026-11-30**
 - [[Blíster 9 - Blíster 9]] — último mtto: **2026-11-25**
 
 ## ⬜ Equipos donde falta atacar esta zona (16)

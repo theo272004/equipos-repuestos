@@ -41,11 +41,102 @@
   let store = cargarLocal();
   let nubeSuscrita = false;
   const cacheAnalisis = new Map();
-  let cacheTs = 0;
+  let cacheResumen = null;
+  let cacheIndices = null;
+  let cacheIndicesStamp = "";
+
+  function stampDatos() {
+    const regLen = window.MTTO_STORE ? window.MTTO_STORE.registros().length : 0;
+    const inspLen = (typeof inspecciones !== "undefined" && Array.isArray(inspecciones))
+      ? inspecciones.length
+      : (window.INSPECCIONES_REGISTRO ? window.INSPECCIONES_REGISTRO.length : 0);
+    const pendLen = window.PENDIENTES ? window.PENDIENTES.abiertos().length : 0;
+    return `${store.logs.length}:${Object.keys(store.customZones).length}:${regLen}:${inspLen}:${pendLen}`;
+  }
 
   function limpiarCache() {
     cacheAnalisis.clear();
-    cacheTs = Date.now();
+    cacheResumen = null;
+    cacheIndices = null;
+    cacheIndicesStamp = "";
+  }
+
+  function obtenerIndices() {
+    const st = stampDatos();
+    if (cacheIndices && cacheIndicesStamp === st) return cacheIndices;
+    cacheAnalisis.clear();
+    cacheResumen = null;
+
+    const addTo = (map, k, item) => {
+      if (!k) return;
+      let arr = map.get(k);
+      if (!arr) { arr = []; map.set(k, arr); }
+      arr.push(item);
+    };
+
+    // Catálogo MTTO por ficha y por nombre plano
+    const cat = (window.MTTO && window.MTTO.catalogo && window.MTTO.catalogo.equipos) || [];
+    const catPorFi = new Map();
+    const catPorPlano = new Map();
+    for (let i = 0; i < cat.length; i++) {
+      const e = cat[i];
+      if (e.fi) addTo(catPorFi, e.fi, e.eq);
+      if (e.eq) addTo(catPorPlano, plano(e.eq), e.eq);
+    }
+
+    // Logs explícitos
+    const logsPorKey = new Map();
+    const logsPorPlano = new Map();
+    for (let i = 0; i < store.logs.length; i++) {
+      const l = store.logs[i];
+      if (!l) continue;
+      if (l.eqKey) addTo(logsPorKey, l.eqKey, l);
+      if (l.eqNombre) addTo(logsPorPlano, plano(l.eqNombre), l);
+    }
+
+    // Inspecciones
+    const todasInsp = (typeof inspecciones !== "undefined" && Array.isArray(inspecciones))
+      ? inspecciones
+      : (window.INSPECCIONES_REGISTRO || []);
+    const inspPorEq = new Map();
+    const inspPorPlano = new Map();
+    for (let i = 0; i < todasInsp.length; i++) {
+      const it = todasInsp[i];
+      if (!it || !it.eq) continue;
+      addTo(inspPorEq, it.eq, it);
+      addTo(inspPorPlano, plano(it.eq), it);
+    }
+
+    // Registros diarios (1 pasada en lugar de 348 pasadas!)
+    const regsPorEq = new Map();
+    const regsPorPlano = new Map();
+    const todosRegs = window.MTTO_STORE ? window.MTTO_STORE.registros() : [];
+    for (let i = 0; i < todosRegs.length; i++) {
+      const r = todosRegs[i];
+      if (!r || r.borrado || !r.eq) continue;
+      addTo(regsPorEq, r.eq, r);
+      addTo(regsPorPlano, plano(r.eq), r);
+    }
+
+    // Pendientes abiertos
+    const pendsPorFi = new Map();
+    const pendsPorEq = new Map();
+    const pendsPorPlano = new Map();
+    const todosPends = window.PENDIENTES ? window.PENDIENTES.abiertos() : [];
+    for (let i = 0; i < todosPends.length; i++) {
+      const p = todosPends[i];
+      if (!p) continue;
+      if (p.fichaId) addTo(pendsPorFi, p.fichaId, p);
+      const eq = p.eqTxt || p.eq;
+      if (eq) {
+        addTo(pendsPorEq, eq, p);
+        addTo(pendsPorPlano, plano(eq), p);
+      }
+    }
+
+    cacheIndices = { catPorFi, catPorPlano, logsPorKey, logsPorPlano, inspPorEq, inspPorPlano, regsPorEq, regsPorPlano, pendsPorFi, pendsPorEq, pendsPorPlano };
+    cacheIndicesStamp = st;
+    return cacheIndices;
   }
 
   function cargarLocal() {
@@ -169,16 +260,16 @@
     return (ePlan && ePlan.c) || m.equipoCod || m.id;
   }
 
-  function nombresRegistroDe(m) {
-    const cat = (window.MTTO && window.MTTO.catalogo && window.MTTO.catalogo.equipos) || [];
-    const porFicha = cat.filter((e) => e.fi === m.id);
-    if (porFicha.length) return porFicha.map((e) => e.eq);
+  function nombresRegistroDe(m, idx) {
+    const ix = idx || obtenerIndices();
+    const porFi = ix.catPorFi.get(m.id);
+    if (porFi && porFi.length) return porFi;
+    const out = [];
     const n1 = plano(m.model || "");
     const n2 = plano(m.name || "");
-    return cat.filter((e) => {
-      const p = plano(e.eq);
-      return (n1 && p === n1) || (n2 && p === n2);
-    }).map((e) => e.eq);
+    if (n1 && ix.catPorPlano.has(n1)) out.push(...ix.catPorPlano.get(n1));
+    if (n2 && n2 !== n1 && ix.catPorPlano.has(n2)) out.push(...ix.catPorPlano.get(n2));
+    return out;
   }
 
   function zonasBaseDe(m) {
@@ -210,13 +301,26 @@
   // ------------------------------------------- cálculo unificado por equipo
   function analizarEquipo(m) {
     if (!m) return null;
-    const ahora = Date.now();
-    if (ahora - cacheTs > 20000) limpiarCache();
+    const idx = obtenerIndices();
     if (cacheAnalisis.has(m.id)) return cacheAnalisis.get(m.id);
     const key = claveEquipo(m);
     const ePlan = typeof equipoDeMachine === "function" ? equipoDeMachine(m) : null;
-    const nombres = new Set(nombresRegistroDe(m));
-    const aliasEq = new Set([key, m.id, m.model, m.name, ePlan?.c, ePlan?.n, ...nombres].filter(Boolean).map(plano));
+    const nombresArr = nombresRegistroDe(m, idx);
+    const aliasEq = new Set([key, m.id, m.model, m.name, ePlan?.c, ePlan?.n, ...nombresArr].filter(Boolean).map(plano));
+
+    const recoger = (byDirect, directKeys, byPlano) => {
+      const seen = new Set();
+      const res = [];
+      for (const dk of directKeys) {
+        const arr = dk && byDirect.get(dk);
+        if (arr) for (let i = 0; i < arr.length; i++) { const x = arr[i]; if (!seen.has(x)) { seen.add(x); res.push(x); } }
+      }
+      for (const ak of aliasEq) {
+        const arr = byPlano.get(ak);
+        if (arr) for (let i = 0; i < arr.length; i++) { const x = arr[i]; if (!seen.has(x)) { seen.add(x); res.push(x); } }
+      }
+      return res;
+    };
 
     const zonasDef = zonasBaseDe(m);
     const mapa = new Map();
@@ -256,7 +360,8 @@
     }
 
     // 1. Logs explícitos de zonas-mtto
-    store.logs.filter((l) => l && (l.eqKey === key || aliasEq.has(plano(l.eqNombre)))).forEach((l) => {
+    const eqLogs = recoger(idx.logsPorKey, [key], idx.logsPorPlano);
+    eqLogs.forEach((l) => {
       const z = asegurarZona(l.zona || "General / Equipo completo");
       z.eventos.push({
         id: l.id,
@@ -276,10 +381,8 @@
     });
 
     // 2. Inspecciones detalladas (INSPECCIONES_REGISTRO + nube)
-    const todasInsp = (typeof inspecciones !== "undefined" && Array.isArray(inspecciones))
-      ? inspecciones
-      : (window.INSPECCIONES_REGISTRO || []);
-    todasInsp.filter((i) => i && (i.eq === key || aliasEq.has(plano(i.eq)))).forEach((i) => {
+    const eqInsp = recoger(idx.inspPorEq, [key], idx.inspPorPlano);
+    eqInsp.forEach((i) => {
       const textoCompleto = [i.revisado, i.hallazgos, ...(i.piezas || []).map((p) => p.d)].join(" ");
       const hitZonas = asignarZonasTexto(textoCompleto, zonasDef);
       const targets = hitZonas.length ? hitZonas : [zonasDef[0]?.nombre || "Estación principal de proceso"];
@@ -308,7 +411,7 @@
     });
 
     // 3. Registro diario (MTTO_STORE)
-    const regs = window.MTTO_STORE ? window.MTTO_STORE.registros().filter((r) => r && !r.borrado && (nombres.has(r.eq) || aliasEq.has(plano(r.eq)))) : [];
+    const regs = recoger(idx.regsPorEq, nombresArr, idx.regsPorPlano);
     regs.forEach((r) => {
       const txt = [r.de, r.ac, r.obs].filter(Boolean).join(" · ");
       const hitZonas = asignarZonasTexto(txt, zonasDef);
@@ -330,7 +433,11 @@
     });
 
     // 4. Pendientes abiertos (PENDIENTES)
-    const pends = window.PENDIENTES ? window.PENDIENTES.abiertos().filter((p) => p.fichaId === m.id || nombres.has(p.eqTxt || p.eq) || aliasEq.has(plano(p.eqTxt || p.eq))) : [];
+    const pendsSet = new Set();
+    const pends = [];
+    const pByFi = idx.pendsPorFi.get(m.id);
+    if (pByFi) pByFi.forEach((p) => { if (!pendsSet.has(p)) { pendsSet.add(p); pends.push(p); } });
+    recoger(idx.pendsPorEq, nombresArr, idx.pendsPorPlano).forEach((p) => { if (!pendsSet.has(p)) { pendsSet.add(p); pends.push(p); } });
     pends.forEach((p) => {
       const txt = p.titulo || p.de || p.desc || "";
       const hitZonas = asignarZonasTexto(txt, zonasDef);
@@ -378,7 +485,7 @@
       { id: "zonas", label: "Zonas / Sub-equipos", ok: cubiertas > 0 },
       { id: "repuestos", label: "Repuestos / BOM", ok: totalRepuestos > 0 },
       { id: "manual", label: "Manual / Planos", ok: !!tieneManual },
-      { id: "historial", label: "Historial con fecha", ok: regs.length > 0 || todasInsp.some((i) => i.eq === key || aliasEq.has(plano(i.eq))) || store.logs.some((l) => l.eqKey === key) }
+      { id: "historial", label: "Historial con fecha", ok: regs.length > 0 || eqInsp.length > 0 || eqLogs.length > 0 }
     ];
     const fracttalPct = Math.round((checks.filter((c) => c.ok).length / checks.length) * 100);
 
@@ -943,6 +1050,8 @@
   }
 
   function resumenPlanta() {
+    obtenerIndices();
+    if (cacheResumen) return cacheResumen;
     const lista = obtenerEquiposRelevantes();
     let equiposConActividad = 0;
     let zonasAtacadas = 0;
@@ -972,7 +1081,7 @@
     });
 
     conPend.sort((a, b) => b.pendientesCount - a.pendientesCount || b.atacadasCount - a.atacadasCount);
-    return {
+    cacheResumen = {
       totalEquipos: lista.length,
       equiposConActividad,
       zonasAtacadas,
@@ -982,6 +1091,7 @@
       equiposConPendiente: conPend.length,
       topPendientes: conPend.slice(0, 5)
     };
+    return cacheResumen;
   }
 
   window.ZONAS_MTTO = {

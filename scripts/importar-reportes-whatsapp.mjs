@@ -48,7 +48,7 @@ function leerChat(ruta) {
   if (/\.zip$/i.test(ruta)) {
     tmp = mkdtempSync(join(tmpdir(), "chat-mtto-"));
     if (process.platform === "win32") {
-      execSync(`powershell -NoProfile -Command "Expand-Archive -LiteralPath '${ruta.replace(/'/g, "''")}' -DestinationPath '${tmp.replace(/'/g, "''")}' -Force"`);
+      execSync(`powershell -NoProfile -Command "$ProgressPreference = 'SilentlyContinue'; Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory('${ruta.replace(/'/g, "''")}', '${tmp.replace(/'/g, "''")}')"`);
     } else {
       execSync(`unzip -q -o "${ruta.replace(/"/g, '\\"')}" -d "${tmp}"`);
     }
@@ -430,7 +430,7 @@ for (const { msg, lectura } of entradas) {
 reportes.sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
 const salidaRep = join(raiz, "assets", "js", "reportes-data.js");
 writeFileSync(salidaRep,
-  `// Generado por scripts/importar-reportes-whatsapp.mjs — no editar a mano.\n// Reportes de turno del chat "Mtto Medicamentos" desde ${DESDE}.\nwindow.REPORTES_TURNO = ${JSON.stringify(reportes, null, 2)};\n`, "utf8");
+  `// Generado por scripts/importar-reportes-whatsapp.mjs — no editar a mano.\n// Reportes de turno del chat "Mtto Medicamentos" desde ${DESDE}.\nwindow.REPORTES_TURNO = ${JSON.stringify(reportes)};\n`, "utf8");
 const x4 = reportes.filter((r) => r.sede === "Sede 4").length;
 console.log(`Reportes de turno: ${reportes.length} (Sede 4: ${x4}, Sede 2: ${reportes.length - x4}) del ${reportes[0]?.fecha} al ${reportes.at(-1)?.fecha} → ${salidaRep}`);
 

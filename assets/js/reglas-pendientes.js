@@ -88,6 +88,20 @@
   const soloLetras = (x) => plano(x).replace(/[^a-z0-9]/g, "");
   // ¿El renglón "FETTE 2020-1: acetaminofén" de un reporte es este equipo del registro ("Fette 2020 #1")?
   // Con el lector de la app se comparan los nombres ya normalizados; sin él, solo si se escriben igual.
+  const cacheNormEq = new Map();
+  function resolverEqReporte(textoReporte, sede) {
+    const key = `${sede || ""}|${textoReporte || ""}`;
+    if (cacheNormEq.has(key)) return cacheNormEq.get(key);
+    const L = (typeof window !== "undefined" && window.MTTO_LECTOR) || null;
+    let res = "";
+    if (L) {
+      const h = L.buscarEquipos(L.norm(textoReporte));
+      if (h.length) res = L.porSede ? L.porSede(h[0][2], sede) : h[0][2];
+    }
+    const val = res || soloLetras(textoReporte);
+    cacheNormEq.set(key, val);
+    return val;
+  }
   function esElEquipo(textoReporte, eq, sede) {
     const L = (typeof window !== "undefined" && window.MTTO_LECTOR) || null;
     if (L) {
@@ -96,14 +110,53 @@
     }
     return soloLetras(textoReporte) === soloLetras(eq);
   }
+  // Índice precomputado de REPORTES_TURNO: "sede|eq" -> [{ m, fecha, hora, producto, id, autor }]
+  let idxRepRef = null;
+  let idxRepLen = -1;
+  let idxProd = null;
+  function indiceProduccion() {
+    const reps = (typeof window !== "undefined" && Array.isArray(window.REPORTES_TURNO)) ? window.REPORTES_TURNO : [];
+    if (idxProd && idxRepRef === reps && idxRepLen === reps.length) return idxProd;
+    const mapa = new Map();
+    const mapaSinSede = new Map();
+    for (let i = 0; i < reps.length; i++) {
+      const rt = reps[i];
+      if (!rt || !rt.equipos || !rt.equipos.length) continue;
+      const m = `${rt.fecha || ""} ${rt.hora || ""}`;
+      const sede = rt.sede || "";
+      for (let j = 0; j < rt.equipos.length; j++) {
+        const e = rt.equipos[j];
+        if (!e || !e.equipo) continue;
+        const prod = String(e.producto || "").trim();
+        if (RE_NO_PRODUCE.test(prod)) continue;
+        const eqNorm = resolverEqReporte(e.equipo, sede);
+        if (!eqNorm) continue;
+        const hit = { m, fecha: rt.fecha, hora: rt.hora, producto: e.producto, id: rt.id, autor: rt.autor || "" };
+        const k = `${sede}|${eqNorm}`;
+        let arr = mapa.get(k);
+        if (!arr) { arr = []; mapa.set(k, arr); }
+        arr.push(hit);
+        const k2 = eqNorm;
+        let arr2 = mapaSinSede.get(k2);
+        if (!arr2) { arr2 = []; mapaSinSede.set(k2, arr2); }
+        arr2.push(hit);
+      }
+    }
+    idxRepRef = reps;
+    idxRepLen = reps.length;
+    idxProd = { mapa, mapaSinSede };
+    return idxProd;
+  }
   // Primer reporte de turno posterior en el que esa máquina figura con producto
   function produceDespues(eq, sede, desde) {
-    const reps = (typeof window !== "undefined" && Array.isArray(window.REPORTES_TURNO)) ? window.REPORTES_TURNO : [];
     if (!eq || sinFicha.test(eq)) return null;
-    for (const rt of reps) {
-      if (rt.fecha + " " + (rt.hora || "") <= desde || (sede && rt.sede !== sede)) continue;
-      const linea = (rt.equipos || []).find((e) => esElEquipo(e.equipo, eq, sede) && !RE_NO_PRODUCE.test(String(e.producto || "").trim()));
-      if (linea) return { fecha: rt.fecha, hora: rt.hora, producto: linea.producto, id: rt.id, autor: rt.autor || "" };
+    const { mapa, mapaSinSede } = indiceProduccion();
+    const lista = sede
+      ? (mapa.get(`${sede}|${eq}`) || mapa.get(`${sede}|${soloLetras(eq)}`))
+      : (mapaSinSede.get(eq) || mapaSinSede.get(soloLetras(eq)));
+    if (!lista || !lista.length) return null;
+    for (let i = 0; i < lista.length; i++) {
+      if (lista[i].m > desde) return lista[i];
     }
     return null;
   }
@@ -130,58 +183,91 @@
 
   function desdeRegistros(todos) {
     const regs = (todos || []).filter((r) => r && !r.borrado && r.f);
-    // Para sugerir cierres: novedades posteriores del mismo equipo que lo dejan operativo
+    // Precomputar momento y texto plano una sola vez por registro
+    const meta = new Map();
     const porEquipo = new Map();
-    regs.forEach((r) => {
-      if (!r.eq || sinFicha.test(r.eq)) return;
-      const k = `${r.s}|${r.eq}`;
-      if (!porEquipo.has(k)) porEquipo.set(k, []);
-      porEquipo.get(k).push(r);
-    });
-    porEquipo.forEach((l) => l.sort((a, b) => momento(a).localeCompare(momento(b))));
-    // En cuántas novedades aparece cada palabra, y las novedades de cada sede en orden
     const veces = new Map();
-    const porSede = new Map();
-    regs.forEach((r) => {
+    for (let i = 0; i < regs.length; i++) {
+      const r = regs[i];
+      const mom = momento(r);
+      const dePlano = plano(r.de);
+      meta.set(r.id, { mom, dePlano, hecho: RE_HECHO.test(r.de || ""), pend: RE_PEND.test(r.de || "") });
       raices(r.de).forEach((w) => veces.set(w, (veces.get(w) || 0) + 1));
-      if (!porSede.has(r.s)) porSede.set(r.s, []);
-      porSede.get(r.s).push(r);
-    });
-    porSede.forEach((l) => l.sort((a, b) => momento(a).localeCompare(momento(b))));
+      if (r.eq && !sinFicha.test(r.eq)) {
+        const k = `${r.s}|${r.eq}`;
+        let arr = porEquipo.get(k);
+        if (!arr) { arr = []; porEquipo.set(k, arr); }
+        arr.push(r);
+      }
+    }
+    const cmpMom = (a, b) => meta.get(a.id).mom.localeCompare(meta.get(b.id).mom);
+    porEquipo.forEach((l) => l.sort(cmpMom));
 
     const out = [];
-    regs.forEach((r) => {
+    for (let i = 0; i < regs.length; i++) {
+      const r = regs[i];
+      const rm = meta.get(r.id);
       const marcado = r.ef === "Pendiente" || r.ef === "Operativo con pendiente";
-      const porTexto = !marcado && r.ef !== "Operativo" && RE_PEND.test(r.de || "");
-      if (!marcado && !r.frep && !porTexto) return;
+      const porTexto = !marcado && r.ef !== "Operativo" && rm.pend;
+      if (!marcado && !r.frep && !porTexto) continue;
       // Mensajes sueltos del chat sin equipo ni trabajo concreto ("estamos pendientes…")
-      if (/^no identificado$/i.test(r.eq || "") && String(r.de || "").length < 45 && !RE_REP.test(r.de || "") && !/requiere|necesita|falta|cambiar|reparar|instalar|montar|entregar/i.test(r.de || "")) return;
+      if (/^no identificado$/i.test(r.eq || "") && String(r.de || "").length < 45 && !RE_REP.test(r.de || "") && !/requiere|necesita|falta|cambiar|reparar|instalar|montar|entregar/i.test(r.de || "")) continue;
       const esp = !!r.frep || (/repuesto|material|pieza/i.test(r.de || "") && /espera|falta|sin |pedir|solicit|requiere|necesita/i.test(r.de || ""));
       let posibleCierre = null;
       const clase = claseDe(r);
       const k = `${r.s}|${r.eq}`;
-      const posteriores = porEquipo.has(k) ? porEquipo.get(k).filter((x) => x.id !== r.id && momento(x) > momento(r)) : [];
+      const rMom = rm.mom;
       if (clase === "maquina") {
         // La máquina volvió: una novedad posterior la deja operativa…
-        const despues = posteriores.find((x) => (x.ef === "Operativo" || RE_OK.test(x.de || "")) && !RE_PEND.test(x.de || ""));
+        const listaEq = porEquipo.get(k) || [];
+        let despues = null;
+        for (let j = 0; j < listaEq.length; j++) {
+          const x = listaEq[j];
+          if (x.id === r.id) continue;
+          const xm = meta.get(x.id);
+          if (xm.mom <= rMom) continue;
+          if ((x.ef === "Operativo" || RE_OK.test(x.de || "")) && !xm.pend) { despues = x; break; }
+        }
         if (despues) posibleCierre = { fecha: despues.f, texto: tituloDe(despues.de, despues.eq), id: despues.id, por: despues.tec || despues.por || "", seguro: true };
         // …o un reporte de turno posterior la trae produciendo
-        const prod = produceDespues(r.eq, r.s, momento(r));
+        const prod = produceDespues(r.eq, r.s, rMom);
         if (prod && (!posibleCierre || prod.fecha < posibleCierre.fecha)) posibleCierre = { fecha: prod.fecha, texto: `Produciendo ${prod.producto}`, id: prod.id, por: prod.autor, seguro: true };
       } else {
-        // Trabajo concreto: solo se sugiere el cierre si una novedad posterior del
-        // mismo equipo nombra la misma pieza y dice que se hizo algo con ella
-        // (la pieza puede haberse montado en otra máquina que el texto nombra:
-        // "termocupla… pendiente montar en blíster 2" se cierra con una novedad de la Blíster 2)
+        // Trabajo concreto: buscar solo en los equipos nombrados (O(E_nombrados) en vez de toda la sede)
         const claves = clavesDe(r.de).filter((c) => (veces.get(c) || 0) <= MAX_APARICIONES);
         const nombrados = new Set([r.eq, ...equiposEn(r.de, r.s)].filter((e) => e && !sinFicha.test(e)));
-        const tope = momento({ f: new Date(Date.parse(r.f + "T12:00:00Z") + DIAS_BUSQUEDA * 864e5).toISOString().slice(0, 10), hr: "23:59" });
-        // cada pista pesa más cuanto más rara es la palabra ("termocupla" pesa más que "extrae")
-        const pistas = (x) => { const t = plano(x.de); return claves.filter((c) => t.includes(c)).reduce((n, c) => Math.max(n, 1 / (veces.get(c) || 1)), 0); };
-        const despues = claves.length && nombrados.size ? (porSede.get(r.s) || [])
-          .filter((x) => x.id !== r.id && momento(x) > momento(r) && momento(x) <= tope && x.rid !== r.rid && nombrados.has(x.eq) && RE_HECHO.test(x.de || "") && !RE_PEND.test(x.de || "") && pistas(x) > 0)
-          .sort((a, b) => pistas(b) - pistas(a) || momento(a).localeCompare(momento(b)))[0] : null;
-        if (despues) posibleCierre = { fecha: despues.f, texto: tituloDe(despues.de, despues.eq), id: despues.id, por: despues.tec || despues.por || "", seguro: false };
+        if (claves.length && nombrados.size) {
+          const tope = momento({ f: new Date(Date.parse(r.f + "T12:00:00Z") + DIAS_BUSQUEDA * 864e5).toISOString().slice(0, 10), hr: "23:59" });
+          let mejor = null;
+          let mejorScore = 0;
+          let mejorMom = "";
+          for (const eqNom of nombrados) {
+            const listaEq = porEquipo.get(`${r.s}|${eqNom}`);
+            if (!listaEq) continue;
+            for (let j = 0; j < listaEq.length; j++) {
+              const x = listaEq[j];
+              if (x.id === r.id || x.rid === r.rid) continue;
+              const xm = meta.get(x.id);
+              if (xm.mom <= rMom) continue;
+              if (xm.mom > tope) break;
+              if (!xm.hecho || xm.pend) continue;
+              let sc = 0;
+              for (let cIdx = 0; cIdx < claves.length; cIdx++) {
+                const c = claves[cIdx];
+                if (xm.dePlano.includes(c)) {
+                  const w = 1 / (veces.get(c) || 1);
+                  if (w > sc) sc = w;
+                }
+              }
+              if (sc > 0 && (!mejor || sc > mejorScore || (sc === mejorScore && xm.mom < mejorMom))) {
+                mejor = x;
+                mejorScore = sc;
+                mejorMom = xm.mom;
+              }
+            }
+          }
+          if (mejor) posibleCierre = { fecha: mejor.f, texto: tituloDe(mejor.de, mejor.eq), id: mejor.id, por: mejor.tec || mejor.por || "", seguro: false };
+        }
       }
       out.push({
         id: `reg:${r.id}`,
@@ -206,7 +292,7 @@
         cierreAuto: !!(posibleCierre && posibleCierre.seguro),
         rid: r.rid || "",
       });
-    });
+    }
     return out;
   }
 

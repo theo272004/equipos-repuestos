@@ -25,12 +25,15 @@ tags: [equipo, familia/general, pendiente, fracttal-pendiente]
 |---|---|---|---|
 | [[Estación principal de proceso]] | ✅ Atacada | 2026-09-19 | Planta de agua, se cambia cabezal de control del suavizador por fisura ,se le colocó unión universal de 3/4 al |
 | [[Ejes, transmisión y rodamientos]] | ✅ Atacada | 2026-09-04 | Planta de agua de líquidos se atiende llamado por baja presión de entrada de agua se le noticia a kicaps encon |
-| [[Neumática - Hidráulica - Vacío]] | ⚠️ Por revisar | 2026-11-01 | **Falta:** PLANTA DE AGUA SOLIDO
+| [[Neumática - Hidráulica - Vacío]] | ⚠️ Por revisar | 2026-12-16 | **Falta:** PLANTA DE AGUA SOLIDO
 Se ajusta BOP y se cierra puerta de tablero eléctrico.
 Se desacopla impulsor de bomba de presión. Se corrige y se hace seguimiento. S/N |
-| [[Filtros, limpieza y seguridad]] | ⚠️ Por revisar | 2026-10-21 | **Falta:** PLANTA DE AGUA SOLIDO
+| [[Filtros, limpieza y seguridad]] | ⚠️ Por revisar | 2026-12-11 | **Falta:** PLANTA DE AGUA SOLIDO
 Se ajusta BOP y se cierra puerta de tablero eléctrico.
-Se desacopla impulsor de bomba de presión. Se corrige y se hace seguimiento. S/N |
+Se desacopla impulsor de bomba de presión. Se corrige y se hace seguimiento. S/N; PLANTA DE AGUA LIQIDOS:
+Se atiende llamado por falla en controlador de lampara UV, se resetea y funciona momentáneamente y por un tiempo de vuelve a presentar falla. Se realiza limpieza y se prueba nuevamente quedando con falla persistente
+Se nota puntas quemadas de la vela de la lámpara
+Registro fotográfico queda la ref. |
 | [[Eléctrico, sensores y control]] | ⚠️ Por revisar | 2026-10-21 | **Falta:** PLANTA DE AGUA SOLIDO
 Se ajusta BOP y se cierra puerta de tablero eléctrico.
 Se desacopla impulsor de bomba de presión. Se corrige y se hace seguimiento. S/N |

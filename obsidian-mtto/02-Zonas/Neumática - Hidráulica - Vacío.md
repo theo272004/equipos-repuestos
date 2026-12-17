@@ -12,7 +12,7 @@ tags: [zona, pendiente]
 > Nodo transversal de la planta · [[MOC-Planta|← Mapa de Planta]]
 
 ## ⚠️ Equipos con pendiente en esta zona (1)
-- [[75354001 - Planta de Agua]] (2026-11-01): PLANTA DE AGUA SOLIDO
+- [[75354001 - Planta de Agua]] (2026-12-16): PLANTA DE AGUA SOLIDO
 Se ajusta BOP y se cierra puerta de tablero eléctrico.
 Se desacopla impulsor de bomba de presión. Se corrige y se hace seguimiento. S/N
 

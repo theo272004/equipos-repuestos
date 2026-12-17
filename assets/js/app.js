@@ -514,8 +514,8 @@ ${buildMachineContext(machine)}`;
         }
       });
 
-      // Filtros de la portada de Equipos (renderHome, más abajo, se llama antes de llegar a su código)
-      const homeFiltro = { sede: "", tipo: "", completa: false, limite: Infinity };
+      // Filtros de la portada de Equipos (renderHome se llama bajo demanda al abrir Equipos)
+      const homeFiltro = { sede: "", tipo: "", completa: false, limite: 40 };
 
       // ── State restore ─────────────────────────────────────────────────────────
       const restoredState = loadUiState();
@@ -560,7 +560,10 @@ ${buildMachineContext(machine)}`;
         goHome();
       }
 
-      renderHome();
+      // Solo renderizar el catálogo completo de Equipos si esa vista está activa
+      if (document.getElementById("homeView")?.classList.contains("is-active") && !document.getElementById("homeDash")?.innerHTML) {
+        renderHome();
+      }
 
       // ── Panel de inicio ─────────────────────────────────────────────────────
       // La portada sigue siendo el buscador, pero debajo enseña de un vistazo

@@ -12,9 +12,12 @@ tags: [zona, pendiente]
 > Nodo transversal de la planta · [[MOC-Planta|← Mapa de Planta]]
 
 ## ⚠️ Equipos con pendiente en esta zona (1)
-- [[75354001 - Planta de Agua]] (2026-10-21): PLANTA DE AGUA SOLIDO
+- [[75354001 - Planta de Agua]] (2026-12-11): PLANTA DE AGUA SOLIDO
 Se ajusta BOP y se cierra puerta de tablero eléctrico.
-Se desacopla impulsor de bomba de presión. Se corrige y se hace seguimiento. S/N
+Se desacopla impulsor de bomba de presión. Se corrige y se hace seguimiento. S/N · PLANTA DE AGUA LIQIDOS:
+Se atiende llamado por falla en controlador de lampara UV, se resetea y funciona momentáneamente y por un tiempo de vuelve a presentar falla. Se realiza limpieza y se prueba nuevamente quedando con falla persistente
+Se nota puntas quemadas de la vela de la lámpara
+Registro fotográfico queda la ref.
 
 ## ✅ Equipos ya atacados en esta zona (1)
 - [[17333009 - 17333009]] — último mtto: **2026-11-08**
