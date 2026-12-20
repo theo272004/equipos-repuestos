@@ -117,17 +117,290 @@
     return out;
   }
 
-  // Especialidad de cada técnico en planta:
-  // - Electricistas: yesid, heiner, bladimir, brayan, oscar antonio, sergio, leo, jesús ángel ortiz, donicel
-  // - Locativo: nestor
-  // - Refrigeración: juan
-  // - El resto son mecánicos (leiner, alexander, jhon, jose luis, miguel, etc.)
-  function especialidad(nombre) {
-    const s = String(nombre || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const clonar = (o) => JSON.parse(JSON.stringify(o));
+  const normClave = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+  const BASE_ROSTER = clonar(roster);
+  const BASE_FIJOS = clonar(TN_FIJOS);
+  const BASE_SUPPORT = clonar(TN_SUPPORT);
+  const STORAGE_KEY = "fc-turnos-roster-v1";
+  const ROLES_SLUG = {
+    "Mecánico": "mec",
+    "Electricista": "elec",
+    "Refrigeración": "ref",
+    "Locativo": "loc"
+  };
+  let rolesCustom = {};
+  let hayCambios = false;
+  let ultimaActualizacion = "";
+  const listeners = new Set();
+
+  function aplicarEstado(data) {
+    if (!data || typeof data !== "object") return false;
+    if (data.roster && data.roster.sede4 && data.roster.sede2) {
+      ["sede4", "sede2"].forEach((k) => {
+        if (data.roster[k] && Array.isArray(data.roster[k].groups)) {
+          roster[k].label = data.roster[k].label || BASE_ROSTER[k].label;
+          roster[k].groups = clonar(data.roster[k].groups);
+        }
+      });
+    }
+    if (data.fijos && typeof data.fijos === "object") {
+      ["sede4", "sede2"].forEach((k) => {
+        TN_FIJOS[k] = Array.isArray(data.fijos[k]) ? clonar(data.fijos[k]) : clonar(BASE_FIJOS[k]);
+      });
+    }
+    if (Array.isArray(data.soporte)) {
+      TN_SUPPORT.splice(0, TN_SUPPORT.length, ...clonar(data.soporte));
+    }
+    if (data.roles && typeof data.roles === "object") {
+      rolesCustom = { ...data.roles };
+    }
+    ultimaActualizacion = data.updatedAt || "";
+    hayCambios = true;
+    return true;
+  }
+
+  function restaurarMemoria() {
+    ["sede4", "sede2"].forEach((k) => {
+      roster[k].label = BASE_ROSTER[k].label;
+      roster[k].groups = clonar(BASE_ROSTER[k].groups);
+      TN_FIJOS[k] = clonar(BASE_FIJOS[k]);
+    });
+    TN_SUPPORT.splice(0, TN_SUPPORT.length, ...clonar(BASE_SUPPORT));
+    rolesCustom = {};
+    hayCambios = false;
+    ultimaActualizacion = "";
+  }
+
+  function notificar() {
+    listeners.forEach((fn) => { try { fn(); } catch (e) {} });
+    if (typeof window !== "undefined" && window.NUCLEO && typeof window.NUCLEO.emitir === "function") {
+      try { window.NUCLEO.emitir("turnos"); } catch (e) {}
+    }
+  }
+
+  function snapshot() {
+    return {
+      roster: clonar(roster),
+      fijos: clonar(TN_FIJOS),
+      soporte: clonar(TN_SUPPORT),
+      roles: { ...rolesCustom },
+      updatedAt: ultimaActualizacion || new Date().toISOString()
+    };
+  }
+
+  function nubeDoc() {
+    if (typeof window === "undefined") return null;
+    const c = window.CLOUD;
+    if (c && c.enabled && c.db && typeof c.db.collection === "function") {
+      return c.db.collection("config").doc("turnos_roster");
+    }
+    return null;
+  }
+
+  function persistir(subirNube = true) {
+    hayCambios = true;
+    ultimaActualizacion = new Date().toISOString();
+    const data = snapshot();
+    if (typeof localStorage !== "undefined") {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+    }
+    if (subirNube) {
+      const ref = nubeDoc();
+      if (ref) {
+        try { ref.set(data).catch(() => {}); } catch (e) {}
+      }
+    }
+    notificar();
+  }
+
+  // Cargar estado local inmediatamente si existe navegador
+  if (typeof localStorage !== "undefined") {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") aplicarEstado(parsed);
+      }
+    } catch (e) {}
+  }
+
+  // Sincronización silenciosa con Firestore al cargar la página
+  function conectarNube() {
+    const ref = nubeDoc();
+    if (!ref) return;
+    try {
+      ref.onSnapshot((snap) => {
+        if (!snap || !snap.exists) return;
+        const data = snap.data();
+        if (!data || typeof data !== "object") return;
+        if (data.restaurado) {
+          if (!ultimaActualizacion || (data.updatedAt && data.updatedAt > ultimaActualizacion)) {
+            if (typeof localStorage !== "undefined") {
+              try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            }
+            restaurarMemoria();
+            ultimaActualizacion = data.updatedAt || "";
+            notificar();
+          }
+          return;
+        }
+        if (!ultimaActualizacion || (data.updatedAt && data.updatedAt > ultimaActualizacion)) {
+          if (aplicarEstado(data)) {
+            if (typeof localStorage !== "undefined") {
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+            }
+            notificar();
+          }
+        }
+      }, () => {});
+    } catch (e) {}
+  }
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", conectarNube, { once: true });
+    else conectarNube();
+  }
+
+  // Especialidad de cada técnico en planta (prioriza cambio manual del usuario)
+  function especialidad(nom) {
+    const custom = rolesCustom[normClave(nom)];
+    if (custom && ROLES_SLUG[custom]) return { rol: custom, slug: ROLES_SLUG[custom] };
+    const s = normClave(nom);
     if (/nestor/i.test(s)) return { rol: "Locativo", slug: "loc" };
     if (/juan\s*carlos|estupi[nñ]an|refrigeraci/i.test(s)) return { rol: "Refrigeración", slug: "ref" };
     if (/yesid|heiner|bladimir|brayan|oscar\s+antonio|sergio|leonardo\s+santos|ortiz\s+zarate|donicel|\bleo\b/i.test(s)) return { rol: "Electricista", slug: "elec" };
     return { rol: "Mecánico", slug: "mec" };
+  }
+
+  function destinos() {
+    const out = [];
+    ["sede4", "sede2"].forEach((k) => {
+      const sedeCorto = k === "sede2" ? "Sede 2" : "Sede 4";
+      (roster[k].groups || []).forEach((g, idx) => {
+        out.push({ id: `rot:${k}:${idx}`, label: `${g.name} (${sedeCorto})` });
+      });
+    });
+    out.push({ id: "fijo:sede4", label: "Turno fijo · Sede 4 (8:00 a 20:00)" });
+    out.push({ id: "fijo:sede2", label: "Turno fijo · Sede 2 (8:00 a 20:00)" });
+    TN_SUPPORT.forEach((s, idx) => {
+      out.push({ id: `apoyo:${idx}`, label: `Apoyo · ${s.area}` });
+    });
+    return out;
+  }
+
+  function quitarDeOrigen(nom, origen) {
+    const k = normClave(nom);
+    if (!origen || !k) return false;
+    const parts = String(origen).split(":");
+    if (parts[0] === "rot") {
+      const g = roster[parts[1]] && roster[parts[1]].groups && roster[parts[1]].groups[Number(parts[2])];
+      if (!g) return false;
+      const antes = g.members.length;
+      g.members = g.members.filter((m) => normClave(nombre(m)) !== k);
+      return g.members.length !== antes;
+    }
+    if (parts[0] === "fijo") {
+      const arr = TN_FIJOS[parts[1]];
+      if (!Array.isArray(arr)) return false;
+      const antes = arr.length;
+      TN_FIJOS[parts[1]] = arr.filter((f) => normClave(f.nombre) !== k);
+      return TN_FIJOS[parts[1]].length !== antes;
+    }
+    if (parts[0] === "apoyo") {
+      const s = TN_SUPPORT[Number(parts[1])];
+      if (!s || !Array.isArray(s.members)) return false;
+      const antes = s.members.length;
+      s.members = s.members.filter((m) => normClave(m) !== k);
+      return s.members.length !== antes;
+    }
+    return false;
+  }
+
+  function agregarADestino(nom, destino, horario) {
+    const limpio = String(nom || "").replace(/\s+/g, " ").trim();
+    const k = normClave(limpio);
+    if (!limpio || !destino) return false;
+    const parts = String(destino).split(":");
+    if (parts[0] === "rot") {
+      const g = roster[parts[1]] && roster[parts[1]].groups && roster[parts[1]].groups[Number(parts[2])];
+      if (!g) return false;
+      if (!g.members.some((m) => normClave(nombre(m)) === k)) g.members.push(limpio);
+      return true;
+    }
+    if (parts[0] === "fijo") {
+      if (!Array.isArray(TN_FIJOS[parts[1]])) TN_FIJOS[parts[1]] = [];
+      if (!TN_FIJOS[parts[1]].some((f) => normClave(f.nombre) === k)) {
+        TN_FIJOS[parts[1]].push({ nombre: limpio, grupo: "Turno fijo de día", horario: horario || "8:00 a 20:00" });
+      }
+      return true;
+    }
+    if (parts[0] === "apoyo") {
+      const s = TN_SUPPORT[Number(parts[1])];
+      if (!s || !Array.isArray(s.members)) return false;
+      if (!s.members.some((m) => normClave(m) === k)) s.members.push(limpio);
+      return true;
+    }
+    return false;
+  }
+
+  function agregarPersona({ nombre: nom, destino, rol, horario } = {}) {
+    const limpio = String(nom || "").replace(/\s+/g, " ").trim();
+    if (!limpio || !destino) return false;
+    const ok = agregarADestino(limpio, destino, horario);
+    if (!ok) return false;
+    if (rol && ROLES_SLUG[rol]) rolesCustom[normClave(limpio)] = rol;
+    persistir(true);
+    return true;
+  }
+
+  function quitarPersona({ nombre: nom, origen } = {}) {
+    const ok = quitarDeOrigen(nom, origen);
+    if (ok) persistir(true);
+    return ok;
+  }
+
+  function moverPersona({ nombre: nom, origen, destino } = {}) {
+    const limpio = String(nom || "").replace(/\s+/g, " ").trim();
+    if (!limpio || !origen || !destino || origen === destino) return false;
+    const rolActual = especialidad(limpio).rol;
+    const quitado = quitarDeOrigen(limpio, origen);
+    const agregado = agregarADestino(limpio, destino);
+    if (!quitado && !agregado) return false;
+    if (rolActual && ROLES_SLUG[rolActual]) rolesCustom[normClave(limpio)] = rolActual;
+    persistir(true);
+    return true;
+  }
+
+  function cambiarRol(nom, rol) {
+    const k = normClave(nom);
+    if (!k || !ROLES_SLUG[rol]) return false;
+    rolesCustom[k] = rol;
+    persistir(true);
+    return true;
+  }
+
+  function tieneCambios() {
+    return hayCambios;
+  }
+
+  function restaurarBase() {
+    restaurarMemoria();
+    const ts = new Date().toISOString();
+    ultimaActualizacion = ts;
+    if (typeof localStorage !== "undefined") {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    }
+    const ref = nubeDoc();
+    if (ref) {
+      try { ref.set({ restaurado: true, updatedAt: ts }).catch(() => {}); } catch (e) {}
+    }
+    notificar();
+  }
+
+  function alCambiar(fn) {
+    if (typeof fn !== "function") return () => {};
+    listeners.add(fn);
+    return () => listeners.delete(fn);
   }
 
   // De qué turno es un mensaje enviado el día `fecha` a la `hora` ("HH:MM").
@@ -146,5 +419,9 @@
     return { turno: t, fecha: f, grupo: ok ? g.grupo : "", sede: g ? g.sede : "" };
   }
 
-  raiz.TURNOS = { roster, fijos: TN_FIJOS, soporte: TN_SUPPORT, ancla: ANCLA, ciclo: CICLO, bloque: BLOQUE, fases: TN_PHASE_BLOCKS, estadoDe, quienes, nombre, vigente, especialidad, chat: TN_CHAT, grupoDeAutor, turnoDelMensaje };
+  raiz.TURNOS = {
+    roster, fijos: TN_FIJOS, soporte: TN_SUPPORT, ancla: ANCLA, ciclo: CICLO, bloque: BLOQUE, fases: TN_PHASE_BLOCKS,
+    estadoDe, quienes, nombre, vigente, especialidad, chat: TN_CHAT, grupoDeAutor, turnoDelMensaje,
+    destinos, agregarPersona, quitarPersona, moverPersona, cambiarRol, tieneCambios, restaurarBase, alCambiar
+  };
 })(typeof window !== "undefined" ? window : globalThis);

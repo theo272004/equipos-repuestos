@@ -1041,13 +1041,7 @@ function dt(machine, campo) {
       //  6 dias (2 dia, 2 noche, 2 descanso) a partir del cuadro de julio de 2026.
       // ======================================================================
       // Los datos de los turnos viven en assets/js/turnos-data.js (window.TURNOS).
-      const TN_ROSTER = window.TURNOS.roster;
-      const TN_FIJOS = window.TURNOS.fijos;
-      const TN_SUPPORT = window.TURNOS.soporte;
-      const TN_ANCHOR = window.TURNOS.ancla;
-      const TN_CICLO = window.TURNOS.ciclo;
-      const TN_BLOQUE = window.TURNOS.bloque;
-      const TN_PHASE_BLOCKS = window.TURNOS.fases;
+      const TN_ROLES = ["Mecánico", "Electricista", "Refrigeración", "Locativo"];
       const TN_INFO = {
         dia: { icon: "", label: "Día", cls: "tn--dia" },
         noche: { icon: "", label: "Noche", cls: "tn--noche" },
@@ -1055,51 +1049,120 @@ function dt(machine, campo) {
       };
       let tnSede = "sede4";
       let tnTurno = "todos";
+      let tnEditando = false;
+      let tnDragData = null;
 
       function tnEstadoDe(phase, dateStr) {
+        const T = window.TURNOS;
         const d = Date.parse(dateStr + "T00:00:00Z");
-        const days = Math.floor((d - TN_ANCHOR) / 86400000);
-        const n = ((days % TN_CICLO) + TN_CICLO) % TN_CICLO;
-        return TN_PHASE_BLOCKS[phase][Math.floor(n / TN_BLOQUE)];
+        const days = Math.floor((d - T.ancla) / 86400000);
+        const n = ((days % T.ciclo) + T.ciclo) % T.ciclo;
+        return T.fases[phase][Math.floor(n / T.bloque)];
       }
       // Un miembro puede ser "Nombre" o { n, desde, hasta } (fechas AAAA-MM-DD, ambas opcionales).
       const tnNombre = (m) => (typeof m === "string" ? m : m.n);
       const tnVigente = (m, fecha) => typeof m === "string" || ((!m.desde || fecha >= m.desde) && (!m.hasta || fecha <= m.hasta));
       function tnIniciales(nombre) { const p = String(nombre).trim().split(/\s+/); return ((p[0] || "")[0] || "") + ((p[1] || "")[0] || ""); }
 
+      function tnOpcionesDestino(actualId) {
+        return (window.TURNOS.destinos?.() || []).map((d) =>
+          `<option value="${escapeHtml(d.id)}" ${d.id === actualId ? "selected" : ""}>${escapeHtml(d.label)}</option>`
+        ).join("");
+      }
+
+      function tnOpcionesRol(actualRol) {
+        return TN_ROLES.map((r) => `<option value="${escapeHtml(r)}" ${r === actualRol ? "selected" : ""}>${escapeHtml(r)}</option>`).join("");
+      }
+
+      function tnFilaPersona(nombre, origen, extraHtml = "") {
+        const esp = window.TURNOS?.especialidad?.(nombre) || { rol: "Mecánico", slug: "mec" };
+        if (!tnEditando) {
+          return `<li><span class="tn-ini">${escapeHtml(tnIniciales(nombre).toUpperCase())}</span><span>${escapeHtml(nombre)} <span class="tn-tag tn-tag--${esp.slug}">${escapeHtml(esp.rol)}</span>${extraHtml}</span></li>`;
+        }
+        return `<li class="tn-row-edit" draggable="true" data-tn-drag-nombre="${escapeHtml(nombre)}" data-tn-drag-origen="${escapeHtml(origen)}">
+          <div class="tn-row-edit__top">
+            <span class="tn-drag" title="Arrastra para mover de grupo" aria-hidden="true">⋮⋮</span>
+            <span class="tn-ini">${escapeHtml(tnIniciales(nombre).toUpperCase())}</span>
+            <span class="tn-row-edit__n"><b>${escapeHtml(nombre)}</b>${extraHtml}</span>
+            <button type="button" class="tn-del" data-tn="quitar" data-nombre="${escapeHtml(nombre)}" data-origen="${escapeHtml(origen)}" title="Quitar de este grupo" aria-label="Quitar a ${escapeHtml(nombre)}">&times;</button>
+          </div>
+          <div class="tn-row-edit__ctls">
+            <select data-tn-rol data-nombre="${escapeHtml(nombre)}" aria-label="Especialidad de ${escapeHtml(nombre)}">${tnOpcionesRol(esp.rol)}</select>
+            <select data-tn-mover data-nombre="${escapeHtml(nombre)}" data-origen="${escapeHtml(origen)}" aria-label="Mover a ${escapeHtml(nombre)}">${tnOpcionesDestino(origen)}</select>
+          </div>
+        </li>`;
+      }
+
       function renderTurnos() {
+        const T = window.TURNOS;
+        const TN_ROSTER = T.roster;
+        const TN_FIJOS = T.fijos;
+        const TN_SUPPORT = T.soporte;
         const campo = document.getElementById("tnFecha");
         if (!campo) return;
         const fecha = campo.value || bogotaToday();
         const d = new Date(fecha + "T12:00:00Z");
+
+        const editBtn = document.getElementById("tnEditBtn");
+        if (editBtn) {
+          editBtn.textContent = tnEditando ? "Listo" : "Editar personal";
+          editBtn.classList.toggle("ux-btn--primary", tnEditando);
+        }
+
+        const editor = document.getElementById("tnEditor");
+        if (editor) {
+          editor.hidden = !tnEditando;
+          if (tnEditando) {
+            const defDest = `rot:${tnSede}:0`;
+            const cambios = T.tieneCambios?.();
+            editor.innerHTML = `<form class="tn-editor__form" data-tn-form="agregar" autocomplete="off">
+              <input class="ux-input" type="text" name="nombre" required placeholder="Nombre completo del técnico…" aria-label="Nombre completo">
+              <select class="ux-select" name="rol" aria-label="Especialidad">${tnOpcionesRol("Mecánico")}</select>
+              <select class="ux-select" name="destino" aria-label="Ubicar en">${tnOpcionesDestino(defDest)}</select>
+              <button class="ux-btn ux-btn--primary" type="submit">Agregar</button>
+              ${cambios ? `<button class="ux-btn ux-btn--ghost" type="button" data-tn="restaurar">Restaurar cuadro base</button>` : ""}
+            </form>
+            <p class="tn-editor__hint">Puedes cambiar el rol, elegir otro grupo en «Mover a…», quitar personas o arrastrar filas entre grupos. Los cambios se guardan solos.</p>`;
+          } else {
+            editor.innerHTML = "";
+          }
+        }
+
         document.getElementById("tnDatebar").innerHTML =
           d.toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).replace(/^\w/, (c) => c.toUpperCase()) +
-          ` &nbsp;·&nbsp; <span>${escapeHtml(TN_ROSTER[tnSede].label)}</span>`;
+          ` &nbsp;·&nbsp; <span>${escapeHtml(TN_ROSTER[tnSede].label)}</span>` +
+          (T.tieneCambios?.() ? ` &nbsp;·&nbsp; <span class="tn-custom-mark">Cuadro personalizado</span>` : "");
 
         const buckets = { dia: [], noche: [], descanso: [] };
-        TN_ROSTER[tnSede].groups.forEach((g) => {
+        TN_ROSTER[tnSede].groups.forEach((g, idx) => {
           const members = g.members.filter((m) => tnVigente(m, fecha)).map(tnNombre);
-          if (members.length) buckets[tnEstadoDe(g.phase, fecha)].push({ ...g, members });
+          if (members.length || tnEditando) buckets[tnEstadoDe(g.phase, fecha)].push({ ...g, idx, members });
         });
 
-        const espBadge = (nombre) => {
-          const esp = window.TURNOS?.especialidad?.(nombre) || { rol: "Mecánico", slug: "mec" };
-          return `<span class="tn-tag tn-tag--${esp.slug}">${escapeHtml(esp.rol)}</span>`;
-        };
-
         const grid = document.getElementById("tnShiftGrid");
+        grid.classList.toggle("is-editing", tnEditando);
         grid.innerHTML = ["dia", "noche", "descanso"].map((est) => {
           if (tnTurno !== "todos" && tnTurno !== est) return "";
           const info = TN_INFO[est];
           const groups = buckets[est];
-          // Los de turno fijo van siempre en la tarjeta de día: trabajan de 8 a 20
-          // todos los días laborables, no rotan con su grupo.
           const fijos = est === "dia" ? (TN_FIJOS[tnSede] || []).filter((f) => tnVigente({ n: f.nombre, desde: f.desde, hasta: f.hasta }, fecha)) : [];
-          const rotan = groups.length
-            ? groups.map((g) => `<div class="tn-group">${escapeHtml(g.name)}</div><ul class="tn-people">${g.members.map((m) => `<li><span class="tn-ini">${escapeHtml(tnIniciales(m).toUpperCase())}</span><span>${escapeHtml(m)} ${espBadge(m)}</span></li>`).join("")}</ul>`).join("")
-            : "";
-          const bloqueFijos = fijos.length
-            ? `<div class="tn-group">Turno fijo</div><ul class="tn-people">${fijos.map((f) => `<li><span class="tn-ini">${escapeHtml(tnIniciales(f.nombre).toUpperCase())}</span><span>${escapeHtml(f.nombre)} ${espBadge(f.nombre)}<span class="tn-fijo">${escapeHtml(f.horario)} &middot; ${escapeHtml(f.grupo)}</span></span></li>`).join("")}</ul>`
+          const rotan = groups.map((g) => {
+            const origen = `rot:${tnSede}:${g.idx}`;
+            return `<div class="tn-dropzone" data-tn-drop="${escapeHtml(origen)}">
+              <div class="tn-group">${escapeHtml(g.name)}</div>
+              <ul class="tn-people">${g.members.length
+                ? g.members.map((m) => tnFilaPersona(m, origen)).join("")
+                : `<li class="tn-empty-drop">Arrastra o mueve alguien aquí</li>`}</ul>
+            </div>`;
+          }).join("");
+          const origenFijo = `fijo:${tnSede}`;
+          const bloqueFijos = (fijos.length || (tnEditando && est === "dia"))
+            ? `<div class="tn-dropzone" data-tn-drop="${escapeHtml(origenFijo)}">
+                <div class="tn-group">Turno fijo</div>
+                <ul class="tn-people">${fijos.length
+                  ? fijos.map((f) => tnFilaPersona(f.nombre, origenFijo, `<span class="tn-fijo">${escapeHtml(f.horario)} &middot; ${escapeHtml(f.grupo)}</span>`)).join("")
+                  : `<li class="tn-empty-drop">Sin personal en turno fijo</li>`}</ul>
+              </div>`
             : "";
           const body = (rotan + bloqueFijos) || '<p class="tn-empty">—</p>';
           return `<section class="tn-card ${info.cls}"><div class="tn-head">${info.icon} ${info.label}</div><div class="tn-body">${body}</div></section>`;
@@ -1114,7 +1177,15 @@ function dt(machine, campo) {
         soporte.innerHTML = mostrar
           ? `<h3>Personal de apoyo · turno fijo</h3>
              <p class="tn-sub">Trabajan horario fijo de día (no rotan). Cubren ambas sedes.</p>
-             <div class="tn-support-grid">${TN_SUPPORT.map((s) => `<div class="tn-support-item"><b>${escapeHtml(s.area)}</b><div>${s.members.map((m) => `${escapeHtml(m)} ${espBadge(m)}`).join("<br>")}</div></div>`).join("")}</div>`
+             <div class="tn-support-grid">${TN_SUPPORT.map((s, idx) => {
+               const origen = `apoyo:${idx}`;
+               return `<div class="tn-support-item tn-dropzone" data-tn-drop="${escapeHtml(origen)}">
+                 <b>${escapeHtml(s.area)}</b>
+                 <ul class="tn-people tn-people--support">${s.members.length
+                   ? s.members.map((m) => tnFilaPersona(m, origen)).join("")
+                   : `<li class="tn-empty-drop">Sin personal</li>`}</ul>
+               </div>`;
+             }).join("")}</div>`
           : "";
         soporte.hidden = !mostrar;
       }
@@ -1151,6 +1222,111 @@ function dt(machine, campo) {
         const campo = document.getElementById("tnFecha");
         if (campo) campo.value = bogotaToday();
         renderTurnos();
+      });
+      document.getElementById("tnEditBtn")?.addEventListener("click", () => {
+        tnEditando = !tnEditando;
+        renderTurnos();
+      });
+
+      const turnosViewEl = document.getElementById("turnosView");
+      if (turnosViewEl && !turnosViewEl.dataset.tnBound) {
+        turnosViewEl.dataset.tnBound = "1";
+        turnosViewEl.addEventListener("submit", (e) => {
+          const f = e.target.closest('[data-tn-form="agregar"]');
+          if (!f) return;
+          e.preventDefault();
+          const nom = String(f.elements.nombre?.value || "").trim();
+          const rol = String(f.elements.rol?.value || "Mecánico");
+          const destino = String(f.elements.destino?.value || "");
+          if (!nom) return;
+          if (window.TURNOS.agregarPersona?.({ nombre: nom, destino, rol })) {
+            window.SHELL?.toast(`${escapeHtml(nom)} agregado al cuadro.`);
+            renderTurnos();
+          }
+        });
+        turnosViewEl.addEventListener("click", (e) => {
+          const b = e.target.closest("[data-tn]");
+          if (!b) return;
+          if (b.dataset.tn === "quitar") {
+            const nom = b.dataset.nombre;
+            const origen = b.dataset.origen;
+            if (window.confirm(`¿Quitar a ${nom} de este grupo?`)) {
+              if (window.TURNOS.quitarPersona?.({ nombre: nom, origen })) {
+                window.SHELL?.toast(`${escapeHtml(nom)} quitado del grupo.`);
+                renderTurnos();
+              }
+            }
+          } else if (b.dataset.tn === "restaurar") {
+            if (window.confirm("¿Restaurar el cuadro de personal base y descartar cambios manuales?")) {
+              window.TURNOS.restaurarBase?.();
+              window.SHELL?.toast("Cuadro base restaurado.");
+              renderTurnos();
+            }
+          }
+        });
+        turnosViewEl.addEventListener("change", (e) => {
+          const selMover = e.target.closest("[data-tn-mover]");
+          if (selMover) {
+            const nom = selMover.dataset.nombre;
+            const origen = selMover.dataset.origen;
+            const destino = selMover.value;
+            if (window.TURNOS.moverPersona?.({ nombre: nom, origen, destino })) {
+              const destLabel = (window.TURNOS.destinos?.().find((x) => x.id === destino) || {}).label || "otro grupo";
+              window.SHELL?.toast(`${escapeHtml(nom)} movido a ${escapeHtml(destLabel)}.`);
+              renderTurnos();
+            }
+            return;
+          }
+          const selRol = e.target.closest("[data-tn-rol]");
+          if (selRol) {
+            const nom = selRol.dataset.nombre;
+            const rol = selRol.value;
+            if (window.TURNOS.cambiarRol?.(nom, rol)) {
+              window.SHELL?.toast(`Especialidad de ${escapeHtml(nom)} actualizada a ${escapeHtml(rol)}.`);
+              renderTurnos();
+            }
+          }
+        });
+        // Drag & drop entre grupos en escritorio
+        turnosViewEl.addEventListener("dragstart", (e) => {
+          const li = e.target.closest("[data-tn-drag-nombre]");
+          if (!li) return;
+          tnDragData = { nombre: li.dataset.tnDragNombre, origen: li.dataset.tnDragOrigen };
+          li.classList.add("is-dragging");
+          try { e.dataTransfer.setData("text/plain", tnDragData.nombre); e.dataTransfer.effectAllowed = "move"; } catch (err) {}
+        });
+        turnosViewEl.addEventListener("dragend", () => {
+          tnDragData = null;
+          turnosViewEl.querySelectorAll(".is-dragging, .is-drop-over").forEach((el) => el.classList.remove("is-dragging", "is-drop-over"));
+        });
+        turnosViewEl.addEventListener("dragover", (e) => {
+          const dz = e.target.closest("[data-tn-drop]");
+          if (!dz || !tnDragData || dz.dataset.tnDrop === tnDragData.origen) return;
+          e.preventDefault();
+          turnosViewEl.querySelectorAll(".is-drop-over").forEach((el) => { if (el !== dz) el.classList.remove("is-drop-over"); });
+          dz.classList.add("is-drop-over");
+        });
+        turnosViewEl.addEventListener("dragleave", (e) => {
+          const dz = e.target.closest("[data-tn-drop]");
+          if (dz && !dz.contains(e.relatedTarget)) dz.classList.remove("is-drop-over");
+        });
+        turnosViewEl.addEventListener("drop", (e) => {
+          const dz = e.target.closest("[data-tn-drop]");
+          if (!dz || !tnDragData) return;
+          e.preventDefault();
+          const destino = dz.dataset.tnDrop;
+          const { nombre, origen } = tnDragData;
+          tnDragData = null;
+          turnosViewEl.querySelectorAll(".is-drop-over, .is-dragging").forEach((el) => el.classList.remove("is-drop-over", "is-dragging"));
+          if (destino !== origen && window.TURNOS.moverPersona?.({ nombre, origen, destino })) {
+            const destLabel = (window.TURNOS.destinos?.().find((x) => x.id === destino) || {}).label || "otro grupo";
+            window.SHELL?.toast(`${escapeHtml(nombre)} movido a ${escapeHtml(destLabel)}.`);
+            renderTurnos();
+          }
+        });
+      }
+      window.TURNOS?.alCambiar?.(() => {
+        if (document.getElementById("turnosView")?.classList.contains("is-active")) renderTurnos();
       });
       window.addEventListener("resize", () => { if (document.getElementById("turnosView")?.classList.contains("is-active")) renderTurnos(); });
 

@@ -210,7 +210,7 @@
   // ------------------------------------------------------------------------
   //  Vista
   // ------------------------------------------------------------------------
-  const vista = { fecha: hoy(), sede: "", tab: "novedades", turnoEst: "Día", sedeEst: "Sede 4", editando: null, pegado: null };
+  const vista = { fecha: hoy(), sede: "", turnoFiltro: "", tab: "novedades", turnoEst: "Día", sedeEst: "Sede 4", editando: null, pegado: null };
   const DOW = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
 
   // Iconos de trazo (24 px), del mismo estilo que el menú lateral.
@@ -293,165 +293,138 @@
   }
   window.MTTO_UI = { segBar, anillo, miniBarras, syncPill: () => syncPill() };
 
-  // ---------------- cabecera ----------------
+  // ---------------- cabecera (estilo minimalista v6) ----------------
   function cabecera() {
-    return `<header class="mx-head">
-      <div class="mx-head__txt">
-        <p class="mx-eyebrow">${ic("capas")}Mantenimiento · FARMACAPSULAS</p>
-        <h2 class="mx-title">Registro diario</h2>
+    const fTxt = fechaLarga(vista.fecha);
+    return `<header class="rg-head">
+      <div class="rg-head__txt">
+        <h2 class="ux-title">Registro diario</h2>
+        <p class="rg-head__sub">${esc(fTxt.charAt(0).toUpperCase() + fTxt.slice(1))}${vista.fecha === hoy() ? " · hoy" : ""}</p>
       </div>
-      <div class="mx-head__acc">
+      <div class="rg-head__acc">
         ${syncPill()}
-        <button class="mx-btn mx-btn--ghost" type="button" data-mt="exportar">${ic("descargar")}<span>Exportar</span></button>
-        <button class="mx-btn mx-btn--soft" type="button" data-mt="pegar">${ic("pegar")}<span>Pegar reporte</span></button>
-        <button class="mx-btn mx-btn--primary" type="button" data-mt="nuevo">${ic("mas")}<span>Nueva novedad</span></button>
+        <button class="ux-btn ux-btn--sm" type="button" data-mt="exportar">${ic("descargar")}<span>Exportar</span></button>
+        <button class="ux-btn ux-btn--sm" type="button" data-mt="pegar">${ic("pegar")}<span>Pegar reporte</span></button>
+        <button class="ux-btn ux-btn--sm ux-btn--primary" type="button" data-mt="nuevo">${ic("mas")}<span>Nueva novedad</span></button>
       </div>
     </header>`;
   }
 
-  // ---------------- selector de día (semana) ----------------
+  // ---------------- selector de día y sede (barra plana) ----------------
   function tiraDias() {
     const d0 = new Date(vista.fecha + "T12:00:00Z");
     const lunes = sumaDias(vista.fecha, -((d0.getUTCDay() + 6) % 7));
     const dias = Array.from({ length: 7 }, (_, i) => sumaDias(lunes, i));
     const cuenta = {};
     registros().forEach((r) => { if (r.f >= dias[0] && r.f <= dias[6] && (!vista.sede || r.s === vista.sede)) cuenta[r.f] = (cuenta[r.f] || 0) + 1; });
-    const [a, m] = vista.fecha.split("-").map(Number);
     const h = hoy();
-    return `<section class="mx-card mx-dias" aria-label="Elegir día">
-      <div class="mx-dias__top">
-        <label class="mx-mes" title="Elegir otra fecha">${ic("calendario")}<span>${MESES[m - 1]} ${a}</span>${ic("der", "mx-ic--sm")}
-          <input type="date" value="${vista.fecha}" data-mt-campo="fecha" aria-label="Elegir fecha"></label>
-        <div class="mx-seg" role="group" aria-label="Sede">${["", ...C.sedes].map((s) => `<button type="button" data-mt="sede" data-v="${esc(s)}" class="${s === vista.sede ? "is-on" : ""}">${s || "Todas"}</button>`).join("")}</div>
-        <div class="mx-dias__nav">
-          <button class="mx-btn mx-btn--ghost mx-btn--sm" type="button" data-mt="hoy" ${vista.fecha === h ? "disabled" : ""}>Hoy</button>
-          <button class="mx-iconbtn" type="button" data-mt="dia" data-v="-7" aria-label="Semana anterior">${ic("izq")}</button>
-          <button class="mx-iconbtn" type="button" data-mt="dia" data-v="7" aria-label="Semana siguiente">${ic("der")}</button>
-        </div>
+    return `<section class="rg-bar" aria-label="Elegir día y sede">
+      <div class="rg-dias-wrap">
+        <button class="rg-navbtn" type="button" data-mt="dia" data-v="-7" aria-label="Semana anterior">${ic("izq")}</button>
+        <div class="rg-dias">${dias.map((d) => {
+          const dd = new Date(d + "T12:00:00Z");
+          const n = cuenta[d] || 0;
+          return `<button type="button" class="rg-dia ${d === vista.fecha ? "is-on" : ""} ${d === h ? "is-hoy" : ""} ${d > h ? "is-fut" : ""}" data-mt="fecha" data-v="${d}" aria-pressed="${d === vista.fecha}">
+            <span>${DOW[dd.getUTCDay()]}</span><b>${String(dd.getUTCDate()).padStart(2, "0")}</b><i>${n || "·"}</i></button>`;
+        }).join("")}</div>
+        <button class="rg-navbtn" type="button" data-mt="dia" data-v="7" aria-label="Semana siguiente">${ic("der")}</button>
       </div>
-      <div class="mx-dias__row">${dias.map((d) => {
-        const dd = new Date(d + "T12:00:00Z");
-        const n = cuenta[d] || 0;
-        return `<button type="button" class="mx-dia ${d === vista.fecha ? "is-on" : ""} ${d > h ? "is-fut" : ""} ${d === h ? "is-hoy" : ""}" data-mt="fecha" data-v="${d}" aria-pressed="${d === vista.fecha}">
-          <span>${DOW[dd.getUTCDay()]}</span><b>${String(dd.getUTCDate()).padStart(2, "0")}</b><i>${n ? n : "·"}</i></button>`;
-      }).join("")}</div>
-      <p class="mx-dias__txt">${esc(fechaLarga(vista.fecha))}${vista.fecha === h ? " · hoy" : ""}</p>
+      <div class="rg-bar__ctls">
+        <div class="ux-seg" role="group" aria-label="Sede">${["", ...C.sedes].map((s) => `<button type="button" data-mt="sede" data-v="${esc(s)}" class="${s === vista.sede ? "is-on" : ""}">${s || "Todas"}</button>`).join("")}</div>
+        <button class="ux-btn ux-btn--sm" type="button" data-mt="hoy" ${vista.fecha === h ? "disabled" : ""}>Hoy</button>
+        <input class="rg-dateinput" type="date" value="${vista.fecha}" data-mt-campo="fecha" aria-label="Elegir fecha">
+      </div>
     </section>`;
   }
 
-  // ---------------- indicadores del día ----------------
+  // ---------------- resumen plano (4 cifras, igual que Hoy) ----------------
   function kpis(lista) {
     const corr = lista.filter(esCorrectivo);
     const hPar = lista.filter((r) => r.det !== "No" && r.min > 0).reduce((s, r) => s + r.min, 0) / 60;
     const pnd = lista.filter(esPend).length;
     const st = lista.filter(sinTiempo).length;
-    const porCat = C.categorias.map((c) => lista.filter((r) => r.cat === c).length);
     const dia = lista.filter((r) => r.t === "Día").length;
-    const tile = (tono, icono, tit, valor, unidad, visual, pie = "") => `
-      <article class="mx-tile mx-tile--${tono}">
-        <header>${ic(icono)}<span>${tit}</span></header>
-        <div class="mx-tile__body"><div><b>${valor}</b><small>${unidad}</small></div>${visual}</div>
-        ${pie ? `<footer>${pie}</footer>` : ""}
-      </article>`;
-    return `<div class="mx-tiles">
-      ${tile("blue", "capas", "Novedades", lista.length, `Día ${dia} · Noche ${lista.length - dia}`, miniBarras(porCat, "#2E90FA"))}
-      ${tile("red", "falla", "Fallas de máquina", corr.length, "correctivos", anillo(lista.length ? corr.length / lista.length : 0, "#F04438"))}
-      ${tile("amber", "reloj", "Horas de parada", hPar ? hPar.toLocaleString("es-CO", { maximumFractionDigits: 1 }) : "0", "horas registradas", anillo(Math.min(1, hPar / 24), "#F79009"))}
-      ${tile("violet", "llave", "Con pendiente", pnd, pnd === 1 ? "novedad abierta" : "novedades abiertas", miniBarras([lista.filter((r) => r.ef === "Operativo").length, lista.filter((r) => r.ef === "Operativo con pendiente").length, lista.filter((r) => r.ef === "Pendiente").length], "#7A5AF8"))}
-      ${tile(st ? "red" : "green", "check", "Fallas con horario", `${corr.length - st}<em>/${corr.length}</em>`, st ? `faltan ${st}` : corr.length ? "todas completas" : "sin fallas", "", segBar(corr.length - st, corr.length, 16, st ? "is-bad" : "is-ok"))}
+    const item = (lbl, val, sub, cls = "") => `<div class="rg-metric ${cls}"><span>${lbl}</span><b>${val}</b><small>${sub}</small></div>`;
+    return `<div class="rg-metrics" role="region" aria-label="Resumen del día">
+      ${item("Novedades del día", lista.length, `Día ${dia} · Noche ${lista.length - dia}`)}
+      ${item("Fallas de máquina", corr.length, corr.length === 1 ? "correctivo" : "correctivos", corr.length ? "is-bad" : "")}
+      ${item("Con pendiente", pnd, pnd === 1 ? "abierta hoy" : "abiertas hoy", pnd ? "is-warn" : "")}
+      ${item("Tiempo de paro", hPar ? `${hPar.toLocaleString("es-CO", { maximumFractionDigits: 1 })} h` : "0 h", st ? `${st} sin horario` : "duración registrada", st ? "is-warn" : "")}
     </div>`;
   }
 
-  // ---------------- cierre del día (línea de tiempo) ----------------
-  function cierre() {
-    let listos = 0, total = 0;
-    const sedes = C.sedes.map((sede) => {
-      const regs = registros().filter((r) => r.f === vista.fecha && r.s === sede);
-      const tDia = regs.some((r) => r.t === "Día") || !!nubeEst[`${vista.fecha}|Día|${sede}`];
-      const tNoc = regs.some((r) => r.t === "Noche") || !!nubeEst[`${vista.fecha}|Noche|${sede}`];
-      const est = C.turnos.every((t) => nubeEst[`${vista.fecha}|${t}|${sede}`]) || (vista.fecha <= M.hasta && regs.length > 0);
-      const st = regs.filter(sinTiempo).length;
-      const pasos = [
-        ["Reporte turno Día", "8:00 – 20:00", tDia, `${regs.filter((r) => r.t === "Día").length} novedades`],
-        ["Reporte turno Noche", "20:00 – 8:00", tNoc, `${regs.filter((r) => r.t === "Noche").length} novedades`],
-        ["Estado de equipos", "los dos turnos", est, ""],
-        ["Horarios completos", st ? `${st} falla${st > 1 ? "s" : ""} sin inicio y fin` : "inicio y fin de cada falla", regs.length > 0 && st === 0, ""],
-      ];
-      let activo = false;
-      const items = pasos.map(([t, sub, ok, extra], i) => {
-        total++; if (ok) listos++;
-        const estado = ok ? "done" : !activo ? ((activo = true), "active") : "pending";
-        const pill = { done: "Listo", active: "Sigue", pending: "Pendiente" }[estado];
-        return `<li class="mx-step mx-step--${estado}"><span class="mx-step__dot">${estado === "done" ? ic("check") : i + 1}</span>
-          <div><p><b>${t}</b><span class="mx-mini mx-mini--${estado}">${estado === "active" ? "<i></i>" : ""}${pill}</span></p><small>${esc(sub)}</small></div>
-          <em>${extra}</em></li>`;
-      }).join("");
-      return `<div class="mx-cierre__sede"><h4>${esc(sede)}</h4><ol class="mx-steps">${items}</ol></div>`;
-    }).join("");
-    const pct = total ? Math.round((listos / total) * 100) : 0;
-    const completo = listos === total;
-    return `<section class="mx-card mx-cierre">
-      <header class="mx-card__head"><div><h3>Cierre del día</h3><p>Lo que debe quedar listo antes de irse</p></div>
-        <span class="mx-pill ${completo ? "mx-pill--ok" : "mx-pill--apo"}"><i></i>${completo ? "Completo" : "En curso"}</span></header>
-      <div class="mx-cierre__grid">${sedes}</div>
-      <footer class="mx-cierre__foot">
-        <div class="mx-over"><div class="is-ok"><b>${listos}</b><span>Listos</span></div><div class="is-act"><b>${total - listos ? 1 : 0}</b><span>Siguiente</span></div><div><b>${Math.max(0, total - listos - 1)}</b><span>Pendientes</span></div></div>
-        <div class="mx-progress"><span style="width:${pct}%"></span></div>
-        <p class="mx-progress__txt"><span>${esc(fechaLarga(vista.fecha))}</span><span>${pct}% completo</span></p>
-      </footer>
-    </section>`;
-  }
-
-  // ---------------- tarjeta de novedad ----------------
-  function tarjeta(r, conFecha = false) {
-    const [cc, icn] = CAT[r.cat] || CAT["Máquina"];
-    const horario = r.hi && r.hf ? `${esc(r.hi)} – ${esc(r.hf)}` : r.min > 0 ? hm(r.min) : sinTiempo(r) ? `<span class="mx-falta">Falta horario</span>` : "—";
-    return `<article class="mx-nov ${r.src === "chat" ? "is-hist" : ""}">
-      <div class="mx-nov__top">
-        <span class="mx-pill mx-pill--${cc}">${ic(icn)}${esc(r.cat || "—")}</span>
-        ${r.src === "chat" ? `<span class="mx-tag" title="Cargado del chat de WhatsApp">${ic("chat")}Chat</span>` : ""}
-        ${conFecha ? `<button type="button" class="mx-tag mx-tag--link" data-mt="ir" data-v="${r.f}">${ic("calendario")}${Number(r.f.slice(8))} ${MESES[Number(r.f.slice(5, 7)) - 1].slice(0, 3)}</button>` : ""}
-        <div class="mx-nov__acc">
-          <button type="button" class="mx-iconbtn mx-iconbtn--sm" data-mt="editar" data-id="${esc(r.id)}" title="${r.src === "chat" ? "Completar" : "Editar"}" aria-label="${r.src === "chat" ? "Completar" : "Editar"}">${ic("editar")}</button>
-          <button type="button" class="mx-iconbtn mx-iconbtn--sm" data-mt="borrar" data-id="${esc(r.id)}" title="Quitar" aria-label="Quitar">${ic("borrar")}</button>
+  // ---------------- fila limpia de novedad (sin cajas anidadas) ----------------
+  function filaNovedad(r, conFecha = false) {
+    const [cc] = CAT[r.cat] || CAT["Máquina"];
+    const efCls = EF[r.ef] || "neutro";
+    const horario = r.hi && r.hf ? `${esc(r.hi)}–${esc(r.hf)}` : "";
+    const dur = r.min > 0 ? hm(r.min) : "";
+    const tiempoTxt = [horario, dur].filter(Boolean).join(" · ");
+    const faltaHora = sinTiempo(r) && !tiempoTxt;
+    const meta = [
+      esc(r.s || ""),
+      r.fa ? `<button type="button" class="rg-meta-link" data-mt="ver-fa" data-v="${esc(r.fa)}">${esc(r.fa)}</button>` : "",
+      r.tp && r.tp !== "Correctivo" ? esc(r.tp) : "",
+      r.tec && !/^chat(-pegado)?$/.test(r.src) ? esc(r.tec) : "",
+    ].filter(Boolean).join(" · ");
+    return `<article class="rg-row ${r.src === "chat" ? "is-hist" : ""}">
+      <div class="rg-row__main">
+        <div class="rg-row__top">
+          <button type="button" class="rg-eq" data-mt="ver-eq" data-v="${esc(r.s + "|" + r.eq)}" title="Ver hoja de vida de ${esc(r.eq)}">${esc(r.eq || "Sin equipo")}</button>
+          <span class="rg-cat rg-cat--${cc}">${esc(r.cat || "Novedad")}</span>
+          ${conFecha ? `<button type="button" class="rg-date-tag" data-mt="ir" data-v="${r.f}">${Number(r.f.slice(8))} ${MESES[Number(r.f.slice(5, 7)) - 1].slice(0, 3)}</button>` : ""}
+          ${r.src === "chat" ? `<span class="rg-src" title="Cargado del chat de WhatsApp">Chat</span>` : ""}
+        </div>
+        ${meta ? `<p class="rg-row__meta">${meta}</p>` : ""}
+        <p class="rg-row__de">${esc(r.de || "")}</p>
+        ${r.ac ? `<p class="rg-row__ac"><b>Acción:</b> ${esc(r.ac)}</p>` : ""}
+      </div>
+      <div class="rg-row__side">
+        <span class="hy-est is-${efCls === "ok" ? "ok" : efCls === "warn" ? "warn" : efCls === "bad" ? "bad" : ""}"><i></i>${esc(r.ef || "Sin cierre")}</span>
+        ${tiempoTxt ? `<span class="rg-time">${tiempoTxt}</span>` : faltaHora ? `<span class="rg-time is-falta">Falta horario</span>` : ""}
+        ${r.frep ? `<span class="rg-time is-falta">Faltó repuesto</span>` : ""}
+        <div class="rg-row__acc">
+          <button type="button" class="rg-act" data-mt="editar" data-id="${esc(r.id)}">${r.src === "chat" ? "Completar" : "Editar"}</button>
+          <button type="button" class="rg-act rg-act--del" data-mt="borrar" data-id="${esc(r.id)}">Quitar</button>
         </div>
       </div>
-      <button type="button" class="mx-nov__eq" data-mt="ver-eq" data-v="${esc(r.s + "|" + r.eq)}" title="Ver hoja de vida de ${esc(r.eq)}">${esc(r.eq || "Sin equipo")}</button>
-      <p class="mx-nov__meta">${esc(r.s)} · ${esc(r.ar || "Sin tipo")} · turno ${esc(r.t)}</p>
-      <p class="mx-nov__de">${esc(r.de || "")}</p>
-      <dl class="mx-inset">
-        <div><dt>${ic("falla")}Modo de falla</dt><dd>${r.fa ? `<button type="button" class="mx-link" data-mt="ver-fa" data-v="${esc(r.fa)}">${esc(r.fa)}</button>` : "—"}</dd></div>
-        <div><dt>${ic("llave")}Mantenimiento</dt><dd>${esc(r.tp || "—")}</dd></div>
-        <div><dt>${ic("reloj")}Horario</dt><dd>${horario}</dd></div>
-        ${r.tec && !/^chat(-pegado)?$/.test(r.src) ? `<div><dt>${ic("usuario")}Técnico</dt><dd>${esc(r.tec)}</dd></div>` : ""}
-      </dl>
-      <footer class="mx-nov__foot">
-        <span class="mx-est mx-est--${EF[r.ef] || "neutro"}"><i></i>${esc(r.ef || "Sin cierre")}</span>
-        ${r.min > 0 ? `<span class="mx-chip">${ic("reloj")}${hm(r.min)}</span>` : ""}
-        ${r.frep ? `<span class="mx-chip mx-chip--bad">${ic("repuesto")}Faltó repuesto</span>` : ""}
-      </footer>
     </article>`;
   }
 
   function tablero(lista) {
     if (!lista.length) {
-      return `<div class="mx-empty">${ic("chispa", "mx-ic--lg")}<h4>No hay novedades registradas este día</h4>
-        <p>Pega el reporte del chat y se llena solo, o agrega la primera novedad a mano.</p>
-        <div><button class="mx-btn mx-btn--primary" type="button" data-mt="pegar">${ic("pegar")}Pegar reporte del chat</button>
-        <button class="mx-btn mx-btn--ghost" type="button" data-mt="nuevo">${ic("mas")}Nueva novedad</button></div></div>`;
+      return `<div class="rg-empty">
+        <h4>No hay novedades registradas este día</h4>
+        <p>Pega el reporte del chat para llenarlo rápido, o agrega una novedad manual.</p>
+        <div class="rg-empty__acc">
+          <button class="ux-btn ux-btn--primary" type="button" data-mt="pegar">${ic("pegar")}Pegar reporte</button>
+          <button class="ux-btn" type="button" data-mt="nuevo">${ic("mas")}Nueva novedad</button>
+        </div>
+      </div>`;
     }
-    return `<div class="mx-board">${C.turnos.map((t) => {
+    const tf = vista.turnoFiltro || "";
+    const filtrosTurno = [
+      ["", "Todos", lista.length],
+      ["Día", "Día · 8:00–20:00", lista.filter((r) => r.t === "Día").length],
+      ["Noche", "Noche · 20:00–8:00", lista.filter((r) => r.t === "Noche").length],
+    ];
+    const grupos = C.turnos.filter((t) => !tf || tf === t).map((t) => {
       const items = lista.filter((r) => r.t === t);
+      if (tf && !items.length) return `<p class="hy-empty">Sin novedades en el turno de ${t.toLowerCase()}.</p>`;
+      if (!items.length && !tf) return "";
       const st = items.filter(sinTiempo).length;
-      return `<section class="mx-col mx-col--${t === "Día" ? "dia" : "noche"}">
-        <header class="mx-col__head">
-          <span class="mx-col__ic">${ic(t === "Día" ? "sol" : "luna")}</span>
-          <div><h3>Turno ${t} <span class="mx-count">${items.length}</span></h3><small>${t === "Día" ? "8:00 – 20:00" : "20:00 – 8:00"}${st ? ` · <b class="mx-falta">${st} sin horario</b>` : ""}</small></div>
-          <button type="button" class="mx-iconbtn" data-mt="nuevo" data-t="${t}" aria-label="Nueva novedad en el turno ${t}" title="Nueva novedad en este turno">${ic("mas")}</button>
-        </header>
-        <div class="mx-col__list">${items.map((r) => tarjeta(r)).join("") || `<p class="mx-col__vacio">Sin novedades en este turno.</p>`}</div>
+      return `<section class="rg-group">
+        <div class="rg-group__head">
+          <h3>Turno ${t} <span class="ux-mute">· ${t === "Día" ? "8:00–20:00" : "20:00–8:00"} · ${items.length}</span>${st ? ` <span class="rg-time is-falta">· ${st} sin horario</span>` : ""}</h3>
+          <button type="button" class="hy-link" data-mt="nuevo" data-t="${t}">+ Agregar</button>
+        </div>
+        <div class="rg-list">${items.map((r) => filaNovedad(r)).join("")}</div>
       </section>`;
-    }).join("")}</div>`;
+    }).join("");
+
+    return `<div class="rg-turno-filter" role="group" aria-label="Filtrar por turno">
+      ${filtrosTurno.map(([v, l, n]) => `<button type="button" class="${tf === v ? "is-on" : ""}" data-mt="turno-filtro" data-v="${v}">${l} <span>${n}</span></button>`).join("")}
+    </div>${grupos}`;
   }
 
   // ---------------- estado de equipos ----------------
@@ -494,26 +467,24 @@
   function pendientes() {
     const desde = sumaDias(hoy(), -45);
     const lista = registros().filter((r) => esPend(r) && r.f >= desde && (!vista.sede || r.s === vista.sede)).sort((a, b) => b.f.localeCompare(a.f));
-    if (!lista.length) return `<div class="mx-empty">${ic("check", "mx-ic--lg")}<h4>Sin pendientes abiertos</h4><p>No hay novedades con trabajo pendiente en los últimos 45 días.</p></div>`;
-    return `<p class="mx-note">${ic("llave")}Novedades de los últimos 45 días que quedaron con trabajo pendiente. Cuando se resuelva, ábrela y marca <b>Operativo</b>.</p>
-      <div class="mx-grid-cards">${lista.map((r) => tarjeta(r, true)).join("")}</div>`;
+    if (!lista.length) return `<div class="rg-empty"><h4>Sin pendientes abiertos</h4><p>No hay novedades con trabajo pendiente en los últimos 45 días.</p></div>`;
+    return `<p class="rg-pend-note">Novedades de los últimos 45 días con trabajo pendiente. Cuando se resuelva, pulsa <b>Editar</b> y marca <b>Operativo</b>.</p>
+      <div class="rg-list">${lista.map((r) => filaNovedad(r, true)).join("")}</div>`;
   }
 
   function render() {
     const raiz = document.getElementById("registroRoot");
     if (!raiz) return;
     const lista = delDia();
-    // El estado de los equipos (limpieza, stand by…) ya no se lleva: solo las fallas
-    const tabs = [["novedades", "Novedades", lista.length], ["pendientes", "Pendientes abiertos", registros().filter((r) => esPend(r) && r.f >= sumaDias(hoy(), -45)).length]];
+    const tabs = [["novedades", "Novedades del día", lista.length], ["pendientes", "Pendientes abiertos", registros().filter((r) => esPend(r) && r.f >= sumaDias(hoy(), -45)).length]];
     if (vista.tab === "estados") vista.tab = "novedades";
-    raiz.innerHTML = `<div class="mx-canvas">
+    raiz.innerHTML = `<div class="rg-page">
       ${cabecera()}
       ${ultimoFallo ? `<p class="mx-note mx-note--bad">${ic("falla")}${esc(ultimoFallo)}</p>` : ""}
       ${tiraDias()}
       ${kpis(lista)}
-      ${cierre()}
-      <nav class="mx-tabs" role="tablist" aria-label="Secciones del registro">${tabs.map(([k, l, n]) => `<button type="button" role="tab" aria-selected="${vista.tab === k}" data-mt="tab" data-v="${k}" class="${vista.tab === k ? "is-on" : ""}">${l}${n !== "" ? `<span class="mx-count">${n}</span>` : ""}</button>`).join("")}</nav>
-      <div class="mx-tabpanel">${vista.tab === "estados" ? panelEstados() : vista.tab === "pendientes" ? pendientes() : tablero(lista)}</div>
+      <nav class="hy-filtros rg-tabs" role="tablist" aria-label="Secciones del registro">${tabs.map(([k, l, n]) => `<button type="button" role="tab" aria-selected="${vista.tab === k}" data-mt="tab" data-v="${k}" class="${vista.tab === k ? "is-on" : ""}">${l} <span>${n}</span></button>`).join("")}</nav>
+      <div class="rg-panel">${vista.tab === "estados" ? panelEstados() : vista.tab === "pendientes" ? pendientes() : tablero(lista)}</div>
     </div>
     <div class="mx-backdrop" ${vista.editando ? "" : "hidden"} data-mt="cerrar"></div>
     <aside class="mx-sheet" ${vista.editando ? "" : "hidden"} aria-label="Novedad" role="dialog" aria-modal="true">${vista.editando ? formulario(vista.editando) : ""}</aside>
@@ -804,6 +775,7 @@
       else if (a === "hoy") { vista.fecha = hoy(); render(); }
       else if (a === "ir") { vista.fecha = b.dataset.v; vista.tab = "novedades"; render(); window.scrollTo({ top: 0 }); }
       else if (a === "sede") { vista.sede = b.dataset.v; if (b.dataset.v) vista.sedeEst = b.dataset.v; render(); }
+      else if (a === "turno-filtro") { vista.turnoFiltro = b.dataset.v; render(); }
       else if (a === "tab") { vista.tab = b.dataset.v; render(); }
       else if (a === "nuevo") { vista.editando = { s: vista.sede || "Sede 4", ...(b.dataset.t ? { t: b.dataset.t } : {}) }; render(); raiz.querySelector(".mx-sheet [data-mt-eq]")?.focus(); }
       else if (a === "editar") { vista.editando = { ...(registros().find((r) => r.id === b.dataset.id) || {}) }; render(); }

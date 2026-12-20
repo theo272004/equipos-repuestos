@@ -19,7 +19,7 @@
   const N = window.NUCLEO;
   const esc = N.esc;
   const ic = (n, c) => window.IC(n, c);
-  const vista = { dia: "", sede: "", periodo: "mes", todosEq: false, quien: false, sheet: null, verTodo: false, expandTurno: { sede4: false, sede2: false } };
+  const vista = { dia: "", sede: "", periodo: "mes", todosEq: false, quien: false, sheet: null, verTodo: false, verTurno: false, verAlmacen: false, agFiltro: "", expandTurno: { sede4: false, sede2: false } };
 
   const S = () => window.MTTO_STORE;
 
@@ -87,6 +87,9 @@
   }
 
   function rolTecnico(nombre) {
+    if (window.TURNOS && typeof window.TURNOS.especialidad === "function") {
+      return window.TURNOS.especialidad(nombre).rol;
+    }
     const s = String(nombre || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     if (/\bnestor\b|ardila/i.test(s)) return "Locativo";
     if (/\bjuan\b|estupinan/i.test(s)) return "Refrigeración";
@@ -109,7 +112,7 @@
         <button class="hy-turno-row" type="button" data-hy="toggle-turno" data-sede="${k}" aria-expanded="${abierto ? "true" : "false"}">
           <div class="hy-turno-row__t">
             <b>${esc(sedeLabel)}</b>
-            <span class="ux-mute">· ${count ? countTxt : "Sin personal en cuadro"}</span>
+            <span class="ux-mute">· ${count ? countTxt : "Sin personal"}</span>
           </div>
           <div class="hy-turno-row__end">
             <span class="ux-avs">${g.slice(0, 4).map((p) => `<span class="ux-av ux-av--${N.tono(p.nombre)}" title="${esc(p.nombre)}">${esc(N.iniciales(p.nombre).toUpperCase())}</span>`).join("")}</span>
@@ -134,21 +137,18 @@
       </div>`;
     };
 
-    return `<section class="ux-card hy-turno-card">
-      <div class="ux-card__head">
+    return `<section class="hy-side-sec">
+      <div class="hy-side-sec__head">
         <div>
-          <h2 class="ux-card__title">${ic("turnos")}Personal en turno</h2>
-          <p class="ux-card__sub">Turno de ${t.turno === "Día" ? "día · 8:00 a 20:00" : "noche · 20:00 a 8:00"}</p>
+          <h2>Personal en turno</h2>
+          <p>Turno de ${t.turno === "Día" ? "día · 8:00 a 20:00" : "noche · 20:00 a 8:00"}</p>
         </div>
       </div>
       <div class="hy-turno-list">
         ${bloque("sede4", "Sede 4")}
-        <hr class="ux-divider" style="margin:4px 0">
         ${bloque("sede2", "Sede 2")}
       </div>
-      <div class="hy-turno-foot">
-        <button class="ux-link" type="button" data-hy="turnos">Ver cuadro completo →</button>
-      </div>
+      <button class="hy-link hy-turno-more" type="button" data-hy="turnos">Ver cuadro completo →</button>
     </section>`;
   }
 
@@ -235,111 +235,70 @@
   }
 
   function tarjetaEstado(A) {
-    const MAX = 8;
+    const MAX = 6;
     const lista = vista.todosEq ? A.equipos : A.equipos.slice(0, MAX);
     const mx = Math.max(1, ...A.equipos.map((e) => e.n));
     const fila = (e, i) => {
       const lugar = A.equipos.filter((x) => x.eq === e.eq).length > 1 ? ` · ${esc(e.s)}` : "";
       const ult = e.ult && e.ult.f ? `último ${N.fmt.corta(e.ult.f)}` : "";
-      return `<li><button class="hy-eq ${i < 3 ? "is-top" : ""}" type="button" data-hy="ver-fallas-eq" data-v="${esc(e.eq)}" title="Ver el detalle de ${esc(e.eq)}">
+      const sub = [e.tipo ? esc(e.tipo) : "", ult].filter(Boolean).join(" · ");
+      const estCls = e.estado.tono === "bad" ? "is-bad" : e.estado.tono === "warn" ? "is-warn" : e.estado.tono === "ok" ? "is-ok" : "";
+      return `<li><button class="hy-eq-row ${i < 3 ? "is-top" : ""}" type="button" data-hy="ver-fallas-eq" data-v="${esc(e.eq)}" title="Ver el detalle de ${esc(e.eq)}">
         <span class="hy-eq__rank">${i + 1}</span>
         <span class="hy-eq__txt">
           <b>${esc(e.eq)}${lugar}</b>
-          <small>${[e.tipo ? esc(e.tipo) : "", ult].filter(Boolean).join(" · ")}</small>
+          <small>${sub || "Sin detalle de causa en este periodo"}</small>
           <span class="hy-eq__bar"><i class="${e.estado.tono === "bad" ? "is-bad" : ""}" style="width:${Math.round((e.n / mx) * 100)}%"></i></span>
         </span>
-        <span class="hy-eq__num"><b>${e.n}</b><small>${e.n === 1 ? "falla" : "fallas"}</small></span>
-        <span class="hy-eq__num"><b>${e.min ? horasTxt(e.min) : "—"}</b><small>paro</small></span>
-        <span class="hy-chip hy-chip--${e.estado.tono || "neutro"}"><i></i>${esc(e.estado.t)}</span>
+        <span class="hy-eq__num">
+          <b>${e.n} ${e.n === 1 ? "falla" : "fallas"}</b>
+          ${e.min > 0 ? `<small>${horasTxt(e.min)} paro</small>` : ""}
+        </span>
+        <span class="hy-chip hy-chip--${e.estado.tono || "neutro"} ${estCls}"><i></i>${esc(e.estado.t)}</span>
       </button></li>`;
     };
-    return `<section class="ux-card hy-estado">
-      <div class="ux-card__head">
+    return `<section class="hy-overview-main">
+      <div class="hy-sec__head">
         <div>
-          <h2 class="ux-card__title">${ic("falla")}Estado de los equipos · cuál atacar</h2>
-          <p class="ux-card__sub">${esc(nombrePeriodo().replace(/^./, (c) => c.toUpperCase()))} · ordenados por urgencia: parada, pendiente sin cerrar, fallas y horas de paro</p>
+          <h2>Equipos que más fallan · cuál atacar</h2>
+          <p>${esc(nombrePeriodo().replace(/^./, (c) => c.toUpperCase()))} · ordenados por urgencia, fallas y estado</p>
         </div>
-        <button class="ux-btn ux-btn--sm ux-btn--ghost" type="button" data-hy="indicadores">Indicadores ${ic("der", "ic--sm")}</button>
+        <button class="hy-link" type="button" data-hy="indicadores">Indicadores →</button>
       </div>
-      ${A.equipos.length ? `<ol class="hy-eq__lista">${lista.map(fila).join("")}</ol>
-        ${A.equipos.length > MAX ? `<div class="hy-eq__pie"><button class="ux-link" type="button" data-hy="toggle-eq">${vista.todosEq ? "Ver menos" : `Ver los ${A.equipos.length} equipos`}</button></div>` : ""}`
-        : `<div class="ux-empty"><h4>Sin fallas de máquina</h4><p>No hay correctivos registrados en este periodo.</p></div>`}
-    </section>`;
-  }
-
-
-  const nomCorto = (n) => String(n || "").replace(/\s+Marchesini$/i, "").replace(/^Recubridor\s+/i, "").replace(/^Preparacion de liquidos$/i, "Prep. de líquidos").replace(/^Fabricacion liquidos/i, "Fabric. líquidos").replace(/^Centro liquidos\s*/i, "Centro líquido ");
-  // Los tres equipos con más fallas van en rojo en las dos gráficas de barras
-  function barrasEquipos(A, { titulo, sub, clave, fmt, max }) {
-    const top3 = new Set(A.equipos.slice().sort((a, b) => b.n - a.n || b.min - a.min).slice(0, 3).map((e) => e.eq));
-    const lista = A.equipos.filter((e) => e[clave] > 0).sort((a, b) => b[clave] - a[clave] || b.n - a.n).slice(0, max);
-    const mx = Math.max(1, ...lista.map((e) => e[clave]));
-    return `<section class="ux-card hy-barras-card">
-      <div class="ux-card__head"><div><h2 class="ux-card__title">${ic(clave === "n" ? "falla" : "reloj")}${titulo}</h2><p class="ux-card__sub">${sub}</p></div></div>
-      <div class="hy-leg"><span><s class="is-hot"></s>Los tres con más fallas</span><span><s></s>Otros</span></div>
-      ${lista.length ? `<div class="hy-barras">${lista.map((e) => `<button class="hy-barra" type="button" data-hy="ver-fallas-eq" data-v="${esc(e.eq)}" title="Ver el detalle de ${esc(e.eq)}">
-        <span class="hy-barra__t">${esc(nomCorto(e.eq))}</span><span class="hy-barra__b"><i class="${top3.has(e.eq) ? "is-hot" : ""}" style="width:${Math.round((e[clave] / mx) * 100)}%"></i></span><b>${fmt(e[clave])}</b></button>`).join("")}</div>`
-        : `<div class="ux-empty"><p>Sin datos en este periodo.</p></div>`}
-    </section>`;
-  }
-
-  // "Los equipos que más pesan, y por qué": una tarjeta por equipo, ordenada por horas de paro,
-  // con el paro más largo del periodo contado con las palabras del reporte.
-  function tarjetasPesan(A) {
-    const orden = A.equipos.slice().sort((a, b) => b.min - a.min || b.n - a.n).filter((e) => e.min > 0 || e.n >= 4).slice(0, 6);
-    // Del reporte se deja lo que pasó: sin el nombre de la máquina del principio y cortado en una palabra entera
-    const corto = (t) => {
-      let x = String(t || "").replace(/\s+/g, " ").trim();
-      const i = x.search(/\b(se|llam\w*|problemas?|fuerte|alarma|equipo)\b/i);
-      if (i > 0 && i <= 40) x = x.slice(i);
-      x = x.split(/(?<=[.;])\s/)[0].replace(/[.;,\s]+$/, "");
-      if (x.length > 120) x = x.slice(0, 118).replace(/[\s,]+\S*$/, "") + "…";
-      return x.charAt(0).toUpperCase() + x.slice(1);
-    };
-    const tarjeta = (e) => {
-      const propios = A.regs.filter((r) => r.eq === e.eq && r.s === e.s);
-      const mayor = propios.filter((r) => r.min > 0).sort((a, b) => b.min - a.min)[0];
-      const pend = e.estado.k === "pend" || e.estado.k === "conpend" ? 1 : 0;
-      const tono = e.estado.tono === "bad" || e.n >= 10 ? "bad" : "warn";
-      const frase = [
-        e.tipo ? `Sobre todo ${e.tipo.toLowerCase()}.` : "",
-        mayor ? `Paro más largo: ${horasTxt(mayor.min)} el ${N.fmt.corta(mayor.f)}. ${corto(mayor.de)}${/…$/.test(corto(mayor.de)) ? "" : "."}` : "",
-      ].filter(Boolean).join(" ");
-      return `<button class="hy-pesa is-${tono}" type="button" data-hy="ver-fallas-eq" data-v="${esc(e.eq)}">
-        <span class="hy-pesa__top"><b>${esc(e.eq)}</b><small>${e.n} ${e.n === 1 ? "falla" : "fallas"}${pend ? " · pendiente" : ""}</small><em>${e.min ? horasTxt(e.min) : "—"}</em></span>
-        <span class="hy-pesa__p">${esc(frase || "Sin detalle de duración en los reportes.")}</span>
-        <span class="hy-chip hy-chip--${e.estado.tono || "neutro"}"><i></i>${esc(e.estado.t)}</span>
-      </button>`;
-    };
-    return `<section class="ux-card hy-pesan">
-      <div class="ux-card__head"><div><h2 class="ux-card__title">${ic("llave")}Los equipos que más pesan, y por qué</h2><p class="ux-card__sub">Ordenados por horas de paro · toca uno para ver todo lo que le pasó</p></div></div>
-      ${orden.length ? `<div class="hy-pesan__grid">${orden.map(tarjeta).join("")}</div>` : `<div class="ux-empty"><p>Sin paros registrados en este periodo.</p></div>`}
+      ${A.equipos.length ? `<ol class="hy-eq-list">${lista.map(fila).join("")}</ol>
+        ${A.equipos.length > MAX ? `<div class="hy-sec__more"><button class="hy-link" type="button" data-hy="toggle-eq">${vista.todosEq ? "Ver menos" : `Ver los ${A.equipos.length} equipos`}</button></div>` : ""}`
+        : `<p class="hy-empty">No hay fallas de máquina registradas en este periodo.</p>`}
     </section>`;
   }
 
   function tarjetaDias(A) {
     const mx = Math.max(1, ...A.porDia.map(([, n]) => n));
     const pico = Math.max(...A.porDia.map(([, n]) => n));
-    return `<section class="ux-card hy-dias-card">
-      <div class="ux-card__head">
-        <div><h2 class="ux-card__title">${ic("indicadores")}Fallas por día</h2>
-        <p class="ux-card__sub">≈${A.porDiaProm.toLocaleString("es-CO", { maximumFractionDigits: 0 })} por día${pico ? ` · pico de ${pico}` : ""}</p></div>
+    return `<section class="hy-side-sec">
+      <div class="hy-side-sec__head">
+        <div>
+          <h2>Fallas por día</h2>
+          <p>≈${A.porDiaProm.toLocaleString("es-CO", { maximumFractionDigits: 0 })} por día${pico ? ` · pico de ${pico}` : ""}</p>
+        </div>
       </div>
       <div class="hy-dias" role="img" aria-label="Fallas de máquina por día">${A.porDia.map(([d, n]) => `<div title="${esc(N.fmt.corta(d))}: ${n} ${n === 1 ? "falla" : "fallas"}">
-        <b>${n || ""}</b><i class="${n && n === pico && pico > 1 ? "is-pico" : ""}" style="height:${n ? Math.max(4, Math.round((n / mx) * 84)) : 2}px"></i><small>${Number(d.slice(8))}</small></div>`).join("")}</div>
+        <b>${n || ""}</b><i class="${n && n === pico && pico > 1 ? "is-pico" : ""}" style="height:${n ? Math.max(4, Math.round((n / mx) * 72)) : 2}px"></i><small>${Number(d.slice(8))}</small></div>`).join("")}</div>
       ${A.semanas.length > 1 ? `<div class="hy-sem">${A.semanas.map((w) => `<div><b>≈${w.prom.toLocaleString("es-CO", { maximumFractionDigits: 0 })}</b><span>por día</span><small>${Number(w.ini.slice(8))} al ${Number(w.fin.slice(8))}</small></div>`).join("")}</div>` : ""}
     </section>`;
   }
 
   function tarjetaTipos(A) {
-    const mx = Math.max(1, ...A.tipos.map(([, n]) => n));
-    return `<section class="ux-card hy-tipos-card">
-      <div class="ux-card__head">
-        <div><h2 class="ux-card__title">${ic("llave")}Qué tipo de falla</h2>
-        <p class="ux-card__sub">Las más repetidas${A.sinClas ? ` · ${A.sinClas} sin clasificar` : ""}</p></div>
+    const top = A.tipos.slice(0, 5);
+    const mx = Math.max(1, ...top.map(([, n]) => n));
+    return `<section class="hy-side-sec">
+      <div class="hy-side-sec__head">
+        <div>
+          <h2>Por qué fallan</h2>
+          <p>Modos más repetidos${A.sinClas ? ` · ${A.sinClas} sin clasificar` : ""}</p>
+        </div>
       </div>
-      ${A.tipos.length ? `<div class="hy-tipos">${A.tipos.map(([t, n]) => `<div class="hy-tipo"><span>${esc(t)}</span><b>${n}</b><i><u style="width:${Math.round((n / mx) * 100)}%"></u></i></div>`).join("")}</div>`
-        : `<div class="ux-empty"><p>Sin fallas clasificadas.</p></div>`}
+      ${top.length ? `<div class="hy-tipos">${top.map(([t, n]) => `<div class="hy-tipo"><span>${esc(t)}</span><b>${n}</b><i><u style="width:${Math.round((n / mx) * 100)}%"></u></i></div>`).join("")}</div>`
+        : `<p class="hy-empty">Sin fallas clasificadas en este periodo.</p>`}
     </section>`;
   }
 
@@ -427,7 +386,7 @@
 
     // 0. Máquinas que siguen paradas por una falla (críticas en rojo)
     paradasPorFalla().forEach((r) => items.push({
-      tono: "bad", ico: "llave", t: r.eq,
+      cat: "critico", tono: "bad", ico: "llave", t: r.eq,
       s: `Parada por falla${r.frep ? " · falta repuesto" : ""} · ${N.fmt.corta(r.f)}`,
       acc: "Ver detalle", hy: "ver-evento", id: r.id, v: r.eq,
     }));
@@ -439,7 +398,7 @@
       S_.registros().filter((r) => r && !r.borrado && r.f >= desde && r.f <= hoy && r.cat === "Máquina" && r.tp === "Correctivo" && !/no identificado|sin especificar/i.test(r.eq) && (!vista.sede || r.s === vista.sede))
         .forEach((r) => { const x = m.get(r.eq) || { n: 0, ult: r }; x.n++; if ((r.f + (r.hr || "")) > (x.ult.f + (x.ult.hr || ""))) x.ult = r; m.set(r.eq, x); });
       [...m.entries()].filter(([, x]) => x.n >= 3).sort((a, b) => b[1].n - a[1].n).slice(0, 2).forEach(([eq, x]) => items.push({
-        tono: "bad", ico: "llave", t: eq, s: `${x.n} fallas en 7 días · última: ${N.fmt.corta(x.ult.f)}`,
+        cat: "critico", tono: "bad", ico: "llave", t: eq, s: `${x.n} fallas en 7 días · última: ${N.fmt.corta(x.ult.f)}`,
         acc: "Ver fallas", hy: "ver-fallas-eq", v: eq,
       }));
     }
@@ -449,7 +408,7 @@
     if (P) P.abiertos().filter((p) => p.prioridad === "alta" && (!vista.sede || !p.sede || p.sede === vista.sede))
       .sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))).slice(0, 1)
       .forEach((p) => items.push({
-        tono: p.estado === "espera" ? "warn" : "bad", ico: "pendientes",
+        cat: "critico", tono: p.estado === "espera" ? "warn" : "bad", ico: "pendientes",
         t: `${p.eq ? p.eq + ": " : ""}${p.titulo}`,
         s: `Pendiente de revisión · ${P.ESTADO_TXT[p.estado]}${p.edad ? ` · hace ${p.edad} d` : ""}`,
         acc: "Abrir", hy: "pend", id: p.id,
@@ -460,6 +419,7 @@
     const yaEnItems = new Set(items.map((it) => norm(it.t)));
     tresSugerencias(vista.sede, yaEnItems).forEach((sug) => {
       items.push({
+        cat: "insp",
         tono: sug.n >= 5 ? "bad" : sug.n > 0 ? "warn" : "",
         ico: "insp",
         t: sug.eq,
@@ -472,7 +432,7 @@
     const SG = window.SEGUIMIENTO;
     if (SG) {
       SG.trabajos().filter((t) => t.etapa === "programado" && t.i.programado <= hoy).slice(0, 3).forEach((t) => items.push({
-        tono: "bad", ico: "calendario", t: `Mantenimiento: ${nombreEq(t.i.eq)}`,
+        cat: "critico", tono: "bad", ico: "calendario", t: `Mantenimiento: ${nombreEq(t.i.eq)}`,
         s: `${t.pend.length} ${t.pend.length === 1 ? "tarea" : "tareas"} programadas${t.i.programado < hoy ? ` · era el ${N.fmt.corta(t.i.programado)}` : " hoy"}`,
         acc: "Abrir", hy: "seg", id: t.i.id,
       }));
@@ -486,7 +446,7 @@
       const n = existencia(it.cod);
       if (it.cod) yaListadas.add(`${g.eq}|${it.cod}`);
       items.push({
-        tono: e.estado === "pronto" ? "warn" : "bad", ico: "repuesto",
+        cat: "insp", tono: e.estado === "pronto" ? "warn" : "bad", ico: "repuesto",
         t: `Cambiar ${it.ubicacion || it.d} · ${nombreEq(g.eq)}`,
         s: [e.estado === "pendiente" ? "Quedó pendiente" : `Toca el ${N.fmt.corta(e.proximo)}`, hayTxt(n), compraTxt(it.cod)].filter(Boolean).join(" · "),
         falta: n === 0, acc: n === 0 ? "Pedir" : "Ver", hy: n === 0 ? "pedir" : "ficha", v: g.eq, cod: it.cod,
@@ -500,7 +460,7 @@
       if (p.cod && yaListadas.has(`${i.eq}|${p.cod}`)) return;
       const n = existencia(p.cod);
       items.push({
-        tono: p.urgencia === "alta" ? "bad" : p.urgencia === "baja" ? "" : "warn", ico: "insp",
+        cat: "insp", tono: p.urgencia === "alta" ? "bad" : p.urgencia === "baja" ? "" : "warn", ico: "insp",
         t: `${p.d || p.cod || "Pieza"} · ${nombreEq(i.eq)}`,
         s: [`Inspección del ${N.fmt.corta(i.fecha)}`, hayTxt(n), compraTxt(p.cod)].filter(Boolean).join(" · "),
         falta: n === 0, acc: n === 0 ? "Pedir" : "Ver", hy: n === 0 ? "pedir" : "seg", v: i.eq, cod: p.cod, id: i.id,
@@ -510,7 +470,7 @@
     // 7. Tareas con aviso para hoy o vencido
     if (typeof tasks !== "undefined") tasks.filter((x) => x.status !== "hecha" && x.remindNextAt && N.diaCO(x.remindNextAt) <= hoy).slice(0, 3)
       .forEach((x) => items.push({
-        tono: "", ico: "tareas", t: x.title || "Tarea",
+        cat: "insp", tono: "", ico: "tareas", t: x.title || "Tarea",
         s: `${x.machineName && x.machineName !== "General / Otra" ? x.machineName + " · " : ""}aviso ${N.diaCO(x.remindNextAt) < hoy ? "vencido" : "de hoy"}`,
         acc: "Ver", hy: "tareas",
       }));
@@ -519,18 +479,27 @@
     const sols = window.almSolicitudes ? window.almSolicitudes() : [];
     const sinEntregar = sols.filter((s) => (s.estado || "emitida") === "emitida").length;
     const telegram = sols.filter((s) => s.estado === "pedido").length;
-    if (telegram) items.push({ tono: "warn", ico: "telegram", t: `${telegram} ${telegram === 1 ? "pedido llegó" : "pedidos llegaron"} por Telegram`, s: "Pasarlos a una solicitud", acc: "Ver", hy: "almacen" });
-    if (sinEntregar) items.push({ tono: "", ico: "almacen", t: `${sinEntregar} ${sinEntregar === 1 ? "solicitud" : "solicitudes"} sin entregar`, s: "Confirmar con almacén", acc: "Ver", hy: "historial" });
+    if (telegram) items.push({ cat: "almacen", tono: "warn", ico: "telegram", t: `${telegram} ${telegram === 1 ? "pedido llegó" : "pedidos llegaron"} por Telegram`, s: "Pasarlos a una solicitud", acc: "Ver", hy: "almacen" });
+    if (sinEntregar) items.push({ cat: "almacen", tono: "", ico: "almacen", t: `${sinEntregar} ${sinEntregar === 1 ? "solicitud" : "solicitudes"} sin entregar`, s: "Confirmar con almacén", acc: "Ver", hy: "historial" });
 
     return items;
   }
 
   function tarjetaAgenda() {
-    const items = agenda();
+    const todos = agenda();
+    const cuenta = (c) => todos.filter((x) => x.cat === c).length;
+    const filtro = vista.agFiltro || "";
+    const items = filtro ? todos.filter((x) => x.cat === filtro) : todos;
     const total = items.length;
-    const MAX = 4;
+    const MAX = 6;
     const visibles = vista.verTodo ? items : items.slice(0, MAX);
-    const linkTxt = vista.verTodo ? "Ver menos" : (total === 10 ? "Ver las 10" : `Ver las ${total}`);
+    const linkTxt = vista.verTodo ? "Ver menos" : `Ver todos (${total})`;
+    const tabs = [
+      ["", "Todo", todos.length],
+      ["critico", "Urgente", cuenta("critico")],
+      ["insp", "Inspecciones", cuenta("insp")],
+      ["almacen", "Almacén", cuenta("almacen")],
+    ];
 
     const fila = (x) => `<li><button class="hy-ag ${x.tono ? "is-" + x.tono : ""}" type="button" data-hy="${x.hy}" ${x.v ? `data-v="${esc(x.v)}"` : ""} ${x.id ? `data-id="${esc(x.id)}"` : ""} ${x.cod ? `data-cod="${esc(x.cod)}"` : ""}>
         <span class="hy-ag__ico ${x.tono ? "is-" + x.tono : ""}">${ic(x.ico)}</span>
@@ -538,16 +507,22 @@
           <b>${esc(x.t)}</b>
           <small>${esc(x.s)}</small>
         </span>
-        <span class="hy-ag__chev">${ic("der", "ic--sm")}</span>
+        <span class="hy-ag__cta">${esc(x.acc || "Ver")}${ic("der", "ic--sm")}</span>
       </button></li>`;
 
     return `<section class="ux-card hy-agenda">
       <div class="ux-card__head">
-        <div><h2 class="ux-card__title">${ic("check")}Trabajo prioritario</h2></div>
+        <div>
+          <h2 class="ux-card__title">${ic("rayo")}Trabajo prioritario <small>${todos.length}</small></h2>
+          <p class="ux-card__sub">Qué atacar primero hoy, agrupado por urgencia</p>
+        </div>
         ${total > MAX ? `<button class="ux-link" type="button" data-hy="toggle-agenda">${linkTxt}</button>` : ""}
       </div>
+      <div class="hy-ag-tabs" role="tablist" aria-label="Filtrar trabajo prioritario">
+        ${tabs.map(([k, lbl, n]) => `<button type="button" role="tab" aria-selected="${filtro === k}" class="ux-chip ${filtro === k ? "is-on" : ""}" data-hy="ag-filtro" data-v="${k}">${lbl} <span class="ux-count">${n}</span></button>`).join("")}
+      </div>
       ${total ? `<ul class="hy-ag__lista">${visibles.map(fila).join("")}</ul>`
-        : `<div class="ux-empty"><span class="ux-empty__ico">${ic("check")}</span><h4>Nada pendiente para hoy</h4></div>`}
+        : `<div class="ux-empty"><span class="ux-empty__ico">${ic("check")}</span><h4>Nada pendiente en esta categoría</h4></div>`}
     </section>`;
   }
 
@@ -834,6 +809,138 @@
     return "";
   }
 
+  // --------------------------------------------------- vista Hoy (v6 limpia)
+  // Dos columnas arriba: qué equipos atacar + (personal en turno, fallas por día
+  // y por qué fallan). Sin gráficas repetidas ni cajas vacías de paro.
+  // Abajo: qué hay que hacer hoy y almacén/repuestos.
+  function datosAlmacen() {
+    const C = window.COMPRAS;
+    let atrasadas = [];
+    let porPedir = [];
+    let sinEntregar = 0;
+    let telegram = 0;
+    try {
+      if (C && typeof C.lineas === "function") {
+        atrasadas = C.lineas().filter((l) => l && l.k === "atrasada").sort((a, b) => (b.atraso || 0) - (a.atraso || 0));
+      }
+      if (C && typeof C.porPedir === "function") {
+        porPedir = C.porPedir().filter((x) => x && !x.viejo);
+      }
+    } catch (e) {}
+    try {
+      const sols = window.almSolicitudes ? window.almSolicitudes() : [];
+      sinEntregar = sols.filter((s) => (s.estado || "emitida") === "emitida").length;
+      telegram = sols.filter((s) => s.estado === "pedido").length;
+    } catch (e) {}
+    return { atrasadas, porPedir, sinEntregar, telegram, totalAlerta: atrasadas.length + porPedir.length };
+  }
+
+  function seccionAccionesHoy() {
+    const todos = agenda();
+    const cuenta = (c) => todos.filter((x) => x.cat === c).length;
+    const filtro = vista.agFiltro || "";
+    const items = filtro ? todos.filter((x) => x.cat === filtro) : todos;
+    const MAX = 6;
+    const visibles = vista.verTodo ? items : items.slice(0, MAX);
+    const filtros = [
+      ["", "Todo", todos.length],
+      ["critico", "Urgente", cuenta("critico")],
+      ["insp", "Inspecciones", cuenta("insp")],
+      ["almacen", "Almacén", cuenta("almacen")],
+    ];
+
+    const fila = (x) => `<li><button type="button" class="hy-row hy-row--flat" data-hy="${x.hy}" ${x.v ? `data-v="${esc(x.v)}"` : ""} ${x.id ? `data-id="${esc(x.id)}"` : ""} ${x.cod ? `data-cod="${esc(x.cod)}"` : ""}>
+      <i class="hy-dot ${x.tono ? "is-" + x.tono : ""}" aria-hidden="true"></i>
+      <span class="hy-row__body">
+        <span class="hy-row__top"><b>${esc(x.t)}</b></span>
+        <small>${esc(x.s)}</small>
+      </span>
+      <span class="hy-row__cta">${esc(x.acc || "Ver")} →</span>
+    </button></li>`;
+
+    return `<section class="hy-sec">
+      <div class="hy-sec__head">
+        <div>
+          <h2>Qué hay que hacer hoy</h2>
+          <p>Acciones abiertas, paradas, inspecciones recomendadas y tareas</p>
+        </div>
+        <div class="hy-sec__links">
+          <button type="button" class="hy-link" data-hy="pendientes">Pendientes →</button>
+          <button type="button" class="hy-link" data-go="seguimiento">Seguimiento →</button>
+        </div>
+      </div>
+      <div class="hy-filtros" role="tablist" aria-label="Filtrar acciones">
+        ${filtros.map(([k, lbl, n]) => `<button type="button" role="tab" aria-selected="${filtro === k}" class="${filtro === k ? "is-on" : ""}" data-hy="ag-filtro" data-v="${k}">${lbl} <span>${n}</span></button>`).join("")}
+      </div>
+      ${items.length
+        ? `<ul class="hy-list">${visibles.map(fila).join("")}</ul>
+           ${items.length > MAX ? `<div class="hy-sec__more"><button type="button" class="hy-link" data-hy="toggle-agenda">${vista.verTodo ? "Ver menos" : `Ver las ${items.length} acciones`}</button></div>` : ""}`
+        : `<p class="hy-empty">Nada pendiente en esta categoría.</p>`}
+    </section>`;
+  }
+
+  function seccionAlmacen(ALM) {
+    const pvCorto = (p) => String(p || "").replace(/\s+(S\.?A\.?S\.?|S\.?A\.?|LTDA\.?|SAS|INC)\s*$/i, "").replace(/\s+/g, " ").trim().slice(0, 28);
+    const filas = [];
+
+    if (ALM.telegram) {
+      filas.push(`<li><button type="button" class="hy-row hy-row--flat" data-hy="almacen">
+        <i class="hy-dot is-warn" aria-hidden="true"></i>
+        <span class="hy-row__body">
+          <span class="hy-row__top"><b>${ALM.telegram} ${ALM.telegram === 1 ? "pedido llegó" : "pedidos llegaron"} por Telegram</b></span>
+          <small>Pasar a una solicitud formal de almacén</small>
+        </span>
+        <span class="hy-row__cta">Abrir →</span>
+      </button></li>`);
+    }
+    if (ALM.sinEntregar) {
+      filas.push(`<li><button type="button" class="hy-row hy-row--flat" data-hy="historial">
+        <i class="hy-dot" aria-hidden="true"></i>
+        <span class="hy-row__body">
+          <span class="hy-row__top"><b>${ALM.sinEntregar} ${ALM.sinEntregar === 1 ? "solicitud sin entregar" : "solicitudes sin entregar"}</b></span>
+          <small>Confirmar entrega con almacén</small>
+        </span>
+        <span class="hy-row__cta">Historial →</span>
+      </button></li>`);
+    }
+    ALM.atrasadas.slice(0, 3).forEach((l) => {
+      filas.push(`<li><button type="button" class="hy-row hy-row--flat" data-hy="compras">
+        <i class="hy-dot is-bad" aria-hidden="true"></i>
+        <span class="hy-row__body">
+          <span class="hy-row__top"><b>${esc(l.d || l.c)}</b> <span class="hy-code">${esc(l.c)}</span></span>
+          <small>Compra atrasada ${l.atraso} d${l.pv ? " · " + esc(pvCorto(l.pv)) : ""}${l.oc ? " · OC " + esc(l.oc) : ""}</small>
+        </span>
+        <span class="hy-row__cta">Por llegar →</span>
+      </button></li>`);
+    });
+    ALM.porPedir.slice(0, 3).forEach((x) => {
+      filas.push(`<li><button type="button" class="hy-row hy-row--flat" data-hy="pedir" data-cod="${esc(x.cod)}" data-v="${esc(x.eqCod || x.eq)}">
+        <i class="hy-dot ${x.vence < 0 ? "is-bad" : "is-warn"}" aria-hidden="true"></i>
+        <span class="hy-row__body">
+          <span class="hy-row__top"><b>${esc(x.d || x.cod)}</b> <span class="hy-code">${esc(x.cod)}</span></span>
+          <small>${esc(x.eq)} · pedir antes del ${esc(N.fmt.corta(x.pedir))} · hay ${N.fmt.num(x.hay)} de ${N.fmt.num(x.q)}</small>
+        </span>
+        <span class="hy-row__cta">Pedir →</span>
+      </button></li>`);
+    });
+
+    return `<section class="hy-sec">
+      <div class="hy-sec__head">
+        <div>
+          <h2>Almacén y repuestos</h2>
+          <p>${ALM.atrasadas.length} ${ALM.atrasadas.length === 1 ? "compra atrasada" : "compras atrasadas"} · ${ALM.porPedir.length} por pedir del plan${ALM.sinEntregar ? ` · ${ALM.sinEntregar} sin entregar` : ""}</p>
+        </div>
+        <div class="hy-sec__links">
+          <button type="button" class="hy-link" data-hy="almacen">Buscar repuesto →</button>
+          <button type="button" class="hy-link" data-hy="compras">Por llegar →</button>
+        </div>
+      </div>
+      ${filas.length
+        ? `<ul class="hy-list">${filas.join("")}</ul>`
+        : `<p class="hy-empty">Todo al día: no hay compras atrasadas ni repuestos urgentes por pedir.</p>`}
+    </section>`;
+  }
+
   // ------------------------------------------------------------------ vista
   function render() {
     const raiz = document.getElementById("hoyRoot");
@@ -845,50 +952,46 @@
     const alta = ab.filter((p) => p.prioridad === "alta").length;
     const paradas = paradasPorFalla();
     const A = analisis(paradas);
+    const ALM = datosAlmacen();
+    const fechaTxt = N.fmt.fechaLarga(hoy).replace(/^./, (c) => c.toUpperCase());
 
-    raiz.innerHTML = `<div class="ux-page ux-seq">
-      <div class="ux-head">
-        <div class="ux-head__txt">
-          <p class="ux-eyebrow">${ic(t.turno === "Día" ? "sol" : "luna")}${esc(N.fmt.fechaLarga(hoy).replace(/^./, (c) => c.toUpperCase()))} · turno de ${t.turno === "Día" ? "día" : "noche"} en curso</p>
+    const metrica = ({ n, label, sub, tono = "", go }) => `<button type="button" class="hy-metric ${tono}" data-hy="${go}">
+      <span>${esc(label)}</span>
+      <b data-n="${Number(n) || 0}">${Number(n || 0).toLocaleString("es-CO")}</b>
+      <small>${sub}</small>
+    </button>`;
+
+    raiz.innerHTML = `<div class="hy-page">
+      <header class="hy-head">
+        <div>
+          <p class="hy-eyebrow">Turno de ${t.turno === "Día" ? "día" : "noche"} · ${esc(fechaTxt)}</p>
           <h1 class="ux-title">${saludo()}</h1>
         </div>
-        <div class="ux-head__acts">
+        <div class="hy-head__acts">
           <div class="ux-seg" aria-label="Periodo">${[["mes", "Este mes"], ["7", "7 días"]].map(([k, l]) => `<button type="button" class="${vista.periodo === k ? "is-on" : ""}" data-hy="periodo" data-v="${k}">${l}</button>`).join("")}</div>
           <div class="ux-seg" aria-label="Sede">${["", "Sede 4", "Sede 2"].map((s) => `<button type="button" class="${vista.sede === s ? "is-on" : ""}" data-hy="sede" data-v="${s}">${s || "Las dos"}</button>`).join("")}</div>
+          <button type="button" class="ux-btn ux-btn--primary" data-hy="nueva">${ic("mas", "ic--sm")}Novedad</button>
         </div>
+      </header>
+
+      <div class="hy-metrics" role="region" aria-label="Resumen rápido">
+        ${metrica({ n: paradas.length, label: "Paradas ahora", sub: paradas.length ? paradas.slice(0, 2).map((r) => esc(r.eq)).join(", ") + (paradas.length > 2 ? "…" : "") : "ninguna máquina parada", tono: paradas.length ? "is-bad" : "", go: "paradas-modal" })}
+        ${metrica({ n: A.fallas, label: "Fallas de máquina", sub: `≈${A.porDiaProm.toLocaleString("es-CO", { maximumFractionDigits: 0 })}/día · ${esc(nombrePeriodo())}`, go: "indicadores" })}
+        ${metrica({ n: ab.length, label: "Pendientes abiertos", sub: alta ? `<span class="hy-rojo">${alta} urgentes</span>` : "ninguno urgente", tono: alta ? "is-warn" : "", go: "pendientes" })}
+        ${metrica({ n: ALM.totalAlerta, label: "Por llegar / pedir", sub: ALM.totalAlerta ? `${ALM.atrasadas.length} atrasadas · ${ALM.porPedir.length} por pedir` : "todo al día", tono: ALM.atrasadas.length ? "is-bad" : "", go: "compras" })}
       </div>
 
-      <div class="hy-stats hy-stats--4c">
-        ${kpi({ ico: "falla", n: A.fallas, titulo: "Fallas de máquina", pie: `≈${A.porDiaProm.toLocaleString("es-CO", { maximumFractionDigits: 0 })} por día · ${esc(nombrePeriodo())}`, tono: A.fallas ? "is-bad" : "", go: "indicadores" })}
-        ${kpi({ ico: "reloj", n: Math.round(A.minTotal / 60), unidad: "h", titulo: "Horas de paro", pie: `mínimo · ${A.conDur} de ${A.regs.length} con duración`, go: "indicadores" })}
-        ${kpi({ ico: "alerta", n: paradas.length, titulo: "Paradas ahora", pie: paradas.length ? paradas.slice(0, 2).map((r) => esc(r.eq)).join(", ") + (paradas.length > 2 ? "…" : "") : "ninguna máquina parada", tono: paradas.length ? "is-bad" : "", go: "paradas-modal" })}
-        ${kpi({ ico: "pendientes", n: ab.length, titulo: "Pendientes", pie: alta ? `<span class="hy-rojo">${alta} prioridad alta</span>` : "ninguno urgente", go: "pendientes" })}
-      </div>
-
-      ${window.ABASTECIMIENTO ? `<div class="hy-abajo">${window.ABASTECIMIENTO.renderBannerAlertas({ compacto: true, idPrefix: "hy" })}</div>` : ""}
-
-      <div class="ux-grid ux-grid--main">
+      <div class="hy-overview">
         ${tarjetaEstado(A)}
-        <div class="ux-stack">
+        <aside class="hy-side">
           ${tarjetaTurno()}
           ${tarjetaDias(A)}
-        </div>
+          ${tarjetaTipos(A)}
+        </aside>
       </div>
 
-      <div class="hy-tres">
-        ${barrasEquipos(A, { titulo: "Fallas por equipo", sub: `Fallas correctivas de máquina · ${esc(nombrePeriodo())}`, clave: "n", fmt: String, max: 10 })}
-        ${barrasEquipos(A, { titulo: "Horas de paro por equipo", sub: "Solo reportes que traen duración", clave: "min", fmt: horasTxt, max: 8 })}
-        ${tarjetaTipos(A)}
-      </div>
-
-      <div class="hy-abajo">${tarjetasPesan(A)}</div>
-
-      <div class="hy-abajo">${tarjetaAgenda()}</div>
-
-      <div class="hy-abajo hy-unificado">
-        ${window.ABASTECIMIENTO ? window.ABASTECIMIENTO.renderPanelConsumo({ limite: 6, containerId: "hyConsumo" }) : ""}
-        ${tarjetaZonasResumen()}
-      </div>
+      ${seccionAccionesHoy()}
+      ${seccionAlmacen(ALM)}
     </div>
     ${renderSheet()}`;
     window.SHELL?.animarNumeros(raiz);
@@ -922,6 +1025,11 @@
       const a = b.dataset.hy;
       const v = b.dataset.v;
       if (a === "periodo") { vista.periodo = v; vista.todosEq = false; render(); return; }
+      if (a === "sede") { vista.sede = v; render(); return; }
+      if (a === "ag-filtro") { vista.agFiltro = v; vista.verTodo = false; render(); return; }
+      if (a === "toggle-turno-bar") { vista.verTurno = !vista.verTurno; render(); return; }
+      if (a === "nueva-insp") { window.inspAbrirForm?.(); return; }
+      if (a === "compras") { window.goCompras?.(); window.scrollTo({ top: 0, behavior: "auto" }); return; }
       if (a === "toggle-eq") { vista.todosEq = !vista.todosEq; render(); return; }
       if (a === "toggle-agenda") { vista.verTodo = !vista.verTodo; render(); return; }
       if (a === "toggle-turno") {
@@ -932,7 +1040,6 @@
         return;
       }
       if (a === "quien") { vista.quien = true; render(); raiz.querySelector('[data-hy-form="quien"] input')?.focus(); return; }
-      if (a === "sede") { vista.sede = v; render(); }
       else if (a === "dia") { vista.dia = v; render(); }
       else if (a === "ver-evento") { vista.sheet = { tipo: "evento", id: b.dataset.id }; render(); }
       else if (a === "ver-fallas-insp") { vista.sheet = { tipo: "fallas", cod: v, eqNom: nombreEq(v) || v, dias: 14 }; render(); }
@@ -998,6 +1105,8 @@
   N.on("presupuesto", repintar);
   N.on("inventario", repintar);
   N.on("usuario", repintar);
+  N.on("turnos", repintar);
+  window.TURNOS?.alCambiar?.(repintar);
   window.MTTO_STORE?.alCambiar(repintar);
 
   function goHoy() {

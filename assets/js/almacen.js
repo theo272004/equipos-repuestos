@@ -254,8 +254,11 @@
     // solicitud. Cada paso usa todo el ancho de la página.
     const llenar = vista.paso === "llenar";
     raiz.innerHTML = `
-      <div class="section-bar">
-        <div><h2>${llenar ? (borrador.editando ? "Corregir la solicitud" : "Llenar la solicitud") : "Buscar repuestos"}</h2></div>
+      <div class="section-bar alm-head">
+        <div>
+          <h2>${llenar ? (borrador.editando ? "Corregir la solicitud" : "Llenar la solicitud") : "Buscar repuestos"}</h2>
+          ${llenar ? "" : `<p class="alm-head__sub">Escribe el nombre, código, estante o máquina y pulsa <b>Pedir</b>.</p>`}
+        </div>
         <div class="section-actions">${llenar ? "" : htmlBotonesCarga()}<span id="almPasos">${htmlPasos()}</span></div>
       </div>
       <div id="almPedidos">${htmlPedidos()}</div>
@@ -265,7 +268,7 @@
             <svg class="alm-search-ico ic" viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
             </svg>
-            <input type="search" id="almQ" value="${esc(vista.q)}" placeholder="C&oacute;digo, descripci&oacute;n, estante o equipo (ej. rodamiento 6204, R01/Z0505, blisteadora 2)&hellip;" aria-label="Buscar piezas en almac&eacute;n" autocomplete="off">
+            <input type="search" id="almQ" value="${esc(vista.q)}" placeholder="Ej: rodamiento 6204, correa, sensor, NJP 2 o c&oacute;digo 7419&hellip;" aria-label="Buscar piezas en almac&eacute;n" autocomplete="off">
             ${vista.q ? `<button type="button" class="alm-search-clear" id="almClear" aria-label="Borrar b&uacute;squeda" title="Borrar b&uacute;squeda">&times;</button>` : `<kbd class="alm-search-kbd ux-kbd">Ctrl K</kbd>`}
           </div>
           <div class="alm-chips" id="almChips">${htmlChips()}</div>
@@ -274,7 +277,7 @@
         </div>
         <aside class="alm-side" id="almSolicitud">${htmlSolicitud()}</aside>
       </div>
-      <div class="alm-carrito" id="almCarrito" ${llenar ? "hidden" : ""}></div>`;
+      <div class="alm-carrito" id="almCarrito" ${llenar || !borrador.lineas.length ? "hidden" : ""}></div>`;
     const q = document.getElementById("almQ");
     q.addEventListener("input", () => {
       const antes = vista.q;
@@ -320,19 +323,20 @@
   function ocultarSol() { ponerPaso("buscar"); }
   function verSol() { ponerPaso("llenar"); }
 
-  // Barra de abajo en el paso 1: lo elegido y el botón para seguir
+  // Barra de abajo en el paso 1: solo visible cuando hay piezas elegidas
   function pintarIrSol() {
     const n = borrador.lineas.length;
+    const llenar = vista.paso === "llenar";
     const pasos = document.getElementById("almPasos");
     if (pasos) pasos.innerHTML = htmlPasos();
     const c = document.getElementById("almCarrito");
     if (!c) return;
     c.classList.toggle("is-vacio", !n);
+    c.hidden = !n || llenar;
+    if (!n) { c.innerHTML = ""; return; }
     const nombres = borrador.lineas.slice(-3).reverse().map((l) => esc(l.desc || l.cod)).join(" · ");
-    c.innerHTML = n
-      ? `<div class="alm-carrito__txt"><b>${n} ${n === 1 ? "pieza elegida" : "piezas elegidas"}</b><span>${nombres}${n > 3 ? " · …" : ""}</span></div>
-         <button class="ux-btn ux-btn--primary" type="button" data-alm="paso-llenar">${borrador.editando ? "Seguir con la corrección" : "Llenar la solicitud"} <span aria-hidden="true">&rarr;</span></button>`
-      : `<div class="alm-carrito__txt"><span>Busca las piezas y pulsa <b>Pedir</b>. Cuando termines, llenas la solicitud.</span></div>`;
+    c.innerHTML = `<div class="alm-carrito__txt"><b>${n} ${n === 1 ? "pieza elegida" : "piezas elegidas"}</b><span>${nombres}${n > 3 ? " · …" : ""}</span></div>
+      <button class="ux-btn ux-btn--primary" type="button" data-alm="paso-llenar">${borrador.editando ? "Seguir con la corrección" : "Llenar la solicitud"} <span aria-hidden="true">&rarr;</span></button>`;
   }
 
   function pintarResultados() {
@@ -364,8 +368,20 @@
   };
   function htmlBotonesCarga() {
     const ic = (n) => (window.IC ? window.IC(n) : "");
-    return Object.entries(CARGAS).map(([tipo, c]) =>
-      `<button class="ux-btn ux-btn--sm alm-carga" type="button" data-alm="subir-abrir" data-tipo="${tipo}" title="${c.titulo}">${ic(c.ico)}${c.boton} <small>${c.rep}</small></button>`).join("");
+    const inv = window.INVENTARIO;
+    const f = inv && inv.cargado ? inv.frescura().texto.replace(/^Inventario /, "").replace(/dias/, "días") : "sin cargar";
+    const R = window.REQUISICIONES;
+    const rf = R && R.cargado ? R.frescura().texto : "sin cargar";
+    return `<details class="alm-up-menu">
+      <summary class="ux-btn ux-btn--sm">Actualizar inventario <span aria-hidden="true">▾</span></summary>
+      <div class="alm-up-menu__pop">
+        ${Object.entries(CARGAS).map(([tipo, c]) =>
+          `<button type="button" class="alm-up-menu__item" data-alm="subir-abrir" data-tipo="${tipo}">
+            ${ic(c.ico)}
+            <span><b>${c.boton} (${c.rep})</b><small>${tipo === "re356" ? esc(f) : esc(rf)}</small></span>
+          </button>`).join("")}
+      </div>
+    </details>`;
   }
   function abrirSubir(tipo = "re356") {
     if (!CARGAS[tipo]) tipo = "re356";
@@ -450,46 +466,33 @@
   function htmlFuente() {
     const inv = window.INVENTARIO;
     const hay = inv && inv.cargado;
-    const f = inv ? inv.frescura() : { estado: "sin-datos", texto: "" };
     const archivo = inv && inv.fuente === "archivo";
     const aviso = vista.aviso ? `<p class="alm-aviso alm-aviso--${vista.aviso.tipo}" role="status">${vista.aviso.html}</p>` : "";
     const M = window.MAESTRO;
-    const maestro = !M ? ""
-      : M.listo ? `<span title="Todos los códigos de la empresa (reporte RE356R de MiPortal), tengan existencia o no. No trae existencias, estantes ni precios.">maestro de ${M.total.toLocaleString("es-CO")} códigos (${esc(fechaCorta(M.fecha))})</span>`
-      : M.error ? `<button class="pl-reg" type="button" data-alm="maestro" title="${esc(M.error)}">No baj&oacute; el maestro de art&iacute;culos &middot; reintentar</button>`
-      : "";
+    const errMaestro = M && !M.listo && M.error
+      ? `<button class="pl-reg" type="button" data-alm="maestro" title="${esc(M.error)}">No baj&oacute; el maestro &middot; reintentar</button>` : "";
     const R = window.REQUISICIONES;
     const rn = R ? R.nube : {};
-    const reqs = !R ? ""
-      : R.cargado ? `<span title="Lo pedido que aún no llega (reporte RE355 de MiPortal)${R.estado.archivo ? ": " + esc(R.estado.archivo) : ""}">requisiciones ${esc(R.frescura().texto)} (${R.estado.abiertas.toLocaleString("es-CO")} sin llegar)</span>`
-        + (rn.estado === "subiendo" ? " <span class=\"pl-inv pl-inv--nube\">guardando en la nube&hellip;</span>" : rn.estado === "error" ? ` <button class="pl-reg alm-nube-error" type="button" data-alm="req-nube" title="${esc(rn.motivo || "")}">Requisiciones sin guardar en la nube &middot; reintentar</button>` : "")
-      : hay ? `<button class="ux-link" type="button" data-alm="subir-abrir" data-tipo="re355" title="Con el RE355 se ve lo que ya está pedido y lo que falta pedir">carga el RE355</button> para ver qu&eacute; viene en camino` : "";
+    const errReq = R && R.cargado && rn.estado === "error"
+      ? `<button class="pl-reg alm-nube-error" type="button" data-alm="req-nube" title="${esc(rn.motivo || "")}">Requisiciones sin guardar en la nube &middot; reintentar</button>` : "";
     const trabajando = vista.trabajando ? `<p class="alm-aviso alm-aviso--info" role="status">${esc(vista.trabajando)}</p>` : "";
     const n = vista.nube;
-    const nube = !n ? ""
-      : n.estado === "subiendo" ? `<span class="pl-inv pl-inv--nube" role="status">${navigator.onLine === false ? "Sin conexi&oacute;n: se guarda en la nube al volver la se&ntilde;al" : "Guardando en la nube&hellip;"}</span>`
-      : n.estado === "ok" ? `<span class="pl-inv pl-inv--fresco" role="status" title="${n.parcial ? "Reporte parcial: no se dio nada por agotado" : "Lo ven todos los equipos del taller"}">Guardado en la nube${n.parcial ? " (parcial)" : ""}</span>`
-      : n.estado === "error" ? `<button class="pl-reg alm-nube-error" type="button" data-alm="subir-nube" title="${esc(n.motivo || "")}">No se guard&oacute; en la nube &middot; reintentar</button>`
-      : ""; // sin nube: la etiqueta del inventario ya dice "solo en este equipo"
-    // Un archivo cargado antes de que se guardara solo en la nube
+    const errNube = n && n.estado === "error"
+      ? `<button class="pl-reg alm-nube-error" type="button" data-alm="subir-nube" title="${esc(n.motivo || "")}">No se guard&oacute; en la nube &middot; reintentar</button>` : "";
     const sinSubir = !n && archivo && !inv.estado.enNube && window.CLOUD && window.CLOUD.enabled
-      ? `<button class="pl-reg" type="button" data-alm="subir-nube" title="Para que lo vean los demás equipos y no se pierda">Guardar en la nube</button>` : "";
-    // Una sola línea bajo los filtros: de cuándo son las existencias. El botón
-    // de cargar va arriba, con los pasos.
-    const extras = [nube, sinSubir, archivo && !(n && n.estado === "ok") && !inv.estado.enNube ? `<button class="pl-reg" type="button" data-alm="olvidar" title="Volver a lo que suba el puente de MiPortal">Quitar el archivo</button>` : ""].filter(Boolean).join("");
-    return `
-      <p class="alm-fresc">${hay
-        ? `<i class="alm-fuente__dot is-${f.estado}"></i>Existencias del RE356 ${esc(f.texto.replace(/^Inventario /, "").replace(/dias/, "días"))} · ${inv.estado.articulos.toLocaleString("es-CO")} artículos`
-        : `<i class="alm-fuente__dot"></i>Sin reporte RE356: <button class="ux-link" type="button" data-alm="subir-abrir" data-tipo="re356">cárgalo</button> para ver existencias y precios`}${maestro ? ` · ${maestro}` : ""}${reqs ? ` · ${reqs}` : ""}${extras ? ` <span class="alm-fresc__acc">${extras}</span>` : ""}</p>
-      ${trabajando}${aviso}`;
+      ? `<button class="pl-reg" type="button" data-alm="subir-nube" title="Para que lo vean los demás equipos">Guardar en la nube</button>` : "";
+    const sinInv = !hay
+      ? `<p class="alm-fresc"><i class="alm-fuente__dot"></i>Sin inventario cargado: <button class="ux-link" type="button" data-alm="subir-abrir" data-tipo="re356">subir archivo de existencias</button> para ver cantidades y precios.</p>` : "";
+    const alertas = [errMaestro, errReq, errNube, sinSubir].filter(Boolean).join(" ");
+    return `${sinInv}${alertas ? `<p class="alm-fresc">${alertas}</p>` : ""}${trabajando}${aviso}`;
   }
 
   function htmlChips() {
     const lista = universo();
     const n = { stock: lista.filter((i) => i.exist > 0).length, plan: lista.filter((i) => i.equipos.length).length, min: lista.filter((i) => i.bajoMin).length, pedir: lista.filter((i) => i.pedir).length, camino: lista.filter((i) => i.camino > 0).length };
-    const chip = (id, txt, cant) => `<button type="button" class="alm-chip ${vista.filtro === id ? "is-on" : ""}" data-alm="filtro" data-v="${id}">${txt} <span>${cant}</span></button>`;
+    const chip = (id, txt, cant) => `<button type="button" class="alm-chip ${vista.filtro === id ? "is-on" : ""}" data-alm="filtro" data-v="${id}">${txt}${cant !== null ? ` <span>${cant}</span>` : ""}</button>`;
     const R = window.REQUISICIONES && window.REQUISICIONES.cargado;
-    return chip("stock", "Con existencia", n.stock) + chip("plan", "Piezas del plan", n.plan) + (n.min ? chip("min", "Bajo el m&iacute;nimo", n.min) : "")
+    return chip("", "Todos", null) + chip("stock", "Con existencia", n.stock) + chip("plan", "Del plan", n.plan) + (n.min ? chip("min", "Bajo m&iacute;nimo", n.min) : "")
       + (R && n.pedir ? chip("pedir", "Por comprar", n.pedir) : "") + (R && n.camino ? chip("camino", "En camino", n.camino) : "") + htmlFamilias();
   }
 
@@ -561,37 +564,48 @@
 
   function htmlResultados() {
     const tokens = planTokens(vista.q);
-    if (!tokens.length && !vista.filtro && (vista.fam === "" || vista.fam === "mtto")) {
-      return `
-        <div class="alm-empty-guide">
-          <div class="alm-empty-guide__head">
-            <div class="alm-empty-guide__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>
-            </div>
-            <div>
-              <h3>Buscador de piezas y repuestos</h3>
-              <p>Escribe el c&oacute;digo, nombre de la pieza, estante f&iacute;sico de almac&eacute;n (ej. <b>R01/Z0505</b>) o el nombre del equipo que la usa.</p>
-            </div>
-          </div>
-          <div class="alm-sugerencias">
-            <span class="alm-sugerencias__tit">B&uacute;squedas r&aacute;pidas:</span>
-            <button type="button" class="alm-sug-btn" data-alm-sug="rodamiento">Rodamientos</button>
-            <button type="button" class="alm-sug-btn" data-alm-sug="correa">Correas</button>
-            <button type="button" class="alm-sug-btn" data-alm-sug="sensor">Sensores</button>
-            <button type="button" class="alm-sug-btn" data-alm-sug="valvula">V&aacute;lvulas</button>
-            <button type="button" class="alm-sug-btn" data-alm-sug="cuchilla">Cuchillas</button>
-            <button type="button" class="alm-sug-btn" data-alm-sug="empaque">Retenes y empaques</button>
-          </div>
-        </div>`;
+    const esInicial = !tokens.length && !vista.filtro && (vista.fam === "" || vista.fam === "mtto");
+    let res = [], eqs = [];
+    let inicialHeader = "";
+    if (esInicial) {
+      const todos = universo();
+      const conStock = todos.filter((i) => i.exist > 0 && !i.otraArea);
+      const delPlan = todos.filter((i) => i.equipos.length);
+      const base = conStock.length ? conStock : delPlan.length ? delPlan : todos;
+      res = base.slice().sort((a, b) => (b.exist || 0) - (a.exist || 0) || String(a.desc).localeCompare(String(b.desc)));
+      const etiquetas = conStock.length ? "repuestos con existencia" : delPlan.length ? "piezas del plan de mantenimiento" : "artículos";
+      inicialHeader = `
+        <div class="alm-sugerencias">
+          <span class="alm-sugerencias__tit">B&uacute;squedas r&aacute;pidas</span>
+          <button type="button" class="alm-sug-btn" data-alm-sug="rodamiento">Rodamientos</button>
+          <button type="button" class="alm-sug-btn" data-alm-sug="correa">Correas</button>
+          <button type="button" class="alm-sug-btn" data-alm-sug="sensor">Sensores</button>
+          <button type="button" class="alm-sug-btn" data-alm-sug="valvula">V&aacute;lvulas</button>
+          <button type="button" class="alm-sug-btn" data-alm-sug="cuchilla">Cuchillas</button>
+          <button type="button" class="alm-sug-btn" data-alm-sug="empaque">Empaques y retenes</button>
+        </div>
+        <p class="pl-soft alm-cuenta">Mostrando ${Math.min(25, res.length)} de ${res.length.toLocaleString("es-CO")} ${etiquetas} &middot; escribe arriba para filtrar al instante.</p>`;
+    } else {
+      const b = buscar();
+      res = b.lista; eqs = b.eqs;
     }
-    const { lista: res, eqs } = buscar();
+
     const deEquipo = eqs.length
       ? `<p class="alm-aviso alm-aviso--info">Piezas de <strong>${eqs.slice(0, 3).map((e) => esc(e.n)).join(", ")}${eqs.length > 3 ? ` y ${eqs.length - 3} equipos m&aacute;s` : ""}</strong>, seg&uacute;n el plan de mantenimiento.
           <button class="pl-reg" type="button" data-alm="todo">Buscar &laquo;${esc(vista.q)}&raquo; en todo el almac&eacute;n</button></p>`
       : vista.todo ? `<p class="pl-soft"><button class="pl-reg" type="button" data-alm="porEquipo">Ver solo las piezas del equipo</button></p>` : "";
-    if (!res.length) return deEquipo + `<div class="pl-empty"><h3>Nada coincide</h3><p>Prueba con menos palabras o con el c&oacute;digo interno.</p></div>`;
+
+    if (!res.length) {
+      const hayFiltro = Boolean(vista.filtro || (vista.fam && vista.fam !== "mtto"));
+      const rescue = hayFiltro
+        ? `<p><button class="ux-btn ux-btn--sm" type="button" data-alm="limpiar-filtros">Buscar ${vista.q ? `&laquo;${esc(vista.q)}&raquo; ` : ""}en todo el almac&eacute;n</button></p>`
+        : `<p>Prueba con menos palabras, un estante o el c&oacute;digo interno.</p>`;
+      return deEquipo + `<div class="pl-empty"><h3>${hayFiltro ? "No hay resultados con el filtro actual" : "Nada coincide"}</h3>${rescue}</div>`;
+    }
+
+    const lim = esInicial ? Math.min(vista.limite, 25) : vista.limite;
     const enSol = new Set(borrador.lineas.map((l) => l.cod));
-    const filas = res.slice(0, vista.limite).map((it) => `
+    const filas = res.slice(0, lim).map((it) => `
       <tr class="${it.bajoMin ? "is-bajo" : ""} ${it.enBodega ? "" : "is-fuera-alm"}">
         <td class="alm-accion">${enSol.has(it.cod)
           ? `<button class="pl-reg is-on" type="button" data-alm="quitar" data-cod="${esc(it.cod)}" title="Quitar de la solicitud">Pedida &#10003;</button>`
@@ -604,9 +618,8 @@
         <td class="pl-num alm-min ${it.min ? "" : "is-vacio"}" data-l="Mín.">${it.min ? fmt(it.min) : "&mdash;"}</td>
         <td class="alm-uso ${it.equipos.length ? "" : "is-vacio"}" data-l="Usado en">${usadoEn(it)}</td>
       </tr>`).join("");
-    const mas = res.length > vista.limite ? `<button class="pl-reg alm-mas" type="button" data-alm="mas">Ver ${Math.min(60, res.length - vista.limite)} m&aacute;s (quedan ${res.length - vista.limite})</button>` : "";
-    return `${deEquipo}
-      <p class="pl-soft alm-cuenta">${res.length} ${res.length === 1 ? "art&iacute;culo" : "art&iacute;culos"}${vista.filtro === "pedir" ? ` · <button class="pl-reg" type="button" data-alm="lista-pedir" title="Excel con lo que falta, para pasarlo a requisici&oacute;n en MiPortal">Descargar la lista</button>` : ""}</p>
+    const mas = !esInicial && res.length > lim ? `<button class="pl-reg alm-mas" type="button" data-alm="mas">Ver ${Math.min(60, res.length - lim)} m&aacute;s (quedan ${res.length - lim})</button>` : "";
+    return `${esInicial ? inicialHeader : deEquipo + `<p class="pl-soft alm-cuenta">${res.length} ${res.length === 1 ? "art&iacute;culo" : "art&iacute;culos"}${vista.filtro === "pedir" ? ` · <button class="pl-reg" type="button" data-alm="lista-pedir" title="Excel con lo que falta, para pasarlo a requisici&oacute;n en MiPortal">Descargar la lista</button>` : ""}</p>`}
       <div class="pl-tablewrap">
         <table class="pl-table alm-table">
           <thead><tr><th></th><th>C&oacute;digo</th><th>Descripci&oacute;n</th><th>U/M</th><th class="pl-num">Exist.</th><th>D&oacute;nde</th><th class="pl-num">M&iacute;n.</th><th>Usado en</th></tr></thead>
@@ -1268,6 +1281,7 @@
       else if (accion === "mas") { vista.limite += 60; pintarResultados(); }
       else if (accion === "todo" || accion === "porEquipo") { vista.todo = accion === "todo"; vista.limite = 60; pintarResultados(); }
       else if (accion === "filtro") { vista.filtro = vista.filtro === b.dataset.v ? "" : b.dataset.v; vista.limite = 60; pintarResultados(); }
+      else if (accion === "limpiar-filtros") { vista.filtro = ""; vista.fam = ""; vista.todo = true; vista.limite = 60; pintarResultados(); }
       else if (accion === "emitir") emitir();
       else if (accion === "vaciar") { if (window.confirm(borrador.editando ? "¿Descartar la corrección? La solicitud queda como estaba." : "¿Vaciar la solicitud?")) { borrador = nuevoBorrador(borrador); guardarBorrador(); pintarSolicitud(); pintarResultados(); } }
       else if (accion === "maestro") { window.MAESTRO?.cargar({ reintentar: true }); pintarFuente(); }

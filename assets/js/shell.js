@@ -81,32 +81,32 @@
   // Vistas: nombre interno -> título, grupo del menú, icono y cómo abrirla
   // g: la sección del menú a la que pertenece; pt: el nombre corto de su pestaña
   const VISTAS = {
-    hoy: { t: "Inicio", g: "Inicio", ico: "inicio", go: (o) => window.goHoy?.(o) },
+    hoy: { t: "Hoy", g: "Hoy", ico: "inicio", go: (o) => window.goHoy?.(o) },
     home: { t: "Equipos", pt: "Fichas", g: "Equipos", ico: "equipos", go: () => window.goHome?.() },
     results: { t: "Buscar equipos", g: "Equipos", nav: "home", ico: "equipos", oculta: true, go: () => window.goResults?.({ keepSelection: true }) },
     detail: { t: "Ficha del equipo", g: "Equipos", nav: "home", ico: "equipos", oculta: true, go: (o) => o && o.id && window.openDetail?.(o.id) },
-    plan: { t: "Plan de mantenimiento", pt: "Plan de mantenimiento", g: "Equipos", ico: "plan", go: (o) => window.goPlan?.(o && o.q) },
-    turnos: { t: "Personal en turno", pt: "Personal", g: "Turno", ico: "turnos", go: () => window.goTurnos?.() },
-    registro: { t: "Registro diario", pt: "Registro", g: "Turno", ico: "registro", go: (o) => window.goRegistro?.(o) },
-    reportes: { t: "Reportes de turno", pt: "Reportes", g: "Turno", ico: "reportes", go: (o) => window.goReportes?.(o && o.id) },
-    diario: { t: "Calendario", pt: "Calendario", g: "Turno", ico: "calendario", go: () => window.goDiario?.() },
-    seguimiento: { t: "Seguimiento del mantenimiento", pt: "Seguimiento", g: "Mantenimiento", ico: "llave", badge: "sbMtto", go: (o) => window.goSeguimiento?.(o) },
-    zonas: { t: "Mapa de Zonas y Fracttal", pt: "Zonas y Fracttal", g: "Mantenimiento", ico: "capas", go: (o) => window.goZonas?.(o) },
-    insp: { t: "Inspecciones", pt: "Inspecciones", g: "Mantenimiento", ico: "insp", go: () => window.goInsp?.() },
-    pendientes: { t: "Pendientes", pt: "Pendientes", g: "Mantenimiento", ico: "pendientes", badge: "sbPendientes", go: (o) => window.goPendientes?.(o) },
-    tasks: { t: "Tareas", pt: "Tareas", g: "Mantenimiento", ico: "tareas", badge: "sbTareas", go: () => window.goTasks?.() },
-    almacen: { t: "Almacén", pt: "Repuestos y solicitudes", g: "Almacén", ico: "almacen", go: (o) => window.goAlmacen?.(o) },
-    compras: { t: "Repuestos por llegar", pt: "Por llegar", g: "Almacén", ico: "caja", go: (o) => window.goCompras?.(o) },
-    presupuesto: { t: "Presupuesto", pt: "Presupuesto", g: "Almacén", ico: "presupuesto", go: (o) => window.goPresupuesto?.(o) },
+    plan: { t: "Plan de piezas", pt: "Plan de piezas", g: "Equipos", ico: "plan", go: (o) => window.goPlan?.(o && o.q) },
+    pendientes: { t: "Pendientes", pt: "Pendientes", g: "Trabajo", ico: "pendientes", badge: "sbPendientes", go: (o) => window.goPendientes?.(o) },
+    seguimiento: { t: "Seguimiento", pt: "Seguimiento", g: "Trabajo", ico: "llave", badge: "sbMtto", go: (o) => window.goSeguimiento?.(o) },
+    zonas: { t: "Mapa de Zonas y Fracttal", pt: "Zonas y Fracttal", g: "Trabajo", ico: "capas", go: (o) => window.goZonas?.(o) },
+    insp: { t: "Inspecciones", pt: "Inspecciones", g: "Trabajo", ico: "insp", go: () => window.goInsp?.() },
+    tasks: { t: "Tareas", pt: "Tareas", g: "Trabajo", ico: "tareas", badge: "sbTareas", go: () => window.goTasks?.() },
+    almacen: { t: "Almacén", pt: "Buscar y pedir", g: "Almacén", ico: "almacen", go: (o) => window.goAlmacen?.(o) },
+    compras: { t: "Por llegar", pt: "Por llegar", g: "Almacén", ico: "caja", go: (o) => window.goCompras?.(o) },
     solicitudes: { t: "Historial de solicitudes", pt: "Historial", g: "Almacén", ico: "reloj", badge: "sbSolic", go: (o) => window.goSolicitudes?.(o) },
+    presupuesto: { t: "Presupuesto", pt: "Presupuesto", g: "Almacén", ico: "presupuesto", go: (o) => window.goPresupuesto?.(o) },
+    turnos: { t: "Personal en turno", pt: "Personal", g: "Turno", ico: "turnos", go: () => window.goTurnos?.() },
+    registro: { t: "Registro diario", pt: "Registro diario", g: "Turno", ico: "registro", go: (o) => window.goRegistro?.(o) },
+    reportes: { t: "Reportes de turno", pt: "Reportes", g: "Turno", ico: "reportes", go: (o) => window.goReportes?.(o && o.id) },
+    diario: { t: "Calendario", pt: "Calendario", g: "Turno", ico: "calendario", oculta: true, go: () => window.goDiario?.() },
     indicadores: { t: "Indicadores", g: "Indicadores", ico: "indicadores", go: (o) => window.goIndicadores?.(o) },
-    ajustes: { t: "Conexión y ajustes", g: "Ajustes", ico: "ajustes", go: () => window.goAjustes?.() },
+    ajustes: { t: "Ajustes", g: "Ajustes", ico: "ajustes", go: () => window.goAjustes?.() },
   };
   // Pestañas de cada sección, en el orden de arriba (solo las vistas visibles)
   const PESTANAS = {};
   Object.entries(VISTAS).forEach(([k, v]) => { if (!v.oculta) (PESTANAS[v.g] = PESTANAS[v.g] || []).push(k); });
   const seccionDe = (v) => (VISTAS[v] || {}).g;
-  const ALIAS = { inicio: "hoy", tareas: "tasks", inspecciones: "insp", equipos: "home", equipo: "detail", turno: "turnos", personal: "turnos", calendario: "diario", historial: "solicitudes", mantenimiento: "seguimiento", fracttal: "zonas", cobertura: "zonas" };
+  const ALIAS = { inicio: "hoy", hoy: "hoy", trabajo: "pendientes", tareas: "tasks", inspecciones: "insp", equipos: "home", equipo: "detail", turno: "turnos", personal: "turnos", calendario: "diario", historial: "solicitudes", mantenimiento: "seguimiento", fracttal: "zonas", cobertura: "zonas" };
   const nombreVista = (v) => ALIAS[v] || v;
 
   let actual = null;
@@ -118,10 +118,23 @@
   function alCambiarVista(v) {
     const info = VISTAS[v] || { t: v, g: "" };
     const marcar = info.nav || v;
-    // En el menú y en la barra del celular se marca la sección; en las pestañas, la vista
-    document.querySelectorAll(".sb [data-go], .mb [data-go]").forEach((b) => {
+    // En el menú lateral se abre solo la sección activa y se marca su subvista exacta
+    document.querySelectorAll(".sb .sb__sec[data-sec]").forEach((sec) => {
+      sec.classList.toggle("is-open", sec.dataset.sec === info.g);
+    });
+    document.querySelectorAll(".sb .sb__item[data-go]").forEach((b) => {
       const on = seccionDe(b.dataset.go) === info.g;
-      b.classList.toggle(b.closest(".mb") ? "is-on" : "is-active", on);
+      b.classList.toggle("is-active", on);
+      if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+    document.querySelectorAll(".sb .sb__subitem[data-go]").forEach((b) => {
+      const on = b.dataset.go === marcar;
+      b.classList.toggle("is-active", on);
+      if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+    document.querySelectorAll(".mb [data-go]").forEach((b) => {
+      const on = seccionDe(b.dataset.go) === info.g;
+      b.classList.toggle("is-on", on);
       if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
     pintarPestanas(info.g, marcar);
@@ -136,7 +149,10 @@
       if (m) titulo = m.model || m.name;
     }
     const miga = document.getElementById("tbCrumb");
-    if (miga) miga.innerHTML = `${info.g && info.g !== titulo ? `<span>${esc(info.g)}</span>${ic("der")}` : ""}<b>${esc(titulo)}</b>`;
+    if (miga) {
+      const vistaRaiz = (v === "detail" || v === "results") ? "home" : ((PESTANAS[info.g] && PESTANAS[info.g][0]) || "hoy");
+      miga.innerHTML = `${info.g && info.g !== titulo ? `<button type="button" class="tb__crumb-link" data-go="${esc(vistaRaiz)}">${esc(info.g)}</button>${ic("der")}` : ""}<b>${esc(titulo)}</b>`;
+    }
     document.title = `${titulo} · Mantenimiento Farmacápsulas`;
 
     const el = typeof views !== "undefined" ? views[v] : null;
@@ -511,7 +527,7 @@
     else if (denegadas.length) { clase = "is-warn"; txt = "Nube parcial"; tip = `La nube rechaza: ${denegadas.join(", ")}. Eso queda solo en este equipo hasta publicar las reglas (ver Conexión y ajustes).`; }
     else if (conError && !buenas) { clase = "is-bad"; txt = "Sin conexión"; tip = "No se pudo hablar con la nube. Lo que guardes queda en este equipo y se sube después."; }
     else if (!estados.length) { clase = ""; txt = "Conectando…"; }
-    // Solo un punto: verde que late si todo va bien; el detalle queda en el título
+    // Punto estático discreto; el detalle queda en el tooltip y aria-label
     b.className = `tb__sync ${clase}`;
     b.innerHTML = "<i></i>";
     b.title = `${txt}. ${tip}`;
