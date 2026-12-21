@@ -35,12 +35,13 @@ Se habilito toma de 110v del área de envasado #2. Pendiente  instalación de 22
 Chequeaadora de peso de envasado #3: se ajusta sensor por problemas en el descarte. ( 20 minutos). |
 | [[Sistema de avance e indexado]] | ⚠️ Por revisar | 2026-10-18 | **Falta:** Blíster 3 se atiende llamado por perdida de paso se encuentra plancha de enfriamiento de sellado con rosca mala se toma la de blíster 2 para habilitar el equipo y se repara la dañada queda pendiente montar por qué se pega el Elicoi |
 | [[Alimentación y tolva]] | ✅ Atacada | 2026-10-17 | [18/10, 7:49 a. m.] BLADIMIR Eléctrico Farmacapsula: Blíster 3 se recibe máquina porque se estaba  partiendo e |
-| [[Ejes, levas y transmisión]] | ⚠️ Por revisar | 2026-12-05 | **Falta:** BLISTER 3: Se arma rodamientos lineales, los mismos se encontraban fuera de la jaula retenedora , se arma estación de formado y se monta en equipo, quedando pendiente Apretar tuercas de poleas (sellado/formado) y ubicar tiempos mecánicos, se adjunta imágenes.
+| [[Ejes, levas y transmisión]] | ⚠️ Por revisar | 2026-12-17 | **Falta:** BLISTER 3: Se arma rodamientos lineales, los mismos se encontraban fuera de la jaula retenedora , se arma estación de formado y se monta en equipo, quedando pendiente Apretar tuercas de poleas (sellado/formado) y ubicar tiempos mecánicos, se adjunta imágenes.
 T: 9 hrs aprox; Blíster 3 se atiende llamado por perdida de paso se encuentra plancha de enfriamiento de sellado con rosca mala se toma la de blíster 2 para habilitar el equipo y se repara la dañada queda pendiente montar por qué se pega el Elicoi; BLÍSTEADORA 3: Plancha de formato #1, formación, presenta fisura, ocasionando fuga de agua, se lleva a taller para corregirla con sellante, queda pendiente montar y verificar fuga.; BLÍSTER #3
 se realiza limpieza y desarme de reductor, queda pendiente llevar eje y polea a reparar.; BLUSTER3
 Se realiza desmonte y revisión de estación de formado a blíster 3 por fuerte sonido se evidencia uno de los rodamientos lineales pegados, se lubrica arma y monta nuevamente queda pendiente cambio de los rodamientos.; - Blíster 3: se recibe plancha de formado porque parte fracturada en uno de los costados estaba presentando fuga de aire lo que ocasionaba mal formado durante el proceso.
 Se lleva a taller se limpia y se resana y sella. Se entrega queda pendiente hacer seguimiento del comportamiento en puesta en marcha. |
-| [[Codificado y empaque]] | ✅ Atacada | 2026-11-28 | BLISTER 3: Se cambia tornillo del tensor de la banda de salida de blíster ya que se encontraba corto y rozaba  |
+| [[Codificado y empaque]] | ✅ Atacada | 2026-12-17 | Blíster 3
+Se atiende llamado por problemas en banda de salida, se evidencian problemas en el eje, se procede a |
 | [[Neumática, vacío y calefacción]] | ✅ Atacada | 2026-12-04 | BLISTER 3: Se atiende llamado por mal formación, se encuentra espárrago caído en la estación de formado, se pr |
 | [[Eléctrico, sensores y HMI]] | ⚠️ Por revisar | 2026-11-25 | **Falta:** BLISTER 3: Se corrige posición de palpador, equipo iniciará en turno de día.
 Se cambia cajas partidas,guarda motor y clavija en mal estado de los tanques de móviles del huttlin 400.
