@@ -23,7 +23,7 @@ Se solda tornillo especial ya que se partió el cuadre del equipo , se deja para
 
 ## ✅ Equipos ya atacados en esta zona (3)
 - [[17332003 - Blisteadora#3 B1240 Uhlmann]] — último mtto: **2026-12-17**
-- [[Blíster 8 - Blíster 8]] — último mtto: **2026-12-14**
+- [[Blíster 8 - Blíster 8]] — último mtto: **2026-12-20**
 - [[Blíster 9 - Blíster 9]] — último mtto: **2026-11-07**
 
 ## ⬜ Equipos donde falta atacar esta zona (7)
