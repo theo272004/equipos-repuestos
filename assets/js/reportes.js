@@ -17,6 +17,51 @@
     return Array.isArray(window.REPORTES_TURNO) ? window.REPORTES_TURNO : [];
   }
 
+
+  // Cortes cotejados del 27/12. Los reportes que carga la app
+  // se ordenan con ellos por hora de publicación.
+  const cortesRevisados = [
+    { sede: "Sede 4", fecha: "2026-12-27", hora: "21:55", turno: "Turno de día declarado" },
+    { sede: "Sede 4", fecha: "2026-12-27", hora: "09:44", turno: "Turno nocturno del 26/12" },
+    { sede: "Sede 2", fecha: "2026-12-27", hora: "20:45", turno: "Turno nocturno declarado · fecha del turno por confirmar" },
+    { sede: "Sede 2", fecha: "2026-12-27", hora: "09:12", turno: "Turno sin indicar" },
+  ];
+  const sedesComparadas = [["Sede 4", "Sede 4"], ["Sede 2", "Planta 2"]];
+
+  function partesRecientes(sede) {
+    const porHora = new Map();
+    for (const parte of [...cortesRevisados, ...todos()]) {
+      if (parte?.sede !== sede || !/^\d{4}-\d{2}-\d{2}$/.test(parte.fecha) || !/^\d{2}:\d{2}/.test(parte.hora)) continue;
+      const clave = parte.fecha + " " + parte.hora.slice(0, 5);
+      // Mantiene la precisión sobre el turno cuando se importa el parte completo.
+      const revisado = porHora.get(clave);
+      porHora.set(clave, revisado?.revisado ? { ...parte, turno: revisado.turno, revisado: true } :
+        { ...parte, revisado: !parte.id });
+    }
+    return [...porHora.keys()].sort().reverse().slice(0, 2).map((clave) => porHora.get(clave));
+  }
+
+  function comparativoReciente() {
+    const celda = (r) => {
+      if (!r) return "Sin parte anterior disponible";
+      const fecha = esc(`${r.fecha.slice(8)}/${r.fecha.slice(5, 7)}/${r.fecha.slice(0, 4)} ${r.hora.slice(0, 5)}`);
+      const sello = r.id
+        ? `<button class="ux-btn ux-btn--sm" type="button" data-rp="abrir" data-id="${esc(r.id)}">${fecha}</button>`
+        : `<strong>${fecha}</strong>`;
+      return sello + (r.revisado && r.turno ? `<br><small>${esc(r.turno)}</small>` : "");
+    };
+    return `<section class="ux-card" aria-labelledby="rp-ultimos">
+      <h3 id="rp-ultimos">Reportes recientes por sede</h3>
+      <table class="rp-table">
+        <thead><tr><th scope="col">Sede</th><th scope="col">Último envío</th><th scope="col">Envío anterior</th></tr></thead>
+        <tbody>${sedesComparadas.map(([sede, etiqueta]) => {
+          const [ultimo, previo] = partesRecientes(sede);
+          return `<tr><th scope="row">${etiqueta}</th><td>${celda(ultimo)}</td><td>${celda(previo)}</td></tr>`;
+        }).join("")}</tbody>
+      </table>
+    </section>`;
+  }
+
   function fechaLarga(iso) {
     const [a, m, d] = String(iso).split("-").map(Number);
     if (!a) return iso || "";
@@ -151,6 +196,7 @@
           <button type="button" class="ux-btn ux-btn--primary ux-btn--sm" data-rp="subir-chat">${window.IC ? window.IC("subir", "ic--sm") : ""}Subir chat (.zip)</button>
         </div>
       </div>
+      ${comparativoReciente()}
       <div class="rp-filtros">
         <label class="rp-filtro">Mes
           <select data-rp-campo="mes">${optsMes}</select>

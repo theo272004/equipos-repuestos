@@ -2283,7 +2283,7 @@ window.EQUIPOS_PLAN = {
       "mid": "",
       "n": "Blisteadora #7 MARCHESINI EVO MB451",
       "nOriginal": "BLISTEADORA #7 MARCHESINI EVO MB451",
-      "u": "PLANTA 2",
+      "u": "SEDE 4",
       "cc": "BLISTEADO · ÁREA BLANCA",
       "tipo": "PROCESO",
       "r": []

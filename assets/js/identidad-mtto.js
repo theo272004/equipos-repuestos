@@ -9,7 +9,7 @@
     "blister 8": { eq: "Blister 8", sede: "Sede 4", aliases: ["Blíster 8", "Blisteadora 8"],
       nota: "Sede 4 · Placa y código de activo Fracttal por confirmar." },
     "17332009": { aliases: ["EVO MB451", "BLIS-008"],
-      nota: "BLIS-008 · EVO MB451 · Planta 2. Las intervenciones de Blíster 8 de Sede 4 se consultan en su propia ficha." }
+      nota: "EVO MB451 · Sede operativa según DMM: Sede 4. Fracttal registraba BLIS-008 en Planta 2 al corte del 27/12/2026. Blíster 8 tiene ficha propia." }
   };
 
   const provisional = { c: "Blíster 8", id: "eq-blister8", n: "Blíster 8", u: "SEDE 4", tipo: "PROCESO", r: [] };
