@@ -3068,7 +3068,7 @@ const initialMachines = [
           completion: 85,
           image: "assets/integra320/despiece/p023.jpg",
           notes: "",
-          searchAliases: ["integra","integra320","integra 320","blister","blistera","blisteadora","marchesini","mb432","m4160012","farmacapsulas","sea vision","harlequin","vision","formado","sellado","termoformado","pvc","aluminio","calibracion","fase","fasatura","K8","130699","causa K8"],
+          searchAliases: ["integra","integra320","integra 320","blister","blistera","blisteadora","marchesini","m4160012","farmacapsulas","sea vision","harlequin","vision","formado","sellado","termoformado","pvc","aluminio","calibracion","fase","fasatura","K8","130699","causa K8"],
           description: "Máquina blisteradora Marchesini Integra 320 de C.I. Farmacápsulas: forma el alvéolo en film de PVC, lo llena, lo sella con aluminio, codifica y corta el blíster. Incluye los procedimientos de calibración y fase del manual, el cambio de formato, el despiece del catálogo con 81 calibraciones documentadas y las alarmas del sistema de visión SEA Vision.",
           technicalData: {
             function: "Formado, llenado, sellado, codificado y corte de blísteres (empaque primario).",
@@ -3610,8 +3610,8 @@ const initialMachines = [
           name: "Blisteadora #3 Uhlmann B 1240",
           model: "Uhlmann B 1240 · máquina n.º 0591812",
           current: "Código 17332003",
-          area: "Planta 2 · Empaque primario (blíster)",
-          location: "Planta 2",
+          area: "Sede 4 · Empaque primario (blíster)",
+          location: "Sede 4",
           status: "Operativo",
           criticality: "Alta",
           manual: "Instrucciones de manejo B 1240/0591812 Versión 01 ES (356 págs.)",
@@ -3620,7 +3620,7 @@ const initialMachines = [
           image: "assets/blister3/vista-general.jpg",
           notes: "",
           searchAliases: ["17332003","blister","blister 3","blister3","blistera","blisteadora","blisteadora 3","b1240","b 1240","uhlmann","ulhman","0591812","termoformado","pvc","aluminio","alu","sellado","moldeo","perforacion","perforación","troquelado","punzonado","easyflex","hapa","microchrom","touchcontrol","pelicula","película","pelicula de moldeo","pelicula de cubierta","planta 2","X8","causa X8","724001008","741901090","741901004","724001053","724001225","741203124","724001253","741203123","724001254","724001258","741908010","741901003","724001037","MNP050023","MNP055074","724001058","MNP050040","724001249","741301356","724001207","724001067","MNP240058"],
-          description: "Blisteadora Uhlmann B 1240 (máquina n.º 0591812, año 2014, Farmacápsulas S.A.) de la Planta 2. Termoforma la película de moldeo de PVC, la llena con el producto por alimentación de cepillado, la sella con película de cubierta de aluminio duro impresa en el sistema easyFLEX, perfora, troquela y evacúa los blísteres hacia la cinta de transferencia. Ficha construida sobre las instrucciones de manejo V01 ES (356 págs.) y el esquema eléctrico escaneado (101 hojas): incluye el proceso completo, los 37 componentes de la máquina, el plan Uhlmann por horas de servicio, la lubricación autorizada y las tablas de fallos del capítulo 8.",
+          description: "Blisteadora Uhlmann B 1240 (máquina n.º 0591812, año 2014, Farmacápsulas S.A.) trasladada de Planta 2 a Sede 4 el 31/08/2026. Termoforma la película de moldeo de PVC, la llena con el producto por alimentación de cepillado, la sella con película de cubierta de aluminio duro impresa en el sistema easyFLEX, perfora, troquela y evacúa los blísteres hacia la cinta de transferencia. Ficha construida sobre las instrucciones de manejo V01 ES (356 págs.) y el esquema eléctrico escaneado (101 hojas): incluye el proceso completo, los 37 componentes de la máquina, el plan Uhlmann por horas de servicio, la lubricación autorizada y las tablas de fallos del capítulo 8.",
           technicalData: {
             function: "Empaque primario en blíster: desbobinado, calentamiento, moldeo (termoformado), llenado, sellado con película de cubierta, refrigeración, perforación, troquelado, evacuación y transferencia.",
             capacity: "La potencia máxima depende del tamaño del blíster, el diseño de la cavidad, el tipo y la forma del producto, la alimentación y las películas procesadas (manual 3.6, no da un valor fijo).",
@@ -6689,6 +6689,22 @@ const initialMachines = [
           yaHay.add(eq.id);
         });
 
+        // El alias operativo todavía no tiene código DMM ni ficha confirmada en Fracttal.
+        const provisional = window.IDENTIDAD_MTTO.provisional;
+        if (!yaHay.has(provisional.id)) {
+          machines.push({
+            ...equipoAMachine(provisional),
+            equipoCod: "Sin código DMM",
+            current: "Identificación pendiente",
+            description: window.IDENTIDAD_MTTO.de(provisional.c).nota
+          });
+          yaHay.add(provisional.id);
+        }
+        for (const m of machines) {
+          const identidad = window.IDENTIDAD_MTTO.de(window.IDENTIDAD_MTTO.codigoDeFicha(m));
+          if (identidad) m.searchAliases = [...new Set([...(m.searchAliases || []), ...identidad.aliases])];
+        }
+
         // Asegurar que equipos de proceso del registro diario también tengan ficha técnica básica
         const cat = (window.MTTO && window.MTTO.catalogo && window.MTTO.catalogo.equipos) || [];
         cat.filter((x) => x.proc && !x.fi).forEach((x) => {
@@ -6805,6 +6821,8 @@ const initialMachines = [
       function getFilteredMachines() {
         const query = normalize(currentQuery);
         if (!query) return machines;
+        const exacto = window.IDENTIDAD_MTTO.aliasExacto(query);
+        if (exacto) return machines.filter((m) => normalize(window.IDENTIDAD_MTTO.codigoDeFicha(m)) === exacto);
         return machines.filter((machine) => {
           const searchable = [machine.name, machine.model, machine.current, machine.area, machine.location, machine.status, machine.criticality, machine.manual, machine.maintenance, machine.notes, machine.description, ...(machine.searchAliases ?? [])].map(normalize).join(" ");
           return searchable.includes(query);

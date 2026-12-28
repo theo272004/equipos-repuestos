@@ -2,7 +2,7 @@
 tipo: equipo
 codigo: "17332009"
 nombre: "Blisteadora #7 MARCHESINI EVO MB451"
-sede: "SEDE 4"
+sede: "PLANTA 2"
 centro_costo: "BLISTEADO · ÁREA BLANCA"
 familia: "blistera"
 zonas_atacadas: 4
@@ -15,9 +15,10 @@ tags: [equipo, familia/blistera, al-dia, fracttal-pendiente]
 
 # Blisteadora #7 MARCHESINI EVO MB451 (`17332009`)
 
-> **Ubicación:** SEDE 4 · **Área / CC:** BLISTEADO · ÁREA BLANCA · **Familia:** `blistera`
+> **Ubicación:** PLANTA 2 · **Área / CC:** BLISTEADO · ÁREA BLANCA · **Familia:** `blistera`
 > **Cobertura de zonas:** ✅ 4 atacadas · ⚠️ 0 por revisar · ⬜ 5 falta atacar
 > **Alistamiento Fracttal:** **50%** · [[MOC-Planta|← Volver al Mapa de Planta]] · [[Preparacion-Fracttal|Alistamiento Fracttal]]
+> BLIS-008 · EVO MB451 · Planta 2. Las intervenciones de Blíster 8 de Sede 4 se consultan en su propia ficha.
 
 ## 🗺️ Mapa de Zonas / Estaciones (Qué hemos atacado y qué falta)
 

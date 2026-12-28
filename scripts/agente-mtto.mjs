@@ -39,7 +39,8 @@ const wInsp = loadWindowScript("assets/js/inspecciones-registro.js");
 const wComp = loadWindowScript("assets/js/componentes-registro.js");
 const wMtto = loadWindowScript("assets/js/mtto-data.js");
 
-const EQUIPOS = wPlan.EQUIPOS_PLAN?.equipos || [];
+const I = loadWindowScript("assets/js/identidad-mtto.js").IDENTIDAD_MTTO;
+const EQUIPOS = [...(wPlan.EQUIPOS_PLAN?.equipos || []), I.provisional];
 const INSPECCIONES = wInsp.INSPECCIONES_REGISTRO || [];
 const COMPONENTES = wComp.COMPONENTES_SEGUIDOS || [];
 const MTTO = wMtto.MTTO || {};
@@ -150,8 +151,10 @@ function parseArgs(argv) {
 function buscarEquipos(query) {
   const tokens = plano(query).split(/\s+/).filter(Boolean);
   if (!tokens.length) return [];
+  const exacto = I.aliasExacto(query);
+  if (exacto) return EQUIPOS.filter((e) => plano(e.c) === exacto);
   const matches = EQUIPOS.filter((e) => {
-    const hay = plano(`${e.c} ${e.n} ${e.u || ""} ${e.cc || ""} ${e.mid || ""}`);
+    const hay = plano(`${e.c} ${e.n} ${e.u || ""} ${e.cc || ""} ${e.mid || ""} ${I.de(e.c)?.aliases.join(" ") || ""}`);
     return tokens.every((t) => hay.includes(t));
   });
   return matches.sort((a, b) => {
@@ -172,7 +175,7 @@ function construirFicha(eq) {
     return ieq === plano(eq.c) || ieq === plano(eq.n) || (ieq.length >= 6 && plano(eq.n).includes(ieq));
   });
   const catNames = new Set(MTTO_CAT.filter((c) => (c.fi && eq.mid && c.fi === eq.mid) || plano(c.eq) === plano(eq.n)).map((c) => c.eq));
-  const regs = MTTO_HIST.filter((r) => catNames.has(r.eq) || alias.has(plano(r.eq))).sort((a, b) => String(b.f).localeCompare(String(a.f)));
+  const regs = MTTO_HIST.filter((r) => I.coincide(eq.c, r) ?? (catNames.has(r.eq) || alias.has(plano(r.eq)))).sort((a, b) => String(b.f).localeCompare(String(a.f)));
   const comps = COMPONENTES.filter((g) => plano(g.eq) === plano(eq.c) || plano(g.eq) === plano(eq.n));
 
   const matchZonas = (txt) => zonasDef.filter((z) => z.kw.test(plano(txt))).map((z) => z.nombre);
@@ -194,7 +197,7 @@ function construirFicha(eq) {
     }
   });
 
-  regs.forEach((r) => {
+  regs.filter(() => eq.c !== "17332008").forEach((r) => {
     const txt = [r.de, r.ac].filter(Boolean).join(" · ");
     matchZonas(txt).forEach((zn) => {
       const z = zonas.find((x) => x.nombre === zn);
@@ -230,6 +233,8 @@ function construirFicha(eq) {
       estado: i.estado || "cerrada",
       fracttal: i.fracttal || { estado: "pendiente", ot: "" }
     })),
+    totalNovedadesDiarias: regs.length,
+    identidad: I.de(eq.c)?.nota || "",
     ultimasNovedadesDiarias: regs.slice(0, 8).map((r) => ({ fecha: r.f, tipo: r.tp, categoria: r.cat, quePaso: r.de, accion: r.ac || "", estado: r.ef || "" })),
     componentesSeguidos: comps,
     repuestos: { total: repuestos.length, agotadosCount: agotados.length, agotados: agotados.slice(0, 15).map((r) => ({ cod: r.cod, desc: r.d, est: r.s, cant: r.q })) },
@@ -325,6 +330,7 @@ if (cmd === "ficha") {
   console.log(`\n=== ${f.equipo.nombre} [${f.equipo.codigo}] ===`);
   console.log(`Sede: ${f.equipo.sede || "—"} | CC: ${f.equipo.centroCosto || "—"} | Familia: ${f.equipo.familia}`);
   console.log(`Nota Obsidian: ${f.obsidianNota}`);
+  if (f.identidad) console.log(f.identidad);
   console.log(`\n-- Zonas / Estaciones --`);
   f.zonas.forEach((z) => {
     const tag = z.estado === "atacada" ? "[OK]" : z.estado === "pendiente" ? "[POR REVISAR]" : "[FALTA ATACAR]";
@@ -338,7 +344,7 @@ if (cmd === "ficha") {
     if (i.piezasPendientes.length) console.log(`    Pendientes: ${i.piezasPendientes.map((p) => p.d).join(" | ")}`);
   });
   if (f.ultimasNovedadesDiarias.length) {
-    console.log(`\n-- Últimas novedades del registro diario --`);
+    console.log(`\n-- Últimas novedades del registro diario (${f.totalNovedadesDiarias} en total) --`);
     f.ultimasNovedadesDiarias.slice(0, 5).forEach((r) => {
       console.log(`  * ${r.fecha} [${r.tipo}/${r.categoria}] ${r.quePaso}${r.accion ? " => Acción: " + r.accion : ""}`);
     });

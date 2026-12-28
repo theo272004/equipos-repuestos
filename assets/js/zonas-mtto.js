@@ -305,7 +305,10 @@
     if (cacheAnalisis.has(m.id)) return cacheAnalisis.get(m.id);
     const key = claveEquipo(m);
     const ePlan = typeof equipoDeMachine === "function" ? equipoDeMachine(m) : null;
-    const nombresArr = nombresRegistroDe(m, idx);
+    const I = window.IDENTIDAD_MTTO;
+    const codigoIdentidad = I.codigoDeFicha(m);
+    const registroIdentificado = I.de(codigoIdentidad)?.eq;
+    const nombresArr = registroIdentificado ? [registroIdentificado] : nombresRegistroDe(m, idx);
     const aliasEq = new Set([key, m.id, m.model, m.name, ePlan?.c, ePlan?.n, ...nombresArr].filter(Boolean).map(plano));
 
     const recoger = (byDirect, directKeys, byPlano) => {
@@ -411,10 +414,14 @@
     });
 
     // 3. Registro diario (MTTO_STORE)
-    const regs = recoger(idx.regsPorEq, nombresArr, idx.regsPorPlano);
+    const regs = recoger(idx.regsPorEq, nombresArr, idx.regsPorPlano)
+      .filter((r) => I.coincide(codigoIdentidad, r) !== false);
     regs.forEach((r) => {
       const txt = [r.de, r.ac, r.obs].filter(Boolean).join(" · ");
-      const hitZonas = asignarZonasTexto(txt, zonasDef);
+      // MB432 conserva el historial, pero una mención de una pieza no confirma una estación.
+      const hitZonas = codigoIdentidad === "17332008"
+        ? zonasDef.filter((z) => plano(z.nombre) === plano(r.zona)).map((z) => z.nombre)
+        : asignarZonasTexto(txt, zonasDef);
       if (!hitZonas.length) return;
       hitZonas.forEach((zn) => {
         const z = asegurarZona(zn);
@@ -437,7 +444,9 @@
     const pends = [];
     const pByFi = idx.pendsPorFi.get(m.id);
     if (pByFi) pByFi.forEach((p) => { if (!pendsSet.has(p)) { pendsSet.add(p); pends.push(p); } });
-    recoger(idx.pendsPorEq, nombresArr, idx.pendsPorPlano).forEach((p) => { if (!pendsSet.has(p)) { pendsSet.add(p); pends.push(p); } });
+    if (codigoIdentidad !== "17332008") {
+      recoger(idx.pendsPorEq, nombresArr, idx.pendsPorPlano).forEach((p) => { if (!pendsSet.has(p)) { pendsSet.add(p); pends.push(p); } });
+    }
     pends.forEach((p) => {
       const txt = p.titulo || p.de || p.desc || "";
       const hitZonas = asignarZonasTexto(txt, zonasDef);
@@ -778,7 +787,11 @@
 
     const q = plano(vistaGlobal.q);
     if (q) {
-      lista = lista.filter((a) => plano([a.machine.name, a.machine.model, a.key, a.machine.area, a.ePlan?.cc].join(" ")).includes(q));
+      const I = window.IDENTIDAD_MTTO;
+      const exacto = I.aliasExacto(q);
+      lista = lista.filter((a) => exacto
+        ? plano(I.codigoDeFicha(a.machine)) === exacto
+        : plano([a.machine.name, a.machine.model, a.key, a.machine.area, a.ePlan?.cc, ...(a.machine.searchAliases || [])].join(" ")).includes(q));
     }
 
     lista.sort((a, b) => (b.resumen.conPendiente - a.resumen.conPendiente) || (b.resumen.cubiertas - a.resumen.cubiertas) || (b.fracttal.pct - a.fracttal.pct));
@@ -800,6 +813,13 @@
           </div>
         </div>
 
+        <section class="ux-card">
+          <h2 class="ux-card__title">Conciliación de intervenciones en Fracttal</h2>
+          <p>Corte del 27/12/2026 · 17 intervenciones revisadas. 11 cerradas técnicamente y 6 abiertas. Sigue pendiente confirmar una OT equivalente para cada intervención.</p>
+          <p>El activo identifica el equipo. La solicitud registra el aviso. La OT documenta el trabajo. Registra el resultado técnico y actualiza los folios por separado.</p>
+          <p>En una muestra de 24 órdenes, 23 eran solicitudes a Taller Mecanizado. La muestra describe ese flujo de trabajo. El total de correctivos generales sigue por verificar.</p>
+          <button type="button" class="ux-btn ux-btn--sm" data-zm-global="correctivo">${ic("mas")}Anotar correctivo</button>
+        </section>
         <div class="zm-kpis">
           <div class="zm-kpi"><span>Equipos con documentación / actividad</span><strong>${conActividad.length}</strong><small>de ${todos.length} registrados</small></div>
           <div class="zm-kpi zm-kpi--ok"><span>Zonas atacadas OK</span><strong>${totalZonasAtacadas}</strong><small>con fecha registrada</small></div>
@@ -1010,6 +1030,10 @@
     }
     const gAct = e.target.closest("[data-zm-global]");
     if (gAct) {
+      if (gAct.dataset.zmGlobal === "correctivo") {
+        window.goRegistro?.({ correctivo: true });
+        return;
+      }
       const t = gAct.dataset.zmGlobal.replace("exp-", "");
       exportarFracttalPlanta(t);
       return;

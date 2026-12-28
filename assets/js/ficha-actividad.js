@@ -27,11 +27,14 @@
     if (!caja) return;
     const m = typeof machines !== "undefined" ? machines.find((x) => x.id === id) : null;
     if (!m) { caja.innerHTML = ""; return; }
-    const eqs = nombresEnRegistro(m);
+    const I = window.IDENTIDAD_MTTO;
+    const codigo = I.codigoDeFicha(m);
+    const identidad = I.de(codigo);
+    const eqs = identidad?.eq ? [{ eq: identidad.eq, s: identidad.sede }] : nombresEnRegistro(m);
     const nombres = new Set(eqs.map((e) => e.eq));
     const hoy = N.hoy();
     const desde = N.sumaDias(hoy, -30);
-    const regs = window.MTTO_STORE ? window.MTTO_STORE.registros().filter((r) => nombres.has(r.eq) && !r.borrado) : [];
+    const regs = window.MTTO_STORE ? window.MTTO_STORE.registros().filter((r) => !r.borrado && (I.coincide(codigo, r) ?? nombres.has(r.eq))) : [];
     const ult30 = regs.filter((r) => r.f >= desde);
     const fallas = ult30.filter((r) => r.tp === "Correctivo" && r.cat === "Máquina");
     const pend = window.PENDIENTES ? window.PENDIENTES.abiertos().filter((p) => p.fichaId === m.id || nombres.has(p.eqTxt || p.eq)) : [];
@@ -57,8 +60,9 @@
           <button class="ux-btn ux-btn--sm" type="button" data-fa="pedir">${ic("almacen")}Pedir repuesto</button>
           ${cod ? `<button class="ux-btn ux-btn--sm" type="button" data-fa="inspeccionar" data-v="${esc(cod)}">${ic("insp")}Inspeccionar</button>` : ""}
         </div></div>
+      ${identidad?.eq ? `<p class="ux-small ux-mute">${esc(identidad.nota)}${codigo === "17332008" ? " El historial se consulta sin asignar zonas a partir del alias." : ""}</p>` : ""}
       <div class="fa-kpis">
-        <button type="button" data-fa="indicadores"><b>${ult30.length}</b><span>novedades en 30 días</span></button>
+        <button type="button" data-fa="indicadores"><b>${codigo === "17332008" ? regs.length : ult30.length}</b><span>${codigo === "17332008" ? "novedades en el historial" : "novedades en 30 días"}</span></button>
         <button type="button" data-fa="indicadores"><b class="${fallas.length >= 5 ? "is-bad" : ""}">${fallas.length}</b><span>fallas de máquina</span></button>
         <button type="button" data-fa="pendientes"><b class="${pend.length ? "is-warn" : ""}">${pend.length}</b><span>pendientes abiertos</span></button>
         <button type="button" data-fa="tareas"><b>${tareas.length}</b><span>tareas sin cerrar</span></button>
@@ -85,7 +89,7 @@
     else if (a === "pendientes") { window.goPendientes?.(); setTimeout(() => { const q = document.querySelector("[data-pd-q]"); if (q) { q.value = eq; q.dispatchEvent(new Event("input", { bubbles: true })); } }, 60); }
     else if (a === "tareas") window.goTasks?.();
     else if (a === "presupuesto") window.goPresupuesto?.();
-    else if (a === "novedad") window.goRegistro?.({ nueva: true, eq, s: caja.dataset.sede || undefined });
+    else if (a === "novedad") window.goRegistro?.({ correctivo: true, eq, s: caja.dataset.sede || undefined });
     else if (a === "pedir") window.goAlmacen?.({ q: eq, destino: eq });
     else if (a === "reg") window.goRegistro?.({ abrir: b.dataset.id });
     // El trabajo completo está en la pestaña Mantenimiento de esta misma ficha

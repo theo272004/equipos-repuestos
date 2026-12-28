@@ -345,7 +345,7 @@
 
   // -------------------------------------------------------- menú "Nuevo"
   const ACCIONES = [
-    { id: "novedad", t: "Novedad en el Registro diario", s: "Una falla, un ajuste o una parada", ico: "registro", tono: "bad", fn: () => window.goRegistro?.({ nueva: true }) },
+    { id: "novedad", t: "Anotar correctivo", s: "Una falla, un ajuste o una parada", ico: "registro", tono: "bad", fn: () => window.goRegistro?.({ correctivo: true }) },
     { id: "formulario", t: "Reporte de turno completo", s: "Formulario guiado para el turno", ico: "formulario", tono: "acc", fn: () => { location.href = "reporte.html"; } },
     { id: "tarea", t: "Tarea", s: "Algo por hacer, con aviso por Telegram", ico: "tareas", tono: "vio", fn: () => { window.goTasks?.(); setTimeout(() => window.taskFormToggle?.(true), 60); } },
     { id: "solicitud", t: "Solicitud de repuestos", s: "Buscar en almacén y llenar el DAD-010A", ico: "almacen", tono: "ok", fn: () => { window.goAlmacen?.(); } },
@@ -402,7 +402,11 @@
     if (secciones.length) grupos.push({ g: "Secciones", items: secciones.slice(0, 5) });
 
     if (typeof machines !== "undefined") {
-      const eqs = machines.filter((m) => pasa([m.name, m.model, m.area, m.location, ...(m.searchAliases || [])].join(" "))).slice(0, 7)
+      const I = window.IDENTIDAD_MTTO;
+      const codigo = I.aliasExacto(t);
+      const eqs = machines.filter((m) => codigo
+        ? N.plano(I.codigoDeFicha(m)) === codigo
+        : pasa([m.name, m.model, m.area, m.location, ...(m.searchAliases || [])].join(" "))).slice(0, 7)
         .map((m) => ({ ico: "equipos", t: m.model || m.name, s: [m.name !== m.model ? m.name : "", m.area].filter(Boolean).join(" · "), k: "Ficha", fn: () => window.openDetail?.(m.id) }));
       if (eqs.length) grupos.push({ g: "Equipos", items: eqs });
     }

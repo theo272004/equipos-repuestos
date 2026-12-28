@@ -3,8 +3,8 @@
 17332002,Blisteadora#2 UPS300R Uhlmann,SEDE 4,K9,blistera,3,1,5,42,0,67
 17332004,Blisteadora#4 Integra320 Marchesini,SEDE 4,CB,blistera,7,2,0,15,0,83
 17332005,Blisteadora#5 UPS300Rent,SEDE 4,CM,blistera,5,0,4,24,0,67
-17332008,Blisteadora#6 MB432 Marchesini,SEDE 4,EF,blistera,0,0,9,10,0,33
-17332009,Blisteadora #7 MARCHESINI EVO MB451,SEDE 4,BLISTEADO · ÁREA BLANCA,blistera,4,0,5,0,0,50
+17332008,Blisteadora#6 MB432 Marchesini,SEDE 4,EF,blistera,0,0,9,10,0,50
+17332009,Blisteadora #7 MARCHESINI EVO MB451,PLANTA 2,BLISTEADO · ÁREA BLANCA,blistera,4,0,5,0,0,50
 17370005,Bomba de Vacio Qualicaps#2,SEDE 4,M5,general,0,0,5,2,0,33
 17370007,Bomba de Vacio Selladora CL#2,SEDE 4,M5,general,0,0,5,2,0,33
 130101003,Bomba Preparación Soluciones HUTTLIN 400,SEDE 4,LECHO FLUIDO · ÁREA BLANCA,recubridor,0,0,6,0,1,33
@@ -79,7 +79,7 @@
 120308038,UMA Recubridor TP R200,SEDE 4,EW,recubridor,0,0,6,7,0,33
 120308039,UMA Recubridor TP R400,SEDE 4,ÁREA TECNICA RECUBRIDOR TP R400 · ÁREA NEGRA,recubridor,0,0,6,0,1,33
 17332006,Blisteadora GB100,PLANTA 2,CA,blistera,0,0,9,1,0,33
-17332003,Blisteadora#3 B1240 Uhlmann,PLANTA 2,X8,blistera,3,6,0,33,0,83
+17332003,Blisteadora#3 B1240 Uhlmann,SEDE 4,X8,blistera,3,6,0,33,0,83
 5101001,Bomba de Recirculación de Agua # 25,PLANTA 2,BLISTEADO/EMP · ÁREA NEGRA,blistera,0,1,8,0,0,50
 17370004,Bomba de Vacio Qualicaps#1,PLANTA 2,M7,general,0,0,5,2,0,33
 17370006,Bomba de Vacio Selladora CL#1,PLANTA 2,M7,general,0,0,5,2,0,33

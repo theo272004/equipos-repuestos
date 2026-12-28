@@ -38,6 +38,7 @@ tags: [inicio, fracttal]
 | [[17333006 - Encapsuladora NJP-1200|Encapsuladora NJP-1200]] | `17333006` | encapsuladora | 0/8 | 26 | ✅ | **50%** |
 | [[122354001 - Planta de Agua # 2|Planta de Agua # 2]] | `122354001` | general | 0/5 | 25 | ✅ | **50%** |
 | [[17334009 - Encelofanadora Vertical CB550|Encelofanadora Vertical CB550]] | `17334009` | general | 0/5 | 16 | ✅ | **50%** |
+| [[17332008 - Blisteadora#6 MB432 Marchesini|Blisteadora#6 MB432 Marchesini]] | `17332008` | blistera | 0/9 | 10 | ⬜ | **50%** |
 | [[16372001 - Equipo Lecho Fluido Huttlin 40|Equipo Lecho Fluido Huttlin 40]] | `16372001` | recubridor | 0/6 | 6 | ✅ | **50%** |
 | [[17304003 - Selladora Secadora de Capsulas Qcaps2|Selladora Secadora de Capsulas Qcaps2]] | `17304003` | general | 0/5 | 4 | ✅ | **50%** |
 | [[17334004 - Envasadora para Linea de FAB-ENV Liquidos|Envasadora para Linea de FAB/ENV Liquidos]] | `17334004` | general | 0/5 | 4 | ✅ | **50%** |
@@ -55,4 +56,3 @@ tags: [inicio, fracttal]
 | [[17365003 - Tableteadora Fette P1010|Tableteadora Fette P1010]] | `17365003` | tableteadora | 0/6 | 71 | ⬜ | **33%** |
 | [[17334010 - Encelofanadora de Polvos Marzio R-120 # 2|Encelofanadora de Polvos Marzio R-120 # 2]] | `17334010` | ensobradora | 0/6 | 39 | ⬜ | **33%** |
 | [[17334011 - Encelofanadora de Polvos Marzio R-120 # 3|Encelofanadora de Polvos Marzio R-120 # 3]] | `17334011` | ensobradora | 0/6 | 37 | ⬜ | **33%** |
-| [[17334012 - Encelofanadora de Polvos Marzio R-120 # 4|Encelofanadora de Polvos Marzio R-120 # 4]] | `17334012` | ensobradora | 0/6 | 37 | ⬜ | **33%** |

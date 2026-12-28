@@ -2,7 +2,7 @@
 tipo: equipo
 codigo: "17332003"
 nombre: "Blisteadora#3 B1240 Uhlmann"
-sede: "PLANTA 2"
+sede: "SEDE 4"
 centro_costo: "X8"
 familia: "blistera"
 zonas_atacadas: 3
@@ -15,9 +15,10 @@ tags: [equipo, familia/blistera, pendiente, fracttal-listo]
 
 # Blisteadora#3 B1240 Uhlmann (`17332003`)
 
-> **Ubicación:** PLANTA 2 · **Área / CC:** X8 · **Familia:** `blistera`
+> **Ubicación:** SEDE 4 · **Área / CC:** X8 · **Familia:** `blistera`
 > **Cobertura de zonas:** ✅ 3 atacadas · ⚠️ 6 por revisar · ⬜ 0 falta atacar
 > **Alistamiento Fracttal:** **83%** · [[MOC-Planta|← Volver al Mapa de Planta]] · [[Preparacion-Fracttal|Alistamiento Fracttal]]
+> BLIS-003 · Sede 4 desde el 31/08/2026. Su historial anterior corresponde a Planta 2.
 
 ## 🗺️ Mapa de Zonas / Estaciones (Qué hemos atacado y qué falta)
 

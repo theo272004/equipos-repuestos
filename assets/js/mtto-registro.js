@@ -305,7 +305,7 @@
         ${syncPill()}
         <button class="ux-btn ux-btn--sm" type="button" data-mt="exportar">${ic("descargar")}<span>Exportar</span></button>
         <button class="ux-btn ux-btn--sm" type="button" data-mt="pegar">${ic("pegar")}<span>Pegar reporte</span></button>
-        <button class="ux-btn ux-btn--sm ux-btn--primary" type="button" data-mt="nuevo">${ic("mas")}<span>Nueva novedad</span></button>
+        <button class="ux-btn ux-btn--sm ux-btn--primary" type="button" data-mt="correctivo">${ic("mas")}<span>Anotar correctivo</span></button>
       </div>
     </header>`;
   }
@@ -363,6 +363,7 @@
     const faltaHora = sinTiempo(r) && !tiempoTxt;
     const meta = [
       esc(r.s || ""),
+      r.zona ? esc(r.zona) : "",
       r.fa ? `<button type="button" class="rg-meta-link" data-mt="ver-fa" data-v="${esc(r.fa)}">${esc(r.fa)}</button>` : "",
       r.tp && r.tp !== "Correctivo" ? esc(r.tp) : "",
       r.tec && !/^chat(-pegado)?$/.test(r.src) ? esc(r.tec) : "",
@@ -378,6 +379,9 @@
         ${meta ? `<p class="rg-row__meta">${meta}</p>` : ""}
         <p class="rg-row__de">${esc(r.de || "")}</p>
         ${r.ac ? `<p class="rg-row__ac"><b>Acción:</b> ${esc(r.ac)}</p>` : ""}
+        ${r.pendiente ? `<p class="rg-row__ac"><b>Pendiente:</b> ${esc(r.pendiente)}</p>` : ""}
+        ${(r.src === "registro" && r.tp === "Correctivo") || r.solFracttal || r.ot || r.refEvidencia
+          ? `<p class="rg-row__meta">Fracttal · ${esc([r.solFracttal && "Solicitud " + r.solFracttal, r.ot && "Folio " + r.ot].filter(Boolean).join(" · ") || "Sin folio confirmado")}${r.refEvidencia ? " · Evidencia " + esc(r.refEvidencia) : ""}</p>` : ""}
       </div>
       <div class="rg-row__side">
         <span class="hy-est is-${efCls === "ok" ? "ok" : efCls === "warn" ? "warn" : efCls === "bad" ? "bad" : ""}"><i></i>${esc(r.ef || "Sin cierre")}</span>
@@ -515,8 +519,8 @@
     const t = r.t || turnoActual();
     const cat = r.cat || "Máquina";
     const tp = r.tp || "Correctivo";
-    const ef = r.ef || "Operativo";
-    const det = r.det || (r.src === "chat" ? "" : "Sí");
+    const ef = r.ef || (nuevo ? "Pendiente" : "Sin cierre");
+    const det = r.det ?? "";
     const efs = [...C.estadosFinal, ...(ef === "Sin cierre" ? ["Sin cierre"] : [])];
     const enNube = cloud() && conectado;
     return `<header class="mx-sheet__head">
@@ -528,11 +532,12 @@
         <div class="mx-form__body">
           <fieldset class="mx-fs"><legend>Cuándo y dónde</legend>
             <div class="mx-grid2">
-              <label class="mx-field"><span>Fecha</span><input class="mx-input" type="date" name="f" value="${esc(r.f || vista.fecha)}" required></label>
+              <label class="mx-field"><span>Fecha del turno</span><input class="mx-input" type="date" name="f" value="${esc(r.f || vista.fecha)}" required></label>
               <div class="mx-field"><span>Sede</span><div class="mx-seg mx-seg--full">${C.sedes.map((x) => radio("s", x, s, esc(x), "mx-opt--seg")).join("")}</div></div>
             </div>
             <div class="mx-turnos">${C.turnos.map((x) => radio("t", x, t, `${ic(x === "Día" ? "sol" : "luna")}<b>Turno ${x}</b><small>${x === "Día" ? "8:00 – 20:00" : "20:00 – 8:00"}</small>`, "mx-opt--card")).join("")}</div>
             <label class="mx-field"><span>Equipo *</span><select class="mx-input" name="eq" required data-mt-eq>${optsEquipo(s, r.eq)}</select></label>
+            <label class="mx-field"><span>Zona o ubicación</span><input class="mx-input" name="zona" value="${esc(r.zona || "")}" maxlength="100" placeholder="Ej. Estación de sellado"></label>
           </fieldset>
 
           <fieldset class="mx-fs"><legend>Qué tipo de parada fue</legend>
@@ -545,6 +550,7 @@
           <fieldset class="mx-fs"><legend>Qué pasó y qué se hizo</legend>
             <label class="mx-field"><span>Qué pasó *</span><textarea class="mx-input" name="de" rows="3" required placeholder="Ej. Mordaza de sellado no calienta, el blíster sale abierto">${esc(r.de || "")}</textarea></label>
             <label class="mx-field"><span>Qué se hizo</span><input class="mx-input" name="ac" value="${esc(r.ac || "")}" placeholder="Ej. Se cambia resistencia y se ajusta temperatura"></label>
+            <label class="mx-field"><span>Qué queda pendiente</span><textarea class="mx-input" name="pendiente" rows="2" maxlength="500">${esc(r.pendiente || "")}</textarea></label>
           </fieldset>
 
           <fieldset class="mx-fs"><legend>Tiempo de la parada</legend>
@@ -565,10 +571,17 @@
             </div>
           </fieldset>
 
-          <fieldset class="mx-fs"><legend>Quién</legend>
+          <fieldset class="mx-fs"><legend>Seguimiento en Fracttal</legend>
             <div class="mx-grid3">
+              <label class="mx-field"><span>Folio de solicitud</span><input class="mx-input" name="solFracttal" value="${esc(r.solFracttal || "")}" maxlength="40"></label>
+              <label class="mx-field"><span>${r.ot && !/^OT[- ]?\d+$/i.test(r.ot) ? "Folio registrado" : "Folio de OT"}</span><input class="mx-input" name="ot" value="${esc(r.ot || "")}" maxlength="60"></label>
+              <label class="mx-field"><span>Folio de evidencia privada</span><input class="mx-input" name="refEvidencia" value="${esc(r.refEvidencia || "")}" placeholder="Ej. EV-123" pattern="[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*" maxlength="40"></label>
+            </div>
+            <p class="mx-help">Añade los folios de Fracttal al confirmar la solicitud o la OT. Guarda fotos, documentos y enlaces en el archivo privado. Aquí escribe solo un folio sin datos confidenciales.</p>
+          </fieldset>
+          <fieldset class="mx-fs"><legend>Quién</legend>
+            <div class="mx-grid2">
               <label class="mx-field"><span>Técnico</span><input class="mx-input" name="tec" value="${esc(r.tec || "")}" placeholder="Quién atendió"></label>
-              <label class="mx-field"><span>OT / Solicitud</span><input class="mx-input" name="ot" value="${esc(r.ot || "")}" placeholder="Opcional"></label>
               <label class="mx-field"><span>Registrado por</span><input class="mx-input" name="por" value="${esc(r.por || quien)}" placeholder="Tu nombre"></label>
             </div>
           </fieldset>
@@ -609,8 +622,10 @@
       id: id || uid(),
       f: g("f"), t: g("t"), s, eq, ar: areaDe(s, eq),
       cat: g("cat"), tp: g("tp"), fa: g("fa"), de: g("de"), ac: g("ac"),
-      hi, hf, min, det: g("det") || null, ef: g("ef") || (previo ? previo.ef : "Operativo"),
+      zona: g("zona"), pendiente: g("pendiente"),
+      hi, hf, min, det: g("det") || null, ef: g("ef") || (previo ? previo.ef : "Pendiente"),
       rep: g("rep"), frep: f.elements.frep?.checked ? 1 : 0, tec: g("tec"), ot: g("ot"), por,
+      solFracttal: g("solFracttal"), refEvidencia: g("refEvidencia"),
       src: previo && previo.src === "chat" ? "chat-editado" : previo ? previo.src : "registro",
       createdAt: (previo && previo.createdAt) || new Date().toISOString(),
     };
@@ -726,7 +741,9 @@
         "Qué pasó (falla)": r.de, "Qué se hizo (acción)": r.ac, "Hora inicio": r.hi || "", "Hora fin": r.hf || "",
         "Minutos reportados": r.min ?? "", "Duración (h)": r.min > 0 ? Math.round((r.min / 60) * 100) / 100 : "",
         "¿Detuvo la máquina?": r.det || "", "Estado final": r.ef, "Repuesto usado": r.rep || "",
-        "¿Faltó repuesto?": r.frep ? "Sí" : "No", "Técnico": r.tec || "", "OT / Solicitud": r.ot || "",
+        "¿Faltó repuesto?": r.frep ? "Sí" : "No", "Técnico": r.tec || "", "Folio OT o histórico": r.ot || "",
+        "Solicitud Fracttal": r.solFracttal || "", "Evidencia (folio)": r.refEvidencia || "",
+        "Zona o ubicación": r.zona || "", "Pendiente": r.pendiente || "",
         "Registrado por": r.por || "", Fuente: r.src === "chat" ? "Chat WhatsApp (histórico)" : r.src === "chat-pegado" ? "Chat WhatsApp" : r.src === "chat-editado" ? "Chat WhatsApp (completado)" : "Registro directo",
       }));
       // Estado de equipos: los turnos registrados tal cual y, para el resto de
@@ -777,6 +794,7 @@
       else if (a === "sede") { vista.sede = b.dataset.v; if (b.dataset.v) vista.sedeEst = b.dataset.v; render(); }
       else if (a === "turno-filtro") { vista.turnoFiltro = b.dataset.v; render(); }
       else if (a === "tab") { vista.tab = b.dataset.v; render(); }
+      else if (a === "correctivo") { goRegistro({ correctivo: true }); raiz.querySelector(".mx-sheet [data-mt-eq]")?.focus(); }
       else if (a === "nuevo") { vista.editando = { s: vista.sede || "Sede 4", ...(b.dataset.t ? { t: b.dataset.t } : {}) }; render(); raiz.querySelector(".mx-sheet [data-mt-eq]")?.focus(); }
       else if (a === "editar") { vista.editando = { ...(registros().find((r) => r.id === b.dataset.id) || {}) }; render(); }
       else if (a === "borrar") {
@@ -869,7 +887,12 @@
     }
     // Desde el botón "Nuevo", Pendientes o la ficha de un equipo: abre el
     // formulario de novedad ya con lo que se sepa (sede, equipo, descripción).
-    if (op && op.nueva) {
+    if (op?.correctivo) {
+      const hora = new Date(Date.now() - 5 * 3600e3).getUTCHours();
+      vista.fecha = hora < 8 ? sumaDias(hoy(), -1) : hoy();
+      vista.tab = "novedades";
+      vista.editando = { s: op.s || vista.sede || "Sede 4", eq: op.eq || "", t: turnoActual(), ef: "Pendiente", tp: "Correctivo" };
+    } else if (op?.nueva) {
       vista.fecha = op.fecha || vista.fecha || hoy();
       vista.tab = "novedades";
       vista.editando = { s: op.s || vista.sede || "Sede 4", ...(op.eq ? { eq: op.eq } : {}), ...(op.de ? { de: op.de } : {}), ...(op.t ? { t: op.t } : {}) };

@@ -5,6 +5,7 @@ function dt(machine, campo) {
 
       function renderProfile(machine) {
         const eqPlan = equipoDeMachine(machine);
+        const identidadMtto = window.IDENTIDAD_MTTO.de(window.IDENTIDAD_MTTO.codigoDeFicha(machine));
         const codigoEquipo = machine.equipoCod || eqPlan?.c || (machine.id.startsWith("eq-") ? machine.id.replace("eq-", "").replace("-s4", "").replace("-p2", "") : "—");
 
         const baseSpecs = machine.summarySpecs ?? [
@@ -86,6 +87,7 @@ function dt(machine, campo) {
                 </div>
                 <div class="summary-section">
                   <h4>Identificación y estado</h4>
+                  ${identidadMtto?.nota ? `<p>${planEsc(identidadMtto.nota)}</p>` : ""}
                   <div class="summary-kv">
                     <div><span>Código de equipo</span><strong>${codigoEquipo}${avisoCodigo(machine)}</strong></div>
                     <div><span>Modelo</span><strong>${machine.model}</strong></div>

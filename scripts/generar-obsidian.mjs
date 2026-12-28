@@ -49,6 +49,7 @@ const wInsp = loadWindowScript("assets/js/inspecciones-registro.js");
 const wMtto = loadWindowScript("assets/js/mtto-data.js");
 const wCompras = loadWindowScript("assets/js/compras-data.js");
 
+const I = loadWindowScript("assets/js/identidad-mtto.js").IDENTIDAD_MTTO;
 const EQUIPOS = wPlan.EQUIPOS_PLAN?.equipos || [];
 const INSPECCIONES = wInsp.INSPECCIONES_REGISTRO || [];
 const MTTO = wMtto.MTTO || {};
@@ -203,7 +204,7 @@ for (const eq of TODOS_EQUIPOS) {
 
   // Buscar registros en MTTO_HIST
   const catNames = new Set(MTTO_CAT.filter((c) => c.fi && eq.mid && c.fi === eq.mid || plano(c.eq) === plano(eq.n)).map((c) => c.eq));
-  const regs = MTTO_HIST.filter((r) => catNames.has(r.eq) || alias.has(plano(r.eq)));
+  const regs = MTTO_HIST.filter((r) => I.coincide(eq.c, r) ?? (catNames.has(r.eq) || alias.has(plano(r.eq))));
 
   const repuestos = Array.isArray(eq.r) ? eq.r : [];
   const manuales = manualesDe(eq);
@@ -248,7 +249,7 @@ for (const eq of TODOS_EQUIPOS) {
     }
   });
 
-  regs.forEach((r) => {
+  regs.filter(() => eq.c !== "17332008").forEach((r) => {
     const txt = [r.de, r.ac].filter(Boolean).join(" · ");
     const hits = matchZonas(txt);
     hits.forEach((zn) => {
@@ -335,7 +336,12 @@ for (const [cod, info] of repuestosGlobales.entries()) {
 
 // 5. Escribir notas de Equipos (01-Equipos/)
 for (const item of eqConActividad) {
-  const { eq, eqNoteName, familia, zonasEstado, atacadas, conPend, sinReg, repuestos, manuales, insps, fracttalPct } = item;
+  const { eq, eqNoteName, familia, zonasEstado, atacadas, conPend, sinReg, repuestos, manuales, insps, regs, fracttalPct } = item;
+  const notaIdentidad = I.de(eq.c)?.nota;
+  const identidad = [
+    notaIdentidad,
+    eq.c === "17332008" ? `**Novedades en el Registro diario:** ${regs.length}. Las zonas necesitan respaldo específico.` : ""
+  ].filter(Boolean).map((linea) => "\n> " + linea).join("");
   const tags = ["equipo", `familia/${familia}`, conPend > 0 ? "pendiente" : "al-dia", fracttalPct >= 80 ? "fracttal-listo" : "fracttal-pendiente"];
   const md = `---
 tipo: equipo
@@ -356,7 +362,7 @@ tags: [${tags.join(", ")}]
 
 > **Ubicación:** ${eq.u || "—"} · **Área / CC:** ${eq.cc || "—"} · **Familia:** \`${familia}\`
 > **Cobertura de zonas:** ✅ ${atacadas} atacadas · ⚠️ ${conPend} por revisar · ⬜ ${sinReg} falta atacar
-> **Alistamiento Fracttal:** **${fracttalPct}%** · [[MOC-Planta|← Volver al Mapa de Planta]] · [[Preparacion-Fracttal|Alistamiento Fracttal]]
+> **Alistamiento Fracttal:** **${fracttalPct}%** · [[MOC-Planta|← Volver al Mapa de Planta]] · [[Preparacion-Fracttal|Alistamiento Fracttal]]${identidad}
 
 ## 🗺️ Mapa de Zonas / Estaciones (Qué hemos atacado y qué falta)
 

@@ -9,7 +9,7 @@ zonas_atacadas: 0
 zonas_pendientes: 0
 zonas_sin_registro: 9
 repuestos_count: 10
-fracttal_pct: 33
+fracttal_pct: 50
 tags: [equipo, familia/blistera, al-dia, fracttal-pendiente]
 ---
 
@@ -17,7 +17,9 @@ tags: [equipo, familia/blistera, al-dia, fracttal-pendiente]
 
 > **Ubicación:** SEDE 4 · **Área / CC:** EF · **Familia:** `blistera`
 > **Cobertura de zonas:** ✅ 0 atacadas · ⚠️ 0 por revisar · ⬜ 9 falta atacar
-> **Alistamiento Fracttal:** **33%** · [[MOC-Planta|← Volver al Mapa de Planta]] · [[Preparacion-Fracttal|Alistamiento Fracttal]]
+> **Alistamiento Fracttal:** **50%** · [[MOC-Planta|← Volver al Mapa de Planta]] · [[Preparacion-Fracttal|Alistamiento Fracttal]]
+> BLIS-006 · Sede 4. El historial se identifica como MB432 Marchesini.
+> **Novedades en el Registro diario:** 45. Las zonas necesitan respaldo específico.
 
 ## 🗺️ Mapa de Zonas / Estaciones (Qué hemos atacado y qué falta)
 
