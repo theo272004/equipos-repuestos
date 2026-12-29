@@ -20,6 +20,10 @@ async function seguidor3D(){
  renderer.setClearColor(0xffffff);renderer.autoClear=false
  const light=(scene)=>{let d=new T.DirectionalLight(0xffffff,2.05);d.position.set(-50,95,52);scene.add(new T.HemisphereLight(0xffffff,0xf4eee2,1.9),d)}
  light(base);light(mark);base.add(machine)
+ const lote=crearLote(T,base,cam,controls,vec)
+ let corteGuia=false
+ const plano=new T.Plane()
+ renderer.localClippingEnabled=true
  let stageParts=[],edge=new T.LineBasicMaterial({color:0x383d39,transparent:true,opacity:.72}),weak=new T.LineBasicMaterial({color:0x696d67,transparent:true,opacity:.3})
  const white=new T.MeshStandardMaterial({color:0xe1e3df,roughness:.95,metalness:.07,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})
  const glass=new T.MeshStandardMaterial({color:0xe7e9e8,transparent:true,opacity:.21,depthWrite:false})
@@ -55,6 +59,10 @@ async function seguidor3D(){
  function draw(){
   if(!view.isConnected||!stage.clientWidth||!stage.clientHeight)return
   renderer.clear();renderer.render(base,cam);renderer.render(mark,cam)
+  if(esLote(id)){
+   overlay.innerHTML=caption(lote.punto(),'Contacto',1,-52)
+   return
+  }
   let whole=tapa.visible&&cuerpo.visible&&tapa.position.distanceTo(cuerpo.position)<1
   overlay.innerHTML=(whole?caption(tapa,'Cápsula',-1,-29):caption(tapa,'Tapa',-1,-38)+caption(cuerpo,'Cuerpo',1,34))+caption(dose,'Dosis',1,-40)+caption(otraTapa,'Línea 2',1,-55)
  }
@@ -68,6 +76,11 @@ async function seguidor3D(){
  }
  new ResizeObserver(resize).observe(stage);controls.addEventListener('change',flag)
  function config(){
+  corteGuia=false;corteMetal(false)
+  if(esLote(id)){
+   lote.libre();height=114;cam.zoom=1
+   lote.encuadre(vec(0,43,-143),vec(-.72,1.48,-.56));resize();return
+  }
   let r=102.75,h=37,angle=.45,e=z+.98; height=58
   if(z==1){
    if(id=='tolva'){height=157;h=139}
@@ -97,17 +110,20 @@ async function seguidor3D(){
  function showThroughLid(enabled){
   for(const part of active){
    if(part.userData.ref!='8-104-307-158')continue
-   part.material=enabled?lidGlass:white
+   part.material=enabled?lidGlass:esLote(id)?lote.material(part.userData):white
    if(part.edge)part.edge.material=enabled?lidEdges:edge
   }
   flag()
  }
  function setup(s,kind){
   id=s[0];z=s[1];caseId=kind;active=[];stage.replaceChildren(view,overlay)
+  lote.setup(id)
+  renderer.setClearColor(esLote(id)?0xe8e9e7:0xffffff)
   for(let o of stageParts){
    let {est,mov,label,ref}=o.userData
    o.visible=id=='mapa'?est==14||['upper','lower'].includes(mov):est==z
    if(z==11&&mov=='salidaComun')o.visible=true
+   if(esLote(id))o.visible=est==10||est==11
    if(mov=='opcional')o.visible=false
    if(id=='estribo')o.visible=ref=='8-104-308-177'
    if(id=='linea')o.visible=est==2&&['upper','lower','vac'].includes(mov)
@@ -120,6 +136,8 @@ async function seguidor3D(){
    if(label=='Vástago sin identificar')o.visible=false
    if(!o.visible)continue
    active.push(o)
+   if(o.edge)o.edge.visible=!esLote(id)
+   if(esLote(id)){o.material=lote.material(o.userData);continue}
    const ghost=id!='mapa'&&(/Depósito|Embudo|Cubierta|Bloque orientador|Almacén|Guía de salida|Poste de cierre|Perno de apriete del poste|Manguera de cables|Mando de apriete del cabezal/.test(label)||z==5&&mov=='disk'||z==5&&id=='comprime'&&mov=='press')
    o.material=ghost?glass:mov&&!['upper','lower','torre','feed'].includes(mov)?motion:white
    if(!o.edge&&o.geometry.attributes.position.count<100000){
@@ -141,6 +159,15 @@ async function seguidor3D(){
  function update(t){
   const smooth=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},f=(a,b)=>smooth((t-a)/(b-a)),pulse=(a,b,c,d)=>f(a,b)-f(c,d)
   const failed=caseId==1,late=caseId==2
+  if(esLote(id)){
+   for(const o of [tapa,cuerpo,dose,otraTapa,otroCuerpo])o.visible=false
+   const dy=lote.update(t)
+   seccionar(t)
+   for(const o of active){
+    o.position.set(0,o.userData.mov==='lift'?dy:0,0);o.rotation.set(0,0,0)
+   }
+   flag();return
+  }
   const pSalida=fasesSalida(t)
   const ascenso=9.79*pSalida.approach+22.21*pSalida.lift-32*pSalida.returning
   const lift=z==7?22.7*pulse(.26,.58,.73,.94):id=='cierra'||id=='falta'?12.59*pulse(.17,.53,.68,.96):z==10&&!late||z==11?ascenso:z==12?19*pulse(.16,.41,.72,.94):0
@@ -227,5 +254,23 @@ async function seguidor3D(){
   }
   flag()
  }
- return {setup,update,config,showThroughLid,zoom(factor){cam.zoom=Math.max(.5,Math.min(9,cam.zoom*factor));cam.updateProjectionMatrix();flag()}}
+ function corteMetal(on){
+  for(const o of active){
+   if(o.userData.mov=='lift'||o.material===lidGlass)continue
+   if(on!==!!o.material.clippingPlanes?.length)o.material.clippingPlanes=on?[plano]:null
+  }
+ }
+ function seccionar(t){
+  // La sección es óptica. No se modifica la malla que limita el movimiento.
+  const nivel=t*descarga.frames
+  if(!corteGuia||nivel>72){corteMetal(false);return}
+  plano.set(station(z,-1,0),(z===10?102.75:97.25)+.04+Math.max(0,nivel-45)*2)
+  corteMetal(true)
+ }
+ function foco(choque,t){
+  corteGuia=!choque;seccionar(t)
+  if(choque)lote.centrarChoque();else lote.seguirCapsula()
+  height=choque?25:40;cam.zoom=1;resize()
+ }
+ return {setup,update,config,foco,showThroughLid,zoom(factor){cam.zoom=Math.max(.5,Math.min(9,cam.zoom*factor));cam.updateProjectionMatrix();flag()}}
 }
