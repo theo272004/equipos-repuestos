@@ -31,6 +31,24 @@ def detectar(pg):
             centers.append([x0+x.start+w/2,y0+y.start+h/2])
     return cKDTree(centers)
 
+def contorno(pix,etiquetas,xy):
+    """Centro del aro cuando un vástago ocupa el alojamiento de C155.
+    Los trazos interiores parten la abertura, así que se usa su contorno exterior
+    contra la cara blanca de la placa. Devuelve None si otra pieza tapa el aro."""
+    a=np.linspace(0,2*np.pi,48,endpoint=False)
+    borde=np.round(np.c_[xy[0]+27*np.cos(a),xy[1]+15.5*np.sin(a)]).astype(int)
+    vecinos=etiquetas[borde[:,1],borde[:,0]];vecinos=vecinos[vecinos>0]
+    if len(vecinos)<16:return None
+    cara=np.bincount(vecinos).argmax()
+    if np.sum(vecinos==cara)<16:return None
+    x0,y0=np.round(xy).astype(int)-(40,28)
+    hueco,_=ndimage.label(etiquetas[y0:y0+57,x0:x0+81]!=cara)
+    k=hueco[28,40]
+    if not k:return None
+    y,x=ndimage.find_objects(hueco)[k-1]
+    if not (38<=x.stop-x.start<=48 and 19<=y.stop-y.start<=28):return None
+    return np.array([x0+(x.start+x.stop)/2,y0+(y.start+y.stop)/2])
+
 def proyectar(pg,xyz):
     if pg==105:
         k=21.4852213;angle=5.99839495;e=.277391878
@@ -72,14 +90,21 @@ with open('Registro_proyecciones.csv','w',encoding='utf-8-sig',newline='') as f:
     w.writerow(['Página catálogo','Pieza','Posición en el modelo','Columna visual','Hilera visual','U modelo','V modelo','U plano','V plano','Distancia en píxeles','Estado'])
     for pg in (105,155):
         tree=detectar(pg);errors=[];used=set();total=0
+        pix=np.array(Image.open('recursos/C%d.png'%pg));etiquetas=ndimage.label(pix)[0]
         for info,xy in obtener(pg):
             total+=1;dd,index=tree.query(xy)
             row=info+list(np.round(xy,3))
-            if dd<=5 and index not in used:
+            # Columna 9, hilera B: alojamiento con vástago en cada segmento superior.
+            vastago=pg==155 and info[1]=='Segmento superior' and info[3:]==[9,'B']
+            centro=contorno(pix,etiquetas,xy) if vastago else None
+            if vastago and centro is not None and np.hypot(*(centro-xy))<=5:
+                dd=float(np.hypot(*(centro-xy)));errors.append(dd)
+                row+=[*centro,round(dd,3),'Centro cotejado por contorno exterior']
+            elif not vastago and dd<=5 and index not in used:
                 used.add(index);errors.append(dd)
                 row+=[*tree.data[index],round(dd,3),'Centro cotejado']
-            else:row+=['','','','Pendiente de lectura inequívoca']
+            else:row+=['','','','Aro tapado o unido a otro trazo de la lámina']
             w.writerow(row)
         print(pg,len(errors),'de',total,'RMSE',round(np.sqrt(np.mean(np.square(errors))),3),'máx.',round(max(errors),3))
         assert total==(18 if pg==105 else 306)
-        assert len(errors)>=(18 if pg==105 else 290)
+        assert len(errors)>=(18 if pg==105 else 300)

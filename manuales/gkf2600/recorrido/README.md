@@ -13,16 +13,30 @@ Desde el inicio pulsa **Superponer plano y 3D**. El selector superior permite ca
 | Vista | Referencia | Qué se contrastó |
 |---|---|---|
 | [Máquina](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#comparar) | Manual, PDF 66 | Contornos del bastidor, puertas, armario, panel, apoyos, asas y bocas de la cubierta. Revisión visual. |
-| [Torreta](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#comparar-torreta) | Catálogo, PDF 155 | Plato, caja de accionamiento, segmentos y sus orificios. Se pudieron cotejar 300 de los 306 centros evaluados. |
-| [Estribo](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#comparar-estribo) | Catálogo, PDF 105 | Estribo 8-104-308-177, código 724002271. Se cotejaron los 18 centros de botadores. |
+| [Torreta](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#comparar-torreta) | Catálogo, PDF 155 | Plato, caja de accionamiento, segmentos y sus orificios. Columnas, soportes con escotadura, correderas y vástagos se añadieron en esta revisión. Se pudieron cotejar 302 de los 306 centros evaluados. |
+| [Estribo](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#comparar-estribo) | Catálogo, PDF 105 | Estribo 8-104-308-177, código 724002271. Se cotejaron los 18 centros de botadores y se corrigieron la base y el tope lateral. |
 
-El visor proyecta el mismo GLB que usa el recorrido. Solo cambia el encuadre de la cámara ortográfica. El dibujo se amplía con una escala uniforme. Las llamadas, guías de despiece y piezas que aparecen separadas en la lámina pueden verse únicamente en la capa documental. Quedan diferencias en fijaciones, perfiles de la caja y detalles de los apoyos. Las posiciones aparentes del dibujo están sujetas a su proyección. Las transiciones entre posiciones son didácticas.
+El visor proyecta el mismo GLB que usa el recorrido. Solo cambia el encuadre de la cámara ortográfica. El dibujo se amplía con una escala uniforme. Las llamadas, guías de despiece y piezas que aparecen separadas en la lámina pueden verse únicamente en la capa documental. Quedan diferencias en herrajes del exterior, chavetero del eje, anillos bajo el plato y tuercas. Las posiciones aparentes del dibujo están sujetas a su proyección. Las transiciones entre posiciones son didácticas.
 
 ### Lectura del registro
 
 [Registro de proyecciones](Registro_proyecciones.csv) contiene los centros en píxeles de las imágenes originales extraídas del catálogo (C105 de 6620 × 4676 y C155 de 9357 × 6613), con origen arriba a la izquierda. Columna e hilera son índices visuales del modelo. No identifican botadores averiados. En C155 se consideran las doce placas superiores y las cinco inferiores expuestas, 18 orificios por placa. En C105 se consideran los 18 botadores del estribo aislado.
 
-Ejecuta `python comprobar_registro.py` con NumPy, SciPy y Pillow. El programa extrae los aros de la malla GLB, aplica la cámara de referencia y busca el centro de cada abertura de la imagen sin repetir coincidencias. Solo coteja centros detectables dentro de cinco píxeles. Los demás quedan señalados como pendientes. El error cuadrático medio de los centros asociados, expresado como raíz de la media de las distancias al cuadrado, es 0,573 px para C155 y 0,603 px para C105. Son residuos de ajuste de las mismas láminas usadas como referencia. No validan cotas, forma completa, tolerancias ni condición física de la máquina. Véase la advertencia del manual en la página 25.
+Ejecuta `python comprobar_registro.py` con NumPy, SciPy y Pillow. El programa extrae los aros de la malla GLB, aplica la cámara de referencia y busca el centro de cada abertura de la imagen sin repetir coincidencias. Solo coteja centros detectables dentro de cinco píxeles. En el alojamiento 9·B de cada segmento superior la lámina dibuja un vástago y el programa usa el contorno exterior del aro. Cuatro aros quedan sin leer porque otra pieza los tapa o su trazo se une al borde de la placa. El error cuadrático medio de los centros asociados, expresado como raíz de la media de las distancias al cuadrado, es 0,569 px para C155 y 0,603 px para C105. Son residuos de ajuste de las mismas láminas usadas como referencia. No validan cotas, forma completa, tolerancias ni condición física de la máquina. Véase la advertencia del manual en la página 25.
+
+### Coincidencia de los trazos
+
+`python cobertura_registro.py` compara las capturas de cada capa con una tolerancia de cuatro píxeles. La primera cifra es la parte de los trazos del modelo que cae sobre el plano. La segunda es la parte del plano que el modelo reproduce y no puede llegar al 100 % porque la lámina incluye llamadas, guías y piezas sueltas.
+
+| Vista | Modelo sobre el plano, antes → ahora | Plano presente en el modelo, antes → ahora |
+|---|---|---|
+| Máquina (M66) | 88,3 % → 95,5 % | 73,2 % → 78,0 % |
+| Torreta (C155) | 76,5 % → 97,2 % | 64,6 % → 85,2 % |
+| Estribo (C105) | 92,0 % → 99,2 % | 65,5 % → 77,6 % |
+
+Los taladros del plato de la torreta se midieron uno por uno sobre C155. Resultaron repartidos en circunferencias comunes y a medias estaciones, sin haber impuesto ese reparto. Es un indicio a favor de la cámara calculada, no una validación de cotas.
+
+**Vástago del alojamiento 9·B.** C155 dibuja en cada segmento superior un vástago de punta redonda que asoma por debajo. La lista de la página 154 no lo identifica. La Pos. 3 de esa lámina, 8-108-219-740, es un perno escalonado de otro diámetro. El modelo lo muestra como «Vástago sin identificar» y el recorrido lo omite.
 
 ## Cómo empezar
 
@@ -69,12 +83,12 @@ El visor utiliza los trazos de los documentos para la lectura principal. Algunas
 
 ## Edición
 
-Los archivos de trabajo están en esta carpeta. Abre GKF2600.blend con Blender 4.3 o posterior. Los conjuntos están organizados en colecciones. Para iniciar el visor modular usa `python -m http.server 3000` en esa carpeta y visita `http://localhost:3000`. El 3D requiere WebGL 2. La licencia de Three.js está en lib/LICENSE.
+Los archivos de trabajo están en esta carpeta. Abre GKF2600.blend con Blender 5.3 o posterior. Los conjuntos están organizados en colecciones. Para iniciar el visor modular usa `python -m http.server 3000` en esa carpeta y visita `http://localhost:3000`. El 3D requiere WebGL 2. La licencia de Three.js está en lib/LICENSE.
 
 - El texto de las rutas y la narración están en historia.js. Los audios de voz sintética se incluyen en voz. Las duraciones están en tiempos.js.
 - cortes.js controla las secciones. seguimiento.js usa el modelo GLB para las tomas 3D. recorrido.js gestiona la reproducción, las rutas y la navegación.
 - Ejecuta `python montar.py` tras editar los módulos para actualizar index.html y visor.js. Ejecuta `python empacar.py` para generar GKF2600_Recorrido.html en la carpeta superior. La versión autónoma usa DecompressionStream para los planos vectoriales.
 - Los programas pelicula_guia.py, tomas.py, montar_video.py y cierre_video.py documentan el montaje del video en Linux con ffmpeg, Node.js, Python, Pillow, resvg-py, Playwright, Chromium y fuentes Liberation Sans. Para reproducir las tomas locales, el visor debe estar disponible en 127.0.0.1:3000. Los audios ya están generados. Las herramientas de renderizado se ejecutan por separado del visor. Puedes indicar la dirección del visor, incluida la barra final, con GKF_URL. Usa un directorio GKF_TOMAS vacío para obtener tomas nuevas tras cambiar el modelo.
-- Para regenerar el informe, ejecuta comprobar_registro.py, capturas_registro.py e informe_registro.py en ese orden. Las capturas requieren Chromium con WebGL 2 y Playwright. El informe usa ReportLab y Liberation Sans.
+- Para regenerar el modelo, ejecuta modelo.py con Blender o con el paquete bpy de Python. Para regenerar el informe, ejecuta comprobar_registro.py, capturas_registro.py e informe_registro.py en ese orden. Las capturas requieren Chromium con WebGL 2 y Playwright. El informe usa ReportLab y Liberation Sans.
 
 Los datos de planta y las fuentes se incluyen para revisión técnica interna. El visor no se conecta al almacén ni modifica órdenes de trabajo.

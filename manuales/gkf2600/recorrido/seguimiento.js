@@ -5,7 +5,7 @@ function desfaseInferior(n){const i=(n-1)%12+1;return i===4?7.48:i>=5&&i<=8?20.1
 function desfaseSuperior(n){return ({4:4.2,5:-.64,6:4.42,7:6.69})[(n-1)%12+1]||0}
 let baseGLB
 async function modeloCompartido(loader){
- if(!baseGLB)baseGLB=new loader().loadAsync(files['GKF2600.glb']||'GKF2600.glb?v=registro2').catch(err=>{baseGLB=null;throw err})
+ if(!baseGLB)baseGLB=new loader().loadAsync(files['GKF2600.glb']||'GKF2600.glb?v=registro3').catch(err=>{baseGLB=null;throw err})
  return (await baseGLB).scene.clone(true)
 }
 async function seguidor3D(){
@@ -101,6 +101,8 @@ async function seguidor3D(){
    if(z==5&&['traspaso','sin5'].includes(id)&&!['upper','lower','gates','disk'].includes(mov)&&label!='Traspaso')o.visible=false
    if(z==5&&id=='comprime'&&!(mov=='disk'||mov=='gates'||mov=='press'&&/^(Compresión|Traspaso)/.test(label)))o.visible=false
    if(z==5&&id=='polvo'&&mov=='press')o.visible=false
+   // C155 dibuja un vástago en el alojamiento 9B que la lista no identifica. Se omite en el ciclo.
+   if(label=='Vástago sin identificar')o.visible=false
    if(!o.visible)continue
    active.push(o)
    const ghost=id!='mapa'&&(/Depósito|Embudo|Cubierta|Bloque orientador|Almacén|Guía de salida/.test(label)||z==5&&mov=='disk'||z==5&&id=='comprime'&&mov=='press')

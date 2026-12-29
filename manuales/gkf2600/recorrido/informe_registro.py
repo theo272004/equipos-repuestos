@@ -45,15 +45,15 @@ def frame(i,b,title,src,link):
 items=[
 ('M66','Máquina completa','Manual de instrucciones   /   PDF 66','comparar',
  'Cubierta y protecciones','Compara las cinco aberturas de la cubierta y los dos tiradores frontales. Revisa después la junta central y las aristas del bastidor.',
- 'Panel y armario','Las referencias principales son el eje del brazo, el borde del terminal y la puerta del armario. Persisten diferencias en herrajes, tapas y apoyos.',
+ 'Panel y armario','Las referencias principales son el eje del brazo, el borde del terminal y la puerta del armario. Persisten diferencias en herrajes, bisagras y tapas.',
  'La vista exterior se ajustó por proyección ortográfica. La página 25 del manual advierte que las ilustraciones pueden diferir del equipo entregado.'),
 ('C155','Torreta y segmentos','Catálogo de repuestos   /   PDF 155','comparar-torreta',
- 'Centros de los orificios','Se evaluaron doce segmentos superiores y cinco inferiores visibles. Cada segmento tiene dos hileras de nueve orificios. Seis centros quedaron pendientes de lectura.',
- 'Caja de accionamiento','Compara los apoyos, las platinas y la salida del eje. Se aprecian diferencias en los perfiles laterales, la fijación y los elementos centrales del plato.',
+ 'Centros de los orificios','Se evaluaron doce segmentos superiores y cinco inferiores visibles. Cada segmento tiene dos hileras de nueve orificios. Cuatro aros están tapados o unidos a otro trazo y no se leyeron.',
+ 'Caja de accionamiento','Compara orejas, platinas, columnas y correderas. Quedan diferencias en el chavetero del eje, los anillos bajo el plato y las tuercas.',
  'El ajuste representa la posición aparente de esta lámina. La imagen no establece la trayectoria ni la sincronización de las levas.'),
 ('C105','Estribo de expulsión','Catálogo de repuestos   /   PDF 105','comparar-estribo',
  'Posición 7','OEM 8-104-308-177   ·   Código 724002271. La referencia identifica el estribo completo.',
- 'Lectura del despiece','Los trazos que se prolongan fuera de la pieza pertenecen al dibujo Bosch. Hay diferencias en la base y el tope lateral.',
+ 'Lectura del despiece','Los trazos que se prolongan fuera de la pieza pertenecen al dibujo Bosch. El extremo oculto del tope lateral es una suposición.',
  'El reporte del 3 de diciembre registra roce y botadores doblados. No especifica cuáles ni la causa.')]
 for i,(code,title,src,link,h1,t1,h2,t2,note) in enumerate(items):
  frame(i,0,title,src,link)

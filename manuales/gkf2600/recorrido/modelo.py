@@ -1,4 +1,5 @@
 import bpy as b,math,os,json
+from mathutils.geometry import tessellate_polygon
 from math import sin,cos,pi,tau,sqrt
 from mathutils import Matrix,Vector
 b.ops.wm.read_factory_settings(use_empty=True)
@@ -37,22 +38,36 @@ def pin(x,y,z,r,h,m='satin'):cyl(x,y,z,r,h,m,14)
 # C155. Paso aparente en el plano del segmento, relativo al radio de referencia.
 def grid(y=0):
  return [(i*5.5,y+s*2.75) for s in [-1,1] for i in range(-4,5)]
+def redondo(pts,n=6):
+ # Polígono con esquinas redondeadas. Cada vértice es (x, y) o (x, y, radio).
+ out=[]
+ for i,q in enumerate(pts):
+  c=Vector(q[:2]);r=q[2] if len(q)>2 else 0
+  if not r:out.append(tuple(c));continue
+  a=(Vector(pts[i-1][:2])-c).normalized();d=(Vector(pts[(i+1)%len(pts)][:2])-c).normalized()
+  half=a.angle(d)/2;k=c+(a+d).normalized()*(r/sin(half));t=r/math.tan(half)
+  u=c+a*t-k;w=c+d*t-k;t0=math.atan2(u.y,u.x);dt=(math.atan2(w.y,w.x)-t0+pi)%tau-pi
+  out.extend((k.x+r*cos(t0+dt*j/n),k.y+r*sin(t0+dt*j/n)) for j in range(n+1))
+ return out
+def aro(x,y,r,n=24):return [(x+r*cos(tau*i/n),y+r*sin(tau*i/n)) for i in range(n)]
+def placa(ext,agujeros,z,h,m):
+ # Placa de altura h centrada en z con taladros pasantes.
+ lazos=[ext]+agujeros;pts=[q for l in lazos for q in l];n=len(pts);f=[]
+ for t in tessellate_polygon([[Vector((x,y,0)) for x,y in l] for l in lazos]):
+  a,c,d=[pts[i] for i in t]
+  if (c[0]-a[0])*(d[1]-a[1])-(c[1]-a[1])*(d[0]-a[0])<0:t=t[::-1]
+  f.extend([(t[0]+n,t[1]+n,t[2]+n),(t[2],t[1],t[0])])
+ k=0
+ for i,l in enumerate(lazos):
+  area=sum(l[j-1][0]*l[j][1]-l[j][0]*l[j-1][1] for j in range(len(l)))
+  for j in range(len(l)):
+   a,c=k+j,k+(j+1)%len(l)
+   f.append((a,c,c+n,a+n) if (area>0)==(i==0) else (c,a,a+n,c+n))
+  k+=len(l)
+ mesh([(x,y,z+e*h/2) for e in [-1,1] for x,y in pts],f,m)
 def plate(y,z,h,m):
- # 18 taladros pasantes en dos filas alineadas según C155
- for x,cy in grid(y):
-  s=1 if cy>y else -1
-  N=16;v=[]
-  for dz in [-h/2,h/2]:
-   for outer in [0,1]:
-    for i in range(N):
-     a=tau*i/N;u=cos(a);w=sin(a);r=1.86
-     if outer:r=min(2.75/max(.0001,abs(u)),2.75/max(abs(w),.0001))
-     v.append((x+u*r,cy+w*r,z+dz))
-  f=[]
-  for k in range(N):
-   l=(k+1)%N
-   for a,b1 in [(0,1),(1,3),(3,2),(2,0)]:f.append((a*N+k,a*N+l,b1*N+l,b1*N+k))
-  mesh(v,f,m)
+ # 18 taladros pasantes en dos filas alineadas y esquinas redondeadas según C155
+ placa(redondo([(-24.7,y-5.5,2.4),(24.7,y-5.5,2.4),(24.7,y+5.5,2.4),(-24.7,y+5.5,2.4)]),[aro(x,cy,1.86) for x,cy in grid(y)],z,h,m)
 
 def brida(x,y,z,r):
  cyl(x,y,z,r,2,'satin',40,r*.7);cyl(x,y,z+2,r*.85,2,'oscuro',40,r*.7)
@@ -81,23 +96,27 @@ montaje()
 grupo(0,'Mesa de trabajo','C13')
 slab(marco(24,305,46),7,15,'satin')
 grupo(0,'Bastidor inferior','C13',ex=-1)
-slab(marco(84,302,101),-130,259,'inox')
+slab(marco(84,245,46),-136.2,271.4,'inox')
 for lado in [-1,1]:
- L=cara(640+lado*84,302,640+lado*280,106)
- box(0,-lado,-126,L,3,265,'satin',.6)
- cyl(-108,lado*-3,-128,5,3,'inox',32,2,'Y');cyl(-108,lado*-5,-128,2,2,'oscuro',16,0,'Y')
-montaje(639,303)
-box(0,0,-130,120,2,259,'satin')
+ L=cara(640+lado*84,245,640+lado*283,46)
+ box(0,-lado,-136.2,L,3,271.4,'satin',.6)
+ cyl(-108,lado*-3,-138.5,5,3,'inox',32,2,'Y');cyl(-108,lado*-5,-138.5,2,2,'oscuro',16,0,'Y')
+montaje(639,246)
+box(0,0,-136.2,120,2,271.4,'satin')
 for x in [-44,44]:
- for z in [-1,-245]:cyl(x,-2,z,2.4,3,'oscuro',20,.9,'Y')
-cyl(0,-7,-11,13,21,'inox',48,10.5)
-cyl(0,-7,-22,13,3,'inox',48,10)
+ for z in [-14.8,-258.8]:cyl(x,-2,z,2.4,3,'oscuro',20,.9,'Y')
+# Boca inferior. La elipse de M66 indica una abertura inclinada hacia el observador.
+cyl(0,-20,-9,10.5,17,'inox',48,9.5)
+T=T@tr(0,-24,-20.5)@Matrix.Rotation(math.radians(-56.5),4,'X')
+cyl(0,0,0,12.9,7,'inox',48,10.5)
 # Apoyos visibles y prolongación de los montantes según el contorno de la vista.
-for u,d in [(639,280),(384,18),(900,20)]:
+for u,d in [(639,223),(384,-39),(900,-37)]:
  montaje(u,d)
+ T=T@tr(0,0,-11)
  lat(0,0,-288,[(0,-42),(20,-42),(20,-40),(6,-24),(6,-20),(7,-19),(7,-12),(6,-11),(6,14),(0,14)],'inox',40)
  cyl(0,0,-266,8,14,'inox',6);cyl(0,0,-275,6,4,'oscuro')
-montaje(900,20)
+montaje(900,-37)
+T=T@tr(0,0,-11)
 cyl(0,0,-316,10,5,'satin',40);cyl(0,0,-329,18,4,'inox',40)
 # Armario lateral. El ventilador, las orejetas y el conector se leen en M66.
 grupo(0,'Armario eléctrico lateral','M66')
@@ -106,12 +125,14 @@ box(0,0,107,240,146,742,'inox',1)
 box(0,-74,106,238,3,741,'satin',1)
 cyl(96,-77,105,5,3,'oscuro',28,0,'Y')
 for x in [-113,114]:
- cyl(x,-39,492,10,4,'inox',32,5,'Y')
- cyl(x,-39,485,4,14,'inox')
-box(-63,19,482,94,62,12,'satin',1)
-box(-63,19,490,61,39,5,'inox')
-for j in range(7):box(-91+j*9.3,19,494,1.8,40,7,'oscuro')
-for j in [-15,0,15]:box(-63,19+j,494,60,1.4,6,'satin')
+ cyl(x,-39,493.3,9,4,'inox',32,5,'Y')
+ cyl(x,-39,483,4,10,'inox')
+box(-63,-63.7,486.1,94,4,16.3,'satin')
+# Rejilla inclinada detrás de la placa. Solo se leen su frente y su cara superior.
+for x,w,m in [(-94.5,2,'inox'),(-31.5,2,'inox')]+[(-94.5+63*j/6,1.6,'oscuro') for j in range(1,6)]:
+ mesh([(x+e*w/2,-y,z) for e in [-1,1] for y,z in [(-8.5,478),(-8.5,483),(-45,494),(-45,478)]],[(0,1,2,3),(7,6,5,4),(4,5,1,0),(5,6,2,1),(6,7,3,2),(7,4,0,3)],m)
+box(-63,9.5,480,64,2,4,'inox');box(-63,45,486,64,2,16,'inox')
+for d,z in [(-20,486),(-32,489.6)]:box(-63,-d,z,63,1.4,1.4,'satin')
 box(-129,-58,75,19,20,23,'satin')
 box(-127,-58,1,14,16,31,'satin',1)
 cyl(-129,-58,2,6,39,'inox',24)
@@ -132,28 +153,41 @@ for k,(x,y) in enumerate(poly):
  grupo(0,'Marcos y tiradores','M66')
  for z in [15,410]:box(0,0,z,L,5,4,'satin')
  if k in [1,7,5]:
-  offset=-8 if k==1 else -10
-  box(offset,-20,39,122,9,7,'satin',2)
-  for a in [-55,55]:box(offset+a,-10,39,12,19,7,'inox',1)
+  offset,alto_t=(-8,35) if k==1 else (4,39)
+  box(offset,-20,alto_t,122,9,7,'satin',2)
+  for a in [-55,55]:box(offset+a,-10,alto_t,12,19,7,'inox',1)
 montaje()
 grupo(0,'Cubierta superior','M66',ex=2)
 slab(marco(21,334,72),techo-31,62,'satin')
 slab(marco(21,334,72),techo-1,2,'inox')
-for x in [-267,267]:
- for d in [-38,36]:cyl(x,-d,techo+1,3,2,'oscuro',24)
-box(0,0,techo+1,562,1,2,'oscuro')
+for x in [-261,267]:
+ for d in [-38,36]:cyl(x,-d,techo+.4,3,.8,'oscuro',24)
+box(0,0,techo+.2,562,1,.4,'oscuro')
+# Pestaña perimetral. El paño posterior izquierdo es más alto y lleva dos soportes.
+borde=marco(21,334,72)
+for k,(x,y) in enumerate(borde):
+ u,v=borde[(k+1)%8];L=cara(640+x,-y,640+u,-v);h=10.5 if k==5 else 2.3
+ box(0,.8,techo+h/2,L,1.6,h,'satin')
+ if k==5:
+  for q in [-96,106]:box(q,-4,techo+7,18,8,9,'inox')
+montaje()
+
 # Los cinco cuellos se orientan como en M66. No se infieren conductos.
-for u,d,r,h in [(553,-94,27,7),(646,-97,40,20),(731,-46,27,7),(567,42,27,18),(764,135,27,20)]:
+for u,d,r,h in [(553,-90,27,7),(646,-89.5,40,18),(731,-46,27,7),(567,42,27,18),(764,135,27,20)]:
  x=u-640
+ if h>10:
+  lat(x,-d,techo,[(r-8,0),(r,0),(r,3),(r-1,4.5),(r-3.5,5.5),(r-5.5,7.5),(r-5.5,h-3.5),(r-3.3,h-2.5),(r-3.3,h),(r-6,h),(r-8,h-2)],'inox',64)
+  continue
  lat(x,-d,techo,[(r-6,0),(r,0),(r,3),(r-2,4),(r-4,h-3),(r-2,h-2),(r-2,h),(r-5,h),(r-5,0)],'inox',64)
 for d in [186,-176]:
- for x in [-37,38]:box(x,-d,techo+10,5,10,20,'inox')
- box(0,-d,techo+18,80,9,4,'satin',1)
+ c=4 if d<0 else 0
+ for x in [-37,38]:box(x+c,-d,techo+10,5,10,20,'inox')
+ box(c,-d,techo+18,80,9,4,'satin',1)
 # Terminal y brazo. La orientación de la cara se obtiene de sus aristas proyectadas.
 grupo(0,'Panel de operador y brazo','M66')
 montaje(1069,143)
-box(-72,0,479,153,24,60,'satin',2)
-cyl(0,0,470,10,133,'inox',36)
+box(-72,0,480.4,153,24,60,'satin',2)
+cyl(0,0,458.3,10,109.6,'inox',36)
 cyl(0,0,593,8,165,'inox',32)
 cyl(0,0,616,8.3,2,'satin',36);cyl(0,0,676,8.5,3,'satin',32,6)
 lat(0,0,403,[(0,-12),(17,-12),(17,-3),(12,9),(0,9)],'inox',40)
@@ -161,13 +195,13 @@ a=math.atan2(148,87)
 montaje(1069,143,a)
 box(0,0,298,168,38,186,'inox',1)
 box(0,-20,312,168,3,152,'satin',1)
-box(0,-25,312,121,4,95,'oscuro')
+box(-2,-20.6,312,121,3,95,'oscuro')
 for i in range(6):
  x=-57+i*24
- cyl(x,-23,220,6,7,'negro',24,0,'Y')
- cyl(x,-28,220,4.5,5,'satin',24,0,'Y')
+ cyl(x,-20,220,6,4,'negro',24,0,'Y')
+ cyl(x,-22.5,220,4.5,3,'satin',24,0,'Y')
  if i==1:
-  cyl(x,-35,220,7,18,'rechazo',24,0,'Y')
+  cyl(x,-29,220,7,18,'rechazo',24,0,'Y')
 T=I
 grupo(13,'Árbol principal','C37','8-104-307-395','drive')
 cyl(0,0,-70,14,350,'inox',40,0,'X')
@@ -187,55 +221,83 @@ for x in [-157,157]:
 grupo(14,'Leva de desplazamiento','C51','8-104-307-027',ex=-1)
 for z,r,h,m in [(6,83,9,'oscuro'),(13,84,4,'inox'),(16,80,2,'bronce')]:cyl(0,0,z,r,h,m,96,48)
 grupo(14,'Plato de segmentos','C155',mov='torre')
-cyl(0,0,23,84,16,'inox',128,32);cyl(0,0,33,74,4,'satin',128,32)
-cyl(0,0,35,54,1,'oscuro',128,51);pernos(0,0,37,35,12)
-cyl(0,0,30,13,7,'satin',48,6)
-cyl(0,0,34,2,22,'inox',40);cyl(0,0,37,4,4,'satin',6,3)
-for i in range(8):
- T=rot(i*pi/4);lat(0,21,32,[(0,-10),(4,-10),(5,-7),(5,10),(0,10)],'inox',30,'Y')
+# Radios y alturas ajustados sobre arcos de C155. Bajo los segmentos no se ve la pared.
+lat(0,0,0,[(32.25,10),(32.25,37.1),(50.6,37.1),(50.6,38.6),(51.25,39),(54.25,38),(54.25,37.5),(73.75,36),(73.9,35.6),(83.8,35.6),(85,34),(90.2,20),(90.5,18.5),(90.5,3),(76,3),(76,10)][::-1],'inox',144)
+def polar(r,e,rr):
+ a=(2-e)*pi/6+pi/2;return aro(r*cos(a),r*sin(a),rr)
+placa(aro(0,0,50.5,144),[aro(0,0,32.25,144)]+[polar(38.8,e,1.34) for e in [.5,1.5,2.5,4.5,6.5,7.5,8.5,10.5]]+[polar(34,1.5+2*j,.85) for j in range(6)]+[polar(48.85,j-.27,1.55) for j in range(12)],37.3,.4,'satin')
+# Espárrago central con tuerca y tapa del fondo
+cyl(0,0,29.3,1.9,20.6,'inox',40);cyl(0,0,28.5,3.6,5,'satin',6)
+cyl(0,0,18,13,2,'satin',64);cyl(0,0,17,17.5,2,'inox',64,14)
+for n in range(1,13):
+ T=station(n)
+ for x in [-9.5,9.5]:lat(x,78.7,36,[(0,-.4),(3.7,-.4),(3.7,1),(3.2,1.5),(0,1.5)],'satin',32)
+ for y in [87.2,31.9]:cyl(0,y,27.4,5.3,.8,'satin',40,4.2,'Y')
 T=I
 grupo(14,'Caja del accionamiento de la torreta','C155',ex=-2)
-cyl(0,0,-1,81,7,'inox',128,38)
-cyl(0,0,-12,76,15,'satin',128,38)
-cyl(0,0,-21,77,3,'mecanismo',128,38)
-cyl(0,0,-31,66,18,'satin',128,38)
-for j in range(12):
- T=rot(j*pi/6)
- box(0,75,-10,24,6,9,'inox',1)
- cyl(0,79,-10,2.7,2,'satin',20,0,'Y')
- cyl(0,80,-10,1.5,2,'oscuro',6,0,'Y')
+lat(0,0,0,[(38,-37.7),(60,-37.7),(60,-31),(61.2,-30.3),(66.5,-24.3),(66.5,-22.5),(66,-21.5),(66,-9.5),(75,-9),(75,2.9),(38,2.9)],'satin',128)
+grupo(14,'Chapa de protección','C155',ex=-2)
+# Tramo de chapa visible entre las posiciones 6,5 y 7,7
+az=[(2-(6.48+1.19*j/24))*pi/6+pi/2 for j in range(25)]
+placa([(90*cos(a),90*sin(a)) for a in az]+[(89*cos(a),89*sin(a)) for a in reversed(az)],[],-5.6,13.2,'satin')
+for e in [6.52,7.64]:
+ T=station(e);cyl(0,90.8,-6,1.7,1.8,'oscuro',6,0,'Y')
+T=I
+grupo(14,'Caja del accionamiento de la torreta','C155',ex=-2)
 # C155. Cara del reductor en el espacio de la torreta, nunca desplazada solo para comparar.
 ang=pi/3-.037922404
 T=rot(ang)@tr(-44.42,-116,2.3)@rot(math.radians(39.85))
-# Dos platinas con alojamientos y sendos salientes en los extremos de la cara corta.
-for z in [-44.5,-105.5]:
- slab([(0,0),(144,0),(151,13),(156,32),(156,85),(149,105),(140,117),(0,117),(0,91),(10,91),(10,22),(0,22)],z,9,'satin')
- for y in [12,105]:
-  if z>-50:cyl(6,y,z+9,1.9,10,'inox',28)
-  else:cyl(6,y,z+4.6,2.4,.3,'inox',28,1.95)
- for y in [6,111]:cyl(-.1,y,z,2,1,'inox',32,1.4,'X')
- for x,y in [(72,8),(146,16)]:cyl(x,y,z+4.6,2,.2,'satin',32,1.55)
-for y in [4.5,112.5]:box(5,y,-75,10,9,52,'inox')
-box(11,58.5,-75,2,116,54,'inox')
-for y in [1.5,115.5]:box(65.5,y,-75,113,3,52,'inox')
-box(120,58.5,-75,4,115,52,'satin')
-cyl(47,-2.5,-76,7.5,5,'satin',48,5,'Y')
-cyl(47,-19,-76,5.9,34,'inox',48,0,'Y')
+# Cuerpo cerrado, dos platinas y cuatro orejas. El extremo derecho es concéntrico con el plato.
+eje=(107.5,59.6);R=69.3;F=117.5
+def extremo(r,y0):
+ t=math.asin((y0-eje[1])/r);x=167;q=math.acos((x-eje[0])/r)
+ return [(eje[0]+r*cos(t+(-q-t)*j/10),eje[1]+r*sin(t+(-q-t)*j/10)) for j in range(11)]
+arco=extremo(R,0);espejo=[(x,F-y) for x,y in reversed(arco)]
+for zc,ya,yb,tal in [(-44.6,25.8,91.7,[(5.6,18.4,2.65),(5.8,99,2.65),(143,5,2.1),(69.9,5.4,2.1)]),(-105.15,38.6,78.9,[(5.6,18.4,2.65),(5.8,99,2.65),(156,18,2.65)])]:
+ ext=redondo([(0,0),*arco,*espejo,(0,F),(0,yb,5.5),(11.3,yb),(11.3,ya),(0,ya,5.5)])
+ placa(ext,[aro(x,y,r) for x,y,r in tal],zc,9.17,'satin')
+zm,hm=-74.87,51.6
+curva=[(eje[0]+61*cos(a),eje[1]+61*sin(a)) for a in [-1.345+2.69*j/40 for j in range(41)]]
+placa([(11.3,0),*curva,(11.3,F)],[],zm,hm,'inox')
+for y in [4.6,F-4.6]:box(5.65,y,zm,11.3,9.2,hm,'inox')
+for y in [5.8,111.3]:
+ for z in [-47,-102.4]:cyl(-.1,y,z,2.1,.3,'inox',32,1.8,'X')
+for x,y in [(5.6,18.4),(5.8,99)]:
+ cyl(x,y,-40.5,1.9,17,'inox',28);cyl(x,y,-49.8,3.5,1.2,'inox',32)
+cyl(47.6,-2.4,-76,7.5,4.6,'satin',48,5,'Y')
+cyl(47.4,-19,-76,5.9,34,'inox',48,0,'Y')
 T=I
 for n in range(1,13):
  T=station(n)
  # Pose aparente de C155, separada de la cinemática y sin unidades físicas.
  y=107.48 if n==4 else 120.16 if 5<=n<=8 else 100
  T=T@tr(0,0,{4:4.2,5:-.64,6:4.42,7:6.69}.get(n,0))
- grupo(n,'Segmento superior','C155',mov='upper',ex=1);plate(100,44,4,'satin')
- box(0,90,42,32,9,5,'inox',1);cyl(-5,90,46,2.5,2,'satin',6)
- cyl(5,90,46,3.5,2,'satin',32,2.85)
- for x in [-10,10]:
-  cyl(x,89,45,1.3,1,'oscuro',6)
-  lat(x,80,43,[(0,-4),(3.2,-4),(3.2,0),(3.9,0),(3.9,1),(3.2,1),(3.2,2),(3.9,2),(3.9,3),(3.2,4),(0,4)],'inox',32)
-  cyl(x,80,47,1,.5,'oscuro',6)
+ grupo(n,'Segmento superior','C155',mov='upper',ex=1);plate(100,43.65,4.7,'satin')
+ # Soporte con escotadura, tornillo y dos taladros
+ u0=[(4.4+3.7*cos(pi-pi*j/14),89.9+3.7*sin(pi-pi*j/14)) for j in range(15)]
+ placa(redondo([(-16.1,95),(-13.9,94.2,1.5),(-13.9,86.5,1.3),(-.4,86.5,1),(.7,88.6),*u0,(8.1,88.6),(9.2,86.5,1),(13.9,86.5,1.3),(13.9,94.2,1.5),(16.1,95)]),[aro(x,88.8,1.05,18) for x in [-11.8,11.8]],42.55,2.3,'inox')
+ cyl(-5.35,90,44.8,2.6,2.2,'satin',6)
+ # Platina que abraza las dos columnas y columnas con cabeza abombada
+ lob=[(-9.5+4.35*cos(pi+(pi+.14)*j/20),78.7+4.35*sin(pi+(pi+.14)*j/20)) for j in range(21)]
+ hueco=[(5.3*cos(2.9-2.66*j/16),78+5.4*sin(2.9-2.66*j/16)) for j in range(17)]
+ placa([(-13.85,91),*lob,*hueco,*[(-x,y) for x,y in reversed(lob)],(13.85,91)],[],40.1,1.8,'inox')
+ for x in [-9.5,9.5]:
+  lat(x,78.7,0,[(0,-9),(2.16,-9),(2.16,39.2),(3.6,39.2),(3.6,41.1),(4.15,41.1),(4.15,41.7),(3.95,41.9),(3.95,43.7),(3.5,44.5),(2.4,45.1),(1.2,45.4),(.55,45.45),(.5,45.55),(0,45.6)],'inox',32)
+ # Corredera inferior que une ambas columnas. Se eleva con el segmento superior.
+ for x0 in [-1,1]:slab([(x0*a,y) for a,y in ([(10.1,82.2),(10.1,75.9),(13.4,75.9),(13.4,79.5)][::x0])],-11.55,6.3,'inox')
+ v=[(-10.1,-14.7),(-3.35,-14.7)]+[(3.35*cos(pi-pi*j/12),-12.35+3.35*sin(pi-pi*j/12)) for j in range(13)]+[(3.35,-14.7),(10.1,-14.7),(10.1,-8.4),(-10.1,-8.4)]
+ k=len(v);mesh([(x,y,z) for y in [82.2,75.9] for x,z in v],[tuple(reversed(range(k))),tuple(range(k,2*k))]+[(j,(j+1)%k,(j+1)%k+k,j+k) for j in range(k)],'inox')
+ cyl(0,81.2,-12.3,2,5,'satin',24,0,'Y');cyl(0,80.2,-12.3,2.8,2.5,'oscuro',6,0,'Y')
+ # Vástago de punta redonda que C155 dibuja en la columna 9 de la hilera exterior. La lista
+ # no lo identifica. No es la Pos. 3 (8-108-219-740), que es escalonada y de otro diámetro.
+ grupo(n,'Vástago sin identificar','C155','','upper',1)
+ lat(22,102.75,0,[(0,37.9),(.9,38.1),(1.6,39.3),(1.6,45.2),(1.4,45.5),(0,45.5)],'satin',28)
  T=station(n)
- grupo(n,'Segmento inferior','C155',mov='lower',ex=-1);plate(y,36.45,9.7,'inox');cyl(0,(y+75)/2,36.45,3.7,y-85,'inox',32,0,'Y');cyl(0,91,36.45,5,3,'satin',32,3.7,'Y')
+ grupo(n,'Segmento inferior','C155',mov='lower',ex=-1);plate(y,36.45,9.7,'inox')
+ q=y-100
+ placa([(-24.5,q+95),(-24.5,q+93.2),(-19,q+85.6),(19,q+85.6),(24.5,q+93.2),(24.5,q+95)],[aro(x,q+87.7,1.05,18) for x in [-16.5,16.5]],33.3,2.8,'inox')
+ box(0,q+90,28.7,11,8,6.4,'inox',1)
+ lat(0,0,27.4,[(0,-q-92),(3.8,-q-92),(3.8,-q-14),(2.9,-q-12.5),(0,-q-12.5)],'inox',32,'Y')
  if n in [1,2]:
   grupo(n,'Almacén de cápsulas','C157',mov='mag',ex=2)
   for i in range(-4,5):
@@ -304,8 +366,11 @@ for n in range(1,13):
    box(0,107,-13,22,26,5,'inox');box(0,119,-30,22,5,36);cyl(0,100,-17,6,25,'oscuro',26,5.05 if n==7 else 3.6)
    if n==7:
     grupo(7,'Estribo de expulsión','C105','8-104-308-177','lift',-1)
-    box(1.16,100,15.06,50.5,8.35,2.78,'mecanismo',.5)
-    box(25.53,100,19.05,1.75,8.35,5.20,'mecanismo',.25)
+    # Aristas leídas en C105. El tope sobresale del extremo de la base y queda retrasado.
+    atras=[(-24.6,97.4),(-24.1,96.75),(-22.6,96.25),(-18,95.35),(16,95.3),(24.2,96.65)]
+    slab(redondo([(25.95,104.5,.25),(27.25,102.4),(27.25,96.8),*reversed(atras),(-24.6,104.5,.85)][::-1]),15.08,2.74,'mecanismo')
+    slab(redondo([(25.4,96.8),(27.6,96.8),(27.6,102.45,1.1),(25.4,102.45,.5)]),18.94,4.98,'mecanismo')
+    slab(redondo([(24.3,92.9),(27.6,92.9),(27.6,96.8),(25.4,96.8),(25.4,94.3,1),(24.3,94.3)]),20.28,2.3,'mecanismo')
     for x,u in grid(100):cyl(x,u,18.845,.65,4.79,"satin",32)
     grupo(7,'Embudo de aspiración','C105','8-104-307-336',ex=2)
     # Contorno visible del frente del embudo; las caras ocultas son aproximaciones.
