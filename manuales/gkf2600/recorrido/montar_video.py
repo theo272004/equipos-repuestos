@@ -24,8 +24,10 @@ for k,(key,case,start,end,title,t) in enumerate(shots,1):
   label.text((478,634),title,fill='#22241f',font=cap,anchor='mm')
   label.text((35,26),'3D  /  Geometría estimada',fill='#555953',font=note,anchor='lm')
   img.save(out,compress_level=1)
- inputs.extend(['-framerate','12','-threads','1','-i',str(path/'%03d.png')])
- graph.extend([f'[{k}:v]format=yuv420p,setpts=PTS+{round(start*12)}[v{k}]',f'[{src}][v{k}]overlay=0:74:enable=between(n\\,{round(start*12)}\\,{round(end*12)-1}):eof_action=pass:repeatlast=0[idx{k}]'])
+ # El desfase de la entrada y eof_action=pass delimitan cada toma.
+ # No usar enable=between(n,...): en ffmpeg 6.1 oculta las tomas posteriores a la primera.
+ inputs.extend(['-itsoffset',repr(round(start*12)/12),'-framerate','12','-threads','1','-i',str(path/'%03d.png')])
+ graph.extend([f'[{k}:v]format=yuv420p[v{k}]',f'[{src}][v{k}]overlay=0:74:eof_action=pass:repeatlast=0[idx{k}]'])
  src=f'idx{k}'
  print(key,n,flush=True)
 source=Path('/tmp/cortes_original.mp4')
