@@ -12,10 +12,12 @@ with sync_playwright() as w:
  p.goto(os.getenv('GKF_URL','http://127.0.0.1:3000/'))
  p.wait_for_function('window.atlasReady')
  p.locator('#homeCompare').click()
+ p.wait_for_function("!document.getElementById('comparison').hidden")
+ p.wait_for_timeout(400)
  p.add_style_tag(content='#cmpTop,#compare,#comparison,#trail{visibility:hidden!important}')
- for j,code in enumerate(['M66','C155','C105']):
-  if j:p.locator('#cmpSelect').evaluate('(el,v)=>{el.value=v;el.dispatchEvent(new Event("change"))}',code)
-  p.wait_for_function("k=>!!document.getElementById('reference').src.includes(k)&&document.getElementById('reference').complete && !document.getElementById('comparison').hidden",arg=code)
+ for j,code in enumerate((os.getenv('GKF_VISTAS') or 'M66,C155,C105,E105,M105,M103,G92,B94,B96,D191,T79,A42').split(',')):
+  p.locator('#cmpSelect').evaluate('(el,v)=>{el.value=v;el.dispatchEvent(new Event("change"))}',code)
+  p.wait_for_function("k=>document.getElementById('cmpSelect').value===k&&document.getElementById('reference').complete && !document.getElementById('comparison').hidden",arg=code)
   p.locator('#reference').evaluate('im=>im.decode()')
   for pos in (0,100,50):
    p.locator('#mix').evaluate('(el,n)=>{el.value=n;el.dispatchEvent(new Event("input"))}',pos)

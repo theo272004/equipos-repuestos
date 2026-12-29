@@ -65,6 +65,40 @@ def placa(ext,agujeros,z,h,m):
    f.append((a,c,c+n,a+n) if (area>0)==(i==0) else (c,a,a+n,c+n))
   k+=len(l)
  mesh([(x,y,z+e*h/2) for e in [-1,1] for x,y in pts],f,m)
+def tapas(lazos):
+ pts=[q for l in lazos for q in l];f=[]
+ for t in tessellate_polygon([[Vector((x,y,0)) for x,y in l] for l in lazos]):
+  a,c,d=[pts[i] for i in t];f.append(t if (c[0]-a[0])*(d[1]-a[1])-(c[1]-a[1])*(d[0]-a[0])>0 else t[::-1])
+ return f
+def loft(p0,z0,p1,z1,m):
+ # Une dos contornos con igual número de vértices. Las alturas pueden ser función de (x, y).
+ g=lambda z,x,y:z(x,y) if callable(z) else z
+ if sum(p0[j-1][0]*p0[j][1]-p0[j][0]*p0[j-1][1] for j in range(len(p0)))<0:p0,p1=p0[::-1],p1[::-1]
+ n=len(p0);mesh([(x,y,g(z0,x,y)) for x,y in p0]+[(x,y,g(z1,x,y)) for x,y in p1],[t[::-1] for t in tapas([p0])]+[tuple(i+n for i in t) for t in tapas([p1])]+[(j,(j+1)%n,(j+1)%n+n,j+n) for j in range(n)],m)
+def pared(linea,g,z0,z1,m,cerrada=False):
+ # Pared de espesor g a la izquierda de la línea.
+ v=[Vector(q) for q in linea];n=len(v);w=[]
+ for i in range(n):
+  d=[(v[(j+1)%n]-v[j%n]).normalized() for j in ([i-1,i] if cerrada or 0<i<n-1 else [0,0] if i==0 else [n-2,n-2])]
+  nn=[Vector((-q.y,q.x)) for q in d];b_=(nn[0]+nn[1]).normalized();w.append(v[i]+b_*(g/max(.35,b_.dot(nn[1]))))
+ for i in range(n if cerrada else n-1):
+  j=(i+1)%n;q=[tuple(v[i]),tuple(v[j]),tuple(w[j]),tuple(w[i])];loft(q,z0,q,z1,m)
+def tubo(eje,r,r0,m,N=36):
+ # Barrido de un tubo por una línea de puntos.
+ e=[Vector(q) for q in eje];vs=[];f=[];lado=None;K=len(e)
+ for i,q in enumerate(e):
+  d=(e[min(i+1,K-1)]-e[max(i-1,0)]).normalized()
+  lado=(d.orthogonal() if lado is None else lado-d*lado.dot(d)).normalized();o=d.cross(lado)
+  for R_ in [r,r0]:vs.extend(tuple(q+(lado*cos(tau*j/N)+o*sin(tau*j/N))*R_) for j in range(N))
+ for i in range(K-1):
+  for j in range(N):
+   k=(j+1)%N;a=2*N*i;c=a+2*N
+   f.append((a+j,a+k,c+k,c+j));f.append((a+N+k,a+N+j,c+N+j,c+N+k))
+ for a,s_ in [(0,-1),(2*N*(K-1),1)]:
+  for j in range(N):
+   k=(j+1)%N;q=(a+j,a+k,a+N+k,a+N+j);f.append(q if s_>0 else q[::-1])
+ mesh(vs,f,m)
+
 def plate(y,z,h,m):
  # 18 taladros pasantes en dos filas alineadas y esquinas redondeadas según C155
  placa(redondo([(-24.7,y-5.5,2.4),(24.7,y-5.5,2.4),(24.7,y+5.5,2.4),(-24.7,y+5.5,2.4)]),[aro(x,cy,1.86) for x,cy in grid(y)],z,h,m)
@@ -323,30 +357,8 @@ for n in range(1,13):
   grupo(n,'Pasadores de exploración' if n==3 else 'Sensores de cierre','M74' if n==3 else 'C109','' if n==3 else '8-108-167-613','sense',1)
   for x,u in grid(100):
    pin(x,u,65,1.1,24);pin(x,u,79,1.85,10,'oscuro');pin(x,u,85,1,3,'bronce')
- if n==5:
-  grupo(n,'Disco dosificador','M76',mov='disk',ex=1);cyl(0,168.16,43,61,10,'inox',100,18)
-  grupo(n,'Anillo de polvo','C79','8-104-235-906',ex=1);cyl(0,168.16,56,61,16,'mecanismo',100,58)
-  grupo(n,'Producto en anillo','M76',ex=1);cyl(0,168.16,50,57,3,'polvo',80,28)
-  for j in range(6):
-   T=station(n)@tr(0,168.16,0)@rot(j*pi/3)@tr(0,-48,0)
-   grupo(5,'Correderas','C191','8-104-307-911','gates',-1);box(0,0,36.5,50,11,2,'oscuro',1)
-   grupo(5,'Compresión '+str(j) if j else 'Traspaso','C186','8-104-233-801','press',2)
-   box(0,0,94,48,14,6,'inox',2)
-   for x,u in grid():
-    pin(x,u,78,1.26,53);pin(x,u,88,2,8,'bronce');pin(x,u,105,1.75,4,'oscuro')
-  T=station(n)
-  grupo(5,'Guía de punzones','C92',ex=2);cyl(0,168.16,110,59,6,'satin',80,17);pernos(0,168.16,50,114,12)
-  grupo(5,'Depósito de polvo','M76',ex=3);lat(0,168.16,122,[(12,0),(12,12),(42,52),(42,94),(40,94),(40,52),(10,12),(10,0)],'inox',64);brida(0,168.16,216,43)
-  grupo(5,'Tornillo de transporte','C140','8-104-236-126','screw',2);cyl(0,168.16,138,3,132,'satin')
-  vv=[];ff=[]
-  for j in range(201):
-   a=j*tau/32
-   for r in [3,10]:vv.append((r*cos(a),168.16+r*sin(a),73+j*.48))
-   if j:ff.append((2*j-2,2*j,2*j+1,2*j-1))
-  mesh(vv,ff,'bronce')
-  grupo(5,'Sensor de nivel','C100');cyl(0,218,67,3,24,'oscuro');box(0,217,79,7,8,6,'mecanismo')
- if n in [7,9,10,11,12]:
-  pg={7:'C103',9:'C107',10:'C113',11:'C113',12:'C119'}[n]
+ if n in [9,10,11,12]:
+  pg={9:'C107',10:'C113',11:'C113',12:'C119'}[n]
   if n in [10,11]:
    grupo(n,'Árboles de guía',pg,'8-104-236-195','lift',-1)
    for i in range(-4,5):
@@ -360,35 +372,10 @@ for n in range(1,13):
    for s in [-1,1]:slab([(s*24,0),(s*25,0),(s*15,92),(s*14,92)],6,13,'satin')
    T=station(n)
   else:
-   grupo(n,'Biela con alojamiento' if n==7 else 'Accionamiento inferior',pg,'8-104-234-006' if n==7 else '','lift',-2)
+   grupo(n,'Accionamiento inferior',pg,'','lift',-2)
    cyl(0,100,-24,3.5,77);box(0,100,-65,12,16,11,'inox',1);cyl(0,100,-65,5,16,'bronce',20,2,'X')
-   grupo(n,'Escuadra de guía' if n==7 else 'Guía inferior',pg,'8-104-234-112' if n==7 else '',ex=-1)
-   box(0,107,-13,22,26,5,'inox');box(0,119,-30,22,5,36);cyl(0,100,-17,6,25,'oscuro',26,5.05 if n==7 else 3.6)
-   if n==7:
-    grupo(7,'Estribo de expulsión','C105','8-104-308-177','lift',-1)
-    # Aristas leídas en C105. El tope sobresale del extremo de la base y queda retrasado.
-    atras=[(-24.6,97.4),(-24.1,96.75),(-22.6,96.25),(-18,95.35),(16,95.3),(24.2,96.65)]
-    slab(redondo([(25.95,104.5,.25),(27.25,102.4),(27.25,96.8),*reversed(atras),(-24.6,104.5,.85)][::-1]),15.08,2.74,'mecanismo')
-    slab(redondo([(25.4,96.8),(27.6,96.8),(27.6,102.45,1.1),(25.4,102.45,.5)]),18.94,4.98,'mecanismo')
-    slab(redondo([(24.3,92.9),(27.6,92.9),(27.6,96.8),(25.4,96.8),(25.4,94.3,1),(24.3,94.3)]),20.28,2.3,'mecanismo')
-    for x,u in grid(100):cyl(x,u,18.845,.65,4.79,"satin",32)
-    grupo(7,'Embudo de aspiración','C105','8-104-307-336',ex=2)
-    # Contorno visible del frente del embudo; las caras ocultas son aproximaciones.
-    box(0,94,58,49,1.3,9,'inox')
-    box(0,106,58,49,1.3,9,'inox')
-    for side in [-1,1]:box(24*side,100,58,1.3,12,9,'inox')
-    slab([(-24,93),(-18,89),(25,89),(25,107),(-24,107)],63,1.3,'inox')
-    box(9,89,44,31,9,40,'inox',1)
-    grupo(7,'Cubierta del embudo','C105','8-104-307-135',ex=3)
-    slab([(-24,106),(-24,94),(0,94),(13,84),(32,84),(32,90),(19,90),(9,101)],66,1,'satin')
-    grupo(7,'Perno de apriete','C105','8-104-307-136',ex=4)
-    lat(20,87,63,[(0,-12),(2,-12),(2,3),(4,6),(4,7),(0,7)],'inox',28)
-    grupo(7,'Tornillo prisionero','C105','8-108-130-637',ex=2)
-    pin(20,87,48,1.3,6)
-    grupo(7,'Corredera de rechazo','C105','8-104-307-333',ex=-1)
-    box(10,86,22,37,11,2,'inox',1)
-    grupo(7,'Pernos con resalto','C105','8-104-308-204',ex=2)
-    for k in [8,15]:pin(k,86,61,1.1,4);cyl(k,86,63,1.75,.6,'satin')
+   grupo(n,'Guía inferior',pg,'',ex=-1)
+   box(0,107,-13,22,26,5,'inox');box(0,119,-30,22,5,36);cyl(0,100,-17,6,25,'oscuro',26,3.6)
    if n==9:
     grupo(9,'Pasadores de cierre','C111','8-104-227-073',mov='lift',ex=-1)
     box(0,100,15,49,12,4,'mecanismo')
@@ -401,19 +388,120 @@ for n in range(1,13):
     grupo(12,'Aspiración de limpieza','M82',ex=2);box(0,100,59,50,13,8,'mecanismo',2);brida(0,100,65,7)
 T=I
 # Subconjuntos de detalle en el mismo sistema relativo
-T=station(7)
+# Posición 7. Coordenadas obtenidas cruzando el detalle y la vista de la mesa de C105 y C103.
+# Las láminas muestran el estribo arriba. Aquí se guarda abajo y SUBE es su recorrido hasta esa pose.
+SUBE=22.7
+T7=station(7);ALTO=T7@tr(0,0,SUBE)
+T=T7@tr(0,100,0)@rot(pi)@tr(0,-100,0)
+grupo(7,'Estribo de expulsión','C105','8-104-308-177','lift',-1)
+# Aristas leídas en C105. El tope y el brazo quedan del lado contrario al pomo del embudo.
+atras=[(-24.6,97.4),(-24.1,96.75),(-22.6,96.25),(-18,95.35),(16,95.3),(24.2,96.65)]
+slab(redondo([(25.95,104.5,.25),(27.25,102.4),(27.25,96.8),*reversed(atras),(-24.6,104.5,.85)][::-1]),15.08,2.74,'mecanismo')
+slab(redondo([(25.4,96.8),(27.6,96.8),(27.6,102.45,1.1),(25.4,102.45,.5)]),18.94,4.98,'mecanismo')
+slab(redondo([(24.3,92.9),(27.6,92.9),(27.6,96.8),(25.4,96.8),(25.4,94.3,1),(24.3,94.3)]),20.28,2.3,'mecanismo')
+for x,u in grid(100):cyl(x,u,18.845,.65,4.79,"satin",32)
+T=T7
+pie=redondo([(-27.9,105.6),(-24.3,105.9,.4),(-24.3,109.3),(-27.9,109.3)])
+loft(pie,19,pie,24.4,'mecanismo')
+borde=[(-24.59,106),(-24.27,106.42),(-24.31,119.06),(-24.28,121.89),(-23.47,126.08),(-22.04,130.02),(-21.93,142),(-23.3,144.37),(-27.3,144.4),(-29.38,142.1),(-29.28,129.86)]
+abajo=borde+[(-29.1,126),(-28.2,121),(-27.9,118),(-27.9,105.84)]
+arriba=borde+[(-26.72,124.4),(-25.7,120.17),(-25.55,118),(-25.63,105.84)]
+EJE=(-25.62,133.99)
+loft(abajo,24.4,arriba,29.78,'mecanismo')
+for x,y,r in [(*EJE,1.86),(-25.75,141.66,1.4)]:cyl(x,y,29.79,r+.05,.06,'negro',32,r-.08)
+T=ALTO
+grupo(7,'Embudo de aspiración','C105','8-104-307-336',ex=2)
+TAPA=lambda x,y:-.293*x-.490*y+99.12
+BORDE=lambda x,y:TAPA(x,y)-.6
+BAJO,PISO,REP0,REP1=-34.6,-8.72,24.3,31.4
+# Cuerpo inferior con ranura para la corredera, taladro del pomo y paso de aspiración
+cuerpo=redondo([(-12.1,127.75,.3),(25.8,127.75,.6),(25.8,175,.4),(-12.1,175,.4)]);HUECO=(-2.19,160.25);POMO=(18.6,152.75)
+placa(cuerpo,[aro(*POMO,2.93),aro(*HUECO,7.35,40)],(PISO-31.85)/2,PISO+31.85,'inox')
+for y0,y1 in [(127.75,145.34),(170.2,175)]:
+ q=[(-12.1,y0),(25.8,y0),(25.8,y1),(-12.1,y1)];loft(q,BAJO,q,-31.85,'inox')
+# Repisa de entrada. El arco es concéntrico con la torreta, radio 107,9 arriba y 108,9 abajo.
+def repisa(r):
+ x0,x1=-24.35,26.1;fila=[(x0+(x1-x0)*i/28) for i in range(29)]
+ return [(x,sqrt(r*r-x*x)) for x in fila]+[(26.1,121.3),(15.4,127.75),(15.4,119.9),(14.7,116.5),(12.1,115),(-14.5,115),(-17.9,117.2),(-18.4,119.9),(-16.8,127.75),(-20.4,127.75)]
+loft(repisa(108.9),REP0,repisa(107.9),REP1,'inox')
+q=[(26.1,121.3),(26.1,127.75),(15.4,127.75)];loft(q,REP0,q,lambda x,y:min(REP1,BORDE(x,y)),'inox')
+q=[(-20.4,127),(26.1,127),(26.1,128),(-20.4,128)];loft(q,REP0,q,REP0+1,'inox')
+q=[(-12.1,127.75),(26.1,127.75),(26.1,128.7),(-12.1,128.7)];loft(q,PISO,q,REP0+.5,'inox')
+# Conducto. Contorno de la tapa en la vista de la mesa; el interior oculto es una aproximación.
+pared([(-24.5,106.9),(-21.9,111.2),(-16.6,143.65),(-14,149.64),(-14,157.4),(-11.7,169.4),(8,168.1),(4.3,143),(26,128.4),(26.1,105.7)][::-1],1.1,lambda x,y:min(REP1-.02,BORDE(x,y)-4),BORDE,'inox')
+pared([(-12.1,128.6),(-12.1,169.4),(8,168.1),(4.3,143),(26,128.4)][::-1],1.1,PISO,lambda x,y:min(REP1,BORDE(x,y)),'inox')
+q=[(-20.4,127.75),(-12.1,127.75),(-12.1,169.4),(-14,157.4),(-14,149.64),(-16.6,143.65)];fondo_=lambda x,y:min(REP0,BORDE(x,y)-3)
+loft(q,fondo_,q,lambda x,y:fondo_(x,y)+1,'inox')
+grupo(7,'Cubierta del embudo','C105','8-104-307-135',ex=3)
+q=[(-25.03,105.2),(-17.13,143.65),(-14.2,149.64),(-14.2,157.4),(-11.94,169.6),(8.2,168.3),(4.4,142.9),(25.95,128.4),(26.2,105.2)]
+loft(q,BORDE,q,TAPA,'satin')
+loft([(-25.03,105.2),(16.2,105.2),(16.2,105.8),(-25.03,105.8)],41.9,[(-25.03,105.2),(16.2,105.2),(16.2,105.8),(-25.03,105.8)],lambda x,y:TAPA(x,y)-.1,'satin')
+NORMAL=Vector((.293,.490,1)).normalized().to_track_quat('Z','Y').to_matrix().to_4x4()
+grupo(7,'Pernos con resalto','C105','8-104-308-204',ex=2)
+for x,y in [(-9.6,167.2),(22.55,119.9)]:
+ T=ALTO@tr(x,y,TAPA(x,y))@NORMAL;cyl(0,0,-1.5,.95,4.4,'satin',24);cyl(0,0,.95,1.7,.45,'satin',28)
+T=ALTO
+grupo(7,'Perno de apriete','C105','8-104-307-136',ex=4)
+cyl(*POMO,-21.1,2.75,24.5,'inox',36);cyl(*POMO,-4.9,3.86,7.9,'inox',40)
+lob=[(POMO[0]+(8.3+.6*cos(7*tau*j/84))*cos(tau*j/84),POMO[1]+(8.3+.6*cos(7*tau*j/84))*sin(tau*j/84)) for j in range(84)]
+loft(lob,-1,lob,.4,'inox');cyl(*POMO,.5,8.94,.3,'inox',56)
+grupo(7,'Tornillo prisionero','C105','8-108-130-637',ex=-1);cyl(*POMO,-37,1.49,11.3,'inox',28)
+grupo(7,'Corredera de rechazo','C105','8-104-307-333',ex=-1)
+COR=(7.6,160.6);r=3.11
+ran=[(11+r*cos(pi/2+pi*j/16),-7.9+r*sin(pi/2+pi*j/16)) for j in range(17)]+[(21.46+r*cos(-pi/2+pi*j/16),-7.9+r*sin(-pi/2+pi*j/16)) for j in range(17)]
+asa=redondo([(31.4,-11.4,1.3),(34.2,-11.4,1.3),(34.2,4,1.3),(31.4,4,1.3)])
+mov_=lambda l:[(x+COR[0],y+COR[1]) for x,y in l]
+placa(mov_([(-23.3,-14.07),(-21.15,-16.23),(32.94,-16.37),(37.05,-11.58),(37.15,4.16),(32.78,8.6),(-21.34,8.4),(-23.33,6.43)]),[mov_(aro(0,0,7.35,40)),mov_(ran),mov_(asa)],-33.3,3,'inox')
+for i in range(31):box(COR[0]+19.6+i*.3667,COR[1]-1.7,-31.79,.09,1.6 if i%10==0 else 1.1 if i%5==0 else .75,.03,'negro')
+grupo(7,'Pasadores cilíndricos 6×24','C105','8-108-137-144',ex=-1)
+# Solo se ve el delantero. El otro se dibuja en la esquina opuesta y su posición es estimada.
+for x,y in [(22.4,132),(-9.2,170)]:cyl(x,y,-36.9,1.1,8.8,'satin',24)
+# Biela, pinza y tornillos, en la pose inferior
+T=T7
+grupo(7,'Biela con alojamiento','C103','8-104-234-006','lift',-2)
+placa(redondo([(-28.95,130.4,.8),(-22.35,130.4,.8),(-22.35,143.6,.8),(-28.95,143.6,.8)]),[aro(*EJE,1.86),aro(-25.75,141.66,1.4)],18.8,5.8,'inox')
+cyl(*EJE,-39.8,3.667,111.8,'inox',40);cyl(*EJE,-97.6,3.3,3.8,'inox',40)
 grupo(7,'Tornillo calibrado','C103','8-104-234-005','lift',-1)
-cyl(0,100,18,2,2,'satin',6);pin(0,100,13,1.15,9)
-grupo(7,'Arandela de ajuste','C103','8-104-234-012','lift',-1)
-cyl(0,100,12,4,1,'satin',28,1.5)
+cyl(*EJE,30.1,3.35,.7,'satin',36);cyl(*EJE,31.2,2.75,1.6,'satin',6);cyl(*EJE,25.8,1.86,8,'satin',28);cyl(*EJE,21.2,1.35,1.3,'satin',24);cyl(*EJE,19.1,1.86,3,'satin',28)
+grupo(7,'Arandela de ajuste','C103','8-104-234-012','lift',-1);cyl(*EJE,22.35,3.72,1.26,'satin',36,1.9)
+grupo(7,'Arandela de formato 3/0/00/000','C103','8-104-234-011','lift',-1);cyl(*EJE,23.43,3.72,.86,'satin',36,1.9)
+T=ALTO
 grupo(7,'Anillo rascador','C103','8-104-234-336',ex=-1)
-cyl(0,100,-2,5,3.2,'oscuro',28,3.58)
+lat(*EJE,-27.6,[(3.7,0),(5.54,0),(5.54,.8),(5.25,1),(5,2.6),(4.4,3.3),(3.7,3.3)],'oscuro',40)
 grupo(7,'Casquillos de bolas','C103','8-108-136-624',ex=-2)
-for j in [-9,-24]:cyl(0,100,j,5,10.7,'inox',28,3.58)
+for z in [-33.1,-52.4]:cyl(*EJE,z,5.13,11,'inox',40,3.7)
+RUMBO=-13.6*pi/180;PZ=tr(*EJE,0)@rot(RUMBO)
+T=T7@PZ
+grupo(7,'Pinza de accionamiento','C103','8-104-234-008','lift',-2)
+arco=[(3.72*cos(.4+(tau-.8)*j/30),3.72*sin(.4+(tau-.8)*j/30)) for j in range(31)]
+placa([(-5.4,-2.4),(-2.5,-5.45),(29.4,-5.45),(29.4,5.45),(-5.3,5.45)],[arco+[(15.6,-1.45),(16.7,-.9),(17.1,0),(16.7,.9),(15.6,1.45)]],-83.6,7.4,'inox')
+cyl(5.4,.3,-83.6,1.5,11.4,'satin',24,0,'Y');cyl(5.4,6.6,-83.6,3,2.3,'satin',6,0,'Y')
 grupo(7,'Rodamiento 6001-2RS','C103','8-105-054-040','lift',-2)
-cyl(10,100,-65,5,2.86,'satin',32,2.14,'X')
+cyl(31.4,0,-83.6,5.13,2.93,'satin',40,2.2,'X')
+grupo(7,'Tornillo de ajuste del rodamiento','C103','8-108-110-287','lift',-2)
+cyl(30.4,0,-83.6,2.18,8,'satin',28,0,'X');cyl(35.8,0,-83.6,3.9,2.7,'satin',6,0,'X')
+for x in [29.2,29.6,33.2]:cyl(x,0,-83.6,3.2,.35,'inox',32,2.2,'X')
+T=ALTO@PZ
+grupo(7,'Escuadra de guía','C103','8-104-234-112',ex=-1)
+A0,Z0=30.43,-57.1
+def ranurada(x0,x1,y0,y1,z0,z1):
+ # Placa vertical con ranura abierta por arriba. Contorno en (y, z).
+ c=(y0+y1)/2;R_=5.05;fondo=z0+7
+ q=[(y0,z0),(y1,z0),(y1,z1),(c+R_,z1),(c+R_,fondo)]+[(c+R_*cos(-pi*j/20),fondo+R_*sin(-pi*j/20)) for j in range(1,20)]+[(c-R_,fondo),(c-R_,z1),(y0,z1)]
+ k=len(q);f=tapas([q]);mesh([(x,y,z) for x in [x0,x1] for y,z in q],[t[::-1] for t in f]+[tuple(i+k for i in t) for t in f]+[(j,(j+1)%k,(j+1)%k+k,j+k) for j in range(k)],'inox')
+ranurada(A0,A0+1.9,-9.65,8.7,Z0-36.9,Z0-1.9)
+placa([(A0,-9.65),(A0+18.5,-9.65),(A0+18.5,8.3),(A0,8.3),(A0,4.2),(A0+6.3,4.2),(A0+6.3,-5.7),(A0,-5.7)],[aro(A0+13,-7.07,1.25),aro(A0+13,5.22,1.25)],Z0-.95,1.9,'inox')
+grupo(7,'Tornillos M6×16','C103','8-105-050-901',ex=-2)
+for y in [-7.07,5.22]:cyl(A0+13,y,Z0-.4,1.05,7.5,'satin',20);cyl(A0+13,y,Z0-4.8,1.9,1.5,'satin',6);cyl(A0+13,y,Z0-2.2,2,.5,'inox',28,1.1)
+T=ALTO
 grupo(7,'Conducto de aspiración','C103','8-108-160-149',ex=-1)
-cyl(0,75,-12,6.5,68,'inox',32,5.96)
+cyl(*HUECO,-52.8,11.04,.6,'inox',56,7);cyl(*HUECO,-61,10.7,15.9,'inox',56,7)
+d=Vector((cos(RUMBO),sin(RUMBO),0));o=Vector((*HUECO,0));R_=45;z0=-226
+eje_=[o+Vector((0,0,-69)),o+Vector((0,0,z0+R_))]+[o+d*(R_-R_*cos(j*pi/28))+Vector((0,0,z0+R_-R_*sin(j*pi/28))) for j in range(1,15)]+[o+d*88+Vector((0,0,z0))]
+g0=eje_[-1]
+for j in range(1,9):
+ a=j*pi/36;v=d*cos(a)+Vector((d.y,-d.x,0))*sin(a);g0=g0+v*4.5;eje_.append(g0.copy())
+tubo(eje_,8.31,7.05,'inox')
 T=station(9)
 grupo(9,'Dispositivo portaempujador','C111','8-104-234-133','lift',-1)
 box(0,100,11,49,12,3,'satin',1)
@@ -422,44 +510,188 @@ grupo(12,'Bloque de limpieza inferior','C123','8-104-307-161',ex=-2)
 box(0,100,-6,51,15,8,'inox',1)
 grupo(12,'Bloque de limpieza superior','C123','8-104-237-404',ex=2)
 box(0,100,70,51,15,6,'inox',1)
-T=station(5)
-grupo(5,'Anillo de guía de pistón','C92','8-104-308-421',ex=2)
-lat(0,168.16,84,[(47,-3),(53,-3),(53,3),(47,3)],'inox',6)
-for j in range(6):
- T=station(5)@tr(0,168.16,0)@rot(j*pi/3)@tr(0,-48,0)
- grupo(5,'Campana de compresión' if j else 'Campana de traspaso','C96' if j else 'C94','8-104-233-607' if j else '8-104-233-610','press',2)
- box(0,0,99,47,14,4,'inox',2)
- grupo(5,'Peine de alojamiento','C96' if j else 'C94','8-104-233-609','press',2)
- box(0,0,83,47,2,2,'satin')
- for x,y in grid():box(x,y,83,1,5,2,'satin')
+# Posición 5. C79, C80, C92, C94, C96, C191 y C42 comparten cámara y escala conocida.
+# Eje del disco a R5 y centro de cada grupo de 18 punzones a RG. R5-RG es el radio del segmento inferior.
+# CARRERA separa la pose dibujada, con los punzones dentro del disco, de la pose de reposo elegida.
+RG=62.35;R5=120.16+RG;CARRERA=13;DES=2.62
+EJE5=station(5)@tr(0,R5,0);PR=EJE5@tr(0,0,CARRERA)
+def grupo5(j,z=0):return station(5)@tr(0,R5,z)@rot(j*pi/3)@tr(0,-RG,0)
+def plano(X,Y):return (-.8660254*X-.5*Y,.5*X-.8660254*Y)
+def polar(r,a):return (r*cos(a),r*sin(a))
+def girar(l,j):c,q=cos(j*pi/3),sin(j*pi/3);return [(x*c-y*q,x*q+y*c) for x,y in l]
+TODOS=[girar([(x,y-RG)],j)[0] for j in range(6) for x,y in grid()]
+T=EJE5
+grupo(5,'Disco dosificador','M76',mov='disk',ex=1)
+placa(aro(0,0,75.5,120),[aro(0,0,30,72)]+[aro(x,y,1.62,18) for x,y in TODOS],50.9,10,'inox')
+grupo(5,'Anillo de polvo','C79','8-104-235-906',ex=1);cyl(0,0,71.3,75.5,29.8,'mecanismo',120,73.4)
+grupo(5,'Producto en anillo','M76',ex=1);cyl(0,0,57.6,73,3,'polvo',100,34)
+# Correderas de cierre. Cada una se guía en la brida y gira con el disco.
+grupo(5,'Brida de seis correderas','C191','8-109-608-203',mov='disk',ex=-2)
+cyl(0,0,42.6,45.4,6.4,'inox',96,25.4);cyl(0,0,45.2,26.6,5,'inox',72,24.9);cyl(0,0,50.8,25.5,7.4,'inox',72,24.9);cyl(0,0,17,24.2,45.6,'inox',72,17)
+for q in range(3):x,y=polar(20.4,q*tau/3+pi/2);cyl(x,y,16,1.83,40,'satin',20);cyl(x,y,38,3.1,4,'satin',24)
+grupo(5,'Anillo de cubierta','C191','8-104-242-253',mov='disk',ex=-1);cyl(0,0,46.2,36.1,.9,'satin',96,27)
+grupo(5,'Anillo de junta','C191','8-104-242-257',mov='disk',ex=-3);cyl(0,0,36.6,52.3,5,'mecanismo',96,40.8)
+for q in range(6):
+ T=grupo5(q);mv='gates' if q else 'gate0'
+ grupo(5,'Correderas' if q else 'Corredera de traspaso','C191','8-104-307-911',mv,-1)
+ g_=-DES;y_=lambda r:RG-r
+ arco=[(75.45*sin(a),y_(75.45*cos(a))) for a in [(-29.3+58.6*k/24)*pi/180 for k in range(25)]]
+ e=[(x,y) for x,y in arco+[(29.2,y_(52.7)),(21,y_(48.6)),(-21,y_(48.6)),(-29.2,y_(52.7))]]
+ placa(e,[aro(x,y+g_,1.5,18) for x,y in grid()],45.5,.75,'satin')
+ grupo(5,'Soporte de corredera','C191','8-104-235-368',mv,-2)
+ for x in [-7.2,7.2]:cyl(x,y_(47),42,1.85,11,'satin',20,0,'Y')
+ box(0,y_(50.5),42.4,27,3.6,5.2,'mecanismo',.5)
+ for x in [-11.5,11.5]:cyl(x,y_(51),46.6,1.9,1.5,'satin',6)
+T=EJE5
+# Placa superior fija. Tiene cinco grupos de taladros y una abertura en el punto de traspaso.
+grupo(5,'Cubierta del disco dosificador','C80','8-104-308-377',ex=2)
+COL=110.7;a=math.acos((82-25.6)/COL)
+borde=[polar(82,q) for q in [a+(pi-2*a)*k/30 for k in range(31)]]+[(-COL+25.6*cos(q),25.6*sin(q)) for q in [pi-a+2*a*k/24 for k in range(25)]]
+borde+=[(-x,-y) for x,y in borde]
+px=lambda l:[plano((x-1267)/4.263,(636-y)/2.461) for x,y in l]
+ranura=px([(1018,535),(1032,551),(1115,530),(1220,640),(1240,665),(1325,648),(1310,625),(1285,610),(1187,510),(1255,482),(1240,460),(1190,466),(1135,481),(1080,502),(1040,520)])
+ventana=redondo([(*q,1.6) for q in px([(1060,560),(1130,555),(1190,622),(1190,662),(1096,692),(1060,684)])])
+TUBO=(-38.3,-.4);SONDA=plano(2.8,-41.9)
+placa(borde,[aro(x,y,2.35,18) for x,y in TODOS[18:]]+[aro(-COL,0,15,40),aro(COL,0,15,40),aro(*TUBO,15.7,40),aro(*SONDA,10.2,32),ranura,ventana],87.75,3.1,'inox')
+grupo(5,'Anillo base','C79','8-104-322-108',ex=-2);cyl(0,0,14,51,31,'inox',96,47);cyl(0,0,11,40.5,34,'inox',96,37.9)
+grupo(5,'Chapas de protección','C80','8-104-308-375',ex=-1);cyl(0,0,24.8,77.3,45.6,'satin',120,76.8)
+# Guía de punzones, sobre las dos columnas
+T=PR
+grupo(5,'Guía de punzones','C92','8-104-308-421','press',2)
+v=[]
+for q in range(6):
+ g0=pi/2+q*pi/3
+ for n0,a0,n1,a1 in [(77,g0-pi/3,81.1,g0-pi/6),(81.1,g0-pi/6,77,g0)]:
+  d=cos(a0)*sin(a1)-sin(a0)*cos(a1);v.append(((n0*sin(a1)-n1*sin(a0))/d,(n1*cos(a0)-n0*cos(a1))/d))
+def brazo(s):
+ # Brazo con alojamiento abierto para la columna, en el lado de la torreta.
+ q=[(-79,21.3,3),(-133.7,21.9),(-133.7,-7.6),(-122.5,-7.6)]
+ q+=[(-COL+11.2*cos(k),11.2*sin(k)) for k in [pi+.72-(pi+1.44)*k/20 for k in range(21)]]
+ q+=[(-98.5,-7.6),(-98.5,-20.9,2),(-79,-21,3)]
+ q=[(s*z[0],*z[1:]) for z in q];return q if s>0 else q[::-1]
+ext=[];pts=sorted(v,key=lambda z:math.atan2(z[1],z[0]))
+for x,y in pts:
+ ext.append((x,y))
+# Los brazos entran por las dos caras de esquina situadas en ±x.
+def unir(ext):
+ der=[z for z in ext if z[0]>70];izq=[z for z in ext if z[0]<-70];sal=[]
+ for k,z in enumerate(ext):
+  if z in der:
+   if z[1]<0:sal+=[(z[0],z[1])]+[q for q in brazo(-1)]
+   else:sal.append(z)
+  elif z in izq:
+   if z[1]>0:sal+=[(z[0],z[1])]+[q for q in brazo(1)]
+   else:sal.append(z)
+  else:sal.append(z)
+ return sal
+ext=redondo(unir(ext))
+hexa=redondo([(*polar(51.1/cos(pi/6),q*pi/3),7.5) for q in range(6)],8)
+placa(ext,[hexa]+[aro(x,y,2.35,18) for x,y in TODOS]+[aro(*polar(71,q*pi/3),2.95,24) for q in range(6)],106.15,25.7,'inox')
+for q in range(6):
+ for d in [-1,1]:x,y=polar(79.8,q*pi/3+d*.089);cyl(x,y,119.6,1,1.4,'satin',16)
+grupo(5,'Tapas de columna','C92','8-104-235-283','press',2)
+for q in [-1,1]:
+ box(q*115,-10.7,106.15,37,6,25.7,'mecanismo',.4);cyl(q*127,-15,106.15,3,4,'satin',24,0,'Y')
+grupo(5,'Columnas','C191','','press',1)
+for q in [-1,1]:cyl(q*COL,0,-13,10.9,276,'satin',48)
+# Seis grupos de punzones con campana. El grupo 0 pasa la dosis a la cápsula.
+def punzon(x,y,z,m='inox'):
+ lat(x,y,z,[(0,0),(1.13,0),(1.13,10.7),(1.81,13.7),(1.81,75),(1.13,75.2),(1.13,82.8),(1.81,82.9),(1.81,85.2),(0,85.2)],m,16)
+for q in range(6):
+ T=grupo5(q,CARRERA);nom='Compresión %d'%q if q else 'Traspaso';pg='C96' if q else 'C94';pie=51.8 if q else 45.2
+ grupo(5,nom,'C186','8-104-233-801','press',2)
+ for x,y in grid():punzon(x,y,pie)
+ grupo(5,'Campana de compresión %d'%q if q else 'Campana de traspaso',pg,'8-104-233-607' if q else '8-104-233-610','press',3)
+ # Ranura de los pernos de bloqueo en los dos extremos
+ e=[(-29.4,11.5)];cx,cy=-35.5,.85;u=Vector((-11,-19)).normalized()
+ for k in range(13):
+  w=-pi*k/12;d=-u;e.append((cx+3.2*(d.x*cos(-w)-d.y*sin(-w)),cy+3.2*(d.x*sin(-w)+d.y*cos(-w))))
+ e+=[(-40.4,-7.5),(-29,-14.3)];der=[(-x,y) for x,y in e[::-1]]
+ cav=[(-26.5,-10.4),(26.5,-10.4),(26.5,8),(-26.5,8)]
+ if q:
+  # Ventana abierta por abajo en la cara exterior
+  h=[(-12.9,-14.3),(-12.9,-10.4),(-26.5,-10.4),(-26.5,8),(26.5,8),(26.5,-10.4),(12.8,-10.4),(12.8,-14.3)]
+  placa(e+h+der,[],139.55,40.7,'inox');placa(e+der,[aro(2,-3,3.45,28)],162.15,4.5,'inox')
+ else:
+  placa(e+der,[cav],139.2,40,'inox');placa(e+der,[],161.8,5.2,'inox')
+ grupo(5,'Perno de bloqueo %d'%q,pg,'8-104-233-665','press',4)
+ cyl(cx,cy,140,2.95,57,'satin',28);lat(cx,cy,165.3,[(0,0),(9.1,0),(9.1,.7),(5,3.4),(3.7,4),(3.7,11),(0,11)],'inox',40)
+ # Las manijas aparecen con la misma orientación en C94 y C96
+ o=Vector(girar([(0,0)],0)[0]+(173.8,));o.x,o.y=cx,cy
+ for w,z in [(-pi/4,0),(3*pi/4,.89)]:
+  h=girar([plano(cos(w),sin(w))],-q)[0];d=Vector((*h,z)).normalized();tubo([o+d*3,o+d*17.5],1.9,.01,'satin',18)
+ grupo(5,'Peine de alojamiento %d'%q,pg,'8-104-233-609','press',2)
+ z=pie+81.2;pe=[(-26,7),(26,7),(26,-3),(23.9,-5.6)]
+ for k in range(4,-5,-1):pe+=[(k*5.5+1.4,-5.6),(k*5.5+1.4,3)]+[(k*5.5+1.4*cos(w),3+1.4*sin(w)) for w in [pi*m/8 for m in range(1,8)]]+[(k*5.5-1.4,3),(k*5.5-1.4,-5.6)]
+ pe+=[(-26,-3)];placa(pe,[],z,2,'satin')
+ if q:
+  grupo(5,'Portapunzones con resortes %d'%q,'C96','8-104-233-608','press',2)
+  placa([(-25,-9.5),(-12.5,-9.5),(-12.5,-14),(12.4,-14),(12.4,-9.5),(25,-9.5),(25,7.4),(-25,7.4)],[aro(x,y,2,16) for x,y in grid()],143.8,13.4,'mecanismo')
+  placa([(-25,-9.5),(25,-9.5),(25,7.4),(-25,7.4)],[aro(x,y,2,16) for x,y in grid()],129,6,'mecanismo')
+  grupo(5,'Mirilla %d'%q,'C96','8-104-233-680','press',4)
+  loft([(-18.5,-14.35),(15.8,-14.35),(15.8,-16.05),(-18.5,-16.05)],140.2,[(-18.5,-14.35),(15.8,-14.35),(15.8,-16.05),(-18.5,-16.05)],165.2,'vidrio' if 'vidrio' in mats else 'satin')
+  loft([(-13.5,-14.35),(15.8,-14.35),(15.8,-16.05),(-13.5,-16.05)],113.8,[(-13.5,-14.35),(15.8,-14.35),(15.8,-16.05),(-13.5,-16.05)],140.2,'vidrio' if 'vidrio' in mats else 'satin')
+  cyl(-6.3,-17.2,144.6,2.9,2.3,'satin',6,0,'Y');cyl(11.4,-16.4,145.5,1.1,1.2,'satin',18,0,'Y')
+  grupo(5,'Tornillo de ajuste de compresión %d'%q,'C96','8-104-233-662','press',3)
+  cyl(2,-3,161.5,3.35,18,'inox',28);cyl(2,-3,173,2.7,5,'inox',6);cyl(2,-3,154,4.5,1.2,'inox',28)
+ else:
+  grupo(5,'Placa de apoyo','C94','8-104-233-762','press',2)
+  placa([(-25.5,7.4),(-30,1),(-30,-4),(-25.5,-7.4),(25.5,-7.4),(30,-4),(30,1),(25.5,7.4)],[aro(x,y,2,16) for x,y in grid()],123.45,7.1,'mecanismo')
+# Depósito, tornillo y sensor. La vista de C191 solo da el eje y las alturas aparentes.
+T=EJE5@tr(-26.3,0,0)
+grupo(5,'Depósito de polvo','M76',ex=3);lat(0,0,205,[(11,0),(11,11),(62,68),(65,68),(65,70),(60,70),(9.6,11),(9.6,0)],'inox',64)
+grupo(5,'Tubo de caída de polvo','C191','',ex=2)
+cyl(0,0,186,11,38,'inox',48,9.8);cyl(0,0,171,16,22,'mecanismo',48,11)
+eje_=[Vector((0,0,162)),Vector((0,0,150)),Vector((-3,0,136)),Vector((-9,0,112)),Vector((-12,0,98)),Vector((-12,0,68))];tubo(eje_,11,9.8,'inox',36)
+grupo(5,'Tornillo de transporte','C140','8-104-236-126','screw',2)
+cyl(0,0,220,2.6,120,'satin');vv=[];ff=[]
+for q in range(161):
+ a=q*tau/32
+ for rr in [2.4,9.2]:vv.append((rr*cos(a),rr*sin(a),164+q*.5))
+ if q:ff.append((2*q-2,2*q,2*q+1,2*q-1))
+mesh(vv,ff,'bronce')
+T=EJE5
+grupo(5,'Sensor de nivel','C100');cyl(*SONDA,86,4.2,44,'oscuro',28);cyl(*SONDA,112,5.6,9,'mecanismo',28)
+# Accionamiento bajo la mesa. C42 da una sola vista montada, por eso la profundidad es aproximada.
+D='8-104-322-031';Z0=-5.8
+grupo(5,'Accionamiento · reductor de pasos','C42','8-104-242-001',ex=-3)
+cyl(0,0,Z0-2.8,10.9,5.6,'satin',40,4);cyl(0,0,Z0-8.9,23.6,6.6,'satin',64);cyl(0,0,Z0-14.8,34.3,5.4,'inox',72)
+for q in range(6):x,y=polar(18,q*pi/3);cyl(x,y,Z0-5.4,1.7,.8,'oscuro',16)
+T=EJE5@tr(25.5,3,0)@rot(6.8*pi/180);box(0,0,Z0-63.5,128,79,92.6,'mecanismo',1.5)
+for x,y in [(-54,-30),(54,-30),(-54,30),(54,30)]:cyl(x,y,Z0-13.5,3,8,'satin',20)
+T=EJE5@tr(0,0,0)@rot(6.8*pi/180);XE,ZE=49,-78
+grupo(5,'Accionamiento · embrague de sobrecarga','C42','8-104-235-143',ex=-3);cyl(XE,55,ZE,7,26,'satin',32,0,'Y');cyl(XE,70,ZE,23,9,'inox',56,0,'Y');cyl(XE,77,ZE,14,7,'satin',40,0,'Y')
+grupo(5,'Accionamiento · rueda dentada Z60','C42','8-104-235-146',ex=-3);cyl(XE,56,ZE,28,19,'oscuro',60,8,'Y')
+grupo(5,'Accionamiento · polea tensora','C42','8-108-136-806',ex=-3);cyl(34,56,-136,22,22,'satin',56,4,'Y');cyl(34,74,-136,3,22,'satin',20,0,'Y')
+grupo(5,'Accionamiento · levas','C42','8-104-235-197',mov='',ex=-4)
+XL,ZL=2,-207
+cyl(XL,10,ZL,9,130,'satin',40,0,'Y');cyl(XL,56,ZL,24,20,'oscuro',56,9,'Y');cyl(XL,-30,ZL,15,34,'satin',48,9,'Y')
+lev=[((60+4*sin(2*w)+3*cos(3*w))*cos(w),(60+4*sin(2*w)+3*cos(3*w))*sin(w)) for w in [tau*k/90 for k in range(90)]]
+G=T;T=G@tr(XL,-24,ZL)@Matrix.Rotation(pi/2,4,'X');placa(lev,[aro(0,0,15,40)],0,13,'inox')
+grupo(5,'Accionamiento · leva de correderas','C42','8-104-235-196',ex=-4);placa(aro(0,0,46,72),[aro(0,0,15,40)],16,14,'inox');T=G
+grupo(5,'Accionamiento · correa dentada','C42','8-108-136-291',ex=-3)
+cen=[(XE,ZE,29),(XL,ZL,24)];d=Vector((XL-XE,ZL-ZE));ang=math.atan2(d.y,d.x);be=math.acos(5/d.length)
+ruta=[(XE+29*cos(w),ZE+29*sin(w)) for w in [ang+be+(tau-2*be)*k/30 for k in range(31)]]+[(XL+24*cos(w),ZL+24*sin(w)) for w in [ang-be+2*be*k/24 for k in range(25)]]
+G=T;T=G@tr(0,56,0)@Matrix.Rotation(pi/2,4,'X');cie=[(x,y) for x,y in ruta]
+pared(cie,.9,-9,9,'oscuro',True);T=G
+T=PR
+grupo(5,'Accionamiento · yugo','C42','8-104-307-401','press',-3)
+yug=[(-126,-13),(-COL+12,-15),(-78,-15),(-60,-11),(60,-11),(78,-15),(COL-12,-15),(126,-13),(126,13),(COL-12,15),(78,15),(60,11),(-60,11),(-78,15),(-COL+12,15),(-126,13)]
+placa(yug,[aro(-COL,0,8.3,32),aro(COL,0,8.3,32)],-147,26,'mecanismo');cyl(-6,-20,-147,14.7,11,'satin',48,0,'Y')
+for q in [-1,1]:cyl(q*COL,0,-133,14.6,2,'satin',48,8.3)
+grupo(5,'Accionamiento · resortes de tracción','C42','8-104-235-237','',-3)
+T=EJE5
+for q in [-1,1]:
+ for x,y in [(144.6,-3),(141.2,15.1)]:cyl(q*x,q*y,-103.5,6.5,107,'oscuro',32);cyl(q*x,q*y,-47,1.5,9,'satin',16);cyl(q*x,q*y,-160,1.5,9,'satin',16)
+ box(q*132,q*5,-163.5,38,28,2.2,'satin',4)
 for (est,n,pg,ref,mov,ex,mat),(v,f,_) in buf.items():
  name='P%02d '%est+n
  if est not in cols:
   cols[est]=b.data.collections.new(name.split()[0]);b.context.scene.collection.children.link(cols[est])
 
- if est==5 and mov not in ['upper','lower']:v=[(x,y,z+6.5) for x,y,z in v]
  me=b.data.meshes.new(name);me.from_pydata(v,[],f);me.materials.append(mats[mat]);me.update()
  o=b.data.objects.new(name,me);cols[est].objects.link(o)
  for k,a in dict(est=est,label=n,page=pg,ref=ref,code=P.get(ref,['']*8)[7],mov=mov,ex=ex,estado='Geometría pendiente de verificar').items():o[k]=a
-# Taladros del patrón observado en el grupo de 108 pistones
-T=station(5)
-target=next(o for o in b.context.scene.objects if o.get('label')=='Disco dosificador')
-vs=[];fs=[]
-for j in range(6):
- t=T@tr(0,168.16,0)@rot(j*pi/3)@tr(0,-48,0)
- for x,y in grid():
-  start=len(vs)
-  for h in [40,59]:
-   for i in range(20):vs.append(tuple(t@Vector((x+1.62*cos(i*tau/20),y+1.62*sin(i*tau/20),h))))
-  fs.extend([tuple(start+i for i in reversed(range(20))),tuple(start+20+i for i in range(20))])
-  for i in range(20):
-   k=start+i;q=start+(i+1)%20;fs.append((k,q,q+20,k+20))
-mm=b.data.meshes.new('Herramienta');mm.from_pydata(vs,[],fs);mm.update()
-tmp=b.data.objects.new('Matriz',mm);b.context.collection.objects.link(tmp)
-mod=target.modifiers.new('Taladros','BOOLEAN');mod.operation='DIFFERENCE';mod.solver='EXACT';mod.object=tmp
-b.context.view_layer.objects.active=target;b.ops.object.modifier_apply(modifier=mod.name)
-b.data.objects.remove(tmp,do_unlink=True)
-print('TALADROS',len(target.data.vertices))
 for a in b.context.screen.areas:
  if a.type=='VIEW_3D':
   s=a.spaces.active;s.clip_end=6000;s.region_3d.view_distance=1100;s.region_3d.view_rotation=(.85,.4,.16,.29);s.overlay.show_overlays=False;s.shading.color_type='MATERIAL'

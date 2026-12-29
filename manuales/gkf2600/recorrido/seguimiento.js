@@ -1,6 +1,9 @@
 // La cámara sigue un orificio de la primera línea. Se conserva el sistema local del modelo.
 // El ámbar es una ayuda de seguimiento en proyección, no un material de fabricación.
 // C155. Coordenadas relativas de la proyección en reposo, no son carreras de leva.
+// Eje del disco dosificador y su recorrido, medidos en C92, C94 y C191.
+const R5=182.51,DES5=2.62
+function girar5(o,a,z=0){o.rotation.y=a;o.position.x+=R5-R5*Math.cos(a)-z*Math.sin(a);o.position.z+=z+R5*Math.sin(a)-z*Math.cos(a)}
 function desfaseInferior(n){const i=(n-1)%12+1;return i===4?7.48:i>=5&&i<=8?20.16:0}
 function desfaseSuperior(n){return ({4:4.2,5:-.64,6:4.42,7:6.69})[(n-1)%12+1]||0}
 let baseGLB
@@ -75,8 +78,8 @@ async function seguidor3D(){
   if([4,6,8].includes(z)){height=76;r=114;angle=.82;e=z+1.69}
   if(z==5){
    r=119;e=z+2;h=44;height=57
-   if(id=='polvo'){r=170;h=126;height=228}
-   if(id=='comprime'){e=8;r=168;h=68;height=142;angle=1.23}
+   if(id=='polvo'){r=R5;h=152;height=288}
+   if(id=='comprime'){e=8;r=R5;h=98;height=200;angle=1.23}
   }
   if(z==7){h=40;height=70;e=5.48;angle=.3}
   if(id=='estribo'){h=17;r=100;height=42;e=5.98;angle=.28}
@@ -98,9 +101,9 @@ async function seguidor3D(){
    if(id=='linea')o.visible=est==2&&['upper','lower','vac'].includes(mov)
    if(z==1&&['asiento','orienta','bloqueo'].includes(id)&&label=='Guías de clasificación')o.visible=false
    if(z==1&&['vacio','fallo'].includes(id)&&!['upper','lower','vac'].includes(mov))o.visible=false
-   if(z==5&&['traspaso','sin5'].includes(id)&&!['upper','lower','gates','disk'].includes(mov)&&label!='Traspaso')o.visible=false
-   if(z==5&&id=='comprime'&&!(mov=='disk'||mov=='gates'||mov=='press'&&/^(Compresión|Traspaso)/.test(label)))o.visible=false
-   if(z==5&&id=='polvo'&&mov=='press')o.visible=false
+   if(z==5&&['traspaso','sin5'].includes(id)&&!['upper','lower','gates','gate0','disk'].includes(mov)&&label!='Traspaso')o.visible=false
+   if(z==5&&id=='comprime'&&!(mov=='disk'||mov=='gates'||mov=='gate0'||mov=='press'&&/^(Compresión|Traspaso)/.test(label)))o.visible=false
+   if(z==5&&(id=='polvo'&&mov=='press'||/^(Accionamiento|Columnas)/.test(label)))o.visible=false
    // C155 dibuja un vástago en el alojamiento 9B que la lista no identifica. Se omite en el ciclo.
    if(label=='Vástago sin identificar')o.visible=false
    if(!o.visible)continue
@@ -117,7 +120,7 @@ async function seguidor3D(){
  function update(t){
   const smooth=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},f=(a,b)=>smooth((t-a)/(b-a)),pulse=(a,b,c,d)=>f(a,b)-f(c,d)
   const failed=caseId==1,late=caseId==2
-  const lift=z==7?21*pulse(.26,.58,.73,.94):z==9?9*pulse(.17,.53,.68,.96):z==10&&!late||z==11?30*pulse(.1,.47,.57,.88):z==12?19*pulse(.16,.41,.72,.94):0
+  const lift=z==7?22.7*pulse(.26,.58,.73,.94):z==9?9*pulse(.17,.53,.68,.96):z==10&&!late||z==11?30*pulse(.1,.47,.57,.88):z==12?19*pulse(.16,.41,.72,.94):0
   const map=id=='mapa',at=map?Math.max(0,Math.min(1,(t-.23)/.62))*(failed?6:11):0,from=Math.floor(at),step=from+smooth((at-from-.47)/.53),portion=step-from
   const ring=desfaseInferior
   for(let o of active){
@@ -134,17 +137,17 @@ async function seguidor3D(){
    if(mov=='mag')o.position.y=-3*pulse(.04,.29,.81,.99)
    if(mov=='slide')o.position.copy(station(z,-7*pulse(.1,.58,.8,.97),0))
    if(mov=='sense'&&z==3)o.position.y=-6*pulse(.13,.48,.7,.91)
-   if(mov=='disk'&&id=='comprime'){
+   if(/^(disk|gate)/.test(mov)&&id=='comprime'){
     const u=Math.min(4.999,f(.04,.93)*5),j=Math.floor(u),a=(j+(j===4?0:smooth((u-j-.8)/.2)))*Math.PI/3
-    o.rotation.y=a;o.position.x=168.16*(1-Math.cos(a));o.position.z=168.16*Math.sin(a)
+    girar5(o,a)
    }
-   if(mov=='screw'){let a=t*12*Math.PI;o.rotation.y=a;o.position.x=168.16*(1-Math.cos(a));o.position.z=168.16*Math.sin(a)}
+   if(mov=='screw')girar5(o,t*12*Math.PI,-26.3)
    if(mov=='press'&&id=='comprime'&&label.startsWith('Compresión')){
     let j=+label.slice(-1)-1,u=Math.min(4.999,f(.04,.93)*5)-j
-    o.position.y=-10*(smooth((u-.15)/.31)-smooth((u-.53)/.26))
+    o.position.y=-13*(smooth((u-.15)/.31)-smooth((u-.53)/.26))
    }
    if(mov=='press'&&id=='traspaso'&&label=='Traspaso')o.position.y=-17*pulse(.31,.54,.58,.76)
-   if(mov=='gates'&&id=='traspaso')o.position.z=6*pulse(.12,.29,.76,.9)
+   if(mov=='gate0'&&id=='traspaso')o.position.copy(station(5,DES5*pulse(.12,.29,.76,.9),0))
   }
   let upperR=102.75,lowerR=upperR+ring(z),yc=42.6+desfaseSuperior(z),yb=39,ang=0
   if(z==1){
@@ -173,10 +176,10 @@ async function seguidor3D(){
   cuerpo.visible=tapa.visible&&!(late&&z>=9)
   for(let obj of [tapa,cuerpo])obj.quaternion.setFromAxisAngle(station(z+3,1,0),ang)
   dose.visible=id=='comprime'||id=='traspaso'
-  if(id=='traspaso')dose.position.copy(station(5,122.91,49.5-13*f(.31,.54)))
+  if(id=='traspaso')dose.position.copy(station(5,122.91,50.9-14.4*f(.31,.54)))
   if(id=='comprime'){
    let u=Math.min(4.999,f(.04,.93)*5),j=Math.floor(u),theta=(j+1+(j===4?0:smooth((u-j-.8)/.2)))*Math.PI/3
-   dose.position.set(168.16-45.25*Math.cos(theta),49.5,45.25*Math.sin(theta))
+   dose.position.set(R5-59.6*Math.cos(theta),50.9,59.6*Math.sin(theta))
   }
   otraTapa.visible=otroCuerpo.visible=id=='linea'||z==11&&t<.98
   if(id=='linea'){

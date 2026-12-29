@@ -14,15 +14,18 @@ Desde el inicio pulsa **Superponer plano y 3D**. El selector superior permite ca
 |---|---|---|
 | [Máquina](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#comparar) | Manual, PDF 66 | Contornos del bastidor, puertas, armario, panel, apoyos, asas y bocas de la cubierta. Revisión visual. |
 | [Torreta](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#comparar-torreta) | Catálogo, PDF 155 | Plato, caja de accionamiento, segmentos y sus orificios. Columnas, soportes con escotadura, correderas y vástagos se añadieron en esta revisión. Se pudieron cotejar 302 de los 306 centros evaluados. |
-| [Estribo](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#comparar-estribo) | Catálogo, PDF 105 | Estribo 8-104-308-177, código 724002271. Se cotejaron los 18 centros de botadores y se corrigieron la base y el tope lateral. |
+| [Estribo](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#comparar-estribo) | Catálogo, PDF 105 | Estribo 8-104-308-177, código 724002271. Se cotejaron los 18 centros de botadores y se corrigieron la base, el tope lateral y la orientación. |
+| Estación 7 | Catálogo, PDF 103 y 105 | [Embudo](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#comparar-embudo), [estación montada](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#comparar-estacion7) y [biela con manguera](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#comparar-biela). |
+| Estación 5 | Catálogo, PDF 79, 92, 94, 96 y 191 | [Guía de punzones](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#comparar-guia), [traspaso](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#comparar-traspaso), [compresión](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#comparar-compresion), [brida y correderas](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#comparar-correderas) y [cubierta](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#comparar-cubierta). En la cubierta se cotejaron 90 de 90 taladros y en las correderas 77 de 108. |
+| Accionamiento de la estación 5 | Catálogo, PDF 42 | [Aproximación](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#comparar-accionamiento) a partir de una sola vista montada. No reproduce levas ni correa con exactitud. |
 
 El visor proyecta el mismo GLB que usa el recorrido. Solo cambia el encuadre de la cámara ortográfica. El dibujo se amplía con una escala uniforme. Las llamadas, guías de despiece y piezas que aparecen separadas en la lámina pueden verse únicamente en la capa documental. Quedan diferencias en herrajes del exterior, chavetero del eje, anillos bajo el plato y tuercas. Las posiciones aparentes del dibujo están sujetas a su proyección. Las transiciones entre posiciones son didácticas.
 
 ### Lectura del registro
 
-[Registro de proyecciones](Registro_proyecciones.csv) contiene los centros en píxeles de las imágenes originales extraídas del catálogo (C105 de 6620 × 4676 y C155 de 9357 × 6613), con origen arriba a la izquierda. Columna e hilera son índices visuales del modelo. No identifican botadores averiados. En C155 se consideran las doce placas superiores y las cinco inferiores expuestas, 18 orificios por placa. En C105 se consideran los 18 botadores del estribo aislado.
+[Registro de proyecciones](Registro_proyecciones.csv) contiene los centros en píxeles de las imágenes originales extraídas del catálogo (C105 de 6620 × 4676 y C155 de 9357 × 6613), con origen arriba a la izquierda. Columna e hilera son índices visuales del modelo. No identifican botadores averiados. En C155 se consideran las doce placas superiores y las cinco inferiores expuestas, 18 orificios por placa. En C105 se consideran los 18 botadores del estribo aislado. En C79 se leen los 90 taladros de la cubierta del disco y en C191 los 108 de las correderas. En C191 la columna central y otros trazos tapan 31 taladros.
 
-Ejecuta `python comprobar_registro.py` con NumPy, SciPy y Pillow. El programa extrae los aros de la malla GLB, aplica la cámara de referencia y busca el centro de cada abertura de la imagen sin repetir coincidencias. Solo coteja centros detectables dentro de cinco píxeles. En el alojamiento 9·B de cada segmento superior la lámina dibuja un vástago y el programa usa el contorno exterior del aro. Cuatro aros quedan sin leer porque otra pieza los tapa o su trazo se une al borde de la placa. El error cuadrático medio de los centros asociados, expresado como raíz de la media de las distancias al cuadrado, es 0,569 px para C155 y 0,603 px para C105. Son residuos de ajuste de las mismas láminas usadas como referencia. No validan cotas, forma completa, tolerancias ni condición física de la máquina. Véase la advertencia del manual en la página 25.
+Ejecuta `python comprobar_registro.py` con NumPy, SciPy y Pillow. El programa extrae los aros de la malla GLB, aplica la cámara de referencia y busca el centro de cada abertura de la imagen sin repetir coincidencias. Solo coteja centros detectables dentro de cinco píxeles. En el alojamiento 9·B de cada segmento superior la lámina dibuja un vástago y el programa usa el contorno exterior del aro. Cuatro aros quedan sin leer porque otra pieza los tapa o su trazo se une al borde de la placa. El error cuadrático medio de los centros asociados, expresado como raíz de la media de las distancias al cuadrado, es 0,569 px para C155, 0,603 px para C105, 0,875 px para C79 y 1,005 px para C191. Son residuos de ajuste de las mismas láminas usadas como referencia. No validan cotas, forma completa, tolerancias ni condición física de la máquina. Véase la advertencia del manual en la página 25.
 
 ### Coincidencia de los trazos
 
@@ -32,7 +35,33 @@ Ejecuta `python comprobar_registro.py` con NumPy, SciPy y Pillow. El programa ex
 |---|---|---|
 | Máquina (M66) | 88,3 % → 95,5 % | 73,2 % → 78,0 % |
 | Torreta (C155) | 76,5 % → 97,2 % | 64,6 % → 85,2 % |
-| Estribo (C105) | 92,0 % → 99,2 % | 65,5 % → 77,6 % |
+| Estribo (C105) | 99,2 % → 95,8 % | 77,6 % → 63,8 % |
+
+El estribo baja porque el encuadre ahora incluye parte del embudo y porque el modelo dibuja el extremo del brazo que en la lámina queda tapado. Las vistas nuevas no tienen valor anterior.
+
+| Vista nueva | Modelo sobre el plano | Plano presente en el modelo |
+|---|---|---|
+| Embudo (C105) | 68,0 % | 40,3 % |
+| Estación 7 montada (C105) | 86,1 % | 45,4 % |
+| Biela y manguera (C103) | 88,1 % | 54,9 % |
+| Guía de punzones (C92) | 94,5 % | 54,8 % |
+| Traspaso (C94) | 96,4 % | 68,2 % |
+| Compresión (C96) | 93,4 % | 50,2 % |
+| Brida y correderas (C191) | 94,1 % | 42,7 % |
+| Cubierta del disco (C79) | 88,1 % | 44,1 % |
+| Accionamiento (C42) | 37,7 % | 22,8 % |
+
+El embudo queda en 68 % por el collarín interior supuesto y por un desfase pequeño en el faldón. El accionamiento es una aproximación.
+
+### Correcciones en las estaciones 7 y 5
+
+- **Estribo girado 180°.** La versión anterior lo montaba al revés, con el embudo del lado de la torreta. Los 18 botadores son simétricos y por eso la comparación aislada no lo delataba. La vista montada de C105 lo resuelve.
+- **Escala de la estación 5.** Los seis grupos de punzones estaban a 48 unidades del centro del disco y ahora están a 62,35. El eje del disco pasó de 168,16 a 182,51 unidades del eje de la torreta.
+- **Posición del proceso en el recinto.** Con la estación 5 en su tamaño, la cubierta salía por la puerta. La mesa de C94 muestra la torreta descentrada unas 76 unidades y girada 30° respecto al recinto. Así todo cabe, salvo la guía de salida de la posición 11. La lámina no dice hacia qué puerta mira cada estación, así que esa orientación está por confirmar.
+
+**Escala orientativa.** Si el paso entre alojamientos fuera de 15 mm, una unidad del modelo equivaldría a 2,73 mm. Los grupos de punzones quedarían a unos 170 mm del centro del disco y los dos ejes a unos 498 mm. Es una hipótesis hasta medir.
+
+**Corredera de dosificación.** La lámina 191 asigna 8-104-307-909 para polvo, en todos los tamaños, y 8-104-307-911 para pellets de tamaño 1. La lista de la página 190 de esta máquina trae la 911, que es la que usa el visor. Confirmar el grabado de la pieza instalada antes de pedir.
 
 Los taladros del plato de la torreta se midieron uno por uno sobre C155. Resultaron repartidos en circunferencias comunes y a medias estaciones, sin haber impuesto ese reparto. Es un indicio a favor de la cámara calculada, no una validación de cotas.
 
@@ -79,7 +108,7 @@ Priorizar rechazo en 7, expulsión en 10 y 11 y dosificación en 5. Después rev
 
 ## Límites de la reconstrucción
 
-El visor utiliza los trazos de los documentos para la lectura principal. Algunas piezas abren el conjunto completo cuando no se ha verificado la ubicación individual. El archivo de Blender y su exportación GLB comparten la misma geometría ilustrativa. Hay 36 referencias con malla seleccionable y otros elementos representados por conjunto. Las comparaciones de máquina, torreta y estribo usan una proyección ortográfica ajustada a cada lámina. No existe validación dimensional de caras ocultas, tolerancias, recorridos, sincronización o fijaciones. El movimiento sirve para estudiar relaciones generales. No usar para fabricación, reglaje, diagnóstico definitivo o sustitución automática.
+El visor utiliza los trazos de los documentos para la lectura principal. Algunas piezas abren el conjunto completo cuando no se ha verificado la ubicación individual. El archivo de Blender y su exportación GLB comparten la misma geometría ilustrativa. Hay 51 referencias de la lista con malla seleccionable, varias piezas rotuladas solo en las láminas y otros elementos representados por conjunto. Las comparaciones usan una proyección ortográfica ajustada a cada lámina. No existe validación dimensional de caras ocultas, tolerancias, recorridos, sincronización o fijaciones. El movimiento sirve para estudiar relaciones generales. No usar para fabricación, reglaje, diagnóstico definitivo o sustitución automática.
 
 ## Edición
 

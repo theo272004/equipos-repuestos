@@ -1,22 +1,22 @@
 ﻿Página catálogo;Pieza;Posición en el modelo;Columna visual;Hilera visual;U modelo;V modelo;U plano;V plano;Distancia en píxeles;Estado
-105;Estribo de expulsión;7;1;A;1310.485;2289.427;1310.5;2289.0;0.428;Centro cotejado
-105;Estribo de expulsión;7;1;B;1251.315;2316.769;1252.0;2317.0;0.723;Centro cotejado
-105;Estribo de expulsión;7;2;A;1208.198;2273.611;1208.5;2274.0;0.493;Centro cotejado
-105;Estribo de expulsión;7;2;B;1149.027;2300.952;1149.0;2301.0;0.055;Centro cotejado
-105;Estribo de expulsión;7;3;A;1105.91;2257.795;1106.5;2258.0;0.624;Centro cotejado
-105;Estribo de expulsión;7;3;B;1046.74;2285.136;1045.5;2285.0;1.247;Centro cotejado
-105;Estribo de expulsión;7;4;A;1003.623;2241.979;1003.0;2242.0;0.623;Centro cotejado
-105;Estribo de expulsión;7;4;B;944.452;2269.32;944.5;2269.0;0.324;Centro cotejado
-105;Estribo de expulsión;7;5;A;901.335;2226.163;900.5;2226.0;0.851;Centro cotejado
-105;Estribo de expulsión;7;5;B;842.165;2253.504;842.5;2253.5;0.335;Centro cotejado
-105;Estribo de expulsión;7;6;A;799.048;2210.347;799.0;2210.0;0.35;Centro cotejado
-105;Estribo de expulsión;7;6;B;739.878;2237.688;740.0;2238.0;0.335;Centro cotejado
-105;Estribo de expulsión;7;7;A;696.76;2194.53;696.5;2194.5;0.262;Centro cotejado
-105;Estribo de expulsión;7;7;B;637.59;2221.872;638.5;2222.0;0.919;Centro cotejado
-105;Estribo de expulsión;7;8;A;594.473;2178.714;594.5;2179.0;0.287;Centro cotejado
-105;Estribo de expulsión;7;8;B;535.303;2206.056;535.0;2206.0;0.308;Centro cotejado
-105;Estribo de expulsión;7;9;A;492.186;2162.898;493.0;2163.0;0.821;Centro cotejado
-105;Estribo de expulsión;7;9;B;433.015;2190.239;432.5;2190.0;0.568;Centro cotejado
+105;Estribo de expulsión;7;1;A;433.015;2190.239;432.5;2190.0;0.568;Centro cotejado
+105;Estribo de expulsión;7;1;B;492.185;2162.898;493.0;2163.0;0.821;Centro cotejado
+105;Estribo de expulsión;7;2;A;535.302;2206.056;535.0;2206.0;0.307;Centro cotejado
+105;Estribo de expulsión;7;2;B;594.473;2178.714;594.5;2179.0;0.287;Centro cotejado
+105;Estribo de expulsión;7;3;A;637.59;2221.872;638.5;2222.0;0.919;Centro cotejado
+105;Estribo de expulsión;7;3;B;696.76;2194.53;696.5;2194.5;0.262;Centro cotejado
+105;Estribo de expulsión;7;4;A;739.877;2237.688;740.0;2238.0;0.335;Centro cotejado
+105;Estribo de expulsión;7;4;B;799.048;2210.347;799.0;2210.0;0.35;Centro cotejado
+105;Estribo de expulsión;7;5;A;842.165;2253.504;842.5;2253.5;0.335;Centro cotejado
+105;Estribo de expulsión;7;5;B;901.335;2226.163;900.5;2226.0;0.851;Centro cotejado
+105;Estribo de expulsión;7;6;A;944.452;2269.32;944.5;2269.0;0.324;Centro cotejado
+105;Estribo de expulsión;7;6;B;1003.622;2241.979;1003.0;2242.0;0.623;Centro cotejado
+105;Estribo de expulsión;7;7;A;1046.739;2285.136;1045.5;2285.0;1.247;Centro cotejado
+105;Estribo de expulsión;7;7;B;1105.91;2257.795;1106.5;2258.0;0.625;Centro cotejado
+105;Estribo de expulsión;7;8;A;1149.027;2300.952;1149.0;2301.0;0.055;Centro cotejado
+105;Estribo de expulsión;7;8;B;1208.197;2273.611;1208.5;2274.0;0.493;Centro cotejado
+105;Estribo de expulsión;7;9;A;1251.314;2316.769;1252.0;2317.0;0.724;Centro cotejado
+105;Estribo de expulsión;7;9;B;1310.485;2289.427;1310.5;2289.0;0.428;Centro cotejado
 155;Segmento superior;1;1;A;2460.38;1625.911;2460.0;1626.5;0.701;Centro cotejado
 155;Segmento superior;1;1;B;2487.906;1599.032;2487.5;1599.5;0.619;Centro cotejado
 155;Segmento superior;1;2;A;2512.528;1640.099;2512.0;1640.5;0.663;Centro cotejado
@@ -323,3 +323,201 @@
 155;Segmento superior;12;8;B;2317.268;1587.074;2317.5;1587.5;0.486;Centro cotejado
 155;Segmento superior;12;9;A;2378.428;1616.293;2378.5;1616.5;0.219;Centro cotejado
 155;Segmento superior;12;9;B;2376.192;1585.921;2376.5;1585.0;0.971;Centro cotejado por contorno exterior
+79;Cubierta del disco dosificador;5.1;1;A;3396.797;1185.76;3397.0;1187.0414518843274;1.297;Centro cotejado
+79;Cubierta del disco dosificador;5.1;1;B;3420.418;1185.772;3421.0;1187.0414518843274;1.397;Centro cotejado
+79;Cubierta del disco dosificador;5.1;2;A;3396.777;1199.398;3397.0;1200.0414518843274;0.681;Centro cotejado
+79;Cubierta del disco dosificador;5.1;2;B;3420.398;1199.409;3421.0;1200.0414518843274;0.873;Centro cotejado
+79;Cubierta del disco dosificador;5.1;3;A;3396.757;1213.035;3397.0;1214.0414518843274;1.035;Centro cotejado
+79;Cubierta del disco dosificador;5.1;3;B;3420.378;1213.046;3421.0;1214.0414518843274;1.174;Centro cotejado
+79;Cubierta del disco dosificador;5.1;4;A;3396.738;1226.672;3397.0;1227.0414518843274;0.453;Centro cotejado
+79;Cubierta del disco dosificador;5.1;4;B;3420.358;1226.684;3421.0;1227.0414518843274;0.735;Centro cotejado
+79;Cubierta del disco dosificador;5.1;5;A;3396.718;1240.31;3397.0;1241.0414518843274;0.784;Centro cotejado
+79;Cubierta del disco dosificador;5.1;5;B;3420.338;1240.321;3421.0;1241.0414518843274;0.978;Centro cotejado
+79;Cubierta del disco dosificador;5.1;6;A;3396.698;1253.947;3397.0;1255.0414518843274;1.135;Centro cotejado
+79;Cubierta del disco dosificador;5.1;6;B;3420.318;1253.958;3421.0;1255.0414518843274;1.28;Centro cotejado
+79;Cubierta del disco dosificador;5.1;7;A;3396.678;1267.584;3397.0;1268.0414518843274;0.559;Centro cotejado
+79;Cubierta del disco dosificador;5.1;7;B;3420.299;1267.596;3421.0;1268.0414518843274;0.831;Centro cotejado
+79;Cubierta del disco dosificador;5.1;8;A;3396.658;1281.222;3397.0;1282.0414518843274;0.888;Centro cotejado
+79;Cubierta del disco dosificador;5.1;8;B;3420.279;1281.233;3421.0;1282.0414518843274;1.083;Centro cotejado
+79;Cubierta del disco dosificador;5.1;9;A;3396.638;1294.859;3397.0;1296.0414518843274;1.236;Centro cotejado
+79;Cubierta del disco dosificador;5.1;9;B;3420.259;1294.871;3421.0;1296.0414518843274;1.386;Centro cotejado
+79;Cubierta del disco dosificador;5.2;1;A;3454.521;1352.854;3455.0;1354.0414518843274;1.28;Centro cotejado
+79;Cubierta del disco dosificador;5.2;1;B;3466.348;1341.05;3467.0;1342.0414518843274;1.187;Centro cotejado
+79;Cubierta del disco dosificador;5.2;2;A;3474.967;1359.683;3475.0;1360.0414518843274;0.36;Centro cotejado
+79;Cubierta del disco dosificador;5.2;2;B;3486.794;1347.878;3487.0;1349.0414518843274;1.181;Centro cotejado
+79;Cubierta del disco dosificador;5.2;3;A;3495.413;1366.511;3496.0;1367.0414518843274;0.791;Centro cotejado
+79;Cubierta del disco dosificador;5.2;3;B;3507.241;1354.707;3508.0;1355.0414518843274;0.83;Centro cotejado
+79;Cubierta del disco dosificador;5.2;4;A;3515.859;1373.34;3516.0;1374.0414518843274;0.715;Centro cotejado
+79;Cubierta del disco dosificador;5.2;4;B;3527.687;1361.535;3528.0;1362.0414518843274;0.595;Centro cotejado
+79;Cubierta del disco dosificador;5.2;5;A;3536.305;1380.169;3537.0;1381.0414518843274;1.116;Centro cotejado
+79;Cubierta del disco dosificador;5.2;5;B;3548.133;1368.364;3548.5;1369.3301270189222;1.034;Centro cotejado
+79;Cubierta del disco dosificador;5.2;6;A;3556.751;1386.997;3557.0;1388.0414518843274;1.073;Centro cotejado
+79;Cubierta del disco dosificador;5.2;6;B;3568.579;1375.193;3569.0;1376.0414518843274;0.948;Centro cotejado
+79;Cubierta del disco dosificador;5.2;7;A;3577.198;1393.826;3577.5;1394.7527767497327;0.975;Centro cotejado
+79;Cubierta del disco dosificador;5.2;7;B;3589.025;1382.021;3589.0;1383.0414518843274;1.021;Centro cotejado
+79;Cubierta del disco dosificador;5.2;8;A;3597.644;1400.654;3598.0;1401.0414518843274;0.526;Centro cotejado
+79;Cubierta del disco dosificador;5.2;8;B;3609.471;1388.85;3610.0;1390.0414518843274;1.304;Centro cotejado
+79;Cubierta del disco dosificador;5.2;9;A;3618.09;1407.483;3618.5;1408.3301270189222;0.941;Centro cotejado
+79;Cubierta del disco dosificador;5.2;9;B;3629.917;1395.678;3630.0;1396.0414518843274;0.372;Centro cotejado
+79;Cubierta del disco dosificador;5.3;1;A;3734.024;1407.539;3734.0;1408.0414518843274;0.503;Centro cotejado
+79;Cubierta del disco dosificador;5.3;1;B;3722.231;1395.723;3723.0;1396.0414518843274;0.833;Centro cotejado
+79;Cubierta del disco dosificador;5.3;2;A;3754.49;1400.731;3755.0;1401.0414518843274;0.598;Centro cotejado
+79;Cubierta del disco dosificador;5.3;2;B;3742.697;1388.914;3743.0;1390.0414518843274;1.167;Centro cotejado
+79;Cubierta del disco dosificador;5.3;3;A;3774.956;1393.922;3775.0;1395.0414518843274;1.121;Centro cotejado
+79;Cubierta del disco dosificador;5.3;3;B;3763.163;1382.106;3763.0;1383.0414518843274;0.95;Centro cotejado
+79;Cubierta del disco dosificador;5.3;4;A;3795.422;1387.113;3796.0;1388.0414518843274;1.094;Centro cotejado
+79;Cubierta del disco dosificador;5.3;4;B;3783.628;1375.297;3784.0;1376.0414518843274;0.832;Centro cotejado
+79;Cubierta del disco dosificador;5.3;5;A;3815.888;1380.304;3816.0;1381.0414518843274;0.746;Centro cotejado
+79;Cubierta del disco dosificador;5.3;5;B;3804.094;1368.488;3804.0;1369.0414518843274;0.561;Centro cotejado
+79;Cubierta del disco dosificador;5.3;6;A;3836.354;1373.495;3837.0;1374.0414518843274;0.846;Centro cotejado
+79;Cubierta del disco dosificador;5.3;6;B;3824.56;1361.679;3825.0;1362.0414518843274;0.569;Centro cotejado
+79;Cubierta del disco dosificador;5.3;7;A;3856.82;1366.687;3857.0;1367.0414518843274;0.398;Centro cotejado
+79;Cubierta del disco dosificador;5.3;7;B;3845.026;1354.871;3845.0;1355.0414518843274;0.173;Centro cotejado
+79;Cubierta del disco dosificador;5.3;8;A;3877.286;1359.878;3878.0;1360.0414518843274;0.733;Centro cotejado
+79;Cubierta del disco dosificador;5.3;8;B;3865.492;1348.062;3866.0;1349.0414518843274;1.103;Centro cotejado
+79;Cubierta del disco dosificador;5.3;9;A;3897.752;1353.069;3898.0;1354.0414518843274;1.003;Centro cotejado
+79;Cubierta del disco dosificador;5.3;9;B;3885.958;1341.253;3886.0;1342.0414518843274;0.789;Centro cotejado
+79;Cubierta del disco dosificador;5.4;1;A;3955.803;1295.13;3956.0;1296.0414518843274;0.932;Centro cotejado
+79;Cubierta del disco dosificador;5.4;1;B;3932.182;1295.119;3932.0;1296.0414518843274;0.94;Centro cotejado
+79;Cubierta del disco dosificador;5.4;2;A;3955.823;1281.493;3956.0;1282.0414518843274;0.576;Centro cotejado
+79;Cubierta del disco dosificador;5.4;2;B;3932.202;1281.482;3932.0;1282.0414518843274;0.595;Centro cotejado
+79;Cubierta del disco dosificador;5.4;3;A;3955.843;1267.856;3956.0;1268.0414518843274;0.244;Centro cotejado
+79;Cubierta del disco dosificador;5.4;3;B;3932.222;1267.844;3932.0;1268.0414518843274;0.297;Centro cotejado
+79;Cubierta del disco dosificador;5.4;4;A;3955.862;1254.218;3956.0;1255.0414518843274;0.835;Centro cotejado
+79;Cubierta del disco dosificador;5.4;4;B;3932.242;1254.207;3932.0;1255.0414518843274;0.869;Centro cotejado
+79;Cubierta del disco dosificador;5.4;5;A;3955.882;1240.581;3956.0;1241.0414518843274;0.475;Centro cotejado
+79;Cubierta del disco dosificador;5.4;5;B;3932.262;1240.569;3932.0;1241.0414518843274;0.54;Centro cotejado
+79;Cubierta del disco dosificador;5.4;6;A;3955.902;1226.944;3956.0;1227.0414518843274;0.138;Centro cotejado
+79;Cubierta del disco dosificador;5.4;6;B;3932.281;1226.932;3932.0;1227.0414518843274;0.302;Centro cotejado
+79;Cubierta del disco dosificador;5.4;7;A;3955.922;1213.306;3956.0;1214.0414518843274;0.739;Centro cotejado
+79;Cubierta del disco dosificador;5.4;7;B;3932.301;1213.295;3932.0;1214.0414518843274;0.805;Centro cotejado
+79;Cubierta del disco dosificador;5.4;8;A;3955.942;1199.669;3956.0;1200.0414518843274;0.377;Centro cotejado
+79;Cubierta del disco dosificador;5.4;8;B;3932.321;1199.657;3932.0;1200.0414518843274;0.501;Centro cotejado
+79;Cubierta del disco dosificador;5.4;9;A;3955.962;1186.031;3956.0;1187.0414518843274;1.011;Centro cotejado
+79;Cubierta del disco dosificador;5.4;9;B;3932.341;1186.02;3932.0;1187.0414518843274;1.077;Centro cotejado
+79;Cubierta del disco dosificador;5.5;1;A;3898.079;1128.036;3898.0;1129.0414518843274;1.008;Centro cotejado
+79;Cubierta del disco dosificador;5.5;1;B;3886.252;1139.841;3886.0;1140.0414518843274;0.322;Centro cotejado
+79;Cubierta del disco dosificador;5.5;2;A;3877.633;1121.208;3878.0;1122.0414518843274;0.911;Centro cotejado
+79;Cubierta del disco dosificador;5.5;2;B;3865.805;1133.012;3866.0;1134.0414518843274;1.047;Centro cotejado
+79;Cubierta del disco dosificador;5.5;3;A;3857.187;1114.379;3857.0;1115.0414518843274;0.688;Centro cotejado
+79;Cubierta del disco dosificador;5.5;3;B;3845.359;1126.184;3845.0;1127.0414518843274;0.93;Centro cotejado
+79;Cubierta del disco dosificador;5.5;4;A;3836.741;1107.551;3837.0;1108.0414518843274;0.555;Centro cotejado
+79;Cubierta del disco dosificador;5.5;4;B;3824.913;1119.355;3825.0;1120.0414518843274;0.692;Centro cotejado
+79;Cubierta del disco dosificador;5.5;5;A;3816.295;1100.722;3816.0;1101.0414518843274;0.435;Centro cotejado
+79;Cubierta del disco dosificador;5.5;5;B;3804.467;1112.527;3804.0;1113.0414518843274;0.695;Centro cotejado
+79;Cubierta del disco dosificador;5.5;6;A;3795.848;1093.893;3796.0;1095.0414518843274;1.158;Centro cotejado
+79;Cubierta del disco dosificador;5.5;6;B;3784.021;1105.698;3784.0;1106.0414518843274;0.344;Centro cotejado
+79;Cubierta del disco dosificador;5.5;7;A;3775.402;1087.065;3775.0;1088.0414518843274;1.056;Centro cotejado
+79;Cubierta del disco dosificador;5.5;7;B;3763.575;1098.869;3763.0;1100.0414518843274;1.305;Centro cotejado
+79;Cubierta del disco dosificador;5.5;8;A;3754.956;1080.236;3755.0;1081.0414518843274;0.807;Centro cotejado
+79;Cubierta del disco dosificador;5.5;8;B;3743.129;1092.041;3743.0;1093.0414518843274;1.009;Centro cotejado
+79;Cubierta del disco dosificador;5.5;9;A;3734.51;1073.408;3734.0;1074.0414518843274;0.814;Centro cotejado
+79;Cubierta del disco dosificador;5.5;9;B;3722.683;1085.212;3723.0;1086.0414518843274;0.888;Centro cotejado
+191;Corredera de traspaso;5.0;1;A;1229.841;1943.765;1229.0;1944.9282032302756;1.435;Centro cotejado
+191;Corredera de traspaso;5.0;1;B;1259.323;1973.305;1259.0;1973.9282032302756;0.702;Centro cotejado
+191;Corredera de traspaso;5.0;2;A;1178.676;1960.787;;;;Aro tapado o unido a otro trazo de la lámina
+191;Corredera de traspaso;5.0;2;B;1208.158;1990.327;1208.0;1990.9282032302756;0.622;Centro cotejado
+191;Corredera de traspaso;5.0;3;A;1127.511;1977.809;1127.0;1978.9282032302756;1.23;Centro cotejado
+191;Corredera de traspaso;5.0;3;B;1156.994;2007.349;1157.0;2007.9282032302756;0.579;Centro cotejado
+191;Corredera de traspaso;5.0;4;A;1076.346;1994.831;;;;Aro tapado o unido a otro trazo de la lámina
+191;Corredera de traspaso;5.0;4;B;1105.829;2024.371;1105.5;2024.6395280956806;0.424;Centro cotejado
+191;Corredera de traspaso;5.0;5;A;1025.181;2011.853;1025.0;2012.9282032302756;1.091;Centro cotejado
+191;Corredera de traspaso;5.0;5;B;1054.664;2041.393;1054.0;2041.9282032302756;0.853;Centro cotejado
+191;Corredera de traspaso;5.0;6;A;974.016;2028.874;974.0;2029.9282032302756;1.054;Centro cotejado
+191;Corredera de traspaso;5.0;6;B;1003.499;2058.415;1003.0;2058.9282032302754;0.716;Centro cotejado
+191;Corredera de traspaso;5.0;7;A;922.851;2045.896;923.0;2046.9282032302756;1.043;Centro cotejado
+191;Corredera de traspaso;5.0;7;B;952.334;2075.436;952.0;2075.9282032302754;0.594;Centro cotejado
+191;Corredera de traspaso;5.0;8;A;871.686;2062.918;871.5;2063.639528095681;0.745;Centro cotejado
+191;Corredera de traspaso;5.0;8;B;901.169;2092.458;901.0;2093.9282032302754;1.479;Centro cotejado
+191;Corredera de traspaso;5.0;9;A;820.521;2079.94;820.5;2080.639528095681;0.7;Centro cotejado
+191;Corredera de traspaso;5.0;9;B;850.004;2109.48;850.0;2110.9282032302754;1.448;Centro cotejado
+191;Correderas;5.1;1;A;647.263;2224.773;646.0;2225.9282032302754;1.711;Centro cotejado
+191;Correderas;5.1;1;B;706.314;2224.802;705.0;2225.9282032302754;1.731;Centro cotejado
+191;Correderas;5.1;2;A;647.213;2258.867;646.0;2259.9282032302754;1.612;Centro cotejado
+191;Correderas;5.1;2;B;706.265;2258.896;705.0;2259.9282032302754;1.633;Centro cotejado
+191;Correderas;5.1;3;A;647.163;2292.96;646.5;2293.639528095681;0.949;Centro cotejado
+191;Correderas;5.1;3;B;706.215;2292.989;705.5;2293.639528095681;0.967;Centro cotejado
+191;Correderas;5.1;4;A;647.114;2327.054;646.5;2327.639528095681;0.848;Centro cotejado
+191;Correderas;5.1;4;B;706.165;2327.082;705.5;2327.639528095681;0.868;Centro cotejado
+191;Correderas;5.1;5;A;647.064;2361.147;646.5;2361.639528095681;0.749;Centro cotejado
+191;Correderas;5.1;5;B;706.116;2361.176;705.5;2361.639528095681;0.771;Centro cotejado
+191;Correderas;5.1;6;A;647.015;2395.241;646.5;2395.639528095681;0.651;Centro cotejado
+191;Correderas;5.1;6;B;706.066;2395.269;705.5;2395.639528095681;0.676;Centro cotejado
+191;Correderas;5.1;7;A;646.965;2429.334;646.5;2429.639528095681;0.556;Centro cotejado
+191;Correderas;5.1;7;B;706.017;2429.363;705.5;2429.639528095681;0.586;Centro cotejado
+191;Correderas;5.1;8;A;646.915;2463.428;646.0;2463.9282032302754;1.043;Centro cotejado
+191;Correderas;5.1;8;B;705.967;2463.456;705.0;2463.9282032302754;1.076;Centro cotejado
+191;Correderas;5.1;9;A;646.866;2497.521;646.0;2498.9282032302754;1.652;Centro cotejado
+191;Correderas;5.1;9;B;705.917;2497.55;705.0;2498.9282032302754;1.656;Centro cotejado
+191;Correderas;5.2;1;A;805.616;2656.58;806.0;2656.9282032302754;0.518;Centro cotejado
+191;Correderas;5.2;1;B;835.185;2627.069;835.5;2627.639528095681;0.652;Centro cotejado
+191;Correderas;5.2;2;A;856.732;2673.652;857.0;2673.9282032302754;0.385;Centro cotejado
+191;Correderas;5.2;2;B;886.301;2644.14;886.5;2644.639528095681;0.538;Centro cotejado
+191;Correderas;5.2;3;A;907.847;2690.723;908.5;2690.639528095681;0.658;Centro cotejado
+191;Correderas;5.2;3;B;937.416;2661.212;937.0;2661.350852961086;0.438;Centro cotejado
+191;Correderas;5.2;4;A;958.962;2707.795;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.2;4;B;988.531;2678.283;989.0;2678.350852961086;0.474;Centro cotejado
+191;Correderas;5.2;5;A;1010.078;2724.866;1010.5;2724.639528095681;0.479;Centro cotejado
+191;Correderas;5.2;5;B;1039.647;2695.355;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.2;6;A;1061.193;2741.938;1061.5;2741.639528095681;0.428;Centro cotejado
+191;Correderas;5.2;6;B;1090.762;2712.426;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.2;7;A;1112.308;2759.009;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.2;7;B;1141.877;2729.498;1142.0;2729.9282032302754;0.447;Centro cotejado
+191;Correderas;5.2;8;A;1163.424;2776.081;1163.5;2775.639528095681;0.448;Centro cotejado
+191;Correderas;5.2;8;B;1192.992;2746.57;1193.5;2746.639528095681;0.512;Centro cotejado
+191;Correderas;5.2;9;A;1214.539;2793.153;1215.0;2792.9282032302754;0.513;Centro cotejado
+191;Correderas;5.2;9;B;1244.108;2763.641;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.3;1;A;1532.504;2793.307;1534.0;2792.9282032302754;1.544;Centro cotejado
+191;Correderas;5.3;1;B;1503.021;2763.767;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.3;2;A;1583.669;2776.285;1585.5;2775.639528095681;1.942;Centro cotejado
+191;Correderas;5.3;2;B;1554.186;2746.745;1555.5;2746.639528095681;1.318;Centro cotejado
+191;Correderas;5.3;3;A;1634.834;2759.263;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.3;3;B;1605.351;2729.723;1606.0;2729.9282032302754;0.681;Centro cotejado
+191;Correderas;5.3;4;A;1685.998;2742.241;1687.0;2741.9282032302754;1.049;Centro cotejado
+191;Correderas;5.3;4;B;1656.516;2712.701;1659.5;2712.0621778264913;3.052;Centro cotejado
+191;Correderas;5.3;5;A;1737.163;2725.219;1737.5;2724.639528095681;0.67;Centro cotejado
+191;Correderas;5.3;5;B;1707.681;2695.679;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.3;6;A;1788.328;2708.197;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.3;6;B;1758.846;2678.657;1759.0;2678.350852961086;0.343;Centro cotejado
+191;Correderas;5.3;7;A;1839.493;2691.175;1839.5;2690.639528095681;0.536;Centro cotejado
+191;Correderas;5.3;7;B;1810.011;2661.635;1811.0;2661.350852961086;1.03;Centro cotejado
+191;Correderas;5.3;8;A;1890.658;2674.154;1891.0;2673.9282032302754;0.409;Centro cotejado
+191;Correderas;5.3;8;B;1861.176;2644.613;1861.5;2644.639528095681;0.326;Centro cotejado
+191;Correderas;5.3;9;A;1941.823;2657.132;1942.5;2656.639528095681;0.837;Centro cotejado
+191;Correderas;5.3;9;B;1912.34;2627.592;1912.5;2627.639528095681;0.167;Centro cotejado
+191;Correderas;5.4;1;A;2101.037;2498.226;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.4;1;B;2041.986;2498.198;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.4;2;A;2101.087;2464.133;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.4;2;B;2042.035;2464.104;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.4;3;A;2101.136;2430.04;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.4;3;B;2042.085;2430.011;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.4;4;A;2101.186;2395.946;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.4;4;B;2042.134;2395.917;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.4;5;A;2101.236;2361.853;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.4;5;B;2042.184;2361.824;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.4;6;A;2101.285;2327.759;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.4;6;B;2042.234;2327.731;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.4;7;A;2101.335;2293.666;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.4;7;B;2042.283;2293.637;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.4;8;A;2101.384;2259.572;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.4;8;B;2042.333;2259.544;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.4;9;A;2101.434;2225.479;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.4;9;B;2042.382;2225.45;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.5;1;A;1942.683;2066.42;1942.0;2065.9282032302754;0.842;Centro cotejado
+191;Correderas;5.5;1;B;1913.115;2095.931;1912.5;2095.639528095681;0.68;Centro cotejado
+191;Correderas;5.5;2;A;1891.568;2049.348;1890.5;2048.639528095681;1.282;Centro cotejado
+191;Correderas;5.5;2;B;1861.999;2078.86;1861.0;2078.9282032302754;1.002;Centro cotejado
+191;Correderas;5.5;3;A;1840.453;2032.277;1839.5;2031.6395280956806;1.146;Centro cotejado
+191;Correderas;5.5;3;B;1810.884;2061.788;1810.0;2061.9282032302754;0.895;Centro cotejado
+191;Correderas;5.5;4;A;1789.337;2015.205;1788.5;2014.6395280956806;1.01;Centro cotejado
+191;Correderas;5.5;4;B;1759.768;2044.717;1759.0;2044.9282032302756;0.797;Centro cotejado
+191;Correderas;5.5;5;A;1738.222;1998.133;1737.5;1997.6395280956806;0.875;Centro cotejado
+191;Correderas;5.5;5;B;1708.653;2027.645;1707.0;2027.3508529610858;1.679;Centro cotejado
+191;Correderas;5.5;6;A;1687.107;1981.062;1686.5;1981.2168783648704;0.626;Centro cotejado
+191;Correderas;5.5;6;B;1657.538;2010.573;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.5;7;A;1635.991;1963.99;1635.5;1964.2168783648704;0.541;Centro cotejado
+191;Correderas;5.5;7;B;1606.422;1993.502;1606.0;1993.9282032302756;0.6;Centro cotejado
+191;Correderas;5.5;8;A;1584.876;1946.919;1585.0;1946.9282032302756;0.124;Centro cotejado
+191;Correderas;5.5;8;B;1555.307;1976.43;;;;Aro tapado o unido a otro trazo de la lámina
+191;Correderas;5.5;9;A;1533.761;1929.847;1534.0;1929.9282032302756;0.253;Centro cotejado
+191;Correderas;5.5;9;B;1504.192;1959.359;1504.0;1958.9282032302756;0.471;Centro cotejado

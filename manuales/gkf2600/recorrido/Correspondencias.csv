@@ -113,7 +113,7 @@
 1.1.1.5;8-104-322-030;8-108-136-292;Correa dentada Z=150 1200-8M-30;;1ST;35;741203262;Lista Bosch;37;;1;R04/E0307;CORREA DENTADA Z=150 1200-8M-30 8-108-136-292;Correa dentada del accionamiento principal 1200-8M-30 (Z=150);Accionamiento principal;Media;Transmisión del árbol principal — tensar a 154 Hz ±5 Hz;A
 1.1.1.5;8-104-322-030;8-108-100-056;Rodamiento ranurado de bolas 6209-2Z;45/85X19;1ST;35;;Lista Bosch;37;;;;;;;;;B
 1.1.1.5;8-104-322-030;8-104-307-177;Soporte del rodillo tensor del accionamiento de cápsulas;;1ST;35;;Lista Bosch;37;;;;;;;;;B
-1.1.1.5;8-104-322-030;8-108-136-806;Polea tensora M60/120-0;D120;1ST;35;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-108-136-806;Polea tensora M60/120-0;D120;1ST;35;;Lista Bosch;37;Sí;;;;;;;;B
 1.1.1.5;8-104-322-030;8-104-307-170;Rueda dentada recta Z=60;;1ST;35;;Lista Bosch;37;;;;;;;;;B
 1.1.1.5;8-104-322-030;8-108-132-639;Soltar el juego de tensión (7006);40X65X23;1ST;35;;Lista Bosch;37;;;;;;;;;B
 1.1.1.5;8-104-322-030;8-104-307-168;Disco de leva para cierre;;1ST;35;;Lista Bosch;37;;;;;;;;;B
@@ -145,17 +145,17 @@
 1.1.1.5.3;8-108-116-051;8-108-106-988;Barra articulada-E;M12/M12L L160;1ST;40;;Lista Bosch;;;;;;;;;;B
 1.1.1.5.3;8-108-116-051;8-108-101-374;Cabezal articulado-I KJ12D;12/M12;1ST;40;;Lista Bosch;;;;;;;;;;A
 1.1.1.5.3;8-108-116-051;8-108-101-383;Cabezal articulado I KJL12D;12/M12L;1ST;40;;Lista Bosch;;;;;;;;;;A
-1.1.1.6;8-104-322-031;8-104-235-197;Leva compresión;;1ST;41;;Lista Bosch;42;;;;;;;;;B
+1.1.1.6;8-104-322-031;8-104-235-197;Leva compresión;;1ST;41;;Lista Bosch;42;Sí;;;;;;;;B
 1.1.1.6;8-104-322-031;8-108-136-344;Rodillo de leva PWKR 80-2RS;;1ST;41;;Lista Bosch;42;;;;;;;;;B
-1.1.1.6;8-104-322-031;8-104-235-196;Leva para corredera;;1ST;41;;Lista Bosch;42;;;;;;;;;
-1.1.1.6;8-104-322-031;8-104-242-001;Mecanismo paso a paso para dosificación;;1ST;41;;Lista Bosch;42;;;;;Mecanismo paso a paso de dosificación HTSG 133-6-H150;Estación dosificadora;Alta;"Indexado de la estación dosificadora; revisión a 5000 h y recambio de obturaciones/rodamientos a 30000 h";B
+1.1.1.6;8-104-322-031;8-104-235-196;Leva para corredera;;1ST;41;;Lista Bosch;42;Sí;;;;;;;;
+1.1.1.6;8-104-322-031;8-104-242-001;Mecanismo paso a paso para dosificación;;1ST;41;;Lista Bosch;42;Sí;;;;Mecanismo paso a paso de dosificación HTSG 133-6-H150;Estación dosificadora;Alta;"Indexado de la estación dosificadora; revisión a 5000 h y recambio de obturaciones/rodamientos a 30000 h";B
 1.1.1.6;8-104-322-031;8-103-707-613;Casquillo deslizante;18/20X20;1ST;41;;Lista Bosch;42;;;;;;;;;A
-1.1.1.6;8-104-322-031;8-104-235-143;Acoplamiento de sobrecarga para engranaje polvo;;1ST;41;;Lista Bosch;42;;;;;Acoplamiento de sobrecarga del engranaje de polvo;Estación dosificadora;Alta;Protege la estación dosificadora ante bloqueo (fallo 290), vigilado por detector IEK3002 8-108-166-023;B
+1.1.1.6;8-104-322-031;8-104-235-143;Acoplamiento de sobrecarga para engranaje polvo;;1ST;41;;Lista Bosch;42;Sí;;;;Acoplamiento de sobrecarga del engranaje de polvo;Estación dosificadora;Alta;Protege la estación dosificadora ante bloqueo (fallo 290), vigilado por detector IEK3002 8-108-166-023;B
 1.1.1.6;8-104-322-031;8-108-146-357;Chaveta paralela AS;10X8X56;1ST;41;;Lista Bosch;42;;;;;;;;;B
-1.1.1.6;8-104-322-031;8-104-235-146;Rueda dentada recta Z=60;;1ST;41;;Lista Bosch;42;;;;;;;;;B
-1.1.1.6;8-104-322-031;8-108-136-806;Polea tensora M60/120-0;D120;1ST;41;;Lista Bosch;42;;;;;;;;;B
-1.1.1.6;8-104-322-031;8-108-136-291;Correa dentada Z=160 1280-8M-50;;1ST;41;741203258;Lista Bosch;42;;1;R04/E0307;CORREA DENTADA Z=160 1280-8M-50 8-108-136-291;Correa dentada 1280-8M-50 (Z=160) y 684-3M-9 (Z=228);Estación dosificadora;Media;Accionamiento de la estación de dosificación de polvo;A
-1.1.1.6;8-104-322-031;8-104-235-237;Resorte de tracción con rosca;;4ST;41;;Lista Bosch;42;;;;;;;;;B
+1.1.1.6;8-104-322-031;8-104-235-146;Rueda dentada recta Z=60;;1ST;41;;Lista Bosch;42;Sí;;;;;;;;B
+1.1.1.6;8-104-322-031;8-108-136-806;Polea tensora M60/120-0;D120;1ST;41;;Lista Bosch;42;Sí;;;;;;;;B
+1.1.1.6;8-104-322-031;8-108-136-291;Correa dentada Z=160 1280-8M-50;;1ST;41;741203258;Lista Bosch;42;Sí;1;R04/E0307;CORREA DENTADA Z=160 1280-8M-50 8-108-136-291;Correa dentada 1280-8M-50 (Z=160) y 684-3M-9 (Z=228);Estación dosificadora;Media;Accionamiento de la estación de dosificación de polvo;A
+1.1.1.6;8-104-322-031;8-104-235-237;Resorte de tracción con rosca;;4ST;41;;Lista Bosch;42;Sí;;;;;;;;B
 1.1.1.6;8-104-322-031;8-108-102-256;Casquillo deslizante;8/10X10;1ST;41;;Lista Bosch;42;;;;;;;;;A
 1.1.1.6;8-104-322-031;8-108-102-255;Casquillo deslizante;8/10X8;2ST;41;;Lista Bosch;42;;;;;;;;;A
 1.1.1.6;8-104-322-031;8-108-166-023;Conmutador de proximidad inductivo IEK3002;;1ST;41;;Lista Bosch;42;;;;;;;;;B
@@ -286,7 +286,7 @@
 1.1.1.17;8-104-322-066;8-108-106-986;Barra articulada-E;M12/M12L L120;1ST;76;;Lista Bosch;77;;;;;;;;;B
 1.1.1.17;8-104-322-066;8-108-101-383;Cabezal articulado I KJL12D;12/M12L;1ST;76;;Lista Bosch;77;;;;;;;;;A
 1.1.1.17;8-104-322-066;8-108-107-207;Bulón hexagonal;12/M12;1ST;76;;Lista Bosch;77;;;;;;;;;B
-1.1.1.18;8-104-322-106;8-104-322-108;Anillo básico completo;;1ST;78;;Lista Bosch;79,80;;;;;;;;;
+1.1.1.18;8-104-322-106;8-104-322-108;Anillo básico completo;;1ST;78;;Lista Bosch;79,80;Sí;;;;;;;;
 1.1.1.18;8-104-322-106;8-104-322-109;Aspiración;;1ST;78;;Lista Bosch;79,80;;;;;;;;;
 1.1.1.18;8-104-322-106;8-105-054-052;Rodamiento ranurado de bolas 6005-2RS;25/47X12;1ST;78;;Lista Bosch;79,80;;;;;;;;;B
 1.1.1.18;8-104-322-106;8-108-136-239;Rodillo de la pinza;;1ST;78;;Lista Bosch;79,80;;;;;;;;;A
@@ -313,26 +313,26 @@
 1.1.1.21;8-104-322-112;8-103-800-104;Rodamiento axial de bolas 51204;20/40X14;2ST;89;;Lista Bosch;90;;;;;;;;;B
 1.1.1.22;8-104-322-105;8-104-308-421;Anillo de guía de pistón de compresión;;1ST;91;;Lista Bosch;92;Sí;;;;Anillo de guía de pistón de compresión;Estación dosificadora;Media;"Guía los pistones; los casquillos se comprueban con probeta y se sustituyen si están usados";B
 1.1.1.23;8-104-322-122;8-104-233-610;Campana alojamiento de los pistones de transferencia;;1ST;93;;Lista Bosch;94;Sí;;;;;;;;A
-1.1.1.23;8-104-322-122;8-104-233-762;Base;;1ST;93;;Lista Bosch;94;;;;;;;;;B
+1.1.1.23;8-104-322-122;8-104-233-762;Base;;1ST;93;;Lista Bosch;94;Sí;;;;;;;;B
 1.1.1.23;8-104-322-122;8-104-233-609;Peine alojamiento para pistón de compresión;;1ST;93;724002158;Lista Bosch;94;Sí;;;BASE EYECTOR PELLETS LLENADO GKF2600 8-104-233-609;Campana de alojamiento de pistones de compresión / peine / portapunzón;Estación dosificadora;Media;Alojan y guían los 18 pistones de compresión;A
 1.1.1.23;8-104-322-122;8-104-234-137;Tornillo hexagonal con mango;M6X33;1ST;93;;Lista Bosch;94;;;;;;;;;B
-1.1.1.23;8-104-322-122;8-104-233-665;Perno de retención, 3 piezas;;1ST;93;;Lista Bosch;94;;;;;;;;;A
+1.1.1.23;8-104-322-122;8-104-233-665;Perno de retención, 3 piezas;;1ST;93;;Lista Bosch;94;Sí;;;;;;;;A
 1.1.1.24;8-104-322-123;8-104-233-607;Campana alojamiento de pistones de compresión;;1ST;95;724002161;Lista Bosch;96;Sí;;;BLOQUE EYECTOR PELLETS GKF2600 8-104-233-607;Campana de alojamiento de pistones de compresión / peine / portapunzón;Estación dosificadora;Media;Alojan y guían los 18 pistones de compresión;A
 1.1.1.24;8-104-322-123;8-104-233-609;Peine alojamiento para pistón de compresión;;1ST;95;724002158;Lista Bosch;96;Sí;;;BASE EYECTOR PELLETS LLENADO GKF2600 8-104-233-609;Campana de alojamiento de pistones de compresión / peine / portapunzón;Estación dosificadora;Media;Alojan y guían los 18 pistones de compresión;A
-1.1.1.24;8-104-322-123;8-104-233-662;Tornillo regulador;;1ST;95;;Lista Bosch;96;;;;;;;;;A
+1.1.1.24;8-104-322-123;8-104-233-662;Tornillo regulador;;1ST;95;;Lista Bosch;96;Sí;;;;;;;;A
 1.1.1.24;8-104-322-123;8-104-233-663;Tornillo de retención;;1ST;95;724002157;Lista Bosch;96;;;;TORNILLO PEINE EYECTOR GKF2600 8-104-233-663;;;;;A
-1.1.1.24;8-104-322-123;8-104-233-608;Portapunzon;;1ST;95;;Lista Bosch;96;;;;;Campana de alojamiento de pistones de compresión / peine / portapunzón;Estación dosificadora;Media;Alojan y guían los 18 pistones de compresión;A
+1.1.1.24;8-104-322-123;8-104-233-608;Portapunzon;;1ST;95;;Lista Bosch;96;Sí;;;;Campana de alojamiento de pistones de compresión / peine / portapunzón;Estación dosificadora;Media;Alojan y guían los 18 pistones de compresión;A
 1.1.1.24;8-104-322-123;8-104-237-970;Perno de presión;;18ST;95;;Lista Bosch;96;;;;;Perno de presión del pistón de compresión;Estación dosificadora;Media;Transmite la fuerza del resorte al pistón (18 por campana);A
 1.1.1.24;8-104-322-123;8-108-138-607;Muelle de compresión;2/10X39;18ST;95;;Lista Bosch;96;;;;;Muelle de compresión 2/10X39 del pistón;Estación dosificadora;Media;Muelle de cada pistón de compresión (18 por campana). Resortes 1–4 con fuerza 5/64/105/200 N y elevación útil máx. 9/6/4/3 mm;A
-1.1.1.24;8-104-322-123;8-104-233-680;Arandela;;1ST;95;;Lista Bosch;96;;;;;;;;;A
+1.1.1.24;8-104-322-123;8-104-233-680;Arandela;;1ST;95;;Lista Bosch;96;Sí;;;;;;;;A
 1.1.1.24;8-104-322-123;8-104-234-318;Tornillo para fijación de segmento;M6X21;1ST;95;724002269;Lista Bosch;96;;;;TORNILLO PARA SEGMENTOS SYNTEGON 8-104-234-318;;;;;B
 1.1.1.24;8-104-322-123;8-104-233-669;Placa cubierta;;1ST;95;;Lista Bosch;96;;;;;;;;;B
-1.1.1.24;8-104-322-123;8-104-233-665;Perno de retención, 3 piezas;;1ST;95;;Lista Bosch;96;;;;;;;;;A
+1.1.1.24;8-104-322-123;8-104-233-665;Perno de retención, 3 piezas;;1ST;95;;Lista Bosch;96;Sí;;;;;;;;A
 1.1.1.25;8-104-309-885;8-101-203-605;Casquillo de bolas;10/17X26;24ST;97;;Lista Bosch;98;;;;;Rascador 10/17X3 (12 uds) y casquillo de bolas 10/17X26 (24 uds);Estación dosificadora;Media;Guías de la brida con corredera de la estación dosificadora;B
 1.1.1.25;8-104-309-885;8-104-242-289;Rascador;10/17X3;12ST;97;;Lista Bosch;98;;;;;Rascador 10/17X3 (12 uds) y casquillo de bolas 10/17X26 (24 uds);Estación dosificadora;Media;Guías de la brida con corredera de la estación dosificadora;A
 1.1.1.25;8-104-309-885;8-108-142-924;Anillo en O;143X2;1ST;97;;Lista Bosch;98;;;;;;;;;A
 1.1.1.25;8-104-309-885;8-108-143-924;Anillo en O;192X2;1ST;97;;Lista Bosch;98;;;;;;;;;A
-1.1.1.25;8-104-309-885;8-104-242-257;Anillo de obturación;;1ST;97;724002283;Lista Bosch;98;;;;ANILLO DE SELLO EN DOSIFICACION 8-104-242-257;;;;;B
+1.1.1.25;8-104-309-885;8-104-242-257;Anillo de obturación;;1ST;97;724002283;Lista Bosch;98;Sí;;;ANILLO DE SELLO EN DOSIFICACION 8-104-242-257;;;;;B
 1.1.1.25;8-104-309-885;8-104-235-364;Tornillo para fijación del distribuidor;M6X14;12ST;97;;Lista Bosch;98;;;;;;;;;A
 1.1.1.26;8-104-232-782;8-101-202-680;Tornillo de palanca de apriete;M8X16;1ST;99;;Lista Bosch;100,101;;;;;;;;;B
 1.1.1.26;8-104-232-782;8-108-149-144;Sensor de polvo KAS-80-23-170-A-PEEK/VA-Y5;;1ST;99;;Lista Bosch;100,101;;;;;Sensor de polvo capacitivo KAS-80-23-170-A-PEEK/VA-Y5;Estación dosificadora;Alta;Nivel de polvo sobre el disco dosificador (fallos 288, 291, 294);B
@@ -468,8 +468,8 @@
 1.2.4;8-104-322-137;8-108-136-642;Anillo turcon;12X7,1X2,2;18ST;134;;Lista Bosch;135;;;;;Anillo turcon 12X7,1X2,2 + anillo en O 6,07X1,78;Estación dosificadora (regulación neumática);Media;Sello dinámico de cada pistón en la campana de suspensión neumática (18+18);A
 1.2.4;8-104-322-137;8-106-001-242;Anillo en O;6,07X1,78;18ST;134;;Lista Bosch;135;;;;;Anillo turcon 12X7,1X2,2 + anillo en O 6,07X1,78;Estación dosificadora (regulación neumática);Media;Sello dinámico de cada pistón en la campana de suspensión neumática (18+18);A
 1.2.4;8-104-322-137;8-104-234-318;Tornillo para fijación de segmento;M6X21;1ST;134;724002269;Lista Bosch;135;;;;TORNILLO PARA SEGMENTOS SYNTEGON 8-104-234-318;;;;;B
-1.2.4;8-104-322-137;8-104-233-665;Perno de retención, 3 piezas;;1ST;134;;Lista Bosch;135;;;;;;;;;A
-1.2.4;8-104-322-137;8-104-233-662;Tornillo regulador;;1ST;134;;Lista Bosch;135;;;;;;;;;A
+1.2.4;8-104-322-137;8-104-233-665;Perno de retención, 3 piezas;;1ST;134;;Lista Bosch;135;Sí;;;;;;;;A
+1.2.4;8-104-322-137;8-104-233-662;Tornillo regulador;;1ST;134;;Lista Bosch;135;Sí;;;;;;;;A
 1.2.4;8-104-322-137;8-104-233-663;Tornillo de retención;;1ST;134;724002157;Lista Bosch;135;;;;TORNILLO PEINE EYECTOR GKF2600 8-104-233-663;;;;;A
 1.2.4;8-104-322-137;8-108-136-579;Valvula de retencion RVP 130-5 BA 3 C;;1ST;134;;Lista Bosch;135;;;;;;;;;B
 1.2.4;8-104-322-137;8-108-138-515;Manómetro 0-25bar;G1/8;1ST;134;;Lista Bosch;135;;;;;;;;;B

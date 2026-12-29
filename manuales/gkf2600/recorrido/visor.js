@@ -623,6 +623,9 @@ function seccion(id,t,caso){
 // La cámara sigue un orificio de la primera línea. Se conserva el sistema local del modelo.
 // El ámbar es una ayuda de seguimiento en proyección, no un material de fabricación.
 // C155. Coordenadas relativas de la proyección en reposo, no son carreras de leva.
+// Eje del disco dosificador y su recorrido, medidos en C92, C94 y C191.
+const R5=182.51,DES5=2.62
+function girar5(o,a,z=0){o.rotation.y=a;o.position.x+=R5-R5*Math.cos(a)-z*Math.sin(a);o.position.z+=z+R5*Math.sin(a)-z*Math.cos(a)}
 function desfaseInferior(n){const i=(n-1)%12+1;return i===4?7.48:i>=5&&i<=8?20.16:0}
 function desfaseSuperior(n){return ({4:4.2,5:-.64,6:4.42,7:6.69})[(n-1)%12+1]||0}
 let baseGLB
@@ -697,8 +700,8 @@ async function seguidor3D(){
   if([4,6,8].includes(z)){height=76;r=114;angle=.82;e=z+1.69}
   if(z==5){
    r=119;e=z+2;h=44;height=57
-   if(id=='polvo'){r=170;h=126;height=228}
-   if(id=='comprime'){e=8;r=168;h=68;height=142;angle=1.23}
+   if(id=='polvo'){r=R5;h=152;height=288}
+   if(id=='comprime'){e=8;r=R5;h=98;height=200;angle=1.23}
   }
   if(z==7){h=40;height=70;e=5.48;angle=.3}
   if(id=='estribo'){h=17;r=100;height=42;e=5.98;angle=.28}
@@ -720,9 +723,9 @@ async function seguidor3D(){
    if(id=='linea')o.visible=est==2&&['upper','lower','vac'].includes(mov)
    if(z==1&&['asiento','orienta','bloqueo'].includes(id)&&label=='Guías de clasificación')o.visible=false
    if(z==1&&['vacio','fallo'].includes(id)&&!['upper','lower','vac'].includes(mov))o.visible=false
-   if(z==5&&['traspaso','sin5'].includes(id)&&!['upper','lower','gates','disk'].includes(mov)&&label!='Traspaso')o.visible=false
-   if(z==5&&id=='comprime'&&!(mov=='disk'||mov=='gates'||mov=='press'&&/^(Compresión|Traspaso)/.test(label)))o.visible=false
-   if(z==5&&id=='polvo'&&mov=='press')o.visible=false
+   if(z==5&&['traspaso','sin5'].includes(id)&&!['upper','lower','gates','gate0','disk'].includes(mov)&&label!='Traspaso')o.visible=false
+   if(z==5&&id=='comprime'&&!(mov=='disk'||mov=='gates'||mov=='gate0'||mov=='press'&&/^(Compresión|Traspaso)/.test(label)))o.visible=false
+   if(z==5&&(id=='polvo'&&mov=='press'||/^(Accionamiento|Columnas)/.test(label)))o.visible=false
    // C155 dibuja un vástago en el alojamiento 9B que la lista no identifica. Se omite en el ciclo.
    if(label=='Vástago sin identificar')o.visible=false
    if(!o.visible)continue
@@ -739,7 +742,7 @@ async function seguidor3D(){
  function update(t){
   const smooth=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},f=(a,b)=>smooth((t-a)/(b-a)),pulse=(a,b,c,d)=>f(a,b)-f(c,d)
   const failed=caseId==1,late=caseId==2
-  const lift=z==7?21*pulse(.26,.58,.73,.94):z==9?9*pulse(.17,.53,.68,.96):z==10&&!late||z==11?30*pulse(.1,.47,.57,.88):z==12?19*pulse(.16,.41,.72,.94):0
+  const lift=z==7?22.7*pulse(.26,.58,.73,.94):z==9?9*pulse(.17,.53,.68,.96):z==10&&!late||z==11?30*pulse(.1,.47,.57,.88):z==12?19*pulse(.16,.41,.72,.94):0
   const map=id=='mapa',at=map?Math.max(0,Math.min(1,(t-.23)/.62))*(failed?6:11):0,from=Math.floor(at),step=from+smooth((at-from-.47)/.53),portion=step-from
   const ring=desfaseInferior
   for(let o of active){
@@ -756,17 +759,17 @@ async function seguidor3D(){
    if(mov=='mag')o.position.y=-3*pulse(.04,.29,.81,.99)
    if(mov=='slide')o.position.copy(station(z,-7*pulse(.1,.58,.8,.97),0))
    if(mov=='sense'&&z==3)o.position.y=-6*pulse(.13,.48,.7,.91)
-   if(mov=='disk'&&id=='comprime'){
+   if(/^(disk|gate)/.test(mov)&&id=='comprime'){
     const u=Math.min(4.999,f(.04,.93)*5),j=Math.floor(u),a=(j+(j===4?0:smooth((u-j-.8)/.2)))*Math.PI/3
-    o.rotation.y=a;o.position.x=168.16*(1-Math.cos(a));o.position.z=168.16*Math.sin(a)
+    girar5(o,a)
    }
-   if(mov=='screw'){let a=t*12*Math.PI;o.rotation.y=a;o.position.x=168.16*(1-Math.cos(a));o.position.z=168.16*Math.sin(a)}
+   if(mov=='screw')girar5(o,t*12*Math.PI,-26.3)
    if(mov=='press'&&id=='comprime'&&label.startsWith('Compresión')){
     let j=+label.slice(-1)-1,u=Math.min(4.999,f(.04,.93)*5)-j
-    o.position.y=-10*(smooth((u-.15)/.31)-smooth((u-.53)/.26))
+    o.position.y=-13*(smooth((u-.15)/.31)-smooth((u-.53)/.26))
    }
    if(mov=='press'&&id=='traspaso'&&label=='Traspaso')o.position.y=-17*pulse(.31,.54,.58,.76)
-   if(mov=='gates'&&id=='traspaso')o.position.z=6*pulse(.12,.29,.76,.9)
+   if(mov=='gate0'&&id=='traspaso')o.position.copy(station(5,DES5*pulse(.12,.29,.76,.9),0))
   }
   let upperR=102.75,lowerR=upperR+ring(z),yc=42.6+desfaseSuperior(z),yb=39,ang=0
   if(z==1){
@@ -795,10 +798,10 @@ async function seguidor3D(){
   cuerpo.visible=tapa.visible&&!(late&&z>=9)
   for(let obj of [tapa,cuerpo])obj.quaternion.setFromAxisAngle(station(z+3,1,0),ang)
   dose.visible=id=='comprime'||id=='traspaso'
-  if(id=='traspaso')dose.position.copy(station(5,122.91,49.5-13*f(.31,.54)))
+  if(id=='traspaso')dose.position.copy(station(5,122.91,50.9-14.4*f(.31,.54)))
   if(id=='comprime'){
    let u=Math.min(4.999,f(.04,.93)*5),j=Math.floor(u),theta=(j+1+(j===4?0:smooth((u-j-.8)/.2)))*Math.PI/3
-   dose.position.set(168.16-45.25*Math.cos(theta),49.5,45.25*Math.sin(theta))
+   dose.position.set(R5-59.6*Math.cos(theta),50.9,59.6*Math.sin(theta))
   }
   otraTapa.visible=otroCuerpo.visible=id=='linea'||z==11&&t<.98
   if(id=='linea'){
@@ -1122,7 +1125,7 @@ async function createCAD(){
  gl_FragColor=vec4(mix(vec3(value),ink,e*.95),1.);}`})
  screen.add(new T.Mesh(new T.PlaneGeometry(2,2),shader))
  const hi=new T.MeshBasicMaterial({color:0xa86e31,transparent:true,opacity:.45,side:T.DoubleSide,depthWrite:false,clippingPlanes:[plane]})
- let id=0,scale=1,last=0,clock=0,play=false,drawLater=true,cut=false,chosen='',localCenter,spread=0,dist=400,focus=null
+ let id=0,scale=1,last=0,clock=0,play=false,drawLater=true,cut=false,chosen='',localCenter,spread=0,dist=400,focus=null,pose=0
  function resize(){let w=host.clientWidth,h=host.clientHeight;if(!w||!h)return
  const ratio=Math.min(2.25,Math.max(compareMode?2:1.55,devicePixelRatio),3060/w);ren.setPixelRatio(ratio);ren.setSize(w,h)
  rt.setSize(Math.floor(w*ratio),Math.floor(h*ratio));const lineSize=compareMode&&w>1000&&ratio>1.6?1.55:1
@@ -1134,10 +1137,12 @@ async function createCAD(){
 
  cam.updateProjectionMatrix();drawLater=true}
  function angle(e){return (2-e)*Math.PI/6}
+ const EJE_MESA=Vec(75.5,0,11),EJE_Y=Vec(0,1,0),GIRO_MESA=new T.Quaternion().setFromAxisAngle(EJE_Y,Math.PI/6)
  function radial(e,r,h){return Vec(-Math.sin(angle(e))*r,h,-Math.cos(angle(e))*r)}
  function reset(isolated=''){
  id=zone;isolatedRef=isolated
- refSpec=isolated=='8-104-308-177'?registros.C105:isolated?null:id==0?registros.M66:id==14?registros.C155:null
+ const clave=registros[isolated]?isolated:isolated?Object.keys(registros).find(k=>registros[k].ref==isolated):id==0?'M66':id==14?'C155':''
+ refSpec=registros[clave]||null;pose=refSpec?.pose||0
  $('compare').hidden=!refSpec
  if(compareMode)endCompare()
  clock=0;$('name').textContent=titles[zone];$('next').textContent='Restablecer';$('controls').hidden=!!isolated;cut=false;chosen='';play=false;$('spread').value=0;spread=0;$('cycle').textContent='Reproducir';$('cut').textContent='Corte'
@@ -1145,19 +1150,23 @@ async function createCAD(){
  for(let o of parts){
  let u=o.userData,e=u.est
  o.visible=id==0||e==id||id==14&&['lower','upper'].includes(u.mov)||id==15&&e==0&&/Cabina|cabina|Cubierta|Montantes|tiradores|Protecciones/.test(u.label)||id==16&&e==0&&/Bastidor|Mesa/.test(u.label)||id==17&&e==0&&/Panel/.test(u.label)||id==19&&e==0&&/Armario/.test(u.label)||id==18&&[1,2].includes(e)&&/Zapata|Segmento/.test(u.label)
- if(isolated)o.visible=o.visible&&u.ref==isolated; o.rotation.set(0,0,0);o.position.set(0,0,0)
- if(o.visible)bound.union(o.geometry.boundingBox)
+ if(isolated)o.visible=o.visible&&(refSpec?.ver?refSpec.ver(u):u.ref==(refSpec?.ref||isolated)); o.rotation.set(0,0,0);o.position.set(0,0,0)
+ if(o.visible&&(isolated||!/^(Conducto de aspiración|Accionamiento)/.test(u.label)))bound.union(o.geometry.boundingBox)
  }
  localCenter=bound.getCenter(Vec(0,0,0));let size=bound.getSize(Vec(0,0,0))
  dist=Math.max(size.x*.94,size.z*.94,size.y,50)*1.35
  if(id==0){dist=1175;localCenter=Vec(0,118/Math.sqrt(1-.236**2),0)};if(id==14){dist=320;localCenter=Vec(0,46-(2730-2157.93419)/10.72124/Math.sqrt(1-.515439419**2),0)}
- if(isolated){dist=Math.max(10,Math.hypot(size.x,size.z)*.95,size.y*1.3);if(isolated=='8-104-308-177')dist=38}
+ if(isolated){dist=Math.max(10,Math.hypot(size.x,size.z)*.95,size.y*1.3)}
  let dir=id>0&&id<13?radial(id==7?8.08:id+1.15,1,id==5?.78:.52):Vec(1,Math.SQRT2*.236/Math.sqrt(1-.236**2),1)
  if(id==14)dir=radial(6+.037922404*6/Math.PI,1,.515439419/Math.sqrt(1-.515439419**2))
- if(isolated=='8-104-308-177'){
-  dir=radial(5.99839495,1,.277391878)
-  localCenter=radial(7,100,21.24-(2330-2239.83333)/21.4852213/Math.sqrt(1-.267298626**2))
-  dist=44
+ if(refSpec?.sen){
+  // Cámara de la lámina. El punto p de la posición (x, y, z) cae en el píxel uv.
+  const {sen,p,uv,x,y,scale:k,est}=refSpec,cs=Math.sqrt(1-sen*sen)
+  dir=radial(refSpec.az||11.99839495,1,sen/cs)
+  const a=angle(est),q=Vec(Math.cos(a)*p[0]-Math.sin(a)*p[1],p[2],-Math.sin(a)*p[0]-Math.cos(a)*p[1])
+  const hacia=dir.clone().normalize(),derecha=new T.Vector3(0,1,0).cross(hacia).normalize(),arriba=hacia.clone().cross(derecha)
+  localCenter=q.addScaledVector(derecha,(x-uv[0])/k).addScaledVector(arriba,(uv[1]-y)/k)
+  dist=Math.max(refSpec.w/k,refSpec.h/k)
  }
  orbit.target.copy(localCenter);cam.position.copy(localCenter).addScaledVector(dir,1100);cam.zoom=1;orbit.update();resize()
  }
@@ -1184,15 +1193,18 @@ async function createCAD(){
    if(m=='lower'){const ring=desfaseInferior
    o.position.add(radial(e+at+r,(1-r)*ring(e+at)+r*ring(e+at+1)-ring(e),0))}
   }
-  if(m=='lift')o.position.y+=f*({7:20,9:12,10:28,11:28,12:21}[e]||0)
+  if(m=='lift')o.position.y+=(e==7?pose:0)+f*({7:22.7-pose,9:12,10:28,11:28,12:21}[e]||0)
   if(m=='sense')o.position.y-=4*f
   if(m=='mag')o.position.y-=3*f
   if(m=='vac')o.position.y+=1.4*f
   if(m=='slide')o.position.add(radial(e,-6*f,0))
-  if(m=='press')o.position.y-=f*10
-  if(m=='gates')o.position.z+=f*4
-  if(m=='screw'||m=='disk'){let a=m=='screw'?clock*2*Math.PI:Math.max(0,(clock-.76)/.24)*Math.PI/3;o.rotation.y=a;o.position.x+=168.16*(1-Math.cos(a));o.position.z+=168.16*Math.sin(a)}
+  if(m=='press')o.position.y+=e==5?pose-f*(13+pose):-f*10
+  if(m=='gate0')o.position.add(radial(5,(refSpec?.abierta||f)*DES5,0))
+  if(m=='screw')girar5(o,clock*2*Math.PI,-26.3)
+  if(/^(disk|gate)/.test(m))girar5(o,Math.max(0,(clock-.76)/.24)*Math.PI/3)
   if(m=='drive'){let a=clock*2*Math.PI;o.rotation.x=a;o.position.y+=70*(Math.cos(a)-1);o.position.z+=70*Math.sin(a)}
+  // La lámina 8-104-308-377 dibuja la torreta descentrada y girada 30° en la mesa. Falta confirmar hacia qué lado.
+  if(id==0&&e>0){o.position.sub(EJE_MESA).applyAxisAngle(EJE_Y,Math.PI/6);o.quaternion.premultiply(GIRO_MESA)}
  }
  ren.setRenderTarget(rt);ren.render(scene,cam);ren.setRenderTarget(null);ren.render(screen,qc)
  if(chosen){
@@ -1222,7 +1234,7 @@ async function createCAD(){
   chosen=u.ref||u.label;drawLater=true;play=false;$('cycle').textContent='Reproducir'
   let r=rows.find(a=>a[2]==u.ref&&pagesOf(a).includes(u.page))||rec(u.ref)
   if(r)piece(r,null,null,true)
-  else{openPanel('Vista reconstruida');let e=section(u.page,'<h2>'+esc(u.label)+'</h2><p class="note">Geometría pendiente de verificar</p>')
+  else{openPanel('Vista reconstruida');let e=section(u.page,'<h2>'+esc(u.label)+'</h2><p class="note">'+(u.ref?'OEM '+esc(u.ref)+' · Rotulado en la lámina. No figura en la lista de repuestos.<br>':'')+'Geometría pendiente de verificar</p>')
    if(u.est>0&&u.est!=zone)item(e,titles[u.est],'Aislar conjunto',async()=>{await jump(u.est,books[u.est][0]);await showCAD()})
    item(e,getk(u.page)||u.page,'Ver en la fuente original',()=>jump(u.est,u.page=='C121'?'C119':u.page))
    let g=byPage[u.page];if(g)item(e,'Piezas del grupo',g.id,()=>currentSet(g.name,rows.filter(a=>a[0]==g.key)))
@@ -1236,7 +1248,18 @@ async function createCAD(){
 const registros={
  M66:{width:1281,x:640,y:543,w:1281,h:1086,scale:1,page:'Manual · 66',label:'Máquina'},
  C155:{width:9357,x:2182.26,y:2730,w:2800,h:3050,scale:10.72124,page:'Catálogo · 155',label:'Torreta'},
- C105:{width:6620,x:871.75,y:2330,w:1082,h:410,scale:21.4852213,page:'Catálogo · 105',label:'Estribo'}
+ // Posición 7. La pose sube el estribo hasta donde lo dibuja cada lámina.
+ C105:{img:'C105',width:6620,x:850,y:2110,w:1160,h:820,scale:21.4852213,est:7,sen:.267298626,p:[0,100,21.24],uv:[871.75,2239.83333],ref:'8-104-308-177',page:'Catálogo · 105',label:'Estribo'},
+ E105:{img:'C105',width:6620,x:1700,y:2470,w:1760,h:2000,scale:21.4852213,est:7,sen:.267298626,p:[0,100,43.94],uv:[1228.45,2294.97],ref:'8-104-307-336',page:'Catálogo · 105',label:'Embudo'},
+ M105:{img:'C105',width:6620,x:5480,y:880,w:820,h:680,scale:7.15598,est:7,sen:.57735027,p:[0,100,43.94],uv:[5345,865],pose:22.7,ver:u=>u.page=='C105',page:'Catálogo · 105',label:'Estación 7 montada'},
+ M103:{img:'C103',width:6622,x:5290,y:1040,w:560,h:1060,scale:7.15598,est:7,sen:.57735027,p:[0,100,43.94],uv:[5170,819],pose:26.4,ver:u=>u.page=='C103',page:'Catálogo · 103',label:'Biela y manguera'},
+ // Posición 5. Estas láminas miran la mesa desde el lado opuesto a C105 y C103. Los punzones bajan hasta la pose dibujada, dentro del disco.
+ G92:{img:'C92',width:4677,x:3745,y:1190,w:1230,h:580,scale:4.29466,est:5,az:5.99839495,sen:.57735027,p:[0,182.51,119],uv:[3738.3,1133],pose:-13,ver:u=>u.page=='C92',page:'Catálogo · 92',label:'Guía de punzones'},
+ B94:{img:'C94',width:4677,x:3605,y:1000,w:450,h:680,scale:4.29466,est:5,az:5.99839495,sen:.57735027,p:[0,182.51,119],uv:[3729,1141.9],pose:-13,ver:u=>u.page=='C94'||u.label=='Traspaso',page:'Catálogo · 94',label:'Campana de traspaso'},
+ B96:{img:'C96',width:7015,x:5740,y:1910,w:640,h:860,scale:6.44154,est:5,az:5.99839495,sen:.57735027,p:[0,182.51,119],uv:[5546,1678.8],pose:-13,ver:u=>u.page=='C96'&&/ 3$/.test(u.label)||u.label=='Compresión 3',page:'Catálogo · 96',label:'Campana de compresión'},
+ D191:{img:'C191',width:6620,x:5340,y:2050,w:760,h:540,scale:4.29466,est:5,az:5.99839495,sen:.57735027,p:[0,182.51,119],uv:[5341.25,1772.9],abierta:1,ver:u=>u.page=='C191'&&/^(disk|gate)/.test(u.mov),page:'Catálogo · 191',label:'Brida y correderas'},
+ T79:{img:'C79',width:4677,x:3675,y:1385,w:1130,h:770,scale:4.29466,est:5,az:5.99839495,sen:.57735027,p:[0,182.51,119],uv:[3676.3,1136.3],ver:u=>u.page=='C80',page:'Catálogo · 79',label:'Cubierta del disco'},
+ A42:{img:'C42',width:6622,x:5640,y:1340,w:1560,h:1400,scale:5.36833,est:5,az:5.99839495,sen:.57735027,p:[0,182.51,-5.8],uv:[5630,849],pose:-13,ver:u=>u.page=='C42',page:'Catálogo · 42',label:'Accionamiento de dosificación'}
 }
 let refSpec=null,compareMode='',isolatedRef='',magnify=1,offX=0,offY=0
 function placeRef(w,h){
@@ -1310,16 +1333,16 @@ $('compare').onclick=()=>{
  $('controls').hidden=true;$('comparison').hidden=$('sheetRef').hidden=$('cmpTop').hidden=false;$('compare').textContent='Cerrar comparación'
  const src=Object.keys(registros).find(k=>registros[k]===refSpec)
  $('cmpSelect').value=src
- $('reference').src=asset('recursos/'+src+(src[0]=='M'?'.svg':'.png'))
+ $('reference').src=asset('recursos/'+(refSpec.img?refSpec.img+'.png':src+(src=='M66'?'.svg':'.png')))
  $('source').textContent=refSpec.page+'   /   Ajuste visual · geometría pendiente de verificar'
  if(isolatedRef)$('next').textContent='Montar'
  $('mix').value=50;offX=offY=0;magnify=1;arrange(false);zoomRegistration(1)
 }
 async function cotejar(code){
- const n=code=='C155'?14:code=='C105'?7:0
- guia.explore();await jump(n,code,false);await showCAD()
+ const n=code=='C155'?14:registros[code].est||0
+ guia.explore();await jump(n,registros[code].img||code,false);await showCAD()
  if(!solid)return
- if(n===7){cad.isolate('8-104-308-177');$('name').textContent='Estribo de expulsión · 8-104-308-177'}
+ if(registros[code].est){const q=registros[code];cad.isolate(code);$('name').textContent=q.label+(q.ref?' · '+q.ref:'')}
  $('compare').click()
 }
 $('cmpSelect').onchange=e=>cotejar(e.target.value)
@@ -1352,7 +1375,8 @@ async function route(){
  if(key=='torreta'){await jump(14,'M67',false);return}
  if(key=='inspeccion'){await jump(0,'M66',false);agenda();return}
  if(/^([1-9]|1[0-2])$/.test(key)){let z=Number(key);await jump(z,[4,6,8].includes(z)?books[z][1]:books[z][0],false);return}
- if(['comparar','comparar-torreta','comparar-estribo'].includes(key)){await cotejar(key=='comparar'?'M66':key=='comparar-torreta'?'C155':'C105');return}
+ const comparar={comparar:'M66','comparar-torreta':'C155','comparar-estribo':'C105','comparar-embudo':'E105','comparar-estacion7':'M105','comparar-biela':'M103','comparar-guia':'G92','comparar-traspaso':'B94','comparar-compresion':'B96','comparar-correderas':'D191','comparar-cubierta':'T79','comparar-accionamiento':'A42'}
+ if(Object.hasOwn(comparar,key)){await cotejar(comparar[key]);return}
  let r=rows.find(r=>r[7].split(', ').includes(key)||r[2]==key)
  if(r){await piece(r);return}
  await jump(0,'M66',false)
