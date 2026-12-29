@@ -2429,6 +2429,8 @@ const initialMachines = [
           maintenance: "Plan Bosch por horas de funcionamiento",
           completion: 90,
           image: "assets/gkf2600/vista-general.jpg",
+          gemelo: "manuales/gkf2600/recorrido/index.html",
+          gemeloLabel: "Seguir una cápsula en 3D",
           notes: "",
           searchAliases: ["17333005","gkf","gkf2600","gkf 2600","bosch","encapsuladora bosch","encapsuladora bosch gkf 2600","encapsuladora","capsulas","cápsulas","llenado","cierre","farmacapsulas","farmacápsulas","745632","pm kits","alarmas","hmi","dosificacion","dosificación","pellets","pastillas","segmentos","codigo interno","código interno","repuestos","inspeccion","inspección","724002341","724002342","724002343","724002338","724002339","724002340","7240022312","721703041","741203258","741203259","741203260","741203261","741203262","DU","130599","causa DU"],
           description: "Máquina Bosch de llenado y cierre de cápsulas duras, modular, con 12 estaciones en 2 líneas (18 cápsulas por ciclo). Dosifica polvo, pellets, pastillas o líquido. Documentación completa: manual de 594 págs., catálogo de repuestos de 196 págs. y PM Kits del fabricante. Incluye las 211 alarmas del HMI con su causa y remedio.",
@@ -3047,6 +3049,10 @@ const initialMachines = [
             { name: "Manual de instrucciones 745632 v1.0 es (594 págs.)", status: "Disponible", file: "manuales/gkf2600/GKF2600-manual-instrucciones-es.pdf" },
             { name: "Catálogo de repuestos 8100745632 (196 págs.)", status: "Disponible", file: "manuales/gkf2600/GKF2600-catalogo-repuestos-es.pdf" },
             { name: "Standardized PM Kits GKF 2600 (Bosch)", status: "Disponible", file: "manuales/gkf2600/GKF2600-PM-Kits-Bosch.pdf" },
+            { name: "Sigue una cápsula · GKF 2600", status: "Recorrido por las 12 posiciones con cortes, planos Bosch y modelo 3D ilustrativo", file: "manuales/gkf2600/recorrido/index.html", format: "Visor interactivo" },
+            { name: "Apertura, llenado, rechazo y plan de inspección", status: "10 min 08 s · Narración y subtítulos en español", file: "manuales/gkf2600/recorrido/GKF2600_Recorrido.mp4", format: "Video MP4" },
+            { name: "Correspondencia de piezas y planos Bosch", status: "Referencias por conjunto y página", file: "manuales/gkf2600/recorrido/Correspondencias.csv", format: "Tabla CSV" },
+            { name: "Modelo editable GKF 2600", status: "Blender 4.3 · Geometría pendiente de verificar", file: "manuales/gkf2600/recorrido/GKF2600.blend", format: "Blender" },
             { name: "Esquema eléctrico con lista de aparatos (en el armario)", status: "Pendiente de digitalizar" },
             { name: "Tarjeta USB Technical Documentation (piezas OEM)", status: "Pendiente de digitalizar" }
           ]

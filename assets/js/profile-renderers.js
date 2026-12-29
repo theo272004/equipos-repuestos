@@ -50,6 +50,15 @@ function dt(machine, campo) {
         ];
 
         detailTitle.textContent = machine.model;
+        document.getElementById("capsuleTourLink")?.remove();
+        if (machine.id === "gkf2600" && machine.gemelo) {
+          const tour = document.createElement("a");
+          tour.id = "capsuleTourLink";
+          tour.className = "ux-btn ux-btn--sm ux-btn--primary";
+          tour.href = machine.gemelo;
+          tour.textContent = machine.gemeloLabel;
+          document.getElementById("editMachineBtn")?.before(tour);
+        }
         const causaTxt = machine.causaCod ? ` · Causa: ${machine.causaCod}${machine.causaDesc ? ` — ${machine.causaDesc}` : ""}` : "";
         detailSubtitle.textContent = `Código: ${codigoEquipo} · ${machine.name} · ${machine.area}${causaTxt}`;
         guideTabs.innerHTML = tabs.map(([id, label], index) =>
@@ -63,7 +72,7 @@ function dt(machine, campo) {
                 <div class="summary-hero__image${(machine.gemelo || hayGemelo3D) ? " summary-hero__image--gemelo" : ""}">
                   ${machine.gemelo ? `<a href="${machine.gemelo}" class="gemelo-cta" title="Ver la máquina pieza por pieza: girarla, desarmarla y ver láminas, sensores, repuestos e historial de cada conjunto">` : ""}
                   ${machine.image ? `<img src="${machine.image}" alt="${machine.name}" />` : ""}
-                  ${machine.gemelo ? `<span class="gemelo-cta__boton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 16 9 5 9-5M3 12l9 5 9-5"/></svg>Abrir gemelo 3D</span></a>` : ""}
+                  ${machine.gemelo ? `<span class="gemelo-cta__boton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 16 9 5 9-5M3 12l9 5 9-5"/></svg>${machine.gemeloLabel || "Abrir gemelo 3D"}</span></a>` : ""}
                   ${(!machine.gemelo && hayGemelo3D) ? `
                     <div class="g3d-hero-launch">
                       <button type="button" class="g3d-hero-launch__btn" onclick="window.g3dJumpToTab && window.g3dJumpToTab('gemelo3d')">
@@ -143,7 +152,7 @@ function dt(machine, campo) {
                   ? `<a href="${href}" target="_blank" rel="noopener" class="download-link" style="color:#000;text-decoration:underline;font-weight:600;display:inline-flex;align-items:center;gap:6px">${rowIcon('download')} ${d.name}</a>`
                   : d.name;
                 const badges = [{ label: isPending ? "Pendiente" : "Disponible", pending: isPending }];
-                if (d.file) badges.push({ label: "PDF descargable" });
+                if (d.file) badges.push({ label: d.format || "PDF descargable" });
                 return renderMiniCard(titleHtml, d.status, badges);
               }).join("")}
             </div>
