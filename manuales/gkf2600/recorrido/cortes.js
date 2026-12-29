@@ -8,8 +8,8 @@ function detalleContacto(id,t){
  if(id=='rechazo'&&t>=.29&&t<.7)return {texto:'La punta entra en la tapa abierta. La tapa permanece en el segmento.'}
  if(id=='cierra'&&t>=.18&&t<=.68)return {texto:'Pasador → cuerpo lleno → tapa → contrasoporte'}
  if(id=='falta'&&t>=.35&&t<=.68)return {texto:'Sin cuerpo, falta la transmisión de carga hacia el contrasoporte'}
- if(id=='sale'&&t>=.2&&t<.47)return {texto:'El expulsor apoya en el fondo y levanta la cápsula cerrada'}
- if(id=='sale'&&t>=.47)return {texto:'La guía desvía la cápsula hacia la canaleta común de 10 y 11'}
+ if(id=='sale'&&t>=salidaFases.toque&&t<=salidaFases.libera)return {texto:'El expulsor apoya en el fondo y levanta la cápsula cerrada'}
+ if(id=='sale'&&t>=salidaFases.libera)return {texto:t<salidaFases.aterriza?'La cápsula libra el segmento y cae hacia la canaleta':'La cápsula se apoya y desliza sobre la pendiente'}
  if(id=='limpia'&&t>=.36&&t<.74)return {texto:'El aire arrastra residuos · Las toberas pertenecen a la variante reforzada'}
  return null
 }
@@ -74,7 +74,7 @@ function seccion(id,t,caso){
  call(377,192,'Tapa')+call(438,283+(fail?0:88*u),'Cuerpo',false,300)+call(409,442,'Pasador')+call(518,479,'Zapata de vacío',false,468)+call(511,174,'Seg. superior',false,144)+call(307,312,'Seg. inferior')+(u>0&&!fail?contacto(374,230,90)+contacto(446,230,-90):''),
  t<.25?'La zapata aplica vacío desde abajo.':fail?'El cuerpo sigue unido a la tapa.':t<.71?'El cuerpo baja. La tapa queda retenida.':'La boca del cuerpo queda abierta hacia arriba.')
  }
- if(['linea','linea2','retenida'].includes(id)){
+ if(id=='linea'){
  let entry=id=='linea',m=f(.22,.8)
  set(rect(146,97,528,338,'#f9f9f7',12)+rect(154,105,512,322,'none',9,'#92958e',1)+
  seq(2,j=>seq(5,i=>{let x=206+i*102,y=192+j*148;let k=entry?(j?m:1):(j?1-m:0)
@@ -132,13 +132,17 @@ function seccion(id,t,caso){
  t<.27?'Se abre la corredera bajo el taladro.':t<.58?'El pistón transfiere la dosis al cuerpo.':t<.8?'El pistón se retira.':'La corredera vuelve a cerrar el fondo.')
  }
  if(id=='rechazo'||id=='retira'){
- let up=pulse(.26,.58,.73,.94),rise=f(.32,.58),sweep=f(.58,.91),punta=444-22*f(.26,.32)-145*rise+167*f(.73,.94)
- set([0,1].map(j=>g(236+j*344,0,axis(0,66,383)+a('M-136 66H133V241H45V227H118V80H-136Z',hatch)+rect(-136,226,92,15)+seg(0,333,true,false)+
- pin(0,j?punta:444-167*up,19,j?506-punta:62+167*up,true)+
- (j?g(-166*sweep,333-145*rise-37*sweep,cap(0,0,-82*sweep,1,false,no),1,0,1-smooth((sweep-.48)/.52)):top(0,333,!no))+
- (j&&t>=.32&&t<.58?contacto(0,punta):'')+air(-36,105,81,90)+air(-36,144,81,90)+arrow(77,482,76,180)+
- note(0,38,j?'Sin separar':'Tapa correcta',j==no))).join('')+text(410,533,'Estribo de expulsión','middle',17),
- t<.27?'El estribo sube desde abajo.':t<.57?'Solo se levanta la cápsula intacta.':'La aspiración retira la cápsula defectuosa.')
+ const rise=f(.32,.58),sweep=f(.60,.97),ret=f(.74,.94),ejeY=333-94*rise
+ const punta=444-22*f(.26,.32)-94*rise+116*ret
+ const ducto=a('M-156 150H38V161H-156Z',hatch)
+ const boca='<clipPath id="bocaRechazo"><rect x="-156" y="145" width="290" height="288"/></clipPath>'
+ set([0,1].map(j=>g(236+j*344,0,axis(0,66,383)+ducto+seg(0,333,true,false)+
+ pin(0,j?punta:444-167*pulse(.26,.58,.73,.94),19,j?506-punta:62+167*pulse(.26,.58,.73,.94),true)+
+ (j?boca+'<g clip-path="url(#bocaRechazo)">'+cap(-198*sweep,ejeY,0,1,false,no)+'</g>':top(0,333,!no))+
+ (j&&t>=.32&&t<=.58?contacto(0,punta):'')+
+ (t>=.58?air(-32,197,104,90):'')+arrow(77,482,76,180)+
+ note(0,103,j?'Sin separar':'Tapa correcta',j==no))).join('')+text(410,533,'Estribo de expulsión','middle',17),
+ t<.32?'El estribo se acerca a la cápsula.':t<.60?'Solo se levanta la cápsula intacta.':'El fondo libra el borde. La aspiración retira la cápsula entera.')
  }
  if(id=='cierra'||id=='falta'){
  let u=pulse(.17,.53,.68,.96),v=f(.17,.53),bad=id=='falta'
@@ -148,15 +152,24 @@ function seccion(id,t,caso){
  arrow(588,424,112,180)+(!bad&&t>=.17&&t<=.68?contacto(410,407-88*v)+contacto(410,149,180):'')+(!bad?call(435,371-88*v,'Cuerpo',false,302):text(592,340,'Sin cuerpo','start',17,gold)),
  bad?'Falta la presión del conjunto sobre el sensor.':t<.52?'El pasador eleva el cuerpo lleno.':t<.71?'La tapa recibe el cuerpo. Se acciona el sensor.':'El pasador vuelve a bajar.')
  }
- if(id=='sale'||id=='retiene'){
- let pass=id=='sale',u=pass?pulse(.10,.47,.57,.88):0,d=pass?f(.10,.47):0,v=pass?f(.47,.95):0
- set(g(349,33,seg(0,262)+a('M-132 158V29H-33L5 49V66L-40 43H-117V158Z',hatch)+
- a('M38 155L351 238V254L38 171Z',hatch)+
- pin(0,366-195*u,19,97+195*u,true)+(pass&&t>=.20&&t<=.47?contacto(0,351-180*d):'')+
- (pass?cap(296*v,262-180*d+99*v-37*Math.sin(Math.PI*Math.min(1,v*2)), -76*smooth(v*2),1,true):top(0,262)))+
- call(350,459,'Expulsor')+call(557,233,'Canaleta común',false,179)+call(238,280,'Segmento')+
- (pass?arrow(167,389,159,180)+arrow(563,104,94,-75):''),
- pass?t<.49?'El pasador levanta la cápsula cerrada.':'La guía la conduce hacia la salida.':'La posición marcada permanece en el segmento.')
+ if(['sale','linea2','retenida','retiene'].includes(id)){
+ const pass=id!='retiene',pose=poseCorteSalida(pass?t:0),r=rampaSalida,piso=x=>r.y+(x-r.inicio)*r.pendiente
+ const tocando=pass&&t>=salidaFases.toque&&t<=salidaFases.libera
+ const sobreCanal=pass&&t>=salidaFases.aterriza&&pose.contacto[0]<r.fin
+ const clip='<clipPath id="salidaCorte"><rect x="-160" y="-80" width="525" height="540"/></clipPath>'
+ set(g(330,103,seg(0,262)+
+ a('M'+r.inicio+' '+piso(r.inicio)+'L'+r.fin+' '+piso(r.fin)+'v'+r.espesor+'L'+r.inicio+' '+(piso(r.inicio)+r.espesor)+'Z',hatch)+
+ pin(0,pose.punta,19,463-pose.punta,true)+
+ (pass?clip+'<g clip-path="url(#salidaCorte)">'+cap(pose.x,pose.y,pose.angulo*180/Math.PI,1,true)+'</g>':top(0,262))+
+ (tocando?contacto(0,pose.punta):'')+(sobreCanal?contacto(...pose.contacto,180):''))+
+ a('M330 507H215','none','#72776f',1.2)+text(205,513,'Expulsor','end',17)+
+ a('M246 316H214','none','#72776f',1.2)+text(204,322,'Segmento','end',17)+
+ a('M536 287L566 236H604','none','#72776f',1.2)+text(614,242,'Canaleta común','start',17),
+ !pass?'El expulsor queda abajo. La tapa permanece en el segmento.':
+ t<salidaFases.toque?'El expulsor se acerca al fondo de la cápsula.':
+ tocando?'El expulsor y la cápsula suben juntos.':
+ t<salidaFases.aterriza?'La cápsula libra el borde antes de girar.':
+ 'La cápsula se apoya en la pendiente y desliza hacia la salida.')
  }
  if(id=='roce'){
  const avance=f(.12,.69),y=390-130*avance
@@ -169,10 +182,10 @@ function seccion(id,t,caso){
  y<302?'La desviación consume la holgura y la punta toca el borde.':'Ambos botadores suben por debajo del alojamiento.')
  }
  if(id=='limpia'||id=='aspira'){
- let u=pulse(.16,.41,.72,.94),v=f(.33,.79),bad=id=='aspira'
- set(seg(410,241)+a('M201 37H548V147H453V133H532V51H201Z',hatch)+rect(201,133,170,14)+
+ let u=pulse(.16,.41,.72,.94),v=f(.33,.65),suction=f(.66,.97),bad=id=='aspira'
+ set(seg(410,241)+a('M201 24H548V57H534V38H201Z',hatch)+
  air(326,71,102,90)+air(326,109,102,90)+
- (bad?g(410-203*v*v,241-154*Math.min(1,v*1.8),top(0,0),.99,-82*v,1-smooth((v-.7)/.3)):'')+
+ (bad?g(410-254*suction,241-114*v,top(0,0),1,0,1-smooth((suction-.72)/.28)):'')+
  seq(9,i=>{let z=smooth((t-.1-.033*i)/.52);return g(410+15*Math.sin(1.3*i+4*z)-157*z**7,344+i*9-z*(268+i*9),rect(-3,-2,6,4,'#73664d'),1,300*z,1-z**6)})+
  g(410,471-155*u,rect(-10,0,20,206,ink)+rect(-3,0,6,204,paper)+rect(-48,184,96,11,ink))+
  (u>.6?air(410,297,115,180):'')+call(508,44,'Aspiración',false,64)+call(323,197,'Seg. superior')+call(308,359,'Seg. inferior')+call(418,460-118*u,'Tobera',false,449),

@@ -155,6 +155,7 @@ const guia=(()=>{
   $('animated3d').setAttribute('aria-pressed',String(mode=='model'))
 
   const [id,z,pg]=now()
+  $('lid3').hidden=![10,11].includes(z)
   stageG.replaceChildren()
   $('playView').setAttribute('aria-pressed',String(mode=='anime'));$('paperView').setAttribute('aria-pressed',String(mode=='paper'))
 
@@ -285,6 +286,11 @@ const guia=(()=>{
   if(exited){await showCAD();if(solid&&id=='estribo')cad.highlight('8-104-308-177')}
  }
  $('animated3d').onclick=()=>{if(mode=='model'&&live3){live3.config();return}mode='model';buildView()}
+ $('lid3').onclick=()=>{
+  const enabled=$('lid3').getAttribute('aria-pressed')!='true'
+  $('lid3').setAttribute('aria-pressed',String(enabled))
+  live3?.showThroughLid(enabled)
+ }
  $('reset3').onclick=()=>live3?.config()
  $('zoomIn3').onclick=()=>live3?.zoom(1.35)
  $('zoomOut3').onclick=()=>live3?.zoom(1/1.35)

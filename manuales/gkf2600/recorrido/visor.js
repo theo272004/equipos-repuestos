@@ -464,6 +464,74 @@ const paths=[
 ].map(s=>s.split(' ').map(id=>scriptES.find(r=>r[0]==id)))
 scriptES.push(['asb',3,72,'Cuando se repite un faltante','Soplado del almacén','Si la exploración registra que falta una parte en el mismo orificio de segmentos sucesivos, el sistema ASB puede limpiar la pista correspondiente del almacén con aire a presión.','El aire despeja la guía y lleva las cápsulas al depósito de recogida. El rechazo de la posición 7 actúa sobre el segmento. La limpieza de la 12 retira los restos al final del ciclo.','Veamos una situación distinta. Si falta una parte de la cápsula en el mismo orificio de segmentos sucesivos, la eliminación automática de anomalías puede limpiar con aire la pista correspondiente del almacén. Las cápsulas expulsadas llegan al depósito de recogida. Esta acción ocurre en la alimentación. Es distinta del rechazo de la posición siete y de la limpieza de la doce.'])
 const duraciones={"mapa": 18.08, "tolva": 18.33, "bloqueo": 16.9, "orienta": 20.24, "asiento": 15.27, "vacio": 18.0, "fallo": 18.42, "linea": 17.96, "sonda": 17.07, "libre4": 17.03, "sin4": 14.35, "polvo": 17.59, "comprime": 21.31, "traspaso": 19.47, "sin5": 15.73, "libre6": 16.02, "sin6": 14.66, "rechazo": 17.55, "retira": 19.41, "estribo": 20.41, "libre8": 14.46, "alinea": 15.08, "cierra": 15.98, "falta": 20.26, "sale": 17.53, "retiene": 14.96, "linea2": 14.89, "retenida": 12.63, "limpia": 20.39, "aspira": 17.19, "asb": 25.55}
+// Contacto rígido de la cápsula cerrada. El tiempo se normaliza por escena.
+// Las dos estaciones comparten las fases. Cada representación usa su propia
+// geometría (coordenadas gráficas del corte o unidades del modelo GLB).
+const salidaFases = {toque:.16, libera:.43, aterriza:.66, fin:.96}
+const limitarUnidad = x=>Math.max(0,Math.min(1,x))
+function intervaloSalida(t,a,b){return limitarUnidad((t-a)/(b-a))}
+function suaveSalida(x){return x*x*(3-2*x)}
+function fasesSalida(t){
+ const {toque,libera,aterriza,fin}=salidaFases
+ const approach=suaveSalida(intervaloSalida(t,.06,toque))
+ const lift=suaveSalida(intervaloSalida(t,toque,libera))
+ const flight=intervaloSalida(t,libera,aterriza)
+ const slide=intervaloSalida(t,aterriza,fin)
+ return {approach,lift,flight,slide,returning:suaveSalida(intervaloSalida(t,libera,.82))}
+}
+
+// Envolvente convexa de la silueta exterior real, con las esquinas de encaje.
+// La comparación contra la recta de la rampa usa el soporte de los arcos
+// completos. Esto es conservador y evita depender de píxeles o de muestreo.
+const rampaSalida = {inicio:44,fin:365,y:142,pendiente:.25,espesor:5}
+function apoyoCorteSalida(angulo,m){
+ const c=Math.cos(angulo),s=Math.sin(angulo)
+ const normal=Math.hypot(1,m)
+ const points=[
+  [45*s-36*m/normal,-45*c+36/normal],
+  [-60*s-29*m/normal,60*c+29/normal],
+  ...[[-36,7],[36,7],[-29,-18],[29,-18]].map(([x,y])=>[c*x-s*y,s*x+c*y])
+ ]
+ return points.reduce((a,b)=>a[1]-m*a[0]>b[1]-m*b[0]?a:b)
+}
+function poseCorteSalida(t){
+ const p=fasesSalida(t),r=rampaSalida
+ const angulo=(Math.PI/2+Math.atan(r.pendiente))*suaveSalida(p.flight)
+ const x=100*p.flight+376*p.slide*(.347+.653*p.slide)
+ const piso=r.y+(x-r.inicio)*r.pendiente
+ const [ax,ay]=apoyoCorteSalida(angulo,r.pendiente)
+ const apoyo=piso-ay+r.pendiente*ax
+ const alturaLiberacion=24
+ const [landingX,landingY]=apoyoCorteSalida(Math.PI/2+Math.atan(r.pendiente),r.pendiente)
+ const aterrizaje=r.y+(100-r.inicio)*r.pendiente-landingY+r.pendiente*landingX
+ const y=t<=salidaFases.libera?262+(alturaLiberacion-262)*p.lift:
+    p.flight<1?Math.min(apoyo,alturaLiberacion+(aterrizaje-alturaLiberacion)*p.flight*p.flight):apoyo
+ const topeReposo=366,topeElevado=alturaLiberacion+89
+ const punta=t<=salidaFases.toque?topeReposo-15*p.approach:
+    351+(topeElevado-351)*p.lift+(topeReposo-topeElevado)*p.returning
+ return {x,y,angulo,punta,apoyo,contacto:[x+ax,y+ay]}
+}
+
+// Marco de C117. La envolvente de radio variable conserva el extremo real
+// de cada mitad y añade unas centésimas para cubrir el aro dibujado.
+function superficiesSalidaModelo(t,across,forward){
+ const p=fasesSalida(t)
+ const slope=.32,base=56,entrance=109
+ const launch=64.81
+ const angle=Math.atan2(1,-slope)*suaveSalida(intervaloSalida(p.flight,.20,.76))
+ const advance=6*suaveSalida(intervaloSalida(p.flight,0,.29))
+ const arriving=suaveSalida(intervaloSalida(p.flight,.52,1))
+ const oral=forward+advance+(113-forward)*arriving+97*p.slide
+ const lateral=across*(1-.22*arriving)*(1-p.slide)**1.65
+ const floor=base-slope*(oral-entrance)
+ const normalSupport=Math.cos(angle)+slope*Math.sin(angle)
+ const pad=Math.hypot(1,slope)
+ const clearance=-Math.min(2.56*normalSupport-1.84*pad,-5.25*normalSupport-1.62*pad)
+ const onFloor=floor+clearance
+ let y=Math.max(42.6,26+9.79*p.approach+22.21*p.lift+6.81)
+ if(p.flight>0||p.slide>0)y=onFloor+(launch-onFloor)*(1-p.flight*p.flight)
+ return {oral,lateral,y,angle,onFloor}
+}
 // Instantes de lectura en el corte, expresados como fracción de la escena.
 const momentoContacto={vacio:.56,comprime:.24,traspaso:.49,rechazo:.54,retira:.49,cierra:.55,falta:.54,sale:.34,limpia:.54}
 function detalleContacto(id,t){
@@ -474,8 +542,8 @@ function detalleContacto(id,t){
  if(id=='rechazo'&&t>=.29&&t<.7)return {texto:'La punta entra en la tapa abierta. La tapa permanece en el segmento.'}
  if(id=='cierra'&&t>=.18&&t<=.68)return {texto:'Pasador → cuerpo lleno → tapa → contrasoporte'}
  if(id=='falta'&&t>=.35&&t<=.68)return {texto:'Sin cuerpo, falta la transmisión de carga hacia el contrasoporte'}
- if(id=='sale'&&t>=.2&&t<.47)return {texto:'El expulsor apoya en el fondo y levanta la cápsula cerrada'}
- if(id=='sale'&&t>=.47)return {texto:'La guía desvía la cápsula hacia la canaleta común de 10 y 11'}
+ if(id=='sale'&&t>=salidaFases.toque&&t<=salidaFases.libera)return {texto:'El expulsor apoya en el fondo y levanta la cápsula cerrada'}
+ if(id=='sale'&&t>=salidaFases.libera)return {texto:t<salidaFases.aterriza?'La cápsula libra el segmento y cae hacia la canaleta':'La cápsula se apoya y desliza sobre la pendiente'}
  if(id=='limpia'&&t>=.36&&t<.74)return {texto:'El aire arrastra residuos · Las toberas pertenecen a la variante reforzada'}
  return null
 }
@@ -540,7 +608,7 @@ function seccion(id,t,caso){
  call(377,192,'Tapa')+call(438,283+(fail?0:88*u),'Cuerpo',false,300)+call(409,442,'Pasador')+call(518,479,'Zapata de vacío',false,468)+call(511,174,'Seg. superior',false,144)+call(307,312,'Seg. inferior')+(u>0&&!fail?contacto(374,230,90)+contacto(446,230,-90):''),
  t<.25?'La zapata aplica vacío desde abajo.':fail?'El cuerpo sigue unido a la tapa.':t<.71?'El cuerpo baja. La tapa queda retenida.':'La boca del cuerpo queda abierta hacia arriba.')
  }
- if(['linea','linea2','retenida'].includes(id)){
+ if(id=='linea'){
  let entry=id=='linea',m=f(.22,.8)
  set(rect(146,97,528,338,'#f9f9f7',12)+rect(154,105,512,322,'none',9,'#92958e',1)+
  seq(2,j=>seq(5,i=>{let x=206+i*102,y=192+j*148;let k=entry?(j?m:1):(j?1-m:0)
@@ -598,13 +666,17 @@ function seccion(id,t,caso){
  t<.27?'Se abre la corredera bajo el taladro.':t<.58?'El pistón transfiere la dosis al cuerpo.':t<.8?'El pistón se retira.':'La corredera vuelve a cerrar el fondo.')
  }
  if(id=='rechazo'||id=='retira'){
- let up=pulse(.26,.58,.73,.94),rise=f(.32,.58),sweep=f(.58,.91),punta=444-22*f(.26,.32)-145*rise+167*f(.73,.94)
- set([0,1].map(j=>g(236+j*344,0,axis(0,66,383)+a('M-136 66H133V241H45V227H118V80H-136Z',hatch)+rect(-136,226,92,15)+seg(0,333,true,false)+
- pin(0,j?punta:444-167*up,19,j?506-punta:62+167*up,true)+
- (j?g(-166*sweep,333-145*rise-37*sweep,cap(0,0,-82*sweep,1,false,no),1,0,1-smooth((sweep-.48)/.52)):top(0,333,!no))+
- (j&&t>=.32&&t<.58?contacto(0,punta):'')+air(-36,105,81,90)+air(-36,144,81,90)+arrow(77,482,76,180)+
- note(0,38,j?'Sin separar':'Tapa correcta',j==no))).join('')+text(410,533,'Estribo de expulsión','middle',17),
- t<.27?'El estribo sube desde abajo.':t<.57?'Solo se levanta la cápsula intacta.':'La aspiración retira la cápsula defectuosa.')
+ const rise=f(.32,.58),sweep=f(.60,.97),ret=f(.74,.94),ejeY=333-94*rise
+ const punta=444-22*f(.26,.32)-94*rise+116*ret
+ const ducto=a('M-156 150H38V161H-156Z',hatch)
+ const boca='<clipPath id="bocaRechazo"><rect x="-156" y="145" width="290" height="288"/></clipPath>'
+ set([0,1].map(j=>g(236+j*344,0,axis(0,66,383)+ducto+seg(0,333,true,false)+
+ pin(0,j?punta:444-167*pulse(.26,.58,.73,.94),19,j?506-punta:62+167*pulse(.26,.58,.73,.94),true)+
+ (j?boca+'<g clip-path="url(#bocaRechazo)">'+cap(-198*sweep,ejeY,0,1,false,no)+'</g>':top(0,333,!no))+
+ (j&&t>=.32&&t<=.58?contacto(0,punta):'')+
+ (t>=.58?air(-32,197,104,90):'')+arrow(77,482,76,180)+
+ note(0,103,j?'Sin separar':'Tapa correcta',j==no))).join('')+text(410,533,'Estribo de expulsión','middle',17),
+ t<.32?'El estribo se acerca a la cápsula.':t<.60?'Solo se levanta la cápsula intacta.':'El fondo libra el borde. La aspiración retira la cápsula entera.')
  }
  if(id=='cierra'||id=='falta'){
  let u=pulse(.17,.53,.68,.96),v=f(.17,.53),bad=id=='falta'
@@ -614,15 +686,24 @@ function seccion(id,t,caso){
  arrow(588,424,112,180)+(!bad&&t>=.17&&t<=.68?contacto(410,407-88*v)+contacto(410,149,180):'')+(!bad?call(435,371-88*v,'Cuerpo',false,302):text(592,340,'Sin cuerpo','start',17,gold)),
  bad?'Falta la presión del conjunto sobre el sensor.':t<.52?'El pasador eleva el cuerpo lleno.':t<.71?'La tapa recibe el cuerpo. Se acciona el sensor.':'El pasador vuelve a bajar.')
  }
- if(id=='sale'||id=='retiene'){
- let pass=id=='sale',u=pass?pulse(.10,.47,.57,.88):0,d=pass?f(.10,.47):0,v=pass?f(.47,.95):0
- set(g(349,33,seg(0,262)+a('M-132 158V29H-33L5 49V66L-40 43H-117V158Z',hatch)+
- a('M38 155L351 238V254L38 171Z',hatch)+
- pin(0,366-195*u,19,97+195*u,true)+(pass&&t>=.20&&t<=.47?contacto(0,351-180*d):'')+
- (pass?cap(296*v,262-180*d+99*v-37*Math.sin(Math.PI*Math.min(1,v*2)), -76*smooth(v*2),1,true):top(0,262)))+
- call(350,459,'Expulsor')+call(557,233,'Canaleta común',false,179)+call(238,280,'Segmento')+
- (pass?arrow(167,389,159,180)+arrow(563,104,94,-75):''),
- pass?t<.49?'El pasador levanta la cápsula cerrada.':'La guía la conduce hacia la salida.':'La posición marcada permanece en el segmento.')
+ if(['sale','linea2','retenida','retiene'].includes(id)){
+ const pass=id!='retiene',pose=poseCorteSalida(pass?t:0),r=rampaSalida,piso=x=>r.y+(x-r.inicio)*r.pendiente
+ const tocando=pass&&t>=salidaFases.toque&&t<=salidaFases.libera
+ const sobreCanal=pass&&t>=salidaFases.aterriza&&pose.contacto[0]<r.fin
+ const clip='<clipPath id="salidaCorte"><rect x="-160" y="-80" width="525" height="540"/></clipPath>'
+ set(g(330,103,seg(0,262)+
+ a('M'+r.inicio+' '+piso(r.inicio)+'L'+r.fin+' '+piso(r.fin)+'v'+r.espesor+'L'+r.inicio+' '+(piso(r.inicio)+r.espesor)+'Z',hatch)+
+ pin(0,pose.punta,19,463-pose.punta,true)+
+ (pass?clip+'<g clip-path="url(#salidaCorte)">'+cap(pose.x,pose.y,pose.angulo*180/Math.PI,1,true)+'</g>':top(0,262))+
+ (tocando?contacto(0,pose.punta):'')+(sobreCanal?contacto(...pose.contacto,180):''))+
+ a('M330 507H215','none','#72776f',1.2)+text(205,513,'Expulsor','end',17)+
+ a('M246 316H214','none','#72776f',1.2)+text(204,322,'Segmento','end',17)+
+ a('M536 287L566 236H604','none','#72776f',1.2)+text(614,242,'Canaleta común','start',17),
+ !pass?'El expulsor queda abajo. La tapa permanece en el segmento.':
+ t<salidaFases.toque?'El expulsor se acerca al fondo de la cápsula.':
+ tocando?'El expulsor y la cápsula suben juntos.':
+ t<salidaFases.aterriza?'La cápsula libra el borde antes de girar.':
+ 'La cápsula se apoya en la pendiente y desliza hacia la salida.')
  }
  if(id=='roce'){
  const avance=f(.12,.69),y=390-130*avance
@@ -635,10 +716,10 @@ function seccion(id,t,caso){
  y<302?'La desviación consume la holgura y la punta toca el borde.':'Ambos botadores suben por debajo del alojamiento.')
  }
  if(id=='limpia'||id=='aspira'){
- let u=pulse(.16,.41,.72,.94),v=f(.33,.79),bad=id=='aspira'
- set(seg(410,241)+a('M201 37H548V147H453V133H532V51H201Z',hatch)+rect(201,133,170,14)+
+ let u=pulse(.16,.41,.72,.94),v=f(.33,.65),suction=f(.66,.97),bad=id=='aspira'
+ set(seg(410,241)+a('M201 24H548V57H534V38H201Z',hatch)+
  air(326,71,102,90)+air(326,109,102,90)+
- (bad?g(410-203*v*v,241-154*Math.min(1,v*1.8),top(0,0),.99,-82*v,1-smooth((v-.7)/.3)):'')+
+ (bad?g(410-254*suction,241-114*v,top(0,0),1,0,1-smooth((suction-.72)/.28)):'')+
  seq(9,i=>{let z=smooth((t-.1-.033*i)/.52);return g(410+15*Math.sin(1.3*i+4*z)-157*z**7,344+i*9-z*(268+i*9),rect(-3,-2,6,4,'#73664d'),1,300*z,1-z**6)})+
  g(410,471-155*u,rect(-10,0,20,206,ink)+rect(-3,0,6,204,paper)+rect(-48,184,96,11,ink))+
  (u>.6?air(410,297,115,180):'')+call(508,44,'Aspiración',false,64)+call(323,197,'Seg. superior')+call(308,359,'Seg. inferior')+call(418,460-118*u,'Tobera',false,449),
@@ -656,7 +737,7 @@ function desfaseInferior(n){const i=(n-1)%12+1;return i===4?7.48:i>=5&&i<=8?20.1
 function desfaseSuperior(n){return ({4:4.2,5:-.64,6:4.42,7:6.69})[(n-1)%12+1]||0}
 let baseGLB
 async function modeloCompartido(loader){
- if(!baseGLB)baseGLB=new loader().loadAsync(files['GKF2600.glb']||'GKF2600.glb?v=contactos1').catch(err=>{baseGLB=null;throw err})
+ if(!baseGLB)baseGLB=new loader().loadAsync(files['GKF2600.glb']||'GKF2600.glb?v=apoyo2').catch(err=>{baseGLB=null;throw err})
  return (await baseGLB).scene.clone(true)
 }
 async function seguidor3D(){
@@ -740,6 +821,16 @@ async function seguidor3D(){
   cam.zoom=1;controls.target.copy(zoomCenter);controls.update()
   resize()
  }
+ const lidEdges=new T.LineBasicMaterial({color:0x777c76,transparent:true,opacity:.13})
+ const lidGlass=new T.MeshStandardMaterial({color:0xe7e9e8,transparent:true,opacity:.12,depthWrite:false})
+ function showThroughLid(enabled){
+  for(const part of active){
+   if(part.userData.ref!='8-104-307-158')continue
+   part.material=enabled?lidGlass:white
+   if(part.edge)part.edge.material=enabled?lidEdges:edge
+  }
+  flag()
+ }
  function setup(s,kind){
   id=s[0];z=s[1];caseId=kind;active=[];stage.replaceChildren(view,overlay)
   for(let o of stageParts){
@@ -765,12 +856,23 @@ async function seguidor3D(){
    }
    if(o.edge)o.edge.material=ghost?weak:edge
   }
+  showThroughLid($('lid3').getAttribute('aria-pressed')=='true')
   config()
+ }
+ function salida3D(t,n){
+  const outer=station(10.5,1,0)
+  const right=outer.clone().cross(vec(0,1,0)).negate()
+  const seat=station(n,n==11?97.25:102.75,0)
+  const {oral,lateral,y,angle}=superficiesSalidaModelo(t,seat.dot(right),seat.dot(outer))
+  const axis=outer.clone().multiplyScalar(Math.sin(angle)).add(vec(0,Math.cos(angle),0))
+  return {position:outer.multiplyScalar(oral).addScaledVector(right,lateral).add(vec(0,y,0)),axis}
  }
  function update(t){
   const smooth=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},f=(a,b)=>smooth((t-a)/(b-a)),pulse=(a,b,c,d)=>f(a,b)-f(c,d)
   const failed=caseId==1,late=caseId==2
-  const lift=z==7?22.7*pulse(.26,.58,.73,.94):id=='cierra'||id=='falta'?12.59*pulse(.17,.53,.68,.96):z==10&&!late||z==11?32*pulse(.1,.47,.57,.88):z==12?19*pulse(.16,.41,.72,.94):0
+  const pSalida=fasesSalida(t)
+  const ascenso=9.79*pSalida.approach+22.21*pSalida.lift-32*pSalida.returning
+  const lift=z==7?22.7*pulse(.26,.58,.73,.94):id=='cierra'||id=='falta'?12.59*pulse(.17,.53,.68,.96):z==10&&!late||z==11?ascenso:z==12?19*pulse(.16,.41,.72,.94):0
   const map=id=='mapa',at=map?Math.max(0,Math.min(1,(t-.23)/.62))*(failed?6:11):0,from=Math.floor(at),step=from+smooth((at-from-.47)/.53),portion=step-from
   const ring=desfaseInferior
   for(let o of active){
@@ -823,7 +925,7 @@ async function seguidor3D(){
   }
   let place=map?step+1:z
   tapa.position.copy(station(place,upperR,yc));cuerpo.position.copy(station(place,lowerR,yb))
-  tapa.visible=id!='estribo'&&!(failed&&id=='retira'&&t>.87)&&!(id=='sale'&&t>.97)&&!(id=='aspira'&&t>.78)&&!(z>10&&!late)
+  tapa.visible=id!='estribo'&&!(failed&&id=='retira'&&t>.87)&&!(id=='sale'&&t>=salidaFases.fin)&&!(id=='aspira'&&t>.78)&&!(z>10&&!late)
   cuerpo.visible=tapa.visible&&!(late&&z>=9)
   for(let obj of [tapa,cuerpo])obj.quaternion.setFromAxisAngle(station(z+3,1,0),ang)
   dose.visible=id=='comprime'||id=='traspaso'
@@ -832,20 +934,19 @@ async function seguidor3D(){
    let u=Math.min(4.999,f(.04,.93)*5),j=Math.floor(u),theta=(j+1+(j===4?0:smooth((u-j-.8)/.2)))*Math.PI/3
    dose.position.set(R5-59.6*Math.cos(theta),50.9,59.6*Math.sin(theta))
   }
-  otraTapa.visible=otroCuerpo.visible=id=='linea'||z==11&&t<.97
+  otraTapa.visible=otroCuerpo.visible=id=='linea'||z==11&&t<salidaFases.fin
   if(id=='linea'){
    otraTapa.position.copy(station(2,97.25,60-17.4*f(.16,.51)))
    otroCuerpo.position.copy(otraTapa.position);otroCuerpo.position.y-=3.6*f(.53,.85)
    otraTapa.rotation.set(0,0,0);otroCuerpo.rotation.set(0,0,0)
   }
   if(id=='sale'||z==11){
-   const s=f(.47,.95),tip=26+32*f(.1,.47),r=z==11?97.25:102.75
-   const start=station(z,r,Math.max(42.6,tip+6.81)),end=station(10.5,196,32)
-   const curve=station(z,125,64).lerp(station(10.5,141,52),.6)
-   const point=start.clone().lerp(curve,s).lerp(curve.clone().lerp(end,s),s)
+   // Trayectoria en el marco de la canaleta C117. Un ascenso axial, un
+   // tramo libre antes de la tapa y un deslizamiento bajo sus nervios.
+   const {position,axis}=salida3D(t,z)
    for(const o of z==11?[otraTapa,otroCuerpo]:[tapa,cuerpo]){
-    o.position.copy(point)
-    o.quaternion.setFromAxisAngle(station(z+3,1,0),-1.45*smooth(s*3))
+    o.position.copy(position)
+    o.quaternion.setFromUnitVectors(vec(0,1,0),axis)
    }
   }
   if(id=='comprime'){tapa.visible=false;cuerpo.visible=false}
@@ -855,7 +956,7 @@ async function seguidor3D(){
   }
   flag()
  }
- return {setup,update,config,zoom(factor){cam.zoom=Math.max(.5,Math.min(9,cam.zoom*factor));cam.updateProjectionMatrix();flag()}}
+ return {setup,update,config,showThroughLid,zoom(factor){cam.zoom=Math.max(.5,Math.min(9,cam.zoom*factor));cam.updateProjectionMatrix();flag()}}
 }
 const guia=(()=>{
  const external=icon('M6 18L18 6M7 6H18V17'),pad=n=>String(n).padStart(2,'0'),fmt=s=>Math.floor(s/60)+':'+pad(Math.floor(s%60))
@@ -1014,6 +1115,7 @@ const guia=(()=>{
   $('animated3d').setAttribute('aria-pressed',String(mode=='model'))
 
   const [id,z,pg]=now()
+  $('lid3').hidden=![10,11].includes(z)
   stageG.replaceChildren()
   $('playView').setAttribute('aria-pressed',String(mode=='anime'));$('paperView').setAttribute('aria-pressed',String(mode=='paper'))
 
@@ -1144,6 +1246,11 @@ const guia=(()=>{
   if(exited){await showCAD();if(solid&&id=='estribo')cad.highlight('8-104-308-177')}
  }
  $('animated3d').onclick=()=>{if(mode=='model'&&live3){live3.config();return}mode='model';buildView()}
+ $('lid3').onclick=()=>{
+  const enabled=$('lid3').getAttribute('aria-pressed')!='true'
+  $('lid3').setAttribute('aria-pressed',String(enabled))
+  live3?.showThroughLid(enabled)
+ }
  $('reset3').onclick=()=>live3?.config()
  $('zoomIn3').onclick=()=>live3?.zoom(1.35)
  $('zoomOut3').onclick=()=>live3?.zoom(1/1.35)

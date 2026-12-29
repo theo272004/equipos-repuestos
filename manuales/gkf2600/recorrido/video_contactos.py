@@ -20,7 +20,7 @@ faces = Path('/usr/share/fonts/truetype/liberation')
 font_files = [str(faces / f'LiberationSans-{mode}.ttf') for mode in ('Regular', 'Bold')]
 scenes = [
     ('vacio', 0, 'Apertura y vacío', 'Manual Bosch · PDF 73',
-     'Soy Codex. Sigamos los puntos de contacto. El vacío actúa desde abajo. El cuerpo baja mientras la tapa queda apoyada en el segmento superior.'),
+     'La zapata aplica vacío desde abajo. El cuerpo baja mientras la tapa queda apoyada en el segmento superior.'),
     ('traspaso', 0, 'Traspaso de la dosis', 'Manual Bosch · PDF 76',
      'La corredera se retira primero. El punzón toca la dosis y la empuja dentro del cuerpo abierto. Cuando el punzón se retira, la corredera vuelve a cerrar.'),
     ('retira', 1, 'Rechazo en la posición 7', 'Manual Bosch · PDF 78 · Catálogo · PDF 105',
@@ -30,7 +30,7 @@ scenes = [
     ('cierra', 0, 'Cierre de la cápsula', 'Manual Bosch · PDF 80 · Catálogo · PDF 107 y 109',
      'El pasador sube en contacto con el cuerpo lleno. La tapa se mantiene contra el contrasoporte mientras entra el cuerpo. Al bajar el pasador, la cápsula conserva el cierre.'),
     ('sale', 0, 'Salida por la canaleta común', 'Manual Bosch · PDF 81 · Catálogo · PDF 113 y 117',
-     'El expulsor empuja el fondo de la cápsula conforme. Al librar el segmento, la guía la desvía. Las dos hileras descargan por la misma canaleta.'),
+     'El expulsor toca el fondo y eleva la cápsula recta. La cápsula libra el segmento, cae sobre la pendiente y se desliza. Las dos hileras usan la misma canaleta.'),
 ]
 
 def ff(*args, **kw):
@@ -55,7 +55,7 @@ def crear_cortes():
     meta = subprocess.check_output(['ffmpeg','-v','error','-i',str(base),'-f','ffmetadata','-'],text=True)
     cue_count = len(srt.strip().split('\n\n'))
     seconds = source_len
-    formats = Path('cortes.js').read_text()
+    formats = Path('contacto_salida.js').read_text()+'\n'+Path('cortes.js').read_text()
     with subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',
         f'{width}x{height}','-r',str(fps),'-i','-','-an','-c:v','libx264','-preset','veryfast','-threads','3',
         '-pix_fmt','yuv420p','-crf','17','-video_track_timescale','12288',str(out/'cortes.mp4')], stdin=subprocess.PIPE) as render:

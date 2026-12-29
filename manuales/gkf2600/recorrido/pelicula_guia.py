@@ -4,7 +4,7 @@ import resvg_py as svg,subprocess as sp,json,io,wave,math,os,sys,time
 from functools import lru_cache
 fps=12
 W,H=1440,810
-src='\n'.join(Path(n+'.js').read_text() for n in ['historia','tiempos','cortes'])
+src='\n'.join(Path(n+'.js').read_text() for n in ['historia','tiempos','contacto_salida','cortes'])
 rc=json.loads(sp.check_output(['node','-e',src+'\nconsole.log(JSON.stringify([paths,duraciones]))']))
 paths,times=rc
 story=[(0,j) for j in paths[0] if j[0]!='estribo']+[(1,j) for j in paths[1] if j[0] in ('fallo','sin4','sin5','sin6','retira','estribo')]+[(2,j) for j in paths[2] if j[0] in ('falta','retiene','retenida','aspira')]

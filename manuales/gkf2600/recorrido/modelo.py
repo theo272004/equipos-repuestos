@@ -395,7 +395,9 @@ for n in range(1,13):
    placa([(-25,fila-4),(25,fila-4),(25,fila+5),(-25,fila+5)],
          [aro(i*5.5,fila,1.85) for i in range(-4,5)],51,2.5,'inox')
    grupo(n,'Desvío de cápsulas · formato CS 0','C159','8-104-236-540',ex=2)
-   pared([(-25,fila+1),(25,fila+1),(25,fila-2)],1.55,55,66,'satin')
+   # Cara trasera del desvío: se mantiene fuera de la envolvente de
+   # la fila durante el ascenso y deja libre el lado de la canaleta.
+   pared([(-25,fila-2.7),(25,fila-2.7),(25,fila-4.3)],-1.55,55,66,'satin')
    # C115: equipo opcional, separado del básico en el visor.
    grupo(n,'Regleta de cilindros · variante individual','C115','8-104-236-329',mov='opcional',ex=-2)
    box(0,fila+10,-7,51,8,9,'mecanismo',1)
@@ -423,7 +425,8 @@ canal=[(-50,109),(49,109),(13,174),(9,187),(-9,187),(-13,174)]
 pendiente_salida=lambda x,y:56-.32*(y-109)
 grupo(10,'Canaleta común en V','C117','8-104-307-122','salidaComun',2)
 loft(canal,lambda x,y:pendiente_salida(x,y)-1.7,canal,pendiente_salida,'inox')
-pared(canal[:1]+canal[:0:-1],1.3,pendiente_salida,lambda x,y:pendiente_salida(x,y)+9,'satin')
+for lateral in [canal[1:4], [canal[4],canal[5],canal[0]]]:
+ pared(lateral,1.3,pendiente_salida,lambda x,y:pendiente_salida(x,y)+9,'satin')
 grupo(10,'Tapa ranurada de canaleta','C117','8-104-307-158','salidaComun',3)
 # Nervios convergentes, superficies abiertas entre ellos.
 for j in range(-8,9):
@@ -434,9 +437,9 @@ for j in range(-8,9):
 grupo(10,'Barra de soporte de canaleta','C117','8-104-237-964','salidaComun',-1)
 box(0,112,49,101,5,5,'inox',1.2)
 grupo(10,'Boca de salida de conformes','C117','8-104-307-196','salidaComun',2)
-boca=[(-10,184),(10,184),(9,206),(-9,206)]
+boca=[(-9,187),(9,187),(9,206),(-9,206)]
 loft(boca,lambda x,y:pendiente_salida(x,y)-1.8,boca,pendiente_salida,'inox')
-pared([boca[0],boca[3],boca[2]],1.4,pendiente_salida,lambda x,y:pendiente_salida(x,y)+6,'satin')
+pared([boca[0],boca[3]],1.4,pendiente_salida,lambda x,y:pendiente_salida(x,y)+6,'satin')
 pared([boca[2],boca[1]],1.4,pendiente_salida,lambda x,y:pendiente_salida(x,y)+6,'satin')
 T=I
 # Subconjuntos de detalle en el mismo sistema relativo

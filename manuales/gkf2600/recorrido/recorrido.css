@@ -127,3 +127,5 @@ body.guiding #screen,body.guiding aside,body.guiding #tip{display:none!important
 @media(max-width:740px){#guide #view{height:clamp(255px,44dvh,495px)}#guide .ghead{gap:8px}#guide #gExplore{display:none}#guide #start #openMachine{display:inline-flex}}
 
 #watchFilm{display:inline-block;color:#814510;font-size:14px;font-weight:600;margin-top:8px;padding:6px 0;text-underline-offset:3px}
+
+#cameraTools button[aria-pressed=true]{color:#774115;background:#f2ede5}

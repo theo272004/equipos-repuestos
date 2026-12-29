@@ -8,7 +8,7 @@ function desfaseInferior(n){const i=(n-1)%12+1;return i===4?7.48:i>=5&&i<=8?20.1
 function desfaseSuperior(n){return ({4:4.2,5:-.64,6:4.42,7:6.69})[(n-1)%12+1]||0}
 let baseGLB
 async function modeloCompartido(loader){
- if(!baseGLB)baseGLB=new loader().loadAsync(files['GKF2600.glb']||'GKF2600.glb?v=contactos1').catch(err=>{baseGLB=null;throw err})
+ if(!baseGLB)baseGLB=new loader().loadAsync(files['GKF2600.glb']||'GKF2600.glb?v=apoyo2').catch(err=>{baseGLB=null;throw err})
  return (await baseGLB).scene.clone(true)
 }
 async function seguidor3D(){
@@ -92,6 +92,16 @@ async function seguidor3D(){
   cam.zoom=1;controls.target.copy(zoomCenter);controls.update()
   resize()
  }
+ const lidEdges=new T.LineBasicMaterial({color:0x777c76,transparent:true,opacity:.13})
+ const lidGlass=new T.MeshStandardMaterial({color:0xe7e9e8,transparent:true,opacity:.12,depthWrite:false})
+ function showThroughLid(enabled){
+  for(const part of active){
+   if(part.userData.ref!='8-104-307-158')continue
+   part.material=enabled?lidGlass:white
+   if(part.edge)part.edge.material=enabled?lidEdges:edge
+  }
+  flag()
+ }
  function setup(s,kind){
   id=s[0];z=s[1];caseId=kind;active=[];stage.replaceChildren(view,overlay)
   for(let o of stageParts){
@@ -117,12 +127,23 @@ async function seguidor3D(){
    }
    if(o.edge)o.edge.material=ghost?weak:edge
   }
+  showThroughLid($('lid3').getAttribute('aria-pressed')=='true')
   config()
+ }
+ function salida3D(t,n){
+  const outer=station(10.5,1,0)
+  const right=outer.clone().cross(vec(0,1,0)).negate()
+  const seat=station(n,n==11?97.25:102.75,0)
+  const {oral,lateral,y,angle}=superficiesSalidaModelo(t,seat.dot(right),seat.dot(outer))
+  const axis=outer.clone().multiplyScalar(Math.sin(angle)).add(vec(0,Math.cos(angle),0))
+  return {position:outer.multiplyScalar(oral).addScaledVector(right,lateral).add(vec(0,y,0)),axis}
  }
  function update(t){
   const smooth=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},f=(a,b)=>smooth((t-a)/(b-a)),pulse=(a,b,c,d)=>f(a,b)-f(c,d)
   const failed=caseId==1,late=caseId==2
-  const lift=z==7?22.7*pulse(.26,.58,.73,.94):id=='cierra'||id=='falta'?12.59*pulse(.17,.53,.68,.96):z==10&&!late||z==11?32*pulse(.1,.47,.57,.88):z==12?19*pulse(.16,.41,.72,.94):0
+  const pSalida=fasesSalida(t)
+  const ascenso=9.79*pSalida.approach+22.21*pSalida.lift-32*pSalida.returning
+  const lift=z==7?22.7*pulse(.26,.58,.73,.94):id=='cierra'||id=='falta'?12.59*pulse(.17,.53,.68,.96):z==10&&!late||z==11?ascenso:z==12?19*pulse(.16,.41,.72,.94):0
   const map=id=='mapa',at=map?Math.max(0,Math.min(1,(t-.23)/.62))*(failed?6:11):0,from=Math.floor(at),step=from+smooth((at-from-.47)/.53),portion=step-from
   const ring=desfaseInferior
   for(let o of active){
@@ -175,7 +196,7 @@ async function seguidor3D(){
   }
   let place=map?step+1:z
   tapa.position.copy(station(place,upperR,yc));cuerpo.position.copy(station(place,lowerR,yb))
-  tapa.visible=id!='estribo'&&!(failed&&id=='retira'&&t>.87)&&!(id=='sale'&&t>.97)&&!(id=='aspira'&&t>.78)&&!(z>10&&!late)
+  tapa.visible=id!='estribo'&&!(failed&&id=='retira'&&t>.87)&&!(id=='sale'&&t>=salidaFases.fin)&&!(id=='aspira'&&t>.78)&&!(z>10&&!late)
   cuerpo.visible=tapa.visible&&!(late&&z>=9)
   for(let obj of [tapa,cuerpo])obj.quaternion.setFromAxisAngle(station(z+3,1,0),ang)
   dose.visible=id=='comprime'||id=='traspaso'
@@ -184,20 +205,19 @@ async function seguidor3D(){
    let u=Math.min(4.999,f(.04,.93)*5),j=Math.floor(u),theta=(j+1+(j===4?0:smooth((u-j-.8)/.2)))*Math.PI/3
    dose.position.set(R5-59.6*Math.cos(theta),50.9,59.6*Math.sin(theta))
   }
-  otraTapa.visible=otroCuerpo.visible=id=='linea'||z==11&&t<.97
+  otraTapa.visible=otroCuerpo.visible=id=='linea'||z==11&&t<salidaFases.fin
   if(id=='linea'){
    otraTapa.position.copy(station(2,97.25,60-17.4*f(.16,.51)))
    otroCuerpo.position.copy(otraTapa.position);otroCuerpo.position.y-=3.6*f(.53,.85)
    otraTapa.rotation.set(0,0,0);otroCuerpo.rotation.set(0,0,0)
   }
   if(id=='sale'||z==11){
-   const s=f(.47,.95),tip=26+32*f(.1,.47),r=z==11?97.25:102.75
-   const start=station(z,r,Math.max(42.6,tip+6.81)),end=station(10.5,196,32)
-   const curve=station(z,125,64).lerp(station(10.5,141,52),.6)
-   const point=start.clone().lerp(curve,s).lerp(curve.clone().lerp(end,s),s)
+   // Trayectoria en el marco de la canaleta C117. Un ascenso axial, un
+   // tramo libre antes de la tapa y un deslizamiento bajo sus nervios.
+   const {position,axis}=salida3D(t,z)
    for(const o of z==11?[otraTapa,otroCuerpo]:[tapa,cuerpo]){
-    o.position.copy(point)
-    o.quaternion.setFromAxisAngle(station(z+3,1,0),-1.45*smooth(s*3))
+    o.position.copy(position)
+    o.quaternion.setFromUnitVectors(vec(0,1,0),axis)
    }
   }
   if(id=='comprime'){tapa.visible=false;cuerpo.visible=false}
@@ -207,5 +227,5 @@ async function seguidor3D(){
   }
   flag()
  }
- return {setup,update,config,zoom(factor){cam.zoom=Math.max(.5,Math.min(9,cam.zoom*factor));cam.updateProjectionMatrix();flag()}}
+ return {setup,update,config,showThroughLid,zoom(factor){cam.zoom=Math.max(.5,Math.min(9,cam.zoom*factor));cam.updateProjectionMatrix();flag()}}
 }

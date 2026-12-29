@@ -151,6 +151,8 @@ body.guiding #screen,body.guiding aside,body.guiding #tip{display:none!important
 @media(max-width:740px){#guide #view{height:clamp(255px,44dvh,495px)}#guide .ghead{gap:8px}#guide #gExplore{display:none}#guide #start #openMachine{display:inline-flex}}
 
 #watchFilm{display:inline-block;color:#814510;font-size:14px;font-weight:600;margin-top:8px;padding:6px 0;text-underline-offset:3px}
+
+#cameraTools button[aria-pressed=true]{color:#774115;background:#f2ede5}
 /* FINCURSO */</style>
 <script type=importmap>{"imports":{"three":"./lib/three.js","orbit":"./lib/orbit.js","loader":"./lib/loader.js","utils":"./lib/utils.js"}}</script></head>
 <body><!-- GUIA --><div id="guide" hidden>
@@ -175,6 +177,7 @@ body.guiding #screen,body.guiding aside,body.guiding #tip{display:none!important
     <button id="zoomOut3" aria-label="Alejar" title="Alejar">−</button>
     <button id="zoomIn3" aria-label="Acercar" title="Acercar">+</button>
     <button id="reset3">Centrar</button>
+    <button id="lid3" hidden aria-pressed="true">Tapa translúcida</button>
    </div>
    <div id="cue"></div>
   </div>
@@ -205,4 +208,4 @@ body.guiding #screen,body.guiding aside,body.guiding #tip{display:none!important
 <main id="stage"><div id="layer"><div id="plate"></div><div id="pick" hidden></div></div><svg id="wires"></svg><div id="tags"></div><div id="cad" hidden></div><div id="sheetRef" hidden><div id="refView"><img alt="Referencia original Bosch" id="reference"></div></div><div id="cmpTop" hidden><select id="cmpSelect" aria-label="Conjunto y página Bosch"><option value="M66">Máquina · M66</option><option value="C155">Torreta · C155</option><option value="C105">Estribo · C105</option><option value="M105">Estación 7 montada</option><option value="E105">Embudo de aspiración</option><option value="M103">Biela y manguera</option><option value="G92">Guía de punzones</option><option value="B94">Campana de traspaso</option><option value="B96">Campana de compresión</option><option value="D191">Brida y correderas</option><option value="T79">Cubierta del disco</option><option value="A42">Accionamiento de dosificación</option><option value="Q107">Estación de cierre</option><option value="Q109">Cabezal de sensores de cierre</option></select></div><button id="compare" hidden>Comparar</button><div class="row" id="comparison" hidden><button id="pair">En paralelo</button><label><span>3D</span> <input type="range" min="0" max="100" value="48" id="mix" aria-label="Opacidad del original"> Plano</label><div id="cmpZoom"><button aria-label="Alejar" id="minusRegistration">−</button><button id="fitRegistration" title="Restablecer encuadre">100 %</button><button aria-label="Ampliar" id="plusRegistration">+</button></div></div><button id="trail"></button><button id="reset" hidden>Ajustar vista</button><div id="hint"></div><div id="controls" class="row" hidden><label for="spread">Despiece</label><input type="range" min="0" max="100" value="0" id="spread"><button id="cut">Corte</button><button id="cycle">Reproducir</button></div><div id="loading">Abriendo el plano…</div></main>
 <footer><div id="caption"><strong id="name"></strong><small id="source"></small></div><div class="row commands"><button id="prev"></button><button id="list">Láminas</button><button id="next"></button></div></footer></div>
 <aside><div class="top row"><button id="return"></button><strong id="headTitle"></strong><button id="close" aria-label="Cerrar"></button></div><div id="tabs" class="row"></div><div id="body"></div></aside><div id="tip" hidden></div>
-<script type=module src="visor.js?v=contactos1"></script></body></html>
+<script type=module src="visor.js?v=apoyo2"></script></body></html>

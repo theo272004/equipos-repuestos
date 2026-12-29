@@ -81,7 +81,7 @@ Abre GKF2600_Recorrido.html en un navegador moderno con WebGL 2 y admite la repr
 
 **Qué significa el ámbar.** Identifica la cápsula que seguimos y ayuda a distinguirla a través de las superficies. En dosificación se sigue temporalmente la dosis. El esquema de cinco compresiones despliega en línea el recorrido por el disco. Las velocidades, las separaciones gráficas y la profundidad de las carreras no sirven para ajustar la máquina.
 
-**Video.** GKF2600_Recorrido.mp4 incluye una pista de subtítulos en español. Después de las prioridades de inspección, Codex presenta seis cortes en cámara lenta para observar apoyos, empuje, aspiración y roce ilustrativo. La primera parte recorre el ciclo completo. Desde 05:49 se ve la falta de separación y desde 07:32 el faltante en el cierre. El video reúne los tres casos sin repetir los pasos comunes y combina las secciones didácticas con tomas del modelo del visor. A partir de 08:37 se presentan las siete prioridades de inspección. El último paso de cada ruta ofrece acceso al plan y a las fichas. La explicación opcional del ASB está en el visor.
+**Video.** GKF2600_Recorrido.mp4 incluye una pista de subtítulos en español. Después de las prioridades de inspección hay seis cortes en cámara lenta para observar apoyos, empuje, aspiración y roce ilustrativo. La primera parte recorre el ciclo completo. Desde 05:49 se ve la falta de separación y desde 07:32 el faltante en el cierre. El video reúne los tres casos sin repetir los pasos comunes y combina las secciones didácticas con tomas del modelo del visor. A partir de 08:37 se presentan las siete prioridades de inspección. El último paso de cada ruta ofrece acceso al plan y a las fichas. La explicación opcional del ASB está en el visor.
 
 ## Explorar la máquina y los repuestos
 
@@ -105,6 +105,12 @@ Abre GKF2600_Recorrido.html en un navegador moderno con WebGL 2 y admite la repr
 - C113, C117 y C159 documentan dos hileras de nueve árboles con guías y una sola canaleta. El modelo muestra el perfil de formato CS 0 como referencia. Al abrir C115 en 3D se añaden las piezas de la variante individual mientras se consulta esa lámina.
 - El [ejemplo de roce](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#roce) compara un botador centrado y otro desviado. La marca ocre aparece cuando la punta toca el borde en el corte.
 - Los recorridos gráficos mantienen relaciones de apoyo y un orden de movimiento. Sus tiempos, fuerzas, holguras y fricción no corresponden a valores medidos.
+
+## Verificación de la salida
+
+En las posiciones 10 y 11, el expulsor toca el fondo y sube axialmente con la cápsula. El giro comienza una vez libre el borde y el deslizamiento mantiene el apoyo en la pendiente. «Tapa translúcida» deja ver el tramo bajo la cubierta en la vista 3D. La separación y el tiempo del movimiento ilustran la secuencia del equipo. La fricción, la velocidad y la altura efectiva del desvío requieren datos de planta.
+
+`python comprobar_salida.py` comprueba 1001 poses del corte y 241 poses por hilera contra piezas del GLB, mediante envolventes de la cápsula. `python revisar_movimiento.py VIDEO MODELO_PIPER CARPETA_SALIDA` remonta las secuencias corregidas sobre la edición de 43 capítulos.
 
 ## Criterios de inspección
 

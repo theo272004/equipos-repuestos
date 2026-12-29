@@ -25,6 +25,11 @@ Medidas ya tomadas, para no repetirlas (1 u ≈ 2,727 mm, estimado):
 | Pies | a ≈122,7 u del eje, base en z entre −10 y −13 u, ≈40 u de alto hasta el hombro |
 | Hueco entre placa guía y guía de cápsulas (página 159) | ≈14,8 u |
 
+## Ajuste de contactos en el movimiento
+
+- Corregidos el empuje, la retirada del expulsor, el giro y el apoyo en la salida. Se detectaron y corrigieron interferencias en el desvío y la garganta del modelo.
+- Queda pendiente medir las carreras, el perfil de la guía por formato y las dimensiones reales de la caída. Las pruebas verifican la geometría representada y no se usan para ajustes de planta.
+
 ## Resuelto en la revisión anterior
 
 - **Estación 7.** Embudo, cubierta, corredera, biela, escuadra, rodamiento y manguera rehechos sobre las páginas 103 y 105 del catálogo. El estribo estaba girado 180° y el embudo quedaba del lado de la torreta. Ya está corregido.
