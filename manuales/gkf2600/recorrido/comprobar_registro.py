@@ -1,0 +1,85 @@
+"""Contrasta centros visibles del GLB contra el catálogo en su trama nativa.
+Ejecutar en la carpeta del visor con NumPy, SciPy y Pillow. El error se refiere
+a esta proyección calibrada. No mide tolerancias del fabricante.
+"""
+from pathlib import Path
+import csv,json,math,struct
+import numpy as np
+from scipy import ndimage
+from scipy.spatial import cKDTree
+from PIL import Image
+
+glb=Path('GKF2600.glb').read_bytes()
+size=struct.unpack_from('<I',glb,12)[0]
+doc=json.loads(glb[20:20+size])
+def vertices(node):
+    primitive=doc['meshes'][node['mesh']]['primitives'][0]
+    acc=doc['accessors'][primitive['attributes']['POSITION']]
+    view=doc['bufferViews'][acc['bufferView']]
+    assert acc['componentType']==5126 and acc['type']=='VEC3' and not view.get('byteStride')
+    offset=28+size+view.get('byteOffset',0)+acc.get('byteOffset',0)
+    return np.frombuffer(glb,dtype='<f4',count=3*acc['count'],offset=offset).reshape(-1,3).astype(float)
+
+def detectar(pg):
+    x0,y0,x1,y1=(315,2120,1370,2490) if pg==105 else (800,1170,3490,3000)
+    pix=np.array(Image.open('recursos/C%d.png'%pg))[y0:y1,x0:x1]
+    labels,_=ndimage.label(pix)
+    centers=[]
+    for y,x in ndimage.find_objects(labels):
+        w=x.stop-x.start;h=y.stop-y.start
+        if (pg==105 and 18<w<30 and h<10) or (pg==155 and 23<=w<=35 and 10<=h<=17):
+            centers.append([x0+x.start+w/2,y0+y.start+h/2])
+    return cKDTree(centers)
+
+def proyectar(pg,xyz):
+    if pg==105:
+        k=21.4852213;angle=5.99839495;e=.277391878
+        o=np.array([50,21.24,100*math.sqrt(.75)])
+        u,v=871.75,2239.83333
+    else:
+        k=10.72124;angle=6+.037922404*6/math.pi;e=.515439419/math.sqrt(1-.515439419**2)
+        o=np.array([0,46,0])
+        u,v=2182.26,2157.93419
+    a=(2-angle)*math.pi/6
+    right=np.array([-math.cos(a),0,math.sin(a)])
+    toward=np.array([-math.sin(a),e,-math.cos(a)])/math.hypot(1,e)
+    down=np.cross(right,toward)
+    return np.array([u,v])+k*np.array([right,down])@(xyz-o)
+
+def obtener(pg):
+    for node in doc['nodes']:
+        prop=node.get('extras',{})
+        if 'mesh' not in node or prop.get('page')!='C%d'%pg:continue
+        motion=prop.get('mov');z=prop['est']
+        if pg==105 and prop.get('ref')!='8-104-308-177':continue
+        if pg==155 and (motion not in ('upper','lower') or motion=='lower' and not 4<=z<=8):continue
+        v=vertices(node)
+        if len(v)<2000:continue
+        a=(2-z)*math.pi/6
+        q=np.array([math.cos(a),0,-math.sin(a)])
+        r=np.array([-math.sin(a),0,-math.cos(a)])
+        radius=100 if motion!='lower' else 107.48 if z==4 else 120.16
+        for i in range(-4,5):
+            for j in (-1,1):
+                u=v@q-5.5*i;w=v@r-radius-j*2.75
+                ring=v[np.abs(np.hypot(u,w)-(.65 if pg==105 else 1.86))<.001]
+                if not len(ring):continue
+                top=ring[ring[:,1]>ring[:,1].max()-.001]
+                point=(top.min(axis=0)+top.max(axis=0))/2
+                yield [pg,prop['label'],z,i+5,'A' if j<0 else 'B'],proyectar(pg,point)
+with open('Registro_proyecciones.csv','w',encoding='utf-8-sig',newline='') as f:
+    w=csv.writer(f,delimiter=';')
+    w.writerow(['Página catálogo','Pieza','Posición en el modelo','Columna visual','Hilera visual','U modelo','V modelo','U plano','V plano','Distancia en píxeles','Estado'])
+    for pg in (105,155):
+        tree=detectar(pg);errors=[];used=set();total=0
+        for info,xy in obtener(pg):
+            total+=1;dd,index=tree.query(xy)
+            row=info+list(np.round(xy,3))
+            if dd<=5 and index not in used:
+                used.add(index);errors.append(dd)
+                row+=[*tree.data[index],round(dd,3),'Centro cotejado']
+            else:row+=['','','','Pendiente de lectura inequívoca']
+            w.writerow(row)
+        print(pg,len(errors),'de',total,'RMSE',round(np.sqrt(np.mean(np.square(errors))),3),'máx.',round(max(errors),3))
+        assert total==(18 if pg==105 else 306)
+        assert len(errors)>=(18 if pg==105 else 290)

@@ -14,7 +14,7 @@ shots=[
  ('estribo',1,444.5,452.333,'Estribo de rechazo · 8-104-308-177',.76),
  ('falta',2,468,472.583,'Cierre incompleto · Solo queda la tapa',.89)
 ]
-folder=Path('/tmp/escenas');folder.mkdir(exist_ok=True)
+folder=Path(os.getenv("GKF_TOMAS","/tmp/escenas"));folder.mkdir(exist_ok=True)
 if __name__=='__main__':
  with sync_playwright() as pw:
   b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--enable-unsafe-swiftshader'])
@@ -28,8 +28,8 @@ if __name__=='__main__':
     const png = view.toDataURL('image/png')
     cam.position.copy(prev);cam.lookAt(controls.target);return png.split(',')[1]
    }}""").replace('await route();window.atlasReady=true',"""await route();window.grab3=await seguidor3D();window.acts=scriptES;window.atlasReady=true""")
-  page.route('**/visor.js',lambda route:route.fulfill(body=src,content_type='text/javascript'))
-  page.goto('http://127.0.0.1:3000/#apertura');page.wait_for_function('window.atlasReady',timeout=120000)
+  page.route('**/visor.js*',lambda route:route.fulfill(body=src,content_type='text/javascript'))
+  page.goto(os.getenv("GKF_URL","http://127.0.0.1:3000/")+"#apertura");page.wait_for_function('window.atlasReady',timeout=120000)
   page.add_style_tag(content='#drawing{position:fixed!important;top:0!important;left:0!important;width:894px!important;height:588px!important;z-index:99!important}')
   start=time.time()
   for key,case,a,b1,caption,t in shots:

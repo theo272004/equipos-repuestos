@@ -1,8 +1,11 @@
 // La cámara sigue un orificio de la primera línea. Se conserva el sistema local del modelo.
 // El ámbar es una ayuda de seguimiento en proyección, no un material de fabricación.
+// C155. Coordenadas relativas de la proyección en reposo, no son carreras de leva.
+function desfaseInferior(n){const i=(n-1)%12+1;return i===4?7.48:i>=5&&i<=8?20.16:0}
+function desfaseSuperior(n){return ({4:4.2,5:-.64,6:4.42,7:6.69})[(n-1)%12+1]||0}
 let baseGLB
 async function modeloCompartido(loader){
- if(!baseGLB)baseGLB=new loader().loadAsync(asset('GKF2600.glb')).catch(err=>{baseGLB=null;throw err})
+ if(!baseGLB)baseGLB=new loader().loadAsync(files['GKF2600.glb']||'GKF2600.glb?v=registro2').catch(err=>{baseGLB=null;throw err})
  return (await baseGLB).scene.clone(true)
 }
 async function seguidor3D(){
@@ -62,7 +65,7 @@ async function seguidor3D(){
  }
  new ResizeObserver(resize).observe(stage);controls.addEventListener('change',flag)
  function config(){
-  let r=102.65,h=37,angle=.45,e=z+.98; height=58
+  let r=102.75,h=37,angle=.45,e=z+.98; height=58
   if(z==1){
    if(id=='tolva'){height=157;h=139}
    if(id=='bloqueo'){height=87;h=80}
@@ -73,7 +76,7 @@ async function seguidor3D(){
   if(z==5){
    r=119;e=z+2;h=44;height=57
    if(id=='polvo'){r=170;h=126;height=228}
-   if(id=='comprime'){e=8;r=172;h=68;height=142;angle=1.23}
+   if(id=='comprime'){e=8;r=168;h=68;height=142;angle=1.23}
   }
   if(z==7){h=40;height=70;e=5.48;angle=.3}
   if(id=='estribo'){h=17;r=100;height=42;e=5.98;angle=.28}
@@ -114,25 +117,26 @@ async function seguidor3D(){
   const failed=caseId==1,late=caseId==2
   const lift=z==7?21*pulse(.26,.58,.73,.94):z==9?9*pulse(.17,.53,.68,.96):z==10&&!late||z==11?30*pulse(.1,.47,.57,.88):z==12?19*pulse(.16,.41,.72,.94):0
   const map=id=='mapa',at=map?Math.max(0,Math.min(1,(t-.23)/.62))*(failed?6:11):0,from=Math.floor(at),step=from+smooth((at-from-.47)/.53),portion=step-from
-  const ring=i=>((i-1)%12+1>=4&&(i-1)%12+1<=8)?24:0
+  const ring=desfaseInferior
   for(let o of active){
    let {est,mov,label}=o.userData
    o.position.set(0,0,0);o.rotation.set(0,0,0)
    if(map&&['upper','lower','torre'].includes(mov)){
     o.rotation.y=-step*Math.PI/6
+    if(mov=='upper')o.position.y=(1-portion)*desfaseSuperior(est+from)+portion*desfaseSuperior(est+from+1)-desfaseSuperior(est)
     if(mov=='lower')o.position.copy(station(est+step,(1-portion)*ring(est+from)+portion*ring(est+from+1)-ring(est),0))
    }
    if(mov=='upper'&&z==9&&id=='alinea')o.position.copy(station(z,-20*(1-f(.18,.74)),0))
-   if(mov=='upper'&&z==4)o.position.copy(station(z,24*(1-f(.15,.8)),0))
+   if(mov=='upper'&&z==4)o.position.copy(station(z,ring(4)*(1-f(.15,.8)),0))
    if(mov=='lift'&&id!='estribo')o.position.y=lift
    if(mov=='mag')o.position.y=-3*pulse(.04,.29,.81,.99)
    if(mov=='slide')o.position.copy(station(z,-7*pulse(.1,.58,.8,.97),0))
    if(mov=='sense'&&z==3)o.position.y=-6*pulse(.13,.48,.7,.91)
    if(mov=='disk'&&id=='comprime'){
     const u=Math.min(4.999,f(.04,.93)*5),j=Math.floor(u),a=(j+(j===4?0:smooth((u-j-.8)/.2)))*Math.PI/3
-    o.rotation.y=a;o.position.x=172*(1-Math.cos(a));o.position.z=172*Math.sin(a)
+    o.rotation.y=a;o.position.x=168.16*(1-Math.cos(a));o.position.z=168.16*Math.sin(a)
    }
-   if(mov=='screw'){let a=t*12*Math.PI;o.rotation.y=a;o.position.x=172*(1-Math.cos(a));o.position.z=172*Math.sin(a)}
+   if(mov=='screw'){let a=t*12*Math.PI;o.rotation.y=a;o.position.x=168.16*(1-Math.cos(a));o.position.z=168.16*Math.sin(a)}
    if(mov=='press'&&id=='comprime'&&label.startsWith('Compresión')){
     let j=+label.slice(-1)-1,u=Math.min(4.999,f(.04,.93)*5)-j
     o.position.y=-10*(smooth((u-.15)/.31)-smooth((u-.53)/.26))
@@ -140,25 +144,26 @@ async function seguidor3D(){
    if(mov=='press'&&id=='traspaso'&&label=='Traspaso')o.position.y=-17*pulse(.31,.54,.58,.76)
    if(mov=='gates'&&id=='traspaso')o.position.z=6*pulse(.12,.29,.76,.9)
   }
-  let upperR=102.65,lowerR=upperR+ring(z),yc=42.6,yb=33.9,ang=0
+  let upperR=102.75,lowerR=upperR+ring(z),yc=42.6+desfaseSuperior(z),yb=39,ang=0
   if(z==1){
    yc=id=='tolva'?185-f(.1,.9)*91:id=='bloqueo'?94-38*f(.15,.67):id=='orienta'?56:id=='asiento'?56-13.4*f(.32,.86):42.6
    ang=id=='tolva'||id=='bloqueo'?Math.PI:id=='orienta'?Math.PI+Math.PI*.5*f(.13,.7):id=='asiento'?-Math.PI*.5*(1-f(.29,.63)):0
-   yb=yc-(id=='vacio'?8.7*f(.25,.71):0)
+   yb=yc-(id=='vacio'?3.6*f(.25,.71):0)
   }
-  if(z==4)upperR+=24*(1-f(.15,.8))
+  if(z==4)upperR+=ring(4)*(1-f(.15,.8))
   if(z==7&&failed)yc+=14*f(.33,.6)+6*f(.64,.92)
   if(failed){yb=yc;lowerR=upperR}
   if(z==9&&id=='alinea')upperR-=20*(1-f(.18,.74))
-  if(id=='cierra')yb+=8.7*f(.17,.53)
+  if(id=='cierra')yb+=3.6*f(.17,.53)
   if(id=='sale'){
    let slide=f(.46,.94)
    upperR+=68*slide;lowerR=upperR;yb=yc=42.6+17*f(.1,.46)-12*slide;ang=-1.28*smooth(slide*2)
   }
   if(id=='aspira')yc+=12*f(.3,.75)
   if(map){
-   upperR=102.65;lowerR=upperR+(failed?0:(1-portion)*ring(1+from)+portion*ring(2+from))
-   yb=failed||step>8?yc:33.9
+   upperR=102.75;lowerR=upperR+(failed?0:(1-portion)*ring(1+from)+portion*ring(2+from))
+   yc=42.6+(1-portion)*desfaseSuperior(1+from)+portion*desfaseSuperior(2+from)
+   yb=failed||step>8?yc:39
   }
   let place=map?step+1:z
   tapa.position.copy(station(place,upperR,yc));cuerpo.position.copy(station(place,lowerR,yb))
@@ -166,20 +171,20 @@ async function seguidor3D(){
   cuerpo.visible=tapa.visible&&!(late&&z>=9)
   for(let obj of [tapa,cuerpo])obj.quaternion.setFromAxisAngle(station(z+3,1,0),ang)
   dose.visible=id=='comprime'||id=='traspaso'
-  if(id=='traspaso')dose.position.copy(station(5,126.65,43-12*f(.31,.54)))
+  if(id=='traspaso')dose.position.copy(station(5,122.91,49.5-13*f(.31,.54)))
   if(id=='comprime'){
    let u=Math.min(4.999,f(.04,.93)*5),j=Math.floor(u),theta=(j+1+(j===4?0:smooth((u-j-.8)/.2)))*Math.PI/3
-   dose.position.set(172-45.35*Math.cos(theta),43,45.35*Math.sin(theta))
+   dose.position.set(168.16-45.25*Math.cos(theta),49.5,45.25*Math.sin(theta))
   }
   otraTapa.visible=otroCuerpo.visible=id=='linea'||z==11&&t<.98
   if(id=='linea'){
-   otraTapa.position.copy(station(2,97.35,60-17.4*f(.16,.51)))
-   otroCuerpo.position.copy(otraTapa.position);otroCuerpo.position.y-=8.7*f(.53,.85)
+   otraTapa.position.copy(station(2,97.25,60-17.4*f(.16,.51)))
+   otroCuerpo.position.copy(otraTapa.position);otroCuerpo.position.y-=3.6*f(.53,.85)
    otraTapa.rotation.set(0,0,0);otroCuerpo.rotation.set(0,0,0)
   }
   if(z==11){
    const slide=f(.46,.94)
-   otraTapa.position.copy(station(11,97.35+68*slide,42.6+17*f(.1,.46)-12*slide))
+   otraTapa.position.copy(station(11,97.25+68*slide,42.6+17*f(.1,.46)-12*slide))
    otroCuerpo.position.copy(otraTapa.position)
    for(let o of [otraTapa,otroCuerpo])o.quaternion.setFromAxisAngle(station(z+3,1,0),-1.28*smooth(slide*2))
   }

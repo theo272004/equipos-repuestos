@@ -6,6 +6,24 @@ Esta carpeta es autónoma. Los PDF de Bosch están en la carpeta superior. La ve
 
 Serie Bosch 745632 · Equipo de planta 17333005 · Sede 4
 
+## Superposición y comprobación
+
+Desde el inicio pulsa **Superponer plano y 3D**. El selector superior permite cambiar de conjunto. Arrastra el control hasta el extremo izquierdo para ver la geometría sola y hasta el derecho para ver el documento. En el centro, el trazo ocre representa la proyección 3D y el negro corresponde al original Bosch. Prueba **En paralelo** para separar ambas vistas. La rueda, el pellizco o los botones de ampliación mantienen las dos capas registradas. Arrastra el dibujo ampliado para recorrerlo y pulsa el porcentaje para volver al encuadre inicial.
+
+| Vista | Referencia | Qué se contrastó |
+|---|---|---|
+| [Máquina](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#comparar) | Manual, PDF 66 | Contornos del bastidor, puertas, armario, panel, apoyos, asas y bocas de la cubierta. Revisión visual. |
+| [Torreta](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#comparar-torreta) | Catálogo, PDF 155 | Plato, caja de accionamiento, segmentos y sus orificios. Se pudieron cotejar 300 de los 306 centros evaluados. |
+| [Estribo](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#comparar-estribo) | Catálogo, PDF 105 | Estribo 8-104-308-177, código 724002271. Se cotejaron los 18 centros de botadores. |
+
+El visor proyecta el mismo GLB que usa el recorrido. Solo cambia el encuadre de la cámara ortográfica. El dibujo se amplía con una escala uniforme. Las llamadas, guías de despiece y piezas que aparecen separadas en la lámina pueden verse únicamente en la capa documental. Quedan diferencias en fijaciones, perfiles de la caja y detalles de los apoyos. Las posiciones aparentes del dibujo están sujetas a su proyección. Las transiciones entre posiciones son didácticas.
+
+### Lectura del registro
+
+[Registro de proyecciones](Registro_proyecciones.csv) contiene los centros en píxeles de las imágenes originales extraídas del catálogo (C105 de 6620 × 4676 y C155 de 9357 × 6613), con origen arriba a la izquierda. Columna e hilera son índices visuales del modelo. No identifican botadores averiados. En C155 se consideran las doce placas superiores y las cinco inferiores expuestas, 18 orificios por placa. En C105 se consideran los 18 botadores del estribo aislado.
+
+Ejecuta `python comprobar_registro.py` con NumPy, SciPy y Pillow. El programa extrae los aros de la malla GLB, aplica la cámara de referencia y busca el centro de cada abertura de la imagen sin repetir coincidencias. Solo coteja centros detectables dentro de cinco píxeles. Los demás quedan señalados como pendientes. El error cuadrático medio de los centros asociados, expresado como raíz de la media de las distancias al cuadrado, es 0,573 px para C155 y 0,603 px para C105. Son residuos de ajuste de las mismas láminas usadas como referencia. No validan cotas, forma completa, tolerancias ni condición física de la máquina. Véase la advertencia del manual en la página 25.
+
 ## Cómo empezar
 
 Abre GKF2600_Recorrido.html en un navegador moderno con WebGL 2 y admite la reproducción al elegir una ruta. El archivo incluye el modelo, la narración en español, los datos de repuestos y las láminas. En la versión modular de este paquete, consulta la sección de edición al final.

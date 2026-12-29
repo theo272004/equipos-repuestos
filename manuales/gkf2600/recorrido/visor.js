@@ -622,9 +622,12 @@ function seccion(id,t,caso){
 }
 // La cámara sigue un orificio de la primera línea. Se conserva el sistema local del modelo.
 // El ámbar es una ayuda de seguimiento en proyección, no un material de fabricación.
+// C155. Coordenadas relativas de la proyección en reposo, no son carreras de leva.
+function desfaseInferior(n){const i=(n-1)%12+1;return i===4?7.48:i>=5&&i<=8?20.16:0}
+function desfaseSuperior(n){return ({4:4.2,5:-.64,6:4.42,7:6.69})[(n-1)%12+1]||0}
 let baseGLB
 async function modeloCompartido(loader){
- if(!baseGLB)baseGLB=new loader().loadAsync(asset('GKF2600.glb')).catch(err=>{baseGLB=null;throw err})
+ if(!baseGLB)baseGLB=new loader().loadAsync(files['GKF2600.glb']||'GKF2600.glb?v=registro2').catch(err=>{baseGLB=null;throw err})
  return (await baseGLB).scene.clone(true)
 }
 async function seguidor3D(){
@@ -684,7 +687,7 @@ async function seguidor3D(){
  }
  new ResizeObserver(resize).observe(stage);controls.addEventListener('change',flag)
  function config(){
-  let r=102.65,h=37,angle=.45,e=z+.98; height=58
+  let r=102.75,h=37,angle=.45,e=z+.98; height=58
   if(z==1){
    if(id=='tolva'){height=157;h=139}
    if(id=='bloqueo'){height=87;h=80}
@@ -695,7 +698,7 @@ async function seguidor3D(){
   if(z==5){
    r=119;e=z+2;h=44;height=57
    if(id=='polvo'){r=170;h=126;height=228}
-   if(id=='comprime'){e=8;r=172;h=68;height=142;angle=1.23}
+   if(id=='comprime'){e=8;r=168;h=68;height=142;angle=1.23}
   }
   if(z==7){h=40;height=70;e=5.48;angle=.3}
   if(id=='estribo'){h=17;r=100;height=42;e=5.98;angle=.28}
@@ -736,25 +739,26 @@ async function seguidor3D(){
   const failed=caseId==1,late=caseId==2
   const lift=z==7?21*pulse(.26,.58,.73,.94):z==9?9*pulse(.17,.53,.68,.96):z==10&&!late||z==11?30*pulse(.1,.47,.57,.88):z==12?19*pulse(.16,.41,.72,.94):0
   const map=id=='mapa',at=map?Math.max(0,Math.min(1,(t-.23)/.62))*(failed?6:11):0,from=Math.floor(at),step=from+smooth((at-from-.47)/.53),portion=step-from
-  const ring=i=>((i-1)%12+1>=4&&(i-1)%12+1<=8)?24:0
+  const ring=desfaseInferior
   for(let o of active){
    let {est,mov,label}=o.userData
    o.position.set(0,0,0);o.rotation.set(0,0,0)
    if(map&&['upper','lower','torre'].includes(mov)){
     o.rotation.y=-step*Math.PI/6
+    if(mov=='upper')o.position.y=(1-portion)*desfaseSuperior(est+from)+portion*desfaseSuperior(est+from+1)-desfaseSuperior(est)
     if(mov=='lower')o.position.copy(station(est+step,(1-portion)*ring(est+from)+portion*ring(est+from+1)-ring(est),0))
    }
    if(mov=='upper'&&z==9&&id=='alinea')o.position.copy(station(z,-20*(1-f(.18,.74)),0))
-   if(mov=='upper'&&z==4)o.position.copy(station(z,24*(1-f(.15,.8)),0))
+   if(mov=='upper'&&z==4)o.position.copy(station(z,ring(4)*(1-f(.15,.8)),0))
    if(mov=='lift'&&id!='estribo')o.position.y=lift
    if(mov=='mag')o.position.y=-3*pulse(.04,.29,.81,.99)
    if(mov=='slide')o.position.copy(station(z,-7*pulse(.1,.58,.8,.97),0))
    if(mov=='sense'&&z==3)o.position.y=-6*pulse(.13,.48,.7,.91)
    if(mov=='disk'&&id=='comprime'){
     const u=Math.min(4.999,f(.04,.93)*5),j=Math.floor(u),a=(j+(j===4?0:smooth((u-j-.8)/.2)))*Math.PI/3
-    o.rotation.y=a;o.position.x=172*(1-Math.cos(a));o.position.z=172*Math.sin(a)
+    o.rotation.y=a;o.position.x=168.16*(1-Math.cos(a));o.position.z=168.16*Math.sin(a)
    }
-   if(mov=='screw'){let a=t*12*Math.PI;o.rotation.y=a;o.position.x=172*(1-Math.cos(a));o.position.z=172*Math.sin(a)}
+   if(mov=='screw'){let a=t*12*Math.PI;o.rotation.y=a;o.position.x=168.16*(1-Math.cos(a));o.position.z=168.16*Math.sin(a)}
    if(mov=='press'&&id=='comprime'&&label.startsWith('Compresión')){
     let j=+label.slice(-1)-1,u=Math.min(4.999,f(.04,.93)*5)-j
     o.position.y=-10*(smooth((u-.15)/.31)-smooth((u-.53)/.26))
@@ -762,25 +766,26 @@ async function seguidor3D(){
    if(mov=='press'&&id=='traspaso'&&label=='Traspaso')o.position.y=-17*pulse(.31,.54,.58,.76)
    if(mov=='gates'&&id=='traspaso')o.position.z=6*pulse(.12,.29,.76,.9)
   }
-  let upperR=102.65,lowerR=upperR+ring(z),yc=42.6,yb=33.9,ang=0
+  let upperR=102.75,lowerR=upperR+ring(z),yc=42.6+desfaseSuperior(z),yb=39,ang=0
   if(z==1){
    yc=id=='tolva'?185-f(.1,.9)*91:id=='bloqueo'?94-38*f(.15,.67):id=='orienta'?56:id=='asiento'?56-13.4*f(.32,.86):42.6
    ang=id=='tolva'||id=='bloqueo'?Math.PI:id=='orienta'?Math.PI+Math.PI*.5*f(.13,.7):id=='asiento'?-Math.PI*.5*(1-f(.29,.63)):0
-   yb=yc-(id=='vacio'?8.7*f(.25,.71):0)
+   yb=yc-(id=='vacio'?3.6*f(.25,.71):0)
   }
-  if(z==4)upperR+=24*(1-f(.15,.8))
+  if(z==4)upperR+=ring(4)*(1-f(.15,.8))
   if(z==7&&failed)yc+=14*f(.33,.6)+6*f(.64,.92)
   if(failed){yb=yc;lowerR=upperR}
   if(z==9&&id=='alinea')upperR-=20*(1-f(.18,.74))
-  if(id=='cierra')yb+=8.7*f(.17,.53)
+  if(id=='cierra')yb+=3.6*f(.17,.53)
   if(id=='sale'){
    let slide=f(.46,.94)
    upperR+=68*slide;lowerR=upperR;yb=yc=42.6+17*f(.1,.46)-12*slide;ang=-1.28*smooth(slide*2)
   }
   if(id=='aspira')yc+=12*f(.3,.75)
   if(map){
-   upperR=102.65;lowerR=upperR+(failed?0:(1-portion)*ring(1+from)+portion*ring(2+from))
-   yb=failed||step>8?yc:33.9
+   upperR=102.75;lowerR=upperR+(failed?0:(1-portion)*ring(1+from)+portion*ring(2+from))
+   yc=42.6+(1-portion)*desfaseSuperior(1+from)+portion*desfaseSuperior(2+from)
+   yb=failed||step>8?yc:39
   }
   let place=map?step+1:z
   tapa.position.copy(station(place,upperR,yc));cuerpo.position.copy(station(place,lowerR,yb))
@@ -788,20 +793,20 @@ async function seguidor3D(){
   cuerpo.visible=tapa.visible&&!(late&&z>=9)
   for(let obj of [tapa,cuerpo])obj.quaternion.setFromAxisAngle(station(z+3,1,0),ang)
   dose.visible=id=='comprime'||id=='traspaso'
-  if(id=='traspaso')dose.position.copy(station(5,126.65,43-12*f(.31,.54)))
+  if(id=='traspaso')dose.position.copy(station(5,122.91,49.5-13*f(.31,.54)))
   if(id=='comprime'){
    let u=Math.min(4.999,f(.04,.93)*5),j=Math.floor(u),theta=(j+1+(j===4?0:smooth((u-j-.8)/.2)))*Math.PI/3
-   dose.position.set(172-45.35*Math.cos(theta),43,45.35*Math.sin(theta))
+   dose.position.set(168.16-45.25*Math.cos(theta),49.5,45.25*Math.sin(theta))
   }
   otraTapa.visible=otroCuerpo.visible=id=='linea'||z==11&&t<.98
   if(id=='linea'){
-   otraTapa.position.copy(station(2,97.35,60-17.4*f(.16,.51)))
-   otroCuerpo.position.copy(otraTapa.position);otroCuerpo.position.y-=8.7*f(.53,.85)
+   otraTapa.position.copy(station(2,97.25,60-17.4*f(.16,.51)))
+   otroCuerpo.position.copy(otraTapa.position);otroCuerpo.position.y-=3.6*f(.53,.85)
    otraTapa.rotation.set(0,0,0);otroCuerpo.rotation.set(0,0,0)
   }
   if(z==11){
    const slide=f(.46,.94)
-   otraTapa.position.copy(station(11,97.35+68*slide,42.6+17*f(.1,.46)-12*slide))
+   otraTapa.position.copy(station(11,97.25+68*slide,42.6+17*f(.1,.46)-12*slide))
    otroCuerpo.position.copy(otraTapa.position)
    for(let o of [otraTapa,otroCuerpo])o.quaternion.setFromAxisAngle(station(z+3,1,0),-1.28*smooth(slide*2))
   }
@@ -1113,15 +1118,19 @@ async function createCAD(){
  const hi=new T.MeshBasicMaterial({color:0xa86e31,transparent:true,opacity:.45,side:T.DoubleSide,depthWrite:false,clippingPlanes:[plane]})
  let id=0,scale=1,last=0,clock=0,play=false,drawLater=true,cut=false,chosen='',localCenter,spread=0,dist=400,focus=null
  function resize(){let w=host.clientWidth,h=host.clientHeight;if(!w||!h)return
- if(compareMode)placeRef(w,h);const ratio=Math.min(2,Math.max(1.3,devicePixelRatio),2400/w);ren.setPixelRatio(ratio);ren.setSize(w,h)
+ const ratio=Math.min(2.25,Math.max(compareMode?2:1.55,devicePixelRatio),3060/w);ren.setPixelRatio(ratio);ren.setSize(w,h)
  rt.setSize(Math.floor(w*ratio),Math.floor(h*ratio));shader.uniforms.px.value.set(1/rt.width,1/rt.height)
- scale=Math.min(w/(dist*1.2),h/dist)
- cam.right=w/(scale*2);cam.left=-cam.right;cam.top=h/(scale*2);cam.bottom=-cam.top;cam.updateProjectionMatrix();drawLater=true}
+ const reg=compareMode?placeRef(w,h):null
+ scale=reg?reg.k:Math.min(w/(dist*1.2),h/dist)
+ const x=reg?reg.x:w/2,y=reg?reg.y:h/2
+ cam.left=-x/scale;cam.right=(w-x)/scale;cam.top=y/scale;cam.bottom=(y-h)/scale
+
+ cam.updateProjectionMatrix();drawLater=true}
  function angle(e){return (2-e)*Math.PI/6}
  function radial(e,r,h){return Vec(-Math.sin(angle(e))*r,h,-Math.cos(angle(e))*r)}
  function reset(isolated=''){
  id=zone;isolatedRef=isolated
- refSpec=isolated=='8-104-308-177'?['C105',54.9,150.55,68,25,1.17]:isolated?null:id==0?['M66',241,211,500,424,1.09]:id==14?['C155',99,122.5,149,162,1.05]:null
+ refSpec=isolated=='8-104-308-177'?registros.C105:isolated?null:id==0?registros.M66:id==14?registros.C155:null
  $('compare').hidden=!refSpec
  if(compareMode)endCompare()
  clock=0;$('name').textContent=titles[zone];$('next').textContent='Restablecer';$('controls').hidden=!!isolated;cut=false;chosen='';play=false;$('spread').value=0;spread=0;$('cycle').textContent='Reproducir';$('cut').textContent='Corte'
@@ -1134,13 +1143,20 @@ async function createCAD(){
  }
  localCenter=bound.getCenter(Vec(0,0,0));let size=bound.getSize(Vec(0,0,0))
  dist=Math.max(size.x*.94,size.z*.94,size.y,50)*1.35
- if(id==0){dist=1130;localCenter=Vec(0,95,0)};if(id==14){dist=324;localCenter=Vec(0,-20,0)}
+ if(id==0){dist=1175;localCenter=Vec(0,118/Math.sqrt(1-.236**2),0)};if(id==14){dist=320;localCenter=Vec(0,46-(2730-2157.93419)/10.72124/Math.sqrt(1-.515439419**2),0)}
  if(isolated){dist=Math.max(10,Math.hypot(size.x,size.z)*.95,size.y*1.3);if(isolated=='8-104-308-177')dist=38}
- let dir=id>0&&id<13?radial(id==7?8.08:id+1.15,1,id==5?.78:.52):Vec(1,.365,1)
- if(id==14)dir=radial(6,1,.59);if(isolated=='8-104-308-177')dir=radial(5.98,1,.265)
+ let dir=id>0&&id<13?radial(id==7?8.08:id+1.15,1,id==5?.78:.52):Vec(1,Math.SQRT2*.236/Math.sqrt(1-.236**2),1)
+ if(id==14)dir=radial(6+.037922404*6/Math.PI,1,.515439419/Math.sqrt(1-.515439419**2))
+ if(isolated=='8-104-308-177'){
+  dir=radial(5.99839495,1,.277391878)
+  localCenter=radial(7,100,21.24-(2330-2239.83333)/21.4852213/Math.sqrt(1-.267298626**2))
+  dist=44
+ }
  orbit.target.copy(localCenter);cam.position.copy(localCenter).addScaledVector(dir,1100);cam.zoom=1;orbit.update();resize()
  }
  function frame(){
+ const tint=compareMode==='mix'?Math.min(1,+$('mix').value/22):0
+ shader.uniforms.ink.value.set(.1+tint*.56,.105+tint*.165,.1-tint*.075)
  let f=Math.sin(clock*Math.PI)**2,spread=+$('spread').value/100,zoomSpread=spread*(id==0?100:dist*.098)
  plane.constant=cut?localCenter.x:1200
  for(let o of parts){
@@ -1157,7 +1173,8 @@ async function createCAD(){
   if(id==14&&['lower','upper','torre'].includes(m)){
    let step=clock*12,at=Math.floor(step),r=Math.max(0,Math.min(1,(step-at-.57)/.43));r=r*r*(3-2*r)
    o.rotation.y=-(at+r)*Math.PI/6
-   if(m=='lower'){const ring=v=>((v-1)%12+1>=4&&(v-1)%12+1<=8)?24:0
+   if(m=='upper')o.position.y+=(1-r)*desfaseSuperior(e+at)+r*desfaseSuperior(e+at+1)-desfaseSuperior(e)
+   if(m=='lower'){const ring=desfaseInferior
    o.position.add(radial(e+at+r,(1-r)*ring(e+at)+r*ring(e+at+1)-ring(e),0))}
   }
   if(m=='lift')o.position.y+=f*({7:20,9:12,10:28,11:28,12:21}[e]||0)
@@ -1167,7 +1184,7 @@ async function createCAD(){
   if(m=='slide')o.position.add(radial(e,-6*f,0))
   if(m=='press')o.position.y-=f*10
   if(m=='gates')o.position.z+=f*4
-  if(m=='screw'||m=='disk'){let a=m=='screw'?clock*2*Math.PI:Math.max(0,(clock-.76)/.24)*Math.PI/3;o.rotation.y=a;o.position.x+=172*(1-Math.cos(a));o.position.z+=172*Math.sin(a)}
+  if(m=='screw'||m=='disk'){let a=m=='screw'?clock*2*Math.PI:Math.max(0,(clock-.76)/.24)*Math.PI/3;o.rotation.y=a;o.position.x+=168.16*(1-Math.cos(a));o.position.z+=168.16*Math.sin(a)}
   if(m=='drive'){let a=clock*2*Math.PI;o.rotation.x=a;o.position.y+=70*(Math.cos(a)-1);o.position.z+=70*Math.sin(a)}
  }
  ren.setRenderTarget(rt);ren.render(scene,cam);ren.setRenderTarget(null);ren.render(screen,qc)
@@ -1205,42 +1222,101 @@ async function createCAD(){
   }
  }
  requestAnimationFrame(loop)
- return {resize,reset,orbit,isolate(k){reset(k)},clear(){chosen='';drawLater=true},highlight(key){if(!parts.some(o=>o.visible&&o.userData.ref==key))return;chosen=key;drawLater=true}}
+ return {resize,reset,orbit,repaint(){drawLater=true},isolate(k){reset(k)},clear(){chosen='';drawLater=true},highlight(key){if(!parts.some(o=>o.visible&&o.userData.ref==key))return;chosen=key;drawLater=true}}
 }
-let refSpec=null,compareMode='',isolatedRef=''
+// Registro de cámara. Coordenadas sobre los píxeles originales, sin deformar el plano.
+// M66 se expresa a 3 px/pt y las dos láminas en su trama nativa.
+const registros={
+ M66:{width:1281,x:640,y:543,w:1281,h:1086,scale:1,page:'Manual · 66',label:'Máquina'},
+ C155:{width:9357,x:2182.26,y:2730,w:2800,h:3050,scale:10.72124,page:'Catálogo · 155',label:'Torreta'},
+ C105:{width:6620,x:871.75,y:2330,w:1082,h:410,scale:21.4852213,page:'Catálogo · 105',label:'Estribo'}
+}
+let refSpec=null,compareMode='',isolatedRef='',magnify=1,offX=0,offY=0
 function placeRef(w,h){
- if(!refSpec)return
- const [src,x,y,rw,rh,ratio]=refSpec,originalW=src[0]=='C'?430:500
- let s=Math.min(w/1.2,h)*ratio/rw
- if(src=='M66')s=Math.min(w/1.2,h)*.915/424
- if(src=='C155')s=Math.min(w/1.2,h)*1.05/rh
+ const r=refSpec
+ const s=Math.min((w-12)/r.w,(h-(compareMode=='pair'&&innerWidth<=740?93:103))/r.h)*magnify
+ const k=Math.max(.001,s),x=w/2+offX,y=h/2+offY-4
  const v=$('refView'),im=$('reference')
- Object.assign(v.style,{width:rw*s+'px',height:rh*s+'px',left:(w-rw*s)/2+'px',top:(h-rh*s)/2+'px'})
- Object.assign(im.style,{width:originalW*s+'px',left:(rw/2-x)*s+'px',top:(rh/2-y)*s+'px'})
+ Object.assign(v.style,{width:r.w*k+'px',height:r.h*k+'px',left:x-r.w*k/2+'px',top:y-r.h*k/2+'px'})
+ Object.assign(im.style,{width:r.width*k+'px',left:(r.w/2-r.x)*k+'px',top:(r.h/2-r.y)*k+'px'})
+ return {k:k*r.scale,x,y}
 }
 function endCompare(){
- compareMode='';$('cad').classList.remove('pair');$('comparison').hidden=$('sheetRef').hidden=true;$('controls').hidden=!!isolatedRef
+ drags.clear()
+ compareMode='';$('cad').classList.remove('pair');$('comparison').hidden=$('sheetRef').hidden=$('cmpTop').hidden=true;$('controls').hidden=!!isolatedRef
  $('compare').textContent='Comparar';cad.orbit.enabled=true;cad.resize()
  $('source').textContent='Modelo 3D  /  Geometría estimada · sin escala'
 }
+function blend(){
+ const v=Number($('mix').value)
+ cad.repaint()
+ $('sheetRef').style.opacity=compareMode=='pair'?1:v/100
+ $('mix').setAttribute('aria-valuetext',v+' % plano Bosch')
+}
 function arrange(pair){
  compareMode=pair?'pair':'mix';$('cad').classList.toggle('pair',pair)
- $('sheetRef').style.opacity=pair?1:$('mix').value/100
  $('pair').textContent=pair?'Superponer':'En paralelo'
- $('mix').parentElement.hidden=pair;cad.resize()
+ $('mix').parentElement.hidden=pair;blend();cad.resize()
 }
-$('mix').oninput=()=>arrange(false)
+function zoomRegistration(n,x=0,y=0){
+ const z=Math.min(7,Math.max(1,n))
+ offX=z===1?0:x+(offX-x)*z/magnify;offY=z===1?0:y+(offY-y)*z/magnify
+ magnify=z;$('fitRegistration').textContent=Math.round(z*100)+' %'
+ $('minusRegistration').disabled=z<=1;$('plusRegistration').disabled=z>=7
+ cad.resize()
+}
+$('minusRegistration').onclick=()=>zoomRegistration(magnify/1.45)
+$('plusRegistration').onclick=()=>zoomRegistration(magnify*1.45)
+$('fitRegistration').onclick=()=>zoomRegistration(1)
+const drags=new Map()
+const onSheet=e=>compareMode&&!e.target.closest('button,input,select,label,#comparison,#cmpTop')
+stage.addEventListener('wheel',e=>{
+ if(!onSheet(e))return
+ e.preventDefault()
+ const rect=$('cad').getBoundingClientRect()
+ const pos=(p,v,s)=>((p-v)%s+s)%s-s/2
+ zoomRegistration(magnify*Math.exp(-e.deltaY*.0016),pos(e.clientX,rect.left,rect.width),pos(e.clientY,rect.top,rect.height))
+},{passive:false,capture:true})
+stage.addEventListener('pointerdown',e=>{
+ if(!onSheet(e))return
+ stage.setPointerCapture(e.pointerId);drags.set(e.pointerId,[e.clientX,e.clientY])
+})
+stage.addEventListener('pointermove',e=>{
+ if(!compareMode||!drags.has(e.pointerId))return
+ const [x,y]=drags.get(e.pointerId),u=e.clientX,v=e.clientY
+ if(drags.size===2){
+  const [a,b]=[...drags.entries()].find(([k])=>k!==e.pointerId)[1]
+  zoomRegistration(magnify*Math.hypot(u-a,v-b)/Math.max(1,Math.hypot(x-a,y-b)))
+ }else if(magnify>1){
+  const limit=(value,max)=>Math.min(max,Math.max(value,-max))
+  offX=limit(offX+u-x,$('refView').offsetWidth/2);offY=limit(offY+v-y,$('refView').offsetHeight/2);cad.resize()
+ }
+ drags.set(e.pointerId,[u,v])
+})
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(ev,e=>drags.delete(e.pointerId))
+$('mix').oninput=blend
 $('pair').onclick=()=>arrange(compareMode!='pair')
 $('compare').onclick=()=>{
  if(compareMode){endCompare();return}
  closePanel();let name=$('name').textContent
  cad.reset(isolatedRef);cad.orbit.enabled=false;$('name').textContent=name
- $('controls').hidden=true;$('comparison').hidden=$('sheetRef').hidden=false;$('compare').textContent='Cerrar comparación'
- let src=refSpec[0];$('reference').src=asset('recursos/'+src+(src[0]=='M'?'.svg':'.png'))
- $('source').textContent=(src[0]=='M'?'Manual':'Catálogo')+' PDF '+src.slice(1)+' / Comparación visual · sin escala'
+ $('controls').hidden=true;$('comparison').hidden=$('sheetRef').hidden=$('cmpTop').hidden=false;$('compare').textContent='Cerrar comparación'
+ const src=Object.keys(registros).find(k=>registros[k]===refSpec)
+ $('cmpSelect').value=src
+ $('reference').src=asset('recursos/'+src+(src[0]=='M'?'.svg':'.png'))
+ $('source').textContent=refSpec.page+'   /   Ajuste visual · geometría pendiente de verificar'
  if(isolatedRef)$('next').textContent='Montar'
- $('mix').value=48;arrange(true)
+ $('mix').value=50;offX=offY=0;magnify=1;arrange(false);zoomRegistration(1)
 }
+async function cotejar(code){
+ const n=code=='C155'?14:code=='C105'?7:0
+ guia.explore();await jump(n,code,false);await showCAD()
+ if(!solid)return
+ if(n===7){cad.isolate('8-104-308-177');$('name').textContent='Estribo de expulsión · 8-104-308-177'}
+ $('compare').click()
+}
+$('cmpSelect').onchange=e=>cotejar(e.target.value)
+$('homeCompare').onclick=()=>cotejar('M66')
 let pending=false
 function leaveCAD(){if(compareMode)endCompare();$('compare').hidden=true;solid=false;$('cad').hidden=$('controls').hidden=true;layer.hidden=false;$('three').innerHTML=cube+'3D';$('hint').hidden=false;$('loading').hidden=true;title();origin()}
 async function showCAD(){
@@ -1269,7 +1345,7 @@ async function route(){
  if(key=='torreta'){await jump(14,'M67',false);return}
  if(key=='inspeccion'){await jump(0,'M66',false);agenda();return}
  if(/^([1-9]|1[0-2])$/.test(key)){let z=Number(key);await jump(z,[4,6,8].includes(z)?books[z][1]:books[z][0],false);return}
- if(key=='comparar'){await jump(0,'M66',false);await showCAD();if(solid)$('compare').click();return}
+ if(['comparar','comparar-torreta','comparar-estribo'].includes(key)){await cotejar(key=='comparar'?'M66':key=='comparar-torreta'?'C155':'C105');return}
  let r=rows.find(r=>r[7].split(', ').includes(key)||r[2]==key)
  if(r){await piece(r);return}
  await jump(0,'M66',false)

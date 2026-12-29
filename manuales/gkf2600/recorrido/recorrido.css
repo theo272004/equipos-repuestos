@@ -114,3 +114,7 @@ body.guiding #screen,body.guiding aside,body.guiding #tip{display:none!important
 .asbFrame img{position:absolute;width:210.744%;left:-105.372%;top:-48.6607%;filter:grayscale(1);pointer-events:none}
 .asbFrame svg{position:absolute;inset:0;width:100%;height:100%;stroke:#9d510c;stroke-width:3.5;fill:#ebaa4844}
 .asbFrame svg>*{transition:opacity .4s}.asbFrame path{fill:none;stroke-width:5}
+
+.artTools{display:flex;align-items:center;justify-content:center;gap:18px}
+#guide #homeCompare{font-size:14px;color:#834215;font-weight:600}
+@media(max-width:740px){.artTools{gap:6px}#guide #homeCompare{font-size:12px;padding:3px}}

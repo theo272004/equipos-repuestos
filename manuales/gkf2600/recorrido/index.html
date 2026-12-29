@@ -9,6 +9,19 @@ aside{position:fixed;z-index:10;right:0;top:0;bottom:0;width:min(415px,40vw);bac
 @media(max-width:740px){body.open #screen{margin:0; height:51dvh}aside{height:49dvh;top:auto;width:100%;transform:translateY(100%);border-top:1px solid #bbb}aside .top{min-height:42px;padding:3px 17px}#body{padding:0 17px 40px}#tabs{margin:0 17px;gap:12px}#brand i,.opt{display:none}#brand{font-size:16px}#actions{gap:15px}#actions button{font-size:13px}header{height:51px}footer{height:106px;flex-wrap:wrap;align-content:center;gap:3px}#caption{width:100%}#caption strong{font-size:18px}#source{font-size:10px;margin-top:3px}main{inset:51px 0 106px}body.open main{inset:51px 0 0}body.open footer{display:none}.commands{width:100%;justify-content:space-between;font-size:14px}#hint{font-size:11px;max-width:95%;white-space:normal;width:100%}#trail{top:0}#reset{top:0}#controls{gap:8px;bottom:0;padding:0}#controls input{width:70px}#tags button{font-size:12px}#headTitle{font-size:13px}#tip{display:none}body.open #hint{display:none}}
 #compare{position:absolute;right:3.2vw;top:10px;background:white;z-index:2;font-size:13px}#sheetRef{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:white}#refView{position:absolute;overflow:hidden}#refView img{position:absolute;filter:grayscale(1)}#comparison{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);background:white;font-size:13px;white-space:nowrap}#comparison input{accent-color:#333;width:115px}#comparison label{display:flex;gap:10px;align-items:center}#cad.pair{left:50%}#cad.pair+#sheetRef{right:50%;border-right:1px solid #e6e6e6}#compare:hover{text-decoration:underline}#body dl{grid-template-columns: 38% 1fr}
 @media(max-width:740px){#compare{top:0}#comparison{font-size:12px;gap:14px}#comparison input{width:79px}#cad.pair{left:0;top:50%}#cad.pair+#sheetRef{right:0;bottom:50%;border-bottom:1px solid #ddd;border-right:0}}
+#cmpTop{position:absolute;top:13px;left:50%;transform:translateX(-50%);z-index:2}
+#cmpSelect{color:inherit;cursor:pointer;font:inherit;font-size:14px;font-weight:600;border:0;background:white;padding:7px}
+#comparison{z-index:2;padding:4px 13px;border:1px solid #dededa;border-radius:6px;bottom:6px}
+#cmpZoom{display:flex;align-items:center;border-left:1px solid #ddd;padding-left:10px}
+#cmpZoom button{font-size:19px;padding:3px 9px}
+#cmpZoom button:disabled{color:#999}
+#cmpZoom #fitRegistration{font-size:12px;min-width:60px}
+#comparison label{color:#24261e}
+#comparison label span{color:#95490d;font-weight:600}
+#comparison input{width:clamp(85px,14vw,215px);accent-color:#93440b}
+#stage:has(#comparison:not([hidden])) #trail{display:none}
+#stage:has(#comparison:not([hidden])) #compare{top:14px}
+@media(max-width:740px){#cmpSelect{font-size:12px;padding:4px}#cmpTop{left:10px;transform:none;top:4px}#comparison{gap:2px 9px;justify-content:center;max-width:96%;padding:3px 6px;flex-wrap:wrap;width:max-content}#comparison label{gap:4px}#cmpZoom button{padding:2px 7px}#cmpZoom{padding-left:4px}#cmpZoom #fitRegistration{min-width:48px}#stage:has(#comparison:not([hidden])) #compare{top:4px}}
 /* CURSO */:root{--amber:#995014;--faint:#f8f8f5;--line:#ddded8;--ink:#232522}
 body.guiding #screen,body.guiding aside,body.guiding #tip{display:none!important}
 #guide{height:100%;display:flex;flex-direction:column;overflow:auto;color:var(--ink);--pad:clamp(22px,3.6vw,76px)}
@@ -125,13 +138,17 @@ body.guiding #screen,body.guiding aside,body.guiding #tip{display:none!important
 .asbFrame img{position:absolute;width:210.744%;left:-105.372%;top:-48.6607%;filter:grayscale(1);pointer-events:none}
 .asbFrame svg{position:absolute;inset:0;width:100%;height:100%;stroke:#9d510c;stroke-width:3.5;fill:#ebaa4844}
 .asbFrame svg>*{transition:opacity .4s}.asbFrame path{fill:none;stroke-width:5}
+
+.artTools{display:flex;align-items:center;justify-content:center;gap:18px}
+#guide #homeCompare{font-size:14px;color:#834215;font-weight:600}
+@media(max-width:740px){.artTools{gap:6px}#guide #homeCompare{font-size:12px;padding:3px}}
 /* FINCURSO */</style>
 <script type=importmap>{"imports":{"three":"./lib/three.js","orbit":"./lib/orbit.js","loader":"./lib/loader.js","utils":"./lib/utils.js"}}</script></head>
 <body><!-- GUIA --><div id="guide" hidden>
  <div class="ghead"><button id="gbrand" aria-label="Inicio del recorrido">GKF 2600 <span>Farmacápsulas</span></button>
  <div class="grow"></div><button id="cases">Cambiar recorrido</button><button id="gExplore">Explorar máquina</button><button id="gFull" title="Pantalla completa" aria-label="Pantalla completa"></button></div>
  <div id="start">
-  <div id="startArt"><img id="startImg" alt="Vista general Bosch, manual página 66"><button id="openMachine">Abrir el plano de la máquina</button></div>
+  <div id="startArt"><img id="startImg" alt="Vista general Bosch, manual página 66"><div class="artTools"><button id="openMachine">Abrir el plano</button><button id="homeCompare">Superponer plano y 3D</button></div></div>
   <div id="startText">
    <small>Manual interactivo &nbsp; / &nbsp; Bosch</small>
    <h1>Sigue una cápsula</h1>
@@ -170,7 +187,7 @@ body.guiding #screen,body.guiding aside,body.guiding #tip{display:none!important
  <dialog id="chapters"><div class="chapterTitle"><strong>Ir a un paso</strong><button id="xChapters" aria-label="Cerrar índice"></button></div><div id="choices"></div></dialog>
 </div>
 <!-- /GUIA --><div id="screen"><header><div class="row"><button id="guidedBack">Recorridos</button><button id="brand">GKF 2600 <i>Farmacápsulas</i></button></div><div class="row" id="actions"><button id="three">3D</button><button id="index">Piezas</button><button id="plan">Inspección</button><button id="full" title="Pantalla completa" aria-label="Pantalla completa"></button></div></header>
-<main id="stage"><div id="layer"><div id="plate"></div><div id="pick" hidden></div></div><svg id="wires"></svg><div id="tags"></div><div id="cad" hidden></div><div id="sheetRef" hidden><div id="refView"><img alt="Referencia original Bosch" id="reference"></div></div><button id="compare" hidden>Comparar</button><div class="row" id="comparison" hidden><button id="pair">En paralelo</button><label>3D <input type="range" min="0" max="100" value="48" id="mix" aria-label="Opacidad del original"> Plano</label></div><button id="trail"></button><button id="reset" hidden>Ajustar vista</button><div id="hint"></div><div id="controls" class="row" hidden><label for="spread">Despiece</label><input type="range" min="0" max="100" value="0" id="spread"><button id="cut">Corte</button><button id="cycle">Reproducir</button></div><div id="loading">Abriendo el plano…</div></main>
+<main id="stage"><div id="layer"><div id="plate"></div><div id="pick" hidden></div></div><svg id="wires"></svg><div id="tags"></div><div id="cad" hidden></div><div id="sheetRef" hidden><div id="refView"><img alt="Referencia original Bosch" id="reference"></div></div><div id="cmpTop" hidden><select id="cmpSelect" aria-label="Conjunto y página Bosch"><option value="M66">Máquina · M66</option><option value="C155">Torreta · C155</option><option value="C105">Estribo · C105</option></select></div><button id="compare" hidden>Comparar</button><div class="row" id="comparison" hidden><button id="pair">En paralelo</button><label><span>3D</span> <input type="range" min="0" max="100" value="48" id="mix" aria-label="Opacidad del original"> Plano</label><div id="cmpZoom"><button aria-label="Alejar" id="minusRegistration">−</button><button id="fitRegistration" title="Restablecer encuadre">100 %</button><button aria-label="Ampliar" id="plusRegistration">+</button></div></div><button id="trail"></button><button id="reset" hidden>Ajustar vista</button><div id="hint"></div><div id="controls" class="row" hidden><label for="spread">Despiece</label><input type="range" min="0" max="100" value="0" id="spread"><button id="cut">Corte</button><button id="cycle">Reproducir</button></div><div id="loading">Abriendo el plano…</div></main>
 <footer><div id="caption"><strong id="name"></strong><small id="source"></small></div><div class="row commands"><button id="prev"></button><button id="list">Láminas</button><button id="next"></button></div></footer></div>
 <aside><div class="top row"><button id="return"></button><strong id="headTitle"></strong><button id="close" aria-label="Cerrar"></button></div><div id="tabs" class="row"></div><div id="body"></div></aside><div id="tip" hidden></div>
-<script type=module src="visor.js"></script></body></html>
+<script type=module src="visor.js?v=registro2"></script></body></html>
