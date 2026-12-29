@@ -108,7 +108,7 @@ async function seguidor3D(){
    if(label=='Vástago sin identificar')o.visible=false
    if(!o.visible)continue
    active.push(o)
-   const ghost=id!='mapa'&&(/Depósito|Embudo|Cubierta|Bloque orientador|Almacén|Guía de salida/.test(label)||z==5&&mov=='disk'||z==5&&id=='comprime'&&mov=='press')
+   const ghost=id!='mapa'&&(/Depósito|Embudo|Cubierta|Bloque orientador|Almacén|Guía de salida|Poste de cierre|Perno de apriete del poste|Manguera de cables|Mando de apriete del cabezal/.test(label)||z==5&&mov=='disk'||z==5&&id=='comprime'&&mov=='press')
    o.material=ghost?glass:mov&&!['upper','lower','torre','feed'].includes(mov)?motion:white
    if(!o.edge&&o.geometry.attributes.position.count<100000){
     o.edge=new T.LineSegments(new T.EdgesGeometry(o.geometry,35),edge);o.add(o.edge)
@@ -120,7 +120,7 @@ async function seguidor3D(){
  function update(t){
   const smooth=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},f=(a,b)=>smooth((t-a)/(b-a)),pulse=(a,b,c,d)=>f(a,b)-f(c,d)
   const failed=caseId==1,late=caseId==2
-  const lift=z==7?22.7*pulse(.26,.58,.73,.94):z==9?9*pulse(.17,.53,.68,.96):z==10&&!late||z==11?30*pulse(.1,.47,.57,.88):z==12?19*pulse(.16,.41,.72,.94):0
+  const lift=z==7?22.7*pulse(.26,.58,.73,.94):z==9?18.7*pulse(.17,.53,.68,.96):z==10&&!late||z==11?30*pulse(.1,.47,.57,.88):z==12?19*pulse(.16,.41,.72,.94):0
   const map=id=='mapa',at=map?Math.max(0,Math.min(1,(t-.23)/.62))*(failed?6:11):0,from=Math.floor(at),step=from+smooth((at-from-.47)/.53),portion=step-from
   const ring=desfaseInferior
   for(let o of active){

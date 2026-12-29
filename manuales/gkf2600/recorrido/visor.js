@@ -730,7 +730,7 @@ async function seguidor3D(){
    if(label=='Vástago sin identificar')o.visible=false
    if(!o.visible)continue
    active.push(o)
-   const ghost=id!='mapa'&&(/Depósito|Embudo|Cubierta|Bloque orientador|Almacén|Guía de salida/.test(label)||z==5&&mov=='disk'||z==5&&id=='comprime'&&mov=='press')
+   const ghost=id!='mapa'&&(/Depósito|Embudo|Cubierta|Bloque orientador|Almacén|Guía de salida|Poste de cierre|Perno de apriete del poste|Manguera de cables|Mando de apriete del cabezal/.test(label)||z==5&&mov=='disk'||z==5&&id=='comprime'&&mov=='press')
    o.material=ghost?glass:mov&&!['upper','lower','torre','feed'].includes(mov)?motion:white
    if(!o.edge&&o.geometry.attributes.position.count<100000){
     o.edge=new T.LineSegments(new T.EdgesGeometry(o.geometry,35),edge);o.add(o.edge)
@@ -742,7 +742,7 @@ async function seguidor3D(){
  function update(t){
   const smooth=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},f=(a,b)=>smooth((t-a)/(b-a)),pulse=(a,b,c,d)=>f(a,b)-f(c,d)
   const failed=caseId==1,late=caseId==2
-  const lift=z==7?22.7*pulse(.26,.58,.73,.94):z==9?9*pulse(.17,.53,.68,.96):z==10&&!late||z==11?30*pulse(.1,.47,.57,.88):z==12?19*pulse(.16,.41,.72,.94):0
+  const lift=z==7?22.7*pulse(.26,.58,.73,.94):z==9?18.7*pulse(.17,.53,.68,.96):z==10&&!late||z==11?30*pulse(.1,.47,.57,.88):z==12?19*pulse(.16,.41,.72,.94):0
   const map=id=='mapa',at=map?Math.max(0,Math.min(1,(t-.23)/.62))*(failed?6:11):0,from=Math.floor(at),step=from+smooth((at-from-.47)/.53),portion=step-from
   const ring=desfaseInferior
   for(let o of active){
@@ -1193,7 +1193,7 @@ async function createCAD(){
    if(m=='lower'){const ring=desfaseInferior
    o.position.add(radial(e+at+r,(1-r)*ring(e+at)+r*ring(e+at+1)-ring(e),0))}
   }
-  if(m=='lift')o.position.y+=(e==7?pose:0)+f*({7:22.7-pose,9:12,10:28,11:28,12:21}[e]||0)
+  if(m=='lift')o.position.y+=(e==7||e==9?pose:0)+f*({7:22.7-pose,9:12-pose,10:28,11:28,12:21}[e]||0)
   if(m=='sense')o.position.y-=4*f
   if(m=='mag')o.position.y-=3*f
   if(m=='vac')o.position.y+=1.4*f
@@ -1259,7 +1259,10 @@ const registros={
  B96:{img:'C96',width:7015,x:5740,y:1910,w:640,h:860,scale:6.44154,est:5,az:5.99839495,sen:.57735027,p:[0,182.51,119],uv:[5546,1678.8],pose:-13,ver:u=>u.page=='C96'&&/ 3$/.test(u.label)||u.label=='Compresión 3',page:'Catálogo · 96',label:'Campana de compresión'},
  D191:{img:'C191',width:6620,x:5340,y:2050,w:760,h:540,scale:4.29466,est:5,az:5.99839495,sen:.57735027,p:[0,182.51,119],uv:[5341.25,1772.9],abierta:1,ver:u=>u.page=='C191'&&/^(disk|gate)/.test(u.mov),page:'Catálogo · 191',label:'Brida y correderas'},
  T79:{img:'C79',width:4677,x:3675,y:1385,w:1130,h:770,scale:4.29466,est:5,az:5.99839495,sen:.57735027,p:[0,182.51,119],uv:[3676.3,1136.3],ver:u=>u.page=='C80',page:'Catálogo · 79',label:'Cubierta del disco'},
- A42:{img:'C42',width:6622,x:5640,y:1340,w:1560,h:1400,scale:5.36833,est:5,az:5.99839495,sen:.57735027,p:[0,182.51,-5.8],uv:[5630,849],pose:-13,ver:u=>u.page=='C42',page:'Catálogo · 42',label:'Accionamiento de dosificación'}
+ A42:{img:'C42',width:6622,x:5640,y:1340,w:1560,h:1400,scale:5.36833,est:5,az:5.99839495,sen:.57735027,p:[0,182.51,-5.8],uv:[5630,849],pose:-13,ver:u=>u.page=='C42',page:'Catálogo · 42',label:'Accionamiento de dosificación'},
+ // Posición 9. C107 usa la mesa de C94. C109 se dibuja suelto y se ata a la esquina superior del cabezal.
+ Q107:{img:'C107',width:9362,x:7250,y:3960,w:640,h:1430,scale:4.29466,est:9,az:5.99839495,sen:.57735027,p:[0,100,0],uv:[7328.6,3669.3],pose:18.7,ver:u=>u.page=='C107',page:'Catálogo · 107',label:'Estación de cierre'},
+ Q109:{img:'C109',width:9362,x:8510,y:4050,w:800,h:1280,scale:10.73665,est:9,az:10.4367,sen:.415,p:[25.55,119.7,95.8],uv:[8407,3714],ver:u=>u.page=='C109',page:'Catálogo · 109',label:'Cabezal de sensores de cierre'}
 }
 let refSpec=null,compareMode='',isolatedRef='',magnify=1,offX=0,offY=0
 function placeRef(w,h){
@@ -1375,7 +1378,7 @@ async function route(){
  if(key=='torreta'){await jump(14,'M67',false);return}
  if(key=='inspeccion'){await jump(0,'M66',false);agenda();return}
  if(/^([1-9]|1[0-2])$/.test(key)){let z=Number(key);await jump(z,[4,6,8].includes(z)?books[z][1]:books[z][0],false);return}
- const comparar={comparar:'M66','comparar-torreta':'C155','comparar-estribo':'C105','comparar-embudo':'E105','comparar-estacion7':'M105','comparar-biela':'M103','comparar-guia':'G92','comparar-traspaso':'B94','comparar-compresion':'B96','comparar-correderas':'D191','comparar-cubierta':'T79','comparar-accionamiento':'A42'}
+ const comparar={comparar:'M66','comparar-torreta':'C155','comparar-estribo':'C105','comparar-embudo':'E105','comparar-estacion7':'M105','comparar-biela':'M103','comparar-guia':'G92','comparar-traspaso':'B94','comparar-compresion':'B96','comparar-correderas':'D191','comparar-cubierta':'T79','comparar-accionamiento':'A42','comparar-cierre':'Q107','comparar-cabezal':'Q109'}
  if(Object.hasOwn(comparar,key)){await cotejar(comparar[key]);return}
  let r=rows.find(r=>r[7].split(', ').includes(key)||r[2]==key)
  if(r){await piece(r);return}

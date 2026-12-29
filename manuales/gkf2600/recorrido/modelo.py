@@ -351,14 +351,14 @@ for n in range(1,13):
    grupo(n,'Cápsulas en alimentación','M70',mov='feed')
    for i in range(-4,5):
     for z in [83,96,109,122]:cap(i*5.5,100+s*2.75,z,1,'capsula');cap(i*5.5,100+s*2.75,z,-1,'blanco')
- if n in [3,9]:
-  grupo(n,'Exploración' if n==3 else 'Contrasoporte','C143' if n==3 else 'C109',ex=2)
+ if n==3:
+  grupo(n,'Exploración','C143',ex=2)
   box(0,100,76,51,15,6,'inox',2);box(0,116,77,15,26,5,'inox');cyl(0,127,42,4,84)
-  grupo(n,'Pasadores de exploración' if n==3 else 'Sensores de cierre','M74' if n==3 else 'C109','' if n==3 else '8-108-167-613','sense',1)
+  grupo(n,'Pasadores de exploración','M74','','sense',1)
   for x,u in grid(100):
    pin(x,u,65,1.1,24);pin(x,u,79,1.85,10,'oscuro');pin(x,u,85,1,3,'bronce')
- if n in [9,10,11,12]:
-  pg={9:'C107',10:'C113',11:'C113',12:'C119'}[n]
+ if n in [10,11,12]:
+  pg={10:'C113',11:'C113',12:'C119'}[n]
   if n in [10,11]:
    grupo(n,'Árboles de guía',pg,'8-104-236-195','lift',-1)
    for i in range(-4,5):
@@ -376,10 +376,6 @@ for n in range(1,13):
    cyl(0,100,-24,3.5,77);box(0,100,-65,12,16,11,'inox',1);cyl(0,100,-65,5,16,'bronce',20,2,'X')
    grupo(n,'Guía inferior',pg,'',ex=-1)
    box(0,107,-13,22,26,5,'inox');box(0,119,-30,22,5,36);cyl(0,100,-17,6,25,'oscuro',26,3.6)
-   if n==9:
-    grupo(9,'Pasadores de cierre','C111','8-104-227-073',mov='lift',ex=-1)
-    box(0,100,15,49,12,4,'mecanismo')
-    for x,u in grid(100):pin(x,u,21,1.32,9)
    if n==12:
     grupo(12,'Portatoberas','C119','8-104-237-408','lift',-1);box(0,100,11,49,14,6,'inox',2)
     for s in [-1,1]:
@@ -502,9 +498,102 @@ g0=eje_[-1]
 for j in range(1,9):
  a=j*pi/36;v=d*cos(a)+Vector((d.y,-d.x,0))*sin(a);g0=g0+v*4.5;eje_.append(g0.copy())
 tubo(eje_,8.31,7.05,'inox')
-T=station(9)
-grupo(9,'Dispositivo portaempujador','C111','8-104-234-133','lift',-1)
-box(0,100,11,49,12,3,'satin',1)
+# Posición 9. C107 comparte cámara y mesa con C94. C109 tiene cámara propia y se ata al poste por la cara y=119,7.
+# C107 dibuja la placa de cierre a z=22,8. Aquí se guarda abajo, BAJA por debajo de esa pose.
+BAJA9=18.7
+T9=station(9);T=T9@tr(0,0,-BAJA9)
+grupo(9,'Placa de cierre con árbol','C107','8-104-234-136','lift',-1)
+EJ9=(0,110.1)
+placa([(-24.6,103.8),(-24.6,94.4),(24.6,94.4),(24.6,103.8)],[aro(x,u,1.72) for x,u in grid(100)]+[aro(-8.1,100,1.3)],20.63,4.34,'mecanismo')
+q=[(-24.6,103.8),(24.6,103.8),(23.3,105.3),(11.05,119.56),(-11.05,119.56),(-23.3,105.3)];slab(q[::-1],23.7,10.4,'mecanismo')
+for e in [-1,1]:
+ q=[(-11.05*e,119.56),(-9.3*e,119.56),(-9.3*e,118.6),(-11.05*e,114),(-15.2*e,109.1),(-19.3*e,106.6),(-22.3*e,105.9)];loft(q,28.9,q,44.4,'mecanismo')
+cyl(*EJ9,-37.8,4.56,112.6,'inox',40)
+grupo(9,'Tornillo regulador de cierre','C107','8-104-234-103','lift',1)
+for z,h_ in [(29.6,1.4),(30.8,.8)]:cyl(*EJ9,z,4.25,h_,'satin',36,2.2)
+cyl(*EJ9,32.2,3.3,1.2,'satin',32);cyl(*EJ9,33.9,2.7,2.2,'satin',6)
+grupo(9,'Pieza de apriete','C107','8-104-234-113','lift',-2)
+placa([(-16.6,143.6),(-28.2,134.6),(-5,104.3),(-2.3,103.6),(2.9,99.5),(6.1,102.2),(12.1,106.3)],[aro(*EJ9,4.6,32)],-59.2,7.2,'inox')
+grupo(9,'Pieza de unión','C107','8-104-234-101','lift',-2)
+placa([(2.3,121),(11.1,109.4),(2.7,103.1),(-3.5,104),(-9.8,112.1)],[aro(*EJ9,4.6,32)],-94.2,41,'inox')
+# Rodamiento en la cara extrema de la pieza de apriete. Corre por la ranura de la escuadra.
+d9=Vector((-29.1,34.8,0)).normalized();T=T9@tr(-22.4,139.1,-BAJA9-59.2)@d9.to_track_quat('X','Z').to_matrix().to_4x4()
+grupo(9,'Rodamiento 6001-2RS','C107','8-105-054-040','lift',-2);cyl(2,0,0,5.13,2.93,'satin',40,2.2,'X')
+grupo(9,'Tornillo de ajuste del rodamiento','C107','8-108-110-287','lift',-2)
+cyl(1.6,0,0,2.18,7,'satin',28,0,'X');cyl(6.4,0,0,3.9,2.7,'satin',6,0,'X')
+T=T9
+grupo(9,'Guía de cierre bajo la mesa','C107','8-104-234-138',ex=-1)
+curva=[(-23.4,125.5),(-21.6,125),(-19.9,124),(-18.7,122.7)]
+placa([(5.3,154.3),(-26.9,159.7),(-41.1,148.75),*curva,(0,98.4),(29.2,120.8)][::-1],[aro(*EJ9,6.45,40),aro(0,140.7,7.3,40),aro(-6.8,118.8,1.8),aro(-25.65,153.7,1.4),aro(-35.5,146.1,1.4)],-41.15,12.9,'inox')
+grupo(9,'Casquillos de bolas de cierre','C107','8-108-136-625',ex=1);cyl(*EJ9,-20,6.42,29.4,'inox',44,4.6)
+grupo(9,'Anillo rascador de cierre','C107','8-104-234-110',ex=2)
+lat(*EJ9,-3.6,[(4.6,0),(6.6,0),(6.6,.9),(6.2,1.2),(6,2.8),(5.3,3.6),(4.6,3.6)],'oscuro',44)
+grupo(9,'Escuadra de guía de cierre','C107','8-104-234-112',ex=-2)
+placa([(-27.1,159.8),(-41.5,148.8),(-30.2,134.1),(-26.9,136.7),(-30.8,141.6),(-22.6,147.7),(-18.7,142.9),(-15.5,145.3)],[aro(-25.65,153.7,1.4),aro(-35.5,146.1,1.4)],-48.6,1.9,'inox')
+# Ala vertical con ranura. (s, z) sobre la recta C-D de la planta, espesor hacia la pieza de apriete.
+C9,D9=Vector((-32.1,136.7)),Vector((-18.5,147));lar=(D9-C9).length;w=(D9-C9)/lar;nn=Vector((w.y,-w.x));nn=nn if nn.y<0 else -nn
+R_=5.2;c_=lar*.46;zb=-84.1;fo=zb+7
+q=[(0,zb),(lar,zb),(lar,-49.5),(c_+R_,-49.5),(c_+R_,fo)]+[(c_+R_*cos(-pi*j/20),fo+R_*sin(-pi*j/20)) for j in range(1,20)]+[(c_-R_,fo),(c_-R_,-49.5),(0,-49.5)]
+k_=len(q);f_=tapas([q]);b_=[C9+w*a_ for a_,_ in q];mesh([(p.x,p.y,z) for p,(_,z) in zip(b_,q)]+[(p.x+nn.x*3.1,p.y+nn.y*3.1,z) for p,(_,z) in zip(b_,q)],[t[::-1] for t in f_]+[tuple(i+k_ for i in t) for t in f_]+[(j,(j+1)%k_,(j+1)%k_+k_,j+k_) for j in range(k_)],'inox')
+grupo(9,'Tornillos M6×50','C107','8-108-190-095',ex=-3)
+for x,y in [(-25.65,153.7),(-35.5,146.1)]:cyl(x,y,-42,1.1,18.3,'satin',20);cyl(x,y,-52,1.9,1.5,'satin',6)
+grupo(9,'Poste de cierre','C107','8-104-307-138',ex=1)
+# El frente lleva una guía de 16 u y un vaciado para la pinza del cabezal. La forma del vaciado no se ve en la lámina.
+fr=[(-11.2,119.7),(-8.1,119.7),(-8.1,121.7),(-1.6,121.7),(-1.6,134),(8.1,134),(8.1,121.7),(8.1,119.7),(11.2,119.7),(11.2,152.5),(-11.2,152.5)]
+slab(fr,37.2,98.2,'inox');slab([(-11.2,119.7),(-8.1,119.7),(-8.1,121.7),(8.1,121.7),(8.1,119.7),(11.2,119.7),(11.2,152.5),(-11.2,152.5)],90.55,8.5,'inox')
+for x,r_ in [(5.6,3.1),(-4.4,2.4)]:cyl(x,128,94.83,r_,.06,'negro',36,r_-.12)
+for z0 in [21.4,63.6]:
+ for i in range(31):cyl(-11.22,119.7+(1.6 if i%10==0 else 1)/2,z0+i*.367,.05,1.6 if i%10==0 else 1,'negro',4,0,'Y')
+grupo(9,'Perno de apriete del poste','C107','8-104-307-337',ex=3);cyl(-4.4,128,95.4,3.2,1.1,'satin',36);cyl(-4.4,128,97.3,2.6,2.7,'satin',6)
+grupo(9,'Tornillo de fijación M8','C107','8-104-307-469',ex=1)
+cyl(0,156.4,54.8,2.4,7.6,'satin',28,0,'Y');lob=[((4.1+.9*abs(cos(tau*j/60)))*cos(tau*j/60)*.55,(5.9+.5*abs(sin(tau*j/60)))*sin(tau*j/60)) for j in range(60)]
+T=T9@tr(0,161.8,54.8)@Matrix.Rotation(pi/2,4,'X');slab(lob,0,3.4,'oscuro');T=T9
+grupo(9,'Tubo de aspiración D38','C107','8-108-160-149',ex=-2)
+lat(0,140.7,-47.6,[(8.6,0),(8.6,-9),(7.1,-9),(7.1,0)],'inox',48)
+def suave(p,n=8):
+ v=[Vector(q) for q in p];v=[v[0]*2-v[1]]+v+[v[-1]*2-v[-2]];o=[]
+ for i in range(1,len(v)-2):
+  for j in range(n):
+   t=j/n;o.append(.5*((2*v[i])+(v[i+1]-v[i-1])*t+(2*v[i-1]-5*v[i]+4*v[i+1]-v[i+2])*t*t+(3*v[i]-v[i-1]-3*v[i+1]+v[i+2])*t**3))
+ return o+[v[-2]]
+tubo(suave([(0,140.7,-56),(0,141.4,-85),(0,142.8,-120),(0,146,-155),(0,149,-188),(0,147.4,-222),(0,145.5,-265)]),8.2,7.1,'inox')
+tubo(suave([(0,141,-216),(0,130,-211),(0,116,-206)]),8,7,'inox')
+grupo(9,'Presostato diferencial','C107','8-108-168-189',ex=-3)
+T=T9@tr(-35,124.4,-99)@rot(pi/4);box(0,0,0,25,25,16.1,'satin',1)
+T=T9@tr(0,0,0)
+tubo(suave([(-25.7,128.5,-41.7),(-28,104.1,-50.8),(-30,88.5,-57.7),(-32,80.3,-67.1),(-34,84,-76.6),(-35,95.3,-81.2),(-35,107.4,-85.3)]),.9,.55,'inox',16)
+# Empujadores. C111 da la forma, con el pasador a otra escala, y la cota de 3,9 mm del extremo.
+T=T9@tr(0,0,-BAJA9)
+grupo(9,'Dispositivo portaempujador','C111','8-104-234-133','lift',1)
+placa([(-24.3,95),(24.3,95),(24.3,105),(-24.3,105)],[aro(x,u,1.68) for x,u in grid(100)],26.25,6.9,'inox')
+grupo(9,'Empujadores de cierre','C111','8-104-227-073','lift',2)
+for x,u in grid(100):lat(x,u,18.5,[(0,0),(1.6,0),(1.6,5.5),(1.35,5.7),(1.35,6.3),(1.6,6.5),(1.6,10.9),(.72,12.4),(.72,23.4),(0,23.4)],'satin',20)
+# Cabezal de sensores, C109. ALZA es el reglaje sobre el cero de la escala del poste.
+ALZA=2.4;Z9=93.4+ALZA
+T=T9
+grupo(9,'Contrasoporte de cierre','C109','8-104-307-141','',2)
+ext9=[(-25.55,95.8),(25.55,95.8),(25.55,119.7),(-25.55,119.7)]
+u9=[(-25.55,95.8),(-22.5,95.8),(-22.5,113),(22.5,113),(22.5,95.8),(25.55,95.8),(25.55,119.7),(-25.55,119.7)]
+placa(ext9,[aro(.5,110.5,3.7,40)],Z9-1.5,3,'inox');slab(u9,Z9-18.75,31.5,'inox')
+placa(ext9,[aro(x,u,1.5) for x,u in grid(100)],Z9-36,3,'inox')
+q=[(-7.9,119.7),(7.9,119.7),(7.9,121.6),(-7.9,121.6)];loft(q,Z9-37.5,q,Z9,'inox')
+placa([(-1.1,121.6),(8,121.6),(8,133.2),(-1.1,133.2)],[aro(4.8,128.9,1.95)],Z9-22.3,10.3,'inox')
+for i in range(11):cyl(-9.4,119.72,Z9-29.8+i*.61,.05,2.4,'negro',4,0,'X')
+grupo(9,'Tapa del cabezal de sensores','C109','8-104-307-140','',3);box(0,94.75,Z9-17.8,51.1,2.1,38,'inox',0)
+grupo(9,'Placa guía de palpadores','C109','8-104-307-139','',1)
+placa([(-25,94.6),(25,94.6),(25,102.6),(22,106.3),(-25,106.3)],[aro(x,u,1.45) for x,u in grid(100)],Z9-40.15,5.3,'inox')
+grupo(9,'Palpadores de cierre','C109','8-104-307-339','sense',1)
+for x,u in grid(100):cyl(x,u,Z9-40.4,.72,7.6,'satin',18);cyl(x,u,Z9-36.4,1.35,.7,'satin',18)
+grupo(9,'Sensores de cierre','C109','8-108-167-613','',2)
+for x,u in grid(100):cyl(x,u,Z9-29,.9,9,'satin',16);cyl(x,u,Z9-28.5,1.35,1,'satin',6);lat(x,u,Z9-24.5,[(0,0),(1.3,0),(1.3,6),(.6,13),(.6,16),(0,16)],'oscuro',16)
+grupo(9,'Tornillo de reglaje del cabezal','C109','8-104-307-338','',4)
+cyl(4.8,128.9,Z9-24,1.9,14,'satin',28);cyl(4.8,128.9,Z9-2.2,2.95,29.8,'satin',36);cyl(4.8,128.9,Z9-6.2,3.35,6,'inox',36)
+lob=[(4.8+(5.3+.25*cos(8*tau*j/96))*cos(tau*j/96),128.9+(5.3+.25*cos(8*tau*j/96))*sin(tau*j/96)) for j in range(96)];slab(lob,Z9+12.5,5.4,'oscuro')
+grupo(9,'Mando de apriete del cabezal','C109','8-108-114-175','',2)
+cyl(1,145,Z9-24.9,1.45,24,'satin',24,0,'Y');cyl(1,155.5,Z9-24.9,7.3,1.5,'inox',48,1.5,'Y')
+T=T9@tr(1,163,Z9-24.9)@Matrix.Rotation(pi/2,4,'X');lob=[((7.6+1.1*cos(7*tau*j/112))*cos(tau*j/112),(7.6+1.1*cos(7*tau*j/112))*sin(tau*j/112)) for j in range(112)];slab(lob,0,5,'oscuro');cyl(0,0,4.5,3.7,5,'oscuro',32);T=T9
+grupo(9,'Manguera de cables del cabezal','C109','8-108-002-471','',1)
+z_=Z9-13.2;tubo([(18.6,119.7,z_),(18.6,123.5,z_)]+[(18.6,126.7+16.2*math.sin(a*pi/24),z_-16.2+16.2*cos(a*pi/24)) for a in range(13)]+[(18.6,142.9,z_-70.5)],3.87,3.1,'oscuro')
 T=station(12)
 grupo(12,'Bloque de limpieza inferior','C123','8-104-307-161',ex=-2)
 box(0,100,-6,51,15,8,'inox',1)

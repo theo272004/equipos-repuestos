@@ -223,8 +223,8 @@
 1.1.1.14;8-104-324-975;8-104-291-152;Tornillo hexagonal;M6X12;2ST;60;;Lista Bosch;61,62,63;;;;;;;;;B
 1.1.1.14;8-104-324-975;8-104-307-787;Perno de fijación;;2ST;60;;Lista Bosch;61,62,63;;;;;;;;;B
 1.1.1.14;8-104-324-975;8-104-233-011;Soporte de bloque de clasificación;;1ST;60;;Lista Bosch;61,62,63;;;;;;;;;B
-1.1.1.14;8-104-324-975;8-108-136-625;Casquillo de bolas;25/35X40;2ST;60;;Lista Bosch;61,62,63;;;;;Casquillo de bolas 25/35X40 + rascador 25/35X11;Cierre / clasificación;Media;Guía de la placa de cierre y del soporte de bloque de clasificación;A
-1.1.1.14;8-104-324-975;8-104-234-110;Anillo rascador;25/35X11;1ST;60;;Lista Bosch;61,62,63;;;;;Casquillo de bolas 25/35X40 + rascador 25/35X11;Cierre / clasificación;Media;Guía de la placa de cierre y del soporte de bloque de clasificación;A
+1.1.1.14;8-104-324-975;8-108-136-625;Casquillo de bolas;25/35X40;2ST;60;;Lista Bosch;61,62,63;Sí;;;;Casquillo de bolas 25/35X40 + rascador 25/35X11;Cierre / clasificación;Media;Guía de la placa de cierre y del soporte de bloque de clasificación;A
+1.1.1.14;8-104-324-975;8-104-234-110;Anillo rascador;25/35X11;1ST;60;;Lista Bosch;61,62,63;Sí;;;;Casquillo de bolas 25/35X40 + rascador 25/35X11;Cierre / clasificación;Media;Guía de la placa de cierre y del soporte de bloque de clasificación;A
 1.1.1.14;8-104-324-975;8-104-233-013;Soporte de riel;;2ST;60;;Lista Bosch;61,62,63;;;;;;;;;A
 1.1.1.14;8-104-324-975;8-108-136-226;Carro de guía tamaño 20 tipo KWSE20;;2ST;60;;Lista Bosch;61,62,63;;;;;;;;;A
 1.1.1.14;8-104-324-975;8-108-136-225;Riel lineal TKSD 20/130;L=130;2ST;60;;Lista Bosch;61,62,63;;;;;;;;;B
@@ -350,18 +350,18 @@
 1.1.1.27;8-104-322-022;8-104-234-012;Arandela de ajuste, tamaño de cápsula 2/1/0/00/000;;1ST;102;;Lista Bosch;103;Sí;;;;;;;;B
 1.1.1.27;8-104-322-022;8-108-160-149;Manguera;38X1,5;1ST;102;;Lista Bosch;103;Sí;;;;;;;;B
 1.1.1.28;8-104-322-024;8-104-308-177;Estribo de expulsión para cápsula no conforme;;1ST;104;724002271;Lista Bosch;105;Sí;;;EXPULSOR DE CAPSULAS SYNTEGON 8-104-308-177;Estribo de expulsión de cápsula no conforme y anillos de formato;Estación de cápsulas defectuosas;Media;Sube la cápsula defectuosa para que la aspiración la retire;A
-1.1.1.29;8-104-322-042;8-104-234-110;Anillo rascador;25/35X11;1ST;106;;Lista Bosch;107;;;;;Casquillo de bolas 25/35X40 + rascador 25/35X11;Cierre / clasificación;Media;Guía de la placa de cierre y del soporte de bloque de clasificación;A
+1.1.1.29;8-104-322-042;8-104-234-110;Anillo rascador;25/35X11;1ST;106;;Lista Bosch;107;Sí;;;;Casquillo de bolas 25/35X40 + rascador 25/35X11;Cierre / clasificación;Media;Guía de la placa de cierre y del soporte de bloque de clasificación;A
 1.1.1.29;8-104-322-042;8-104-234-112;Escuadra de guía;;1ST;106;;Lista Bosch;107;Sí;;;;;;;;B
-1.1.1.29;8-104-322-042;8-104-234-113;Pieza de apriete;;1ST;106;;Lista Bosch;107;;;;;;;;;B
+1.1.1.29;8-104-322-042;8-104-234-113;Pieza de apriete;;1ST;106;;Lista Bosch;107;Sí;;;;;;;;B
 1.1.1.29;8-104-322-042;8-105-054-040;Rodamiento ranurado de bolas 6001-2RS;12/28X8;1ST;106;;Lista Bosch;107;Sí;;;;;;;;B
-1.1.1.29;8-104-322-042;8-104-234-103;Tornillo regulador;;1ST;106;;Lista Bosch;107;;;;;;;;;B
+1.1.1.29;8-104-322-042;8-104-234-103;Tornillo regulador;;1ST;106;;Lista Bosch;107;Sí;;;;;;;;B
 1.1.1.29;8-104-322-042;8-108-100-876;Muelle belleville;12,2/23X1;2ST;106;724002274;Lista Bosch;107;;;;ARANDELA CONCAVA SYNTEGON P/N 8-108-100-876;;;;;B
-1.1.1.29;8-104-322-042;8-108-136-625;Casquillo de bolas;25/35X40;2ST;106;;Lista Bosch;107;;;;;Casquillo de bolas 25/35X40 + rascador 25/35X11;Cierre / clasificación;Media;Guía de la placa de cierre y del soporte de bloque de clasificación;A
-1.1.1.29;8-104-322-042;8-104-234-136;Placa de cierre con árbol;;1ST;106;;Lista Bosch;107;;;;;;;;;A
+1.1.1.29;8-104-322-042;8-108-136-625;Casquillo de bolas;25/35X40;2ST;106;;Lista Bosch;107;Sí;;;;Casquillo de bolas 25/35X40 + rascador 25/35X11;Cierre / clasificación;Media;Guía de la placa de cierre y del soporte de bloque de clasificación;A
+1.1.1.29;8-104-322-042;8-104-234-136;Placa de cierre con árbol;;1ST;106;;Lista Bosch;107;Sí;;;;;;;;A
 1.1.1.29;8-104-322-042;8-104-234-137;Tornillo hexagonal con mango;M6X33;1ST;106;;Lista Bosch;107;;;;;;;;;B
 1.1.1.29;8-104-322-042;8-108-157-482;Talón a bayoneta;38MM;2ST;106;;Lista Bosch;107;;;;;;;;;B
 1.1.1.29;8-104-322-042;8-108-160-149;Manguera;38X1,5;2ST;106;;Lista Bosch;107;Sí;;;;;;;;B
-1.1.1.29;8-104-322-042;8-108-168-189;Presostato diferencial LGW 10A2;;1ST;106;;Lista Bosch;107;;;;;Presostato diferencial LGW 10A2;Estación de cierre;Media;Vigila la aspiración de la estación de cierre;B
+1.1.1.29;8-104-322-042;8-108-168-189;Presostato diferencial LGW 10A2;;1ST;106;;Lista Bosch;107;Sí;;;;Presostato diferencial LGW 10A2;Estación de cierre;Media;Vigila la aspiración de la estación de cierre;B
 1.1.1.29;8-104-322-042;1-820-712-032;Tubo de plástico PUR azul;6X1,05;1ST;106;;Lista Bosch;107;;;;;;;;;B
 1.1.1.30;8-104-322-040;8-108-127-897;Muelle de compresión;2/12,8X51;1ST;108;;Lista Bosch;109;;;;;;;;;A
 1.1.1.30;8-104-322-040;8-108-136-533;Casquillo deslizante de collarín;4/5,5/9,5X6/0,75;18ST;108;724002264;Lista Bosch;109;;;;BUJE DE CIERRE SYNTEGON GKF2600 8108136533;;;;;A
