@@ -161,7 +161,7 @@ stage.onpointerup=e=>{if(!fingers.has(e.pointerId))return;fingers.delete(e.point
  let [x,y]=position(e),h=hit((x-X)/Z,(y-Y)/Z)
  if(h)h[1]();else enlarge(x,y,1.8)}
 stage.onwheel=e=>{if(!within(e))return;e.preventDefault();enlarge(...position(e),Math.exp(-e.deltaY*.0016))}
-document.onkeydown=e=>{if(guia.on()){guia.key(e);return}if(e.key=='Escape'){if(compareMode)endCompare();else previous();return}if(e.target.tagName=='INPUT')return
+document.onkeydown=e=>{if(guia.on()){guia.key(e);return}if(e.key=='Escape'){if(compareMode)endCompare();else if(!solid&&!stack.length&&!document.body.classList.contains('open'))$('guidedBack').click();else previous();return}if(e.target.tagName=='INPUT')return
  if(e.key=='ArrowLeft')previous();if(e.key=='ArrowRight')$('next').click()
  if(e.key=='/'){e.preventDefault();catalog('all')}
  if(e.key=='0'&&!solid)origin()}

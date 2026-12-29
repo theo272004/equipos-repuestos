@@ -6,8 +6,8 @@ const guia=(()=>{
  const root=$('guide'),stageG=$('drawing'),audio=new Audio()
  const entries=[['Llenado y salida','Una cápsula conforme'],['La cápsula no se abre','Rechazo en la posición 7'],['Falta el cuerpo al cerrar','Retirada en la posición 12']]
  let aux=false,routeId=0,index=-1,seconds=0,playing=false,sound=true,rate=1,lastTick=0,mode='anime',lastDraw=-1,atEnd=false,exited=false,ticket=0,waitAudio=false
- let live3=null,liveLoad=null,rev=0
- const list=()=>paths[routeId],now=()=>aux?scriptES.find(s=>s[0]=='asb'):list()[index],length=()=>duraciones[now()[0]],on=()=>!root.hidden
+ let live3=null,liveLoad=null,rev=0,excursion=false
+ const list=()=>paths[routeId],now=()=>aux=='roce'?['roce',7,78]:aux?scriptES.find(s=>s[0]=='asb'):list()[index],length=()=>aux=='roce'?6:duraciones[now()[0]],on=()=>!root.hidden
  const mask=[1,2,3].map((n,i)=>'<svg viewBox="0 0 38 42" stroke-width="1.6" stroke="currentColor" fill="none"><g transform="rotate(32 19 21)"><path d="M11 21V11a8 8 0 0 1 16 0v10Z" fill="#f2c993" stroke="'+(i?'#864b1d':'#f2c993')+'"/>'+(i==2?'<path d="M12 25V31a7 7 0 0 0 14 0V25" stroke-dasharray="3 4"/>':'<path d="M12 22V31a7 7 0 0 0 14 0V22"/>')+(i==0?'<path d="M15 25V31a4 4 0 0 0 8 0V25Z" stroke="none" fill="#eee9de"/>':i==1?'<path d="M7 19H1m3-3 3 3-3 3M31 19h6m-3-3-3 3 3 3"/>':'')+'</g></svg>')
  const getImg=(pg,ext='svg')=>asset('recursos/'+pg+'.'+ext)
  $('startImg').src=getImg('M66')
@@ -33,7 +33,7 @@ const guia=(()=>{
  $('sound').onclick=mute;syncSound()
  function startAudio(){
   const n=++ticket
-  if(!sound||!playing||seconds>length()-1.21){waitAudio=false;return}
+  if(aux=='roce'||!sound||!playing||seconds>length()-1.21){waitAudio=false;return}
   waitAudio=true
   try{audio.currentTime=seconds;audio.playbackRate=rate
   audio.play().then(()=>{if(n==ticket){waitAudio=false;lastTick=performance.now()}}).catch(()=>{if(n==ticket){waitAudio=false;sound=false;syncSound();$('sound').title='Voz no disponible. Pulsa para reintentar'}})
@@ -54,7 +54,7 @@ const guia=(()=>{
  function controls(){
   $('gPlay').innerHTML=(playing?icoPause:icoPlay)+flex(playing?'Pausar':atEnd?'Reiniciar':'Reproducir','')
   $('gPlay').setAttribute('aria-label',playing?'Pausar recorrido':atEnd?'Reiniciar recorrido':'Reproducir recorrido')
-  $('stepForward').innerHTML=(index===list().length-1?'Finalizar':'Siguiente')+arrow
+  $('stepForward').innerHTML=(aux?'Volver al paso':index===list().length-1?'Finalizar':'Siguiente')+arrow
   $('stepBack').title=index==0?'Elegir otro recorrido':'Paso anterior'
   $('stepBack').innerHTML=back+flex(index===0?'Inicio':'Anterior','')
  }
@@ -80,7 +80,10 @@ const guia=(()=>{
     const dt=Math.max(0,Math.min(.25,(ms-lastTick)/1000))
     if(!audio.paused&&!audio.ended&&!audio.seeking)seconds=audio.currentTime
     else seconds+=dt*rate
-    if(seconds>=length()){if(index<list().length-1)go(index+1,true);else finish()}
+    if(seconds>=length()){
+     if(aux){seconds=length();pause();progress()}
+     else if(index<list().length-1)go(index+1,true);else finish()
+    }
     else if(ms-lastDraw>40){lastDraw=ms;progress()}
   }
   lastTick=ms;requestAnimationFrame(frame)
@@ -95,14 +98,36 @@ const guia=(()=>{
  function home(){pause();aux=false;index=-1;mode='anime';visible(true);if($('chapters').open)$('chapters').close()}
  $('gbrand').onclick=$('cases').onclick=home
  function explore(){
+  if(on()&&index>=0&&!excursion){
+   history.pushState({gkfAtlas:true},'');excursion=true
+  }
   pause();exited=true;root.hidden=true;document.body.classList.remove('guiding')
-  $('guidedBack').innerHTML=back+(index<0?'Recorridos':'Retomar')
+  $('guidedBack').innerHTML=back+(index<0?'Inicio':'Volver al paso '+(index+1))
   $('guidedBack').title=index<0?'Volver al inicio':'Volver al paso '+(index+1)
  }
- $('guidedBack').onclick=()=>{if(index<0){
-   if(zone>0&&zone<13){routeId=0;const i=stationIndex(zone);go(i<0?0:i,true)}
-   else home()
-  }else{visible(false);buildView();progress();controls();if(atEnd)finish()}}
+ function resumeStep(){
+  visible(false);buildView();progress();controls();if(atEnd)finish()
+ }
+ window.addEventListener('popstate',()=>{
+  if(excursion&&!history.state?.gkfAtlas){
+   excursion=false
+   if(index>=0)resumeStep()
+  }
+ })
+ $('stationProcess').onclick=()=>{
+  routeId=0
+  const step=stationIndex(zone)
+  if(excursion&&history.state?.gkfAtlas){
+   history.replaceState(null,'')
+   excursion=false
+  }
+  if(step>=0)go(step,false)
+ }
+ $('guidedBack').onclick=()=>{
+  if(excursion&&history.state?.gkfAtlas){history.back();return}
+  if(index>=0){resumeStep();return}
+  home()
+ }
  async function machine(){explore();stack=[];await jump(0,'M66',false)}
  $('gExplore').onclick=$('startImg').onclick=$('openMachine').onclick=machine
  function stationIndex(i){return list().findIndex(s=>s[1]==i&&s[0]!='mapa')}
@@ -126,6 +151,7 @@ const guia=(()=>{
  new ResizeObserver(fitMap).observe(stageG)
  function buildView(){
   let request=++rev
+  $('cameraTools').hidden=mode!='model'
   $('animated3d').setAttribute('aria-pressed',String(mode=='model'))
 
   const [id,z,pg]=now()
@@ -134,9 +160,10 @@ const guia=(()=>{
 
   $('animated3d').hidden=$('solidView').hidden=aux
   $('paperView').hidden=id=='mapa'
-  $('solidView').innerHTML=([4,6,8].includes(z)||id=='mapa'?'Abrir torreta':'Despiece')+external
+  $('solidView').innerHTML=([4,6,8].includes(z)||id=='mapa'?'Torreta':'Ver piezas')+external
   $('playView').textContent=id=='mapa'?'Mapa':id=='estribo'?'Estribo':'Corte animado'
-  if(aux)$('playView').textContent='Soplado ASB'
+  if(aux=='roce')$('playView').textContent='Corte animado'
+  if(aux===true)$('playView').textContent='Soplado ASB'
   if(mode=='model'){
    let start=()=>{if(on()&&mode=='model'&&rev===request){live3.setup(now(),routeId);live3.update(seconds/length());render(seconds/length())}}
    if(live3)start()
@@ -147,7 +174,7 @@ const guia=(()=>{
    }
    return
   }
-  if(aux&&mode=='anime'){
+  if(aux===true&&mode=='anime'){
    const holder=node('div',stageG,'asbFrame')
    const im=node('img',holder)
    im.src=getImg('M72');im.alt='Soplado de la pista y depósito de recogida, manual Bosch página 72'
@@ -176,26 +203,26 @@ const guia=(()=>{
   }
   if(mode=='model'){
    if(live3)live3.update(t)
-   cue='Arrastra para girar · Reconstrucción 3D sin escala'
+   cue=detalleContacto(id,t)?.texto||'Arrastra para girar · Usa + y − para acercar o alejar'
   }else if(id=='mapa'){
    let k=Math.min(1,Math.max(0,(t-.23)/.62)),m=routeId==1?7:12,n=1+Math.round(k*(m-1))
    stageG.querySelectorAll('.pinMap').forEach((b,i)=>{b.classList.toggle('current',i+1==n);b.classList.toggle('visited',i+1<n)})
    cue=n+' · '+mapNames[n-1]+'   —   '+(routeId==1?'Recorrido hasta el rechazo':'Mapa de las 12 posiciones')
   }else if(mode=='paper')cue='Manual Bosch · pág. '+pg+' · Toca el dibujo para ampliarlo.'
-  else if(aux){
+  else if(aux===true){
    let n=t<.34?0:t<.56?1:2
    stageG.querySelectorAll('.asbFrame svg>*').forEach((o,i)=>o.style.opacity=n==i?'1':'0')
    cue=['1 · Se identifica la pista con faltantes repetidos.','El soplado despeja la pista del almacén.','2 · Las cápsulas llegan al depósito de recogida.'][n]
   }
   else if(id=='estribo')cue='Catálogo · pág. 105 · Toca el estribo para ver su ficha.'
   else{
-   let [svg,c]=seccion(id,t,routeId);stageG.innerHTML=svg;cue=c
+   let [svg,c]=seccion(id,t,routeId);stageG.innerHTML=svg;cue=detalleContacto(id,t)?.texto||c
   }
   if($('cue').textContent!==cue)$('cue').textContent=cue
  }
  function go(k,auto=true,q=0,asb=false){
   pause();aux=asb;if(aux)mode='anime';index=k;seconds=q*length();atEnd=false;if(mode!='model')mode='anime'
-  $('stepForward').onclick=()=>index<list().length-1?go(index+1,playing):atEnd?home():finish()
+  $('stepForward').onclick=()=>aux?go(index,false):index<list().length-1?go(index+1,playing):atEnd?home():finish()
   if(!on()||!$('start').hidden)visible(false)
   const [id,z,pg,h,state,desc,extra]=now()
   $('position').textContent=id=='mapa'?'Vista general':'Posición '+pad(z)+' / 12'
@@ -211,8 +238,20 @@ const guia=(()=>{
   if(id=='mapa'&&routeId==1)alter('Ir a la apertura fallida',1,'fallo')
   if(id=='mapa'&&routeId==2)alter('Ir al cierre incompleto',2,'falta')
   if(id=='mapa'&&routeId==0)button($('branch'),contents+'Elegir un paso',()=>$('stepIndex').click())
+  if(momentoContacto[id]!=null)button($('branch'),'Ver contacto en el corte',()=>{
+   pause();mode='anime';seconds=length()*momentoContacto[id];buildView();progress();controls()
+  })
+  if(id=='retira'||id=='estribo')button($('branch'),'Roce de un botador · ejemplo',()=>go(index,false,0,'roce'))
+  if(aux=='roce'){
+   $('position').textContent='Posición 07 / 12 · Ejemplo'
+   $('headline').textContent='Dónde podría rozar un botador'
+   $('description').textContent='Un botador desviado lateralmente puede tocar el borde del alojamiento durante la subida.'
+   $('detail').textContent='El reporte H20261203-2811 registra botadores doblados y roce. El punto mostrado es ilustrativo.'
+   $('branch').replaceChildren()
+   button($('branch'),back+'Volver al rechazo',()=>go(index,false))
+  }
   if(id=='sonda')button($('branch'),'¿Y si el faltante se repite?'+external,()=>go(index,true,0,true))
-  if(aux){
+  if(aux===true){
    $('position').textContent='Alimentación · ASB'
    $('kind').textContent='Respuesta a un faltante repetido'
    $('mini').querySelectorAll('.pinMap').forEach((b,i)=>b.classList.toggle('current',i<2))
@@ -229,7 +268,7 @@ const guia=(()=>{
   if(id=='aspira')alter('Ver rechazo en la posición 7',1,'retira')
   if(index===list().length-1)button($('branch'),'Plan de inspección'+external,async()=>{await machine();agenda()})
   mapEl($('mini'));buildView();$('explain').scrollTop=0
-  audio.src=asset('voz/'+id+'.mp3');audio.playbackRate=rate;audio.muted=!sound
+  if(aux=='roce')audio.removeAttribute('src');else audio.src=asset('voz/'+id+'.mp3');audio.playbackRate=rate;audio.muted=!sound
   controls();progress();if(auto)play()
  }
  async function openSource(det=false){
@@ -243,9 +282,12 @@ const guia=(()=>{
   const [id,z]=now();explore()
   const dest=id=='mapa'||[4,6,8].includes(z)?14:z
   await jump(dest,dest==14?'C155':books[dest][0])
-  if(mode=='model'&&exited){await showCAD();if(solid&&id=='estribo')cad.highlight('8-104-308-177')}
+  if(exited){await showCAD();if(solid&&id=='estribo')cad.highlight('8-104-308-177')}
  }
  $('animated3d').onclick=()=>{if(mode=='model'&&live3){live3.config();return}mode='model';buildView()}
+ $('reset3').onclick=()=>live3?.config()
+ $('zoomIn3').onclick=()=>live3?.zoom(1.35)
+ $('zoomOut3').onclick=()=>live3?.zoom(1/1.35)
  $('gSource').onclick=()=>openSource()
  $('playView').onclick=()=>{mode='anime';buildView()}
  $('paperView').onclick=()=>{mode='paper';buildView()}
@@ -260,7 +302,7 @@ const guia=(()=>{
  }
  function key(e){
   if($('chapters').open||e.target.tagName=='SELECT')return
-  if(e.key=='Escape')return home()
+  if(e.key=='Escape'&&index>=0)return aux?go(index,false):home()
   if(index<0)return
   if(e.code=='Space'&& !e.target.closest('button')){e.preventDefault();$('gPlay').click()}
   if(e.target.tagName=='INPUT')return
@@ -268,9 +310,9 @@ const guia=(()=>{
   if(e.key=='ArrowRight')$('stepForward').click()
   if(e.key==','||e.key=='.'){pause();seek(Math.max(0,Math.min(1,(seconds+(e.key=='.'?1:-1)/24)/length())))}
  }
- return {home,explore,key,on,asb(){routeId=0;go(stationIndex(3),false,0,true)},context(){if(index<0){
-   let station=zone>0&&zone<13
-   $('guidedBack').innerHTML=station?icoPlay+'Ver proceso':back+'Recorridos'
-   $('guidedBack').title=station?'Ver el proceso en la posición '+zone:'Regresar a los recorridos'
+ return {home,explore,key,on,roce(){routeId=1;go(list().findIndex(r=>r[0]=='retira'),false,0,'roce')},asb(){routeId=0;go(stationIndex(3),false,0,true)},context(){$('stationProcess').hidden=zone<1||zone>12||!paths[0].some(s=>s[1]==zone&&s[0]!='mapa');if(index<0){
+   $('guidedBack').innerHTML=back+'Inicio'
+   $('guidedBack').title='Regresar a los recorridos'
+   $('guidedBack').removeAttribute('aria-current')
   }},start(i,k=0,auto=false){routeId=i;go(k,auto)},renderAt(i,k,t){if(routeId!==i||index!==k){routeId=i;go(k,false)}seconds=t*length();progress()}}
 })()

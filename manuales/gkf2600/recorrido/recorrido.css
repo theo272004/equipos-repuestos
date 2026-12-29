@@ -118,3 +118,12 @@ body.guiding #screen,body.guiding aside,body.guiding #tip{display:none!important
 .artTools{display:flex;align-items:center;justify-content:center;gap:18px}
 #guide #homeCompare{font-size:14px;color:#834215;font-weight:600}
 @media(max-width:740px){.artTools{gap:6px}#guide #homeCompare{font-size:12px;padding:3px}}
+
+#cameraTools{position:absolute;right:14px;bottom:54px;display:flex;gap:2px;background:#fff;border:1px solid #ddddd5;border-radius:6px;z-index:3}
+#cameraTools[hidden]{display:none}
+#guide #cameraTools button{min-width:36px;padding:0 9px}
+#view{position:relative}
+#guidedBack{background:#f3ede3;border:1px solid #ded4c6;border-radius:6px;padding:0 12px}
+@media(max-width:740px){#guide #view{height:clamp(255px,44dvh,495px)}#guide .ghead{gap:8px}#guide #gExplore{display:none}#guide #start #openMachine{display:inline-flex}}
+
+#watchFilm{display:inline-block;color:#814510;font-size:14px;font-weight:600;margin-top:8px;padding:6px 0;text-underline-offset:3px}

@@ -1,20 +1,18 @@
 # Bosch GKF 2600 · Estado de la reconstrucción
 
-El visor se abre en [comparación](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#comparar). El video dura 10 min 08 s y contiene 37 capítulos. El [informe](GKF2600_Comparacion.pdf) muestra el plano y el modelo por separado y superpuestos, en 15 páginas.
+El visor se abre en [comparación](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#comparar). El video incluye una práctica de seis escenas sobre puntos de contacto. El [informe](GKF2600_Comparacion.pdf) muestra el plano y el modelo por separado y superpuestos, en 18 páginas.
 
 ## Resuelto en la última revisión
 
 - **Estación 9.** Placa de cierre, árbol, guía bajo la mesa, escuadra, poste, presostato y cabezal de sensores rehechos sobre las páginas 107 y 109 del catálogo. Los empujadores salen de la página 111, que es de un modelo anterior, así que su forma es aproximada.
 
-## Suspendido a mitad: estaciones 10 y 11
+## Entregado en la revisión de contacto y uso
 
-El modelo publicado **todavía tiene la geometría anterior** en estas dos posiciones. Queda por hacer:
-
-1. **Canaleta de salida.** El modelo dibuja una por estación. La página 117 muestra **una sola**, en V, para las dos (8-104-307-122, con tapa ranurada 8-104-307-158, barra 8-104-237-964 y boca 8-104-307-196).
-2. **Expulsión.** Faltan las placas guía, el bloque 8-104-238-093, los pies 8-104-307-160, los carriles, la placa 8-104-236-196 y la biela (página 113), y los cilindros, sensores y muelles (página 115).
-3. **Altura entre mesa y torreta.** Resolver antes de modelar. La placa guía medida sobre la página 113 queda con la cara superior en z≈36 u, y el segmento inferior del modelo ocupa de 31,6 a 41,3 u, así que se cruzarían. Puede haber un desfase vertical de unas 4 a 5 u entre la mesa y la torreta. Si se confirma, afecta también a las estaciones 5, 7 y 9.
-4. **Video e informe PDF.** Regenerarlos con la estación 9 nueva. Hasta entonces, las tomas de cierre muestran la forma anterior.
-5. **Estación 9, detalles.** Curva de la manguera, pieza en Y del tubo de aspiración, mando de apriete y el vaciado del frente del poste, que la lámina no deja ver.
+- **Estaciones 10 y 11.** Reconstruida una canaleta en V con tapa ranurada, barra y boca (C117). Añadidas las dos filas de expulsión, placas guía, pies, bloque portacasquillos, carriles y bielas (C113), guías por estación (C159) y regletas, sensores y resortes como variante consultable en C115.
+- **Altura provisional.** Para evitar que la placa guía atraviese el segmento inferior, la cara superior se representa en z=30,9 u, frente al intradós del segmento en z=31,6 u. Se conserva la lectura aparente de 36 u para contrastarla con una medida instalada. El resto de la máquina conserva sus referencias de montaje.
+- **Cierre y expulsión.** El anexo del informe compara las estaciones 9, 10 y 11 con sus láminas. El video incorpora capítulos sobre contacto y muestra la canaleta compartida y la geometría de cierre actualizada.
+- **Visor.** Controles visibles de cámara, punto de contacto con pausa y regreso al paso previo con el tiempo conservado. Caso separado para el roce hipotético de un botador.
+- **Estación 9.** La curva oculta de la manguera, la pieza en Y, el mando de apriete y el frente del poste quedan para comprobación con vistas de planta. El perfil de los empujadores procede de C111.
 
 Medidas ya tomadas, para no repetirlas (1 u ≈ 2,727 mm, estimado):
 

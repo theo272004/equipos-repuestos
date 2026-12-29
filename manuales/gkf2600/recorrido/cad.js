@@ -48,6 +48,8 @@ async function createCAD(){
  for(let o of parts){
  let u=o.userData,e=u.est
  o.visible=id==0||e==id||id==14&&['lower','upper'].includes(u.mov)||id==15&&e==0&&/Cabina|cabina|Cubierta|Montantes|tiradores|Protecciones/.test(u.label)||id==16&&e==0&&/Bastidor|Mesa/.test(u.label)||id==17&&e==0&&/Panel/.test(u.label)||id==19&&e==0&&/Armario/.test(u.label)||id==18&&[1,2].includes(e)&&/Zapata|Segmento/.test(u.label)
+ if(id==11&&u.mov=='salidaComun')o.visible=true
+ if(u.mov=='opcional')o.visible=(id==10||id==11)&&page=='C115'&&e==id
  if(isolated)o.visible=o.visible&&(refSpec?.ver?refSpec.ver(u):u.ref==(refSpec?.ref||isolated)); o.rotation.set(0,0,0);o.position.set(0,0,0)
  if(o.visible&&(isolated||!/^(Conducto de aspiración|Accionamiento)/.test(u.label)))bound.union(o.geometry.boundingBox)
  }
@@ -91,7 +93,7 @@ async function createCAD(){
    if(m=='lower'){const ring=desfaseInferior
    o.position.add(radial(e+at+r,(1-r)*ring(e+at)+r*ring(e+at+1)-ring(e),0))}
   }
-  if(m=='lift')o.position.y+=(e==7||e==9?pose:0)+f*({7:22.7-pose,9:12-pose,10:28,11:28,12:21}[e]||0)
+  if(m=='lift')o.position.y+=(e==7||e==9?pose:0)+f*({7:22.7-pose,9:12-pose,10:32,11:32,12:21}[e]||0)
   if(m=='sense')o.position.y-=4*f
   if(m=='mag')o.position.y-=3*f
   if(m=='vac')o.position.y+=1.4*f
@@ -257,7 +259,7 @@ async function showCAD(){
  try{
  pending=true;if(!cad)cad=await createCAD()
  if(!solid)return
- cad.reset();$('loading').hidden=true;$('controls').hidden=false;$('three').textContent='Plano';$('source').textContent='Modelo 3D  /  Geometría estimada · sin escala';$('name').textContent=titles[zone];$('next').textContent='Restablecer';$('prev').hidden=false;$('trail').textContent='←  Plano Bosch'
+ cad.reset();$('loading').hidden=true;$('controls').hidden=false;$('three').textContent='Volver al plano';$('source').textContent='Modelo 3D  /  Geometría estimada · sin escala';$('name').textContent=titles[zone];$('next').textContent='Restablecer';$('prev').hidden=false;$('trail').textContent='←  Plano Bosch'
  $('cycle').hidden=[4,6,8,15,16,17,19].includes(zone)
  }catch(e){console.error(e);leaveCAD();$('hint').textContent='El modelo requiere WebGL 2. Las láminas originales siguen disponibles.'}
  finally{pending=false}
@@ -268,6 +270,7 @@ async function route(){
  const key=location.hash.slice(1).toLowerCase()
  stack=[]
  if(!key||key=='inicio'){guia.home();return}
+ if(key=='roce'){guia.roce();return}
  if(key=='asb'){guia.asb();return}
  const direct={apertura:[0,5],llenado:[0,9],compresion:[0,10],traspaso:[0,11],descarte:[1,11],fallo:[1,5],faltante:[2,16],salida:[0,18],limpieza:[0,20]}
  if(Object.hasOwn(direct,key)){guia.start(...direct[key]);return}

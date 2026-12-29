@@ -1,6 +1,6 @@
 # Bosch GKF 2600 · Seguimiento de una cápsula
 
-[Abrir el visor](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/) · [Informe de comparación](GKF2600_Comparacion.pdf) · [Video de 10 min 08 s](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/GKF2600_Recorrido.mp4) · [Subtítulos en español](GKF2600_Recorrido.srt) · [Modelo Blender](GKF2600.blend) · [Correspondencias](Correspondencias.csv)
+[Abrir el visor](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/) · [Informe de comparación](GKF2600_Comparacion.pdf) · [Video narrado](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/GKF2600_Recorrido.mp4) · [Subtítulos en español](GKF2600_Recorrido.srt) · [Modelo Blender](GKF2600.blend) · [Correspondencias](Correspondencias.csv)
 
 Esta carpeta es autónoma. Los PDF de Bosch están en la carpeta superior. La versión modular se abre con un servidor HTTP y se puede empaquetar para uso sin conexión con Python 3 mediante `python empacar.py`.
 
@@ -77,15 +77,15 @@ Abre GKF2600_Recorrido.html en un navegador moderno con WebGL 2 y admite la repr
 - **Falta el cuerpo al cerrar.** El ejemplo parte de una ausencia observada en la posición 9. Se ilustra la detección durante el cierre y la retirada en la 12 sin atribuir una causa al faltante.
 - **Faltantes repetidos.** En la explicación de los pasadores de exploración pulsa «¿Y si el faltante se repite?». El complemento del visor explica la actuación del ASB sobre la pista del almacén, según las páginas 17 y 72 del manual.
 
-**Navegación.** «Ir a un paso» abre un índice. En el recorrido, «Paso» vuelve a abrirlo. Usa la barra para recorrer la acción, el icono de repetición para verla de nuevo, el altavoz para silenciar la voz y el selector para cambiar la velocidad. También puedes pulsar las flechas del teclado. La coma y el punto desplazan el tiempo en incrementos de 1/24 de segundo al pausar. Para estudiar la pieza, alterna entre «Corte animado», «3D» y «Plano Bosch». En la vista 3D arrastra para girar. Toca otra vez «3D» para restablecer la cámara.
+**Navegación.** «Ir a un paso» abre un índice. En el recorrido, «Paso» vuelve a abrirlo. Usa la barra para recorrer la acción, el icono de repetición para verla de nuevo, el altavoz para silenciar la voz y el selector para cambiar la velocidad. También puedes pulsar las flechas del teclado. La coma y el punto desplazan el tiempo en incrementos de 1/24 de segundo al pausar. Para estudiar la pieza, alterna entre «Corte animado», «3D» y «Plano Bosch». En la vista 3D arrastra para girar. Usa «+», «−» y «Centrar» para encuadrar el conjunto. «Ver contacto en el corte» pausa la escena en el punto de apoyo. «Ver piezas» lleva al conjunto. «Volver al paso» o Atrás del navegador recupera el mismo paso y el tiempo pausado.
 
 **Qué significa el ámbar.** Identifica la cápsula que seguimos y ayuda a distinguirla a través de las superficies. En dosificación se sigue temporalmente la dosis. El esquema de cinco compresiones despliega en línea el recorrido por el disco. Las velocidades, las separaciones gráficas y la profundidad de las carreras no sirven para ajustar la máquina.
 
-**Video.** GKF2600_Recorrido.mp4 dura 10 min 08 s e incluye 37 capítulos y una pista de subtítulos en español. La primera parte recorre el ciclo completo. Desde 05:49 se ve la falta de separación y desde 07:32 el faltante en el cierre. El video reúne los tres casos sin repetir los pasos comunes y combina las secciones didácticas con tomas del modelo del visor. A partir de 08:37 se presentan las siete prioridades de inspección. El último paso de cada ruta ofrece acceso al plan y a las fichas. La explicación opcional del ASB está en el visor.
+**Video.** GKF2600_Recorrido.mp4 incluye una pista de subtítulos en español. Después de las prioridades de inspección, Codex presenta seis cortes en cámara lenta para observar apoyos, empuje, aspiración y roce ilustrativo. La primera parte recorre el ciclo completo. Desde 05:49 se ve la falta de separación y desde 07:32 el faltante en el cierre. El video reúne los tres casos sin repetir los pasos comunes y combina las secciones didácticas con tomas del modelo del visor. A partir de 08:37 se presentan las siete prioridades de inspección. El último paso de cada ruta ofrece acceso al plan y a las fichas. La explicación opcional del ASB está en el visor.
 
 ## Explorar la máquina y los repuestos
 
-1. Elige «Explorar máquina» en la parte superior. Pulsa el recinto de producción y después el 7. La rueda o dos dedos amplían el dibujo. Arrastra para desplazarlo. «Ver proceso» abre el recorrido de la estación seleccionada. Si llegaste desde el recorrido, «Retomar» te devuelve al paso que estabas viendo.
+1. Elige «Explorar máquina» en la parte superior. Pulsa el recinto de producción y después el 7. La rueda o dos dedos amplían el dibujo. Arrastra para desplazarlo. «Ver proceso» abre el recorrido de la estación seleccionada. Si llegaste desde el recorrido, «Volver al paso» recupera tu posición y permite continuar.
 2. Toca el estribo o su nombre. La ficha muestra el OEM 8-104-308-177, código interno 724002271 y el vínculo con el grupo 8-104-322-024. «Ver fila original Bosch» abre la lista de la página 104 del PDF y marca el renglón. «Volver al despiece» recupera el detalle de la página 105.
 3. En la misma ficha elige «Aislar pieza en 3D». Gira con el ratón o con el dedo. «Comparar» presenta el original a la izquierda y la reconstrucción a la derecha. En teléfono se apilan. Pulsa «Superponer» y mueve el control para alternar entre ambos. «Montar» vuelve al conjunto. La comparación también está disponible desde la máquina completa y la torreta en 3D.
 4. Abre «Piezas». Puedes escribir un nombre Bosch, una descripción de almacén, un código, un sistema, «desgaste» o «recambio». El catálogo ordena los resultados por nombre y prioriza el conjunto abierto cuando no hay texto de búsqueda. «Equipo» consulta los registros del plan y «Por sistema» las fichas de repuesto de planta.
@@ -98,6 +98,13 @@ Abre GKF2600_Recorrido.html en un navegador moderno con WebGL 2 y admite la repr
 - La matriz Correspondencias.csv vincula 628 renglones de la lista y seis llamadas individuales del dibujo C105 con sus grupos. Hay 502 referencias distintas al contar esas llamadas adicionales. Las cantidades corresponden a la lista de cada grupo. No deben sumarse a través de variantes. La columna ABC Bosch conserva A para desgaste y B para recambio. Una celda vacía indica que no se extrajo una letra en ese renglón.
 - Equipos y Repuestos, ficha gkf2600 de machines-data.js. Se conservan 60 fichas con su función y criticidad. El registro equipos.js aporta 37 líneas de plan para 32 códigos distintos, con corte al 08/10/2026. La ficha equipo.md y mtto-data.js aportan las zonas y 57 reportes. La asociación de reportes con las prioridades de inspección es una revisión técnica del contenido.
 - El cruce con el maestro RE356R del 05/10/2026 y el plan permitió asociar 25 referencias OEM a códigos internos. Nueve de esos códigos figuran en el plan del equipo con saldo al corte. El maestro por sí solo no acredita existencias. Consultar el saldo vigente antes de programar una intervención.
+
+## Cierre y expulsión
+
+- En el cierre, la carga pasa del pasador al cuerpo y de la tapa al contrasoporte. El corte muestra dónde se interrumpe esa cadena si falta el cuerpo.
+- C113, C117 y C159 documentan dos hileras de nueve árboles con guías y una sola canaleta. El modelo muestra el perfil de formato CS 0 como referencia. Al abrir C115 en 3D se añaden las piezas de la variante individual mientras se consulta esa lámina.
+- El [ejemplo de roce](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#roce) compara un botador centrado y otro desviado. La marca ocre aparece cuando la punta toca el borde en el corte.
+- Los recorridos gráficos mantienen relaciones de apoyo y un orden de movimiento. Sus tiempos, fuerzas, holguras y fricción no corresponden a valores medidos.
 
 ## Criterios de inspección
 

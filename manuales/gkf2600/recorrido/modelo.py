@@ -360,17 +360,50 @@ for n in range(1,13):
  if n in [10,11,12]:
   pg={10:'C113',11:'C113',12:'C119'}[n]
   if n in [10,11]:
-   grupo(n,'Árboles de guía',pg,'8-104-236-195','lift',-1)
+   # C113. Montaje de dos filas. La cara alta de la placa se limita al
+   # intradós del segmento (31.6 u), hasta medir el desfase mesa–torreta.
+   fila=102.75 if n==10 else 97.25
+   guia=30.9
+   grupo(n,'Placa guía de expulsión','C113','8-104-238-009',ex=1)
+   placa(redondo([(-26,fila-4,1.2),(26,fila-4,1.2),(26,fila+5,1.2),(-26,fila+5,1.2)]),
+         [aro(i*5.5,fila,1.6) for i in range(-4,5)],guia-1.55,3.1,'inox')
+   grupo(n,'Árboles de guía','C113','8-104-236-195','lift',-1)
    for i in range(-4,5):
-    x=i*5.5;u=100+(2.75 if n==10 else -2.75);pin(x,u,-4,1.3,56);pin(x,u,-14,2.12,14,'oscuro');pin(x,u,9,2.12,10,'bronce')
-   box(0,100,-35,49,12,7,'inox',1)
-   grupo(n,'Guía de salida','C159','8-104-236-530',ex=2)
-   box(0,103,76,50,16,4,'satin',2)
-   for x in [-22,22]:cyl(x,114,38,2,76)
-   T=station(n)@tr(0,117,57)@Matrix.Rotation(-.21,4,'X')
-   slab([(-24,0),(24,0),(14,92),(-14,92)],0,2,'inox')
-   for s in [-1,1]:slab([(s*24,0),(s*25,0),(s*15,92),(s*14,92)],6,13,'satin')
-   T=station(n)
+    x=i*5.5
+    lat(x,fila,0,[(0,-30),(1.18,-30),(1.18,20),(1.28,23),(1.28,26),(0,26)],'satin',24)
+   grupo(n,'Bloque portacasquillos','C113','8-104-238-093','lift',-2)
+   for z0 in [-22,-7]:
+    placa(redondo([(-26,fila-4,1),(26,fila-4,1),(26,fila+8,1),(-26,fila+8,1)]),
+          [aro(i*5.5,fila,2.23) for i in range(-4,5)],z0,3.4,'inox')
+    for i in range(-4,5):cyl(i*5.5,fila,z0,2.2,7,'satin',20,1.23)
+   box(0,fila+6,-14.5,51,3,18.5,'inox',.5)
+   if n==10:
+    grupo(n,'Pies de la guía','C113','8-104-307-160',ex=-1)
+    for x in [-24,0,24]:
+     lat(x,122.7,0,[(0,-12),(2,-12),(2,-6),(3.7,-6),(3.7,20),(2.45,22),(2.45,34),(0,34)],'inox',24)
+   grupo(n,'Placa de soporte','C113','8-104-236-196',ex=-3)
+   box(0,fila+14,-34,53,3.4,19,'inox',1.4)
+   grupo(n,'Carril lineal','C113','8-108-149-512',ex=-2)
+   box(0,fila+18,-40,5.5,4,47,'oscuro',.55)
+   grupo(n,'Carro de guía','C113','8-108-149-511','lift',-2)
+   box(0,fila+17,-27,10,7,12,'satin',.8)
+   grupo(n,'Biela con cabezales articulados','C113',mov='lift',ex=-3)
+   cyl(0,fila+10,-59,2.4,39,'inox',24)
+   for z0 in [-79,-39]:cyl(0,fila+10,z0,4.5,4.2,'satin',24,1.65,'Y')
+   # C159. Guía por formato. Se representa el perfil; confirmar formato montado.
+   grupo(n,'Guía de cápsulas · formato CS 0','C159','8-104-236-530',ex=2)
+   placa([(-25,fila-4),(25,fila-4),(25,fila+5),(-25,fila+5)],
+         [aro(i*5.5,fila,1.85) for i in range(-4,5)],51,2.5,'inox')
+   grupo(n,'Desvío de cápsulas · formato CS 0','C159','8-104-236-540',ex=2)
+   pared([(-25,fila+1),(25,fila+1),(25,fila-2)],1.55,55,66,'satin')
+   # C115: equipo opcional, separado del básico en el visor.
+   grupo(n,'Regleta de cilindros · variante individual','C115','8-104-236-329',mov='opcional',ex=-2)
+   box(0,fila+10,-7,51,8,9,'mecanismo',1)
+   for i in range(-4,5):cyl(i*5.5,fila+6,-7,2,12,'satin',24,0,'Y')
+   grupo(n,'Sensores inductivos · variante individual','C115','8-109-516-270',mov='opcional',ex=-2)
+   for i in range(-4,5):cyl(i*5.5,fila+12,-17,1.55,8,'oscuro',24,0,'Y')
+   grupo(n,'Resorte de tracción · variante individual','C115','8-108-106-564',mov='opcional',ex=-3)
+   for j in range(31):cyl(24,fila+9,-64+j*1.3,2.8,.55,'satin',16,2.2)
   else:
    grupo(n,'Accionamiento inferior',pg,'','lift',-2)
    cyl(0,100,-24,3.5,77);box(0,100,-65,12,16,11,'inox',1);cyl(0,100,-65,5,16,'bronce',20,2,'X')
@@ -382,6 +415,29 @@ for n in range(1,13):
      grupo(12,'Punzones de limpieza','C121','8-104-237-405' if s<0 else '8-104-237-406','lift',-1)
      for i in range(-4,5):pin(i*5.5,100+s*2.75,14,1,17.75 if s<0 else 19.5)
     grupo(12,'Aspiración de limpieza','M82',ex=2);box(0,100,59,50,13,8,'mecanismo',2);brida(0,100,65,7)
+T=I
+# C117. Una canaleta común con garganta y boca de salida. Las dos ramas
+# reciben en torno al punto medio angular de 10 y 11.
+T=station(10.5)
+canal=[(-50,109),(49,109),(13,174),(9,187),(-9,187),(-13,174)]
+pendiente_salida=lambda x,y:56-.32*(y-109)
+grupo(10,'Canaleta común en V','C117','8-104-307-122','salidaComun',2)
+loft(canal,lambda x,y:pendiente_salida(x,y)-1.7,canal,pendiente_salida,'inox')
+pared(canal[:1]+canal[:0:-1],1.3,pendiente_salida,lambda x,y:pendiente_salida(x,y)+9,'satin')
+grupo(10,'Tapa ranurada de canaleta','C117','8-104-307-158','salidaComun',3)
+# Nervios convergentes, superficies abiertas entre ellos.
+for j in range(-8,9):
+ x=j*5
+ fr=j*.86
+ q=[(x-.55,117),(x+.55,117),(fr+.55,177),(fr-.55,177)]
+ loft(q,lambda x,y:pendiente_salida(x,y)+8.2,q,lambda x,y:pendiente_salida(x,y)+9.2,'satin')
+grupo(10,'Barra de soporte de canaleta','C117','8-104-237-964','salidaComun',-1)
+box(0,112,49,101,5,5,'inox',1.2)
+grupo(10,'Boca de salida de conformes','C117','8-104-307-196','salidaComun',2)
+boca=[(-10,184),(10,184),(9,206),(-9,206)]
+loft(boca,lambda x,y:pendiente_salida(x,y)-1.8,boca,pendiente_salida,'inox')
+pared([boca[0],boca[3],boca[2]],1.4,pendiente_salida,lambda x,y:pendiente_salida(x,y)+6,'satin')
+pared([boca[2],boca[1]],1.4,pendiente_salida,lambda x,y:pendiente_salida(x,y)+6,'satin')
 T=I
 # Subconjuntos de detalle en el mismo sistema relativo
 # Posición 7. Coordenadas obtenidas cruzando el detalle y la vista de la mesa de C105 y C103.

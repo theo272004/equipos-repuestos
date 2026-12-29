@@ -142,11 +142,20 @@ body.guiding #screen,body.guiding aside,body.guiding #tip{display:none!important
 .artTools{display:flex;align-items:center;justify-content:center;gap:18px}
 #guide #homeCompare{font-size:14px;color:#834215;font-weight:600}
 @media(max-width:740px){.artTools{gap:6px}#guide #homeCompare{font-size:12px;padding:3px}}
+
+#cameraTools{position:absolute;right:14px;bottom:54px;display:flex;gap:2px;background:#fff;border:1px solid #ddddd5;border-radius:6px;z-index:3}
+#cameraTools[hidden]{display:none}
+#guide #cameraTools button{min-width:36px;padding:0 9px}
+#view{position:relative}
+#guidedBack{background:#f3ede3;border:1px solid #ded4c6;border-radius:6px;padding:0 12px}
+@media(max-width:740px){#guide #view{height:clamp(255px,44dvh,495px)}#guide .ghead{gap:8px}#guide #gExplore{display:none}#guide #start #openMachine{display:inline-flex}}
+
+#watchFilm{display:inline-block;color:#814510;font-size:14px;font-weight:600;margin-top:8px;padding:6px 0;text-underline-offset:3px}
 /* FINCURSO */</style>
 <script type=importmap>{"imports":{"three":"./lib/three.js","orbit":"./lib/orbit.js","loader":"./lib/loader.js","utils":"./lib/utils.js"}}</script></head>
 <body><!-- GUIA --><div id="guide" hidden>
  <div class="ghead"><button id="gbrand" aria-label="Inicio del recorrido">GKF 2600 <span>Farmacápsulas</span></button>
- <div class="grow"></div><button id="cases">Cambiar recorrido</button><button id="gExplore">Explorar máquina</button><button id="gFull" title="Pantalla completa" aria-label="Pantalla completa"></button></div>
+ <div class="grow"></div><button id="cases">Volver al inicio</button><button id="gExplore">Explorar máquina</button><button id="gFull" title="Pantalla completa" aria-label="Pantalla completa"></button></div>
  <div id="start">
   <div id="startArt"><img id="startImg" alt="Vista general Bosch, manual página 66"><div class="artTools"><button id="openMachine">Abrir el plano</button><button id="homeCompare">Superponer plano y 3D</button></div></div>
   <div id="startText">
@@ -155,12 +164,18 @@ body.guiding #screen,body.guiding aside,body.guiding #tip{display:none!important
    <p>Elige un recorrido para ver qué pasa dentro de la máquina. Puedes pausarlo y avanzar paso a paso.</p>
    <div id="pathList"></div>
    <div id="startAudio"></div>
+   <a id="watchFilm" href="https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/GKF2600_Recorrido.mp4">Ver el video narrado</a>
   </div>
  </div>
  <div id="work" hidden>
   <div id="view">
-   <div class="tools"><button id="playView">Corte animado</button><button id="animated3d">3D</button><button id="paperView">Plano Bosch</button><div class="grow"></div><button id="solidView">Ver en 3D ↗</button></div>
+   <div class="tools"><button id="playView">Corte animado</button><button id="animated3d">Modelo 3D</button><button id="paperView">Plano Bosch</button><div class="grow"></div><button id="solidView">Piezas</button></div>
    <div id="drawing"></div>
+   <div id="cameraTools" hidden role="group" aria-label="Cámara del modelo">
+    <button id="zoomOut3" aria-label="Alejar" title="Alejar">−</button>
+    <button id="zoomIn3" aria-label="Acercar" title="Acercar">+</button>
+    <button id="reset3">Centrar</button>
+   </div>
    <div id="cue"></div>
   </div>
   <div id="explain">
@@ -186,8 +201,8 @@ body.guiding #screen,body.guiding aside,body.guiding #tip{display:none!important
  </div>
  <dialog id="chapters"><div class="chapterTitle"><strong>Ir a un paso</strong><button id="xChapters" aria-label="Cerrar índice"></button></div><div id="choices"></div></dialog>
 </div>
-<!-- /GUIA --><div id="screen"><header><div class="row"><button id="guidedBack">Recorridos</button><button id="brand">GKF 2600 <i>Farmacápsulas</i></button></div><div class="row" id="actions"><button id="three">3D</button><button id="index">Piezas</button><button id="plan">Inspección</button><button id="full" title="Pantalla completa" aria-label="Pantalla completa"></button></div></header>
+<!-- /GUIA --><div id="screen"><header><div class="row"><button id="guidedBack">Recorridos</button><button id="brand">GKF 2600 <i>Farmacápsulas</i></button></div><div class="row" id="actions"><button id="stationProcess" hidden>Ver proceso</button><button id="three">3D</button><button id="index">Piezas</button><button id="plan">Inspección</button><button id="full" title="Pantalla completa" aria-label="Pantalla completa"></button></div></header>
 <main id="stage"><div id="layer"><div id="plate"></div><div id="pick" hidden></div></div><svg id="wires"></svg><div id="tags"></div><div id="cad" hidden></div><div id="sheetRef" hidden><div id="refView"><img alt="Referencia original Bosch" id="reference"></div></div><div id="cmpTop" hidden><select id="cmpSelect" aria-label="Conjunto y página Bosch"><option value="M66">Máquina · M66</option><option value="C155">Torreta · C155</option><option value="C105">Estribo · C105</option><option value="M105">Estación 7 montada</option><option value="E105">Embudo de aspiración</option><option value="M103">Biela y manguera</option><option value="G92">Guía de punzones</option><option value="B94">Campana de traspaso</option><option value="B96">Campana de compresión</option><option value="D191">Brida y correderas</option><option value="T79">Cubierta del disco</option><option value="A42">Accionamiento de dosificación</option><option value="Q107">Estación de cierre</option><option value="Q109">Cabezal de sensores de cierre</option></select></div><button id="compare" hidden>Comparar</button><div class="row" id="comparison" hidden><button id="pair">En paralelo</button><label><span>3D</span> <input type="range" min="0" max="100" value="48" id="mix" aria-label="Opacidad del original"> Plano</label><div id="cmpZoom"><button aria-label="Alejar" id="minusRegistration">−</button><button id="fitRegistration" title="Restablecer encuadre">100 %</button><button aria-label="Ampliar" id="plusRegistration">+</button></div></div><button id="trail"></button><button id="reset" hidden>Ajustar vista</button><div id="hint"></div><div id="controls" class="row" hidden><label for="spread">Despiece</label><input type="range" min="0" max="100" value="0" id="spread"><button id="cut">Corte</button><button id="cycle">Reproducir</button></div><div id="loading">Abriendo el plano…</div></main>
 <footer><div id="caption"><strong id="name"></strong><small id="source"></small></div><div class="row commands"><button id="prev"></button><button id="list">Láminas</button><button id="next"></button></div></footer></div>
 <aside><div class="top row"><button id="return"></button><strong id="headTitle"></strong><button id="close" aria-label="Cerrar"></button></div><div id="tabs" class="row"></div><div id="body"></div></aside><div id="tip" hidden></div>
-<script type=module src="visor.js?v=registro4"></script></body></html>
+<script type=module src="visor.js?v=contactos1"></script></body></html>

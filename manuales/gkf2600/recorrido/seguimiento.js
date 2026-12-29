@@ -8,7 +8,7 @@ function desfaseInferior(n){const i=(n-1)%12+1;return i===4?7.48:i>=5&&i<=8?20.1
 function desfaseSuperior(n){return ({4:4.2,5:-.64,6:4.42,7:6.69})[(n-1)%12+1]||0}
 let baseGLB
 async function modeloCompartido(loader){
- if(!baseGLB)baseGLB=new loader().loadAsync(files['GKF2600.glb']||'GKF2600.glb?v=registro3').catch(err=>{baseGLB=null;throw err})
+ if(!baseGLB)baseGLB=new loader().loadAsync(files['GKF2600.glb']||'GKF2600.glb?v=contactos1').catch(err=>{baseGLB=null;throw err})
  return (await baseGLB).scene.clone(true)
 }
 async function seguidor3D(){
@@ -54,7 +54,7 @@ async function seguidor3D(){
  }
  function draw(){
   if(!view.isConnected||!stage.clientWidth||!stage.clientHeight)return
-  renderer.clear();renderer.render(base,cam);renderer.clearDepth();renderer.render(mark,cam)
+  renderer.clear();renderer.render(base,cam);renderer.render(mark,cam)
   let whole=tapa.visible&&cuerpo.visible&&tapa.position.distanceTo(cuerpo.position)<1
   overlay.innerHTML=(whole?caption(tapa,'Cápsula',-1,-29):caption(tapa,'Tapa',-1,-38)+caption(cuerpo,'Cuerpo',1,34))+caption(dose,'Dosis',1,-40)+caption(otraTapa,'Línea 2',1,-55)
  }
@@ -84,7 +84,7 @@ async function seguidor3D(){
   if(z==7){h=40;height=70;e=5.48;angle=.3}
   if(id=='estribo'){h=17;r=100;height=42;e=5.98;angle=.28}
   if(z==9){h=43;angle=.31;height=62;e=10.72}
-  if(z==10||z==11){e=z+2.4;r=125;h=46;height=100}
+  if(z==10||z==11){e=z+2.4;r=129;h=42;height=145}
   if(z==12){height=98;h=36;e=13.48}
   if(id=='mapa'){h=17;height=319;angle=2.6;e=8}
   zoomCenter=id=='mapa'?vec(0,h,0):station(z,r,h)
@@ -97,6 +97,8 @@ async function seguidor3D(){
   for(let o of stageParts){
    let {est,mov,label,ref}=o.userData
    o.visible=id=='mapa'?est==14||['upper','lower'].includes(mov):est==z
+   if(z==11&&mov=='salidaComun')o.visible=true
+   if(mov=='opcional')o.visible=false
    if(id=='estribo')o.visible=ref=='8-104-308-177'
    if(id=='linea')o.visible=est==2&&['upper','lower','vac'].includes(mov)
    if(z==1&&['asiento','orienta','bloqueo'].includes(id)&&label=='Guías de clasificación')o.visible=false
@@ -120,7 +122,7 @@ async function seguidor3D(){
  function update(t){
   const smooth=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},f=(a,b)=>smooth((t-a)/(b-a)),pulse=(a,b,c,d)=>f(a,b)-f(c,d)
   const failed=caseId==1,late=caseId==2
-  const lift=z==7?22.7*pulse(.26,.58,.73,.94):z==9?18.7*pulse(.17,.53,.68,.96):z==10&&!late||z==11?30*pulse(.1,.47,.57,.88):z==12?19*pulse(.16,.41,.72,.94):0
+  const lift=z==7?22.7*pulse(.26,.58,.73,.94):id=='cierra'||id=='falta'?12.59*pulse(.17,.53,.68,.96):z==10&&!late||z==11?32*pulse(.1,.47,.57,.88):z==12?19*pulse(.16,.41,.72,.94):0
   const map=id=='mapa',at=map?Math.max(0,Math.min(1,(t-.23)/.62))*(failed?6:11):0,from=Math.floor(at),step=from+smooth((at-from-.47)/.53),portion=step-from
   const ring=desfaseInferior
   for(let o of active){
@@ -156,14 +158,15 @@ async function seguidor3D(){
    yb=yc-(id=='vacio'?3.6*f(.25,.71):0)
   }
   if(z==4)upperR+=ring(4)*(1-f(.15,.8))
-  if(z==7&&failed)yc+=14*f(.33,.6)+6*f(.64,.92)
+  if(z==7&&failed){
+   const apart=f(.59,.91)
+   yc=Math.max(yc,21.24+22.7*f(.26,.58)+6.81)+6.5*f(.58,.71)-4*apart
+   upperR+=57*apart
+   ang=-1.25*apart
+  }
   if(failed){yb=yc;lowerR=upperR}
   if(z==9&&id=='alinea')upperR-=20*(1-f(.18,.74))
-  if(id=='cierra')yb+=3.6*f(.17,.53)
-  if(id=='sale'){
-   let slide=f(.46,.94)
-   upperR+=68*slide;lowerR=upperR;yb=yc=42.6+17*f(.1,.46)-12*slide;ang=-1.28*smooth(slide*2)
-  }
+  if(id=='cierra')yb=Math.max(39,23.2+12.59*f(.17,.53)+6.81)
   if(id=='aspira')yc+=12*f(.3,.75)
   if(map){
    upperR=102.75;lowerR=upperR+(failed?0:(1-portion)*ring(1+from)+portion*ring(2+from))
@@ -181,17 +184,21 @@ async function seguidor3D(){
    let u=Math.min(4.999,f(.04,.93)*5),j=Math.floor(u),theta=(j+1+(j===4?0:smooth((u-j-.8)/.2)))*Math.PI/3
    dose.position.set(R5-59.6*Math.cos(theta),50.9,59.6*Math.sin(theta))
   }
-  otraTapa.visible=otroCuerpo.visible=id=='linea'||z==11&&t<.98
+  otraTapa.visible=otroCuerpo.visible=id=='linea'||z==11&&t<.97
   if(id=='linea'){
    otraTapa.position.copy(station(2,97.25,60-17.4*f(.16,.51)))
    otroCuerpo.position.copy(otraTapa.position);otroCuerpo.position.y-=3.6*f(.53,.85)
    otraTapa.rotation.set(0,0,0);otroCuerpo.rotation.set(0,0,0)
   }
-  if(z==11){
-   const slide=f(.46,.94)
-   otraTapa.position.copy(station(11,97.25+68*slide,42.6+17*f(.1,.46)-12*slide))
-   otroCuerpo.position.copy(otraTapa.position)
-   for(let o of [otraTapa,otroCuerpo])o.quaternion.setFromAxisAngle(station(z+3,1,0),-1.28*smooth(slide*2))
+  if(id=='sale'||z==11){
+   const s=f(.47,.95),tip=26+32*f(.1,.47),r=z==11?97.25:102.75
+   const start=station(z,r,Math.max(42.6,tip+6.81)),end=station(10.5,196,32)
+   const curve=station(z,125,64).lerp(station(10.5,141,52),.6)
+   const point=start.clone().lerp(curve,s).lerp(curve.clone().lerp(end,s),s)
+   for(const o of z==11?[otraTapa,otroCuerpo]:[tapa,cuerpo]){
+    o.position.copy(point)
+    o.quaternion.setFromAxisAngle(station(z+3,1,0),-1.45*smooth(s*3))
+   }
   }
   if(id=='comprime'){tapa.visible=false;cuerpo.visible=false}
   if(map){
@@ -200,5 +207,5 @@ async function seguidor3D(){
   }
   flag()
  }
- return {setup,update,config}
+ return {setup,update,config,zoom(factor){cam.zoom=Math.max(.5,Math.min(9,cam.zoom*factor));cam.updateProjectionMatrix();flag()}}
 }

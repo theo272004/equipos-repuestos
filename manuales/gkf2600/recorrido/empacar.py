@@ -19,6 +19,8 @@ def build():
  src="const compressed=await fetch('data:application/gzip;base64,"+archive+"'); Object.assign(window.FILES,await new Response(compressed.body.pipeThrough(new DecompressionStream('gzip'))).json());\n"+src
  files['GKF2600.glb']=url(Path('GKF2600.glb'),'model/gltf-binary')
  data=Path('datos.json').read_text()
- html=html.replace('<script type=module src="visor.js?v=registro4"></script>',r'<script>window.ATLAS='+data.replace('</script',r'<\/script')+';window.FILES='+json.dumps(files)+';</script>\n<script type=module>'+src.replace('</script',r'<\/script')+'</script>')
+ embed=r'<script>window.ATLAS='+data.replace('</script',r'<\/script')+';window.FILES='+json.dumps(files)+';</script>\n<script type=module>'+src.replace('</script',r'<\/script')+'</script>'
+ html,replacements=re.subn(r'<script type=module src="visor\.js(?:\?[^"]*)?"></script>',lambda _:embed,html)
+ if replacements!=1:raise ValueError('No se encontró el módulo del visor')
  Path('../GKF2600_Recorrido.html').write_text(html+'<!-- '+Path('lib/LICENSE').read_text()+' -->')
 if __name__=='__main__':build()

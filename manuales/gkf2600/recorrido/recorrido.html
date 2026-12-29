@@ -1,6 +1,6 @@
 <div id="guide" hidden>
  <div class="ghead"><button id="gbrand" aria-label="Inicio del recorrido">GKF 2600 <span>Farmacápsulas</span></button>
- <div class="grow"></div><button id="cases">Cambiar recorrido</button><button id="gExplore">Explorar máquina</button><button id="gFull" title="Pantalla completa" aria-label="Pantalla completa"></button></div>
+ <div class="grow"></div><button id="cases">Volver al inicio</button><button id="gExplore">Explorar máquina</button><button id="gFull" title="Pantalla completa" aria-label="Pantalla completa"></button></div>
  <div id="start">
   <div id="startArt"><img id="startImg" alt="Vista general Bosch, manual página 66"><div class="artTools"><button id="openMachine">Abrir el plano</button><button id="homeCompare">Superponer plano y 3D</button></div></div>
   <div id="startText">
@@ -9,12 +9,18 @@
    <p>Elige un recorrido para ver qué pasa dentro de la máquina. Puedes pausarlo y avanzar paso a paso.</p>
    <div id="pathList"></div>
    <div id="startAudio"></div>
+   <a id="watchFilm" href="https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/GKF2600_Recorrido.mp4">Ver el video narrado</a>
   </div>
  </div>
  <div id="work" hidden>
   <div id="view">
-   <div class="tools"><button id="playView">Corte animado</button><button id="animated3d">3D</button><button id="paperView">Plano Bosch</button><div class="grow"></div><button id="solidView">Ver en 3D ↗</button></div>
+   <div class="tools"><button id="playView">Corte animado</button><button id="animated3d">Modelo 3D</button><button id="paperView">Plano Bosch</button><div class="grow"></div><button id="solidView">Piezas</button></div>
    <div id="drawing"></div>
+   <div id="cameraTools" hidden role="group" aria-label="Cámara del modelo">
+    <button id="zoomOut3" aria-label="Alejar" title="Alejar">−</button>
+    <button id="zoomIn3" aria-label="Acercar" title="Acercar">+</button>
+    <button id="reset3">Centrar</button>
+   </div>
    <div id="cue"></div>
   </div>
   <div id="explain">
