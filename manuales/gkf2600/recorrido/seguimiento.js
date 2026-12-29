@@ -8,7 +8,7 @@ function desfaseInferior(n){const i=(n-1)%12+1;return i===4?7.48:i>=5&&i<=8?20.1
 function desfaseSuperior(n){return ({4:4.2,5:-.64,6:4.42,7:6.69})[(n-1)%12+1]||0}
 let baseGLB
 async function modeloCompartido(loader){
- if(!baseGLB)baseGLB=new loader().loadAsync(files['GKF2600.glb']||'GKF2600.glb?v=apoyo2').catch(err=>{baseGLB=null;throw err})
+ if(!baseGLB)baseGLB=new loader().loadAsync(files['GKF2600.glb']||'GKF2600.glb?v=reposo1').catch(err=>{baseGLB=null;throw err})
  return (await baseGLB).scene.clone(true)
 }
 async function seguidor3D(){
@@ -95,7 +95,8 @@ async function seguidor3D(){
    if(id=='comprime'){e=8;r=R5;h=98;height=200;angle=1.23}
   }
   if(z==7){h=40;height=70;e=5.48;angle=.3}
-  if(id=='estribo'){h=17;r=100;height=42;e=5.98;angle=.28}
+  if(id=='retira'){r=118;h=38;height=88}
+  if(id=='estribo'){h=35;r=100;height=42;e=5.98;angle=.28}
   if(z==9){h=43;angle=.31;height=62;e=10.72}
   if(z==10||z==11){e=z+2.4;r=129;h=42;height=145;if(z==11)angle=1.25}
   if(z==12){height=98;h=36;e=13.48}
@@ -159,6 +160,20 @@ async function seguidor3D(){
   const axis=arriba.clone().applyQuaternion(giro).applyAxisAngle(arriba,eje)
   return {position:vec(v(1),v(2),v(3)).applyAxisAngle(arriba,eje).addScaledVector(axis,1.235),axis,subida:v(0)}
  }
+ function rechazo7(t){
+  // Rechazo calculado. ms guarda el instante de cada cuadro; el paso lo recorre a cámara lenta.
+  const D=rechazo3D,marcas=[[0,0],[.2,20],[.58,175],[.95,D.fin],[1,D.ms[D.frames]]]
+  const j=Math.max(1,marcas.findIndex(m=>t<=m[0])),[a,b]=[marcas[j-1],marcas[j]]
+  const ms=a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0])
+  let k=D.ms.findIndex(x=>x>ms);k=k<1?D.frames-1:k-1
+  const e=Math.min(1,(ms-D.ms[k])/(D.ms[k+1]-D.ms[k])),p=D.datos.subarray(22*k,22*k+22),q=D.datos.subarray(22*k+22,22*k+44)
+  const v=i=>p[i]+(q[i]-p[i])*e,eje=-5*Math.PI/6,arriba=vec(0,1,0),giro=new T.Quaternion().setFromAxisAngle(arriba,eje)
+  return {subida:v(0),capsulas:[0,1].map(n=>{
+   const i=1+7*n
+   return {fuera:v(i+1)<-2.8,position:vec(v(i),v(i+1),v(i+2)).applyAxisAngle(arriba,eje),
+    giro:giro.clone().multiply(new T.Quaternion(...p.subarray(i+3,i+7)).slerp(new T.Quaternion(...q.subarray(i+3,i+7)),e))}
+  })}
+ }
  function update(t){
   const smooth=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},f=(a,b)=>smooth((t-a)/(b-a)),pulse=(a,b,c,d)=>f(a,b)-f(c,d)
   const failed=caseId==1,late=caseId==2
@@ -172,7 +187,8 @@ async function seguidor3D(){
    flag();return
   }
   const ascenso=z==11?salida3D(t).subida:0
-  const lift=z==7?22.7*pulse(.26,.58,.73,.94):id=='cierra'||id=='falta'?12.59*pulse(.17,.53,.68,.96):z==11?ascenso:z==12?19*pulse(.16,.41,.72,.94):0
+  const expulsa=z==7&&id=='retira'?rechazo7(t):null
+  const lift=expulsa?expulsa.subida:z==7?rechazo3D.carrera*pulse(.26,.58,.73,.94):id=='cierra'||id=='falta'?12.59*pulse(.17,.53,.68,.96):z==11?ascenso:z==12?19*pulse(.16,.41,.72,.94):0
   const map=id=='mapa',at=map?Math.max(0,Math.min(1,(t-.23)/.62))*(failed?6:11):0,from=Math.floor(at),step=from+smooth((at-from-.47)/.53),portion=step-from
   const ring=desfaseInferior
   for(let o of active){
@@ -208,12 +224,6 @@ async function seguidor3D(){
    yb=yc-(id=='vacio'?3.6*f(.25,.71):0)
   }
   if(z==4)upperR+=ring(4)*(1-f(.15,.8))
-  if(z==7&&failed){
-   const apart=f(.59,.91)
-   yc=Math.max(yc,21.24+22.7*f(.26,.58)+6.81)+6.5*f(.58,.71)-4*apart
-   upperR+=57*apart
-   ang=-1.25*apart
-  }
   if(failed){yb=yc;lowerR=upperR}
   if(z==9&&id=='alinea')upperR-=20*(1-f(.18,.74))
   if(id=='cierra')yb=Math.max(39,23.2+12.59*f(.17,.53)+6.81)
@@ -225,16 +235,19 @@ async function seguidor3D(){
   }
   let place=map?step+1:z
   tapa.position.copy(station(place,upperR,yc));cuerpo.position.copy(station(place,lowerR,yb))
-  tapa.visible=id!='estribo'&&!(failed&&id=='retira'&&t>.87)&&!(id=='sale'&&t>=salidaFases.fin)&&!(id=='aspira'&&t>.78)&&!(z>10&&!late)
+  tapa.visible=id!='estribo'&&!(id=='sale'&&t>=salidaFases.fin)&&!(id=='aspira'&&t>.78)&&!(z>10&&!late)
   cuerpo.visible=tapa.visible&&!(late&&z>=9)
   for(let obj of [tapa,cuerpo])obj.quaternion.setFromAxisAngle(station(z+3,1,0),ang)
   dose.visible=id=='comprime'||id=='traspaso'
+  if(expulsa)for(const [n,pareja] of [[tapa,cuerpo],[otraTapa,otroCuerpo]].entries())for(const o of pareja){
+   const c=expulsa.capsulas[n];o.visible=!c.fuera;o.position.copy(c.position);o.quaternion.copy(c.giro)
+  }
   if(id=='traspaso')dose.position.copy(station(5,122.91,50.9-14.4*f(.31,.54)))
   if(id=='comprime'){
    let u=Math.min(4.999,f(.04,.93)*5),j=Math.floor(u),theta=(j+1+(j===4?0:smooth((u-j-.8)/.2)))*Math.PI/3
    dose.position.set(R5-59.6*Math.cos(theta),50.9,59.6*Math.sin(theta))
   }
-  otraTapa.visible=otroCuerpo.visible=id=='linea'||z==11&&t<salidaFases.fin
+  if(!expulsa)otraTapa.visible=otroCuerpo.visible=id=='linea'||z==11&&t<salidaFases.fin
   if(id=='linea'){
    otraTapa.position.copy(station(2,97.25,60-17.4*f(.16,.51)))
    otroCuerpo.position.copy(otraTapa.position);otroCuerpo.position.y-=3.6*f(.53,.85)

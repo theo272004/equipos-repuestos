@@ -4,10 +4,18 @@ El visor se abre en [comparación](https://theo272004.github.io/equipos-repuesto
 
 ## Descarga de conformes · 10 y 11
 
-- **Hecho.** El desvío curvo con nueve canales, la guía con rampa y la canaleta en V siguen el corte de la página 81 y las láminas 117 y 159. El [visor de choques](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/?v=desvio1#choques) y las tomas del video usan la misma simulación.
+- **Hecho.** El desvío curvo con nueve canales, la guía con rampa y la canaleta en V siguen el corte de la página 81 y las láminas 117 y 159. El [visor de choques](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/?v=rechazo1#choques) y las tomas del video usan la misma simulación.
 - **Corregido.** Antes la cápsula recibía un impulso lateral impuesto al soltarse, de 0 a unos 390 u/s en un cuadro, porque el desvío era una pared recta. Ahora gira solo por contacto. comprobar_lote.py vigila que no vuelva a pasar.
 - **Para contrastar en planta.** Formato instalado, radio del desvío, altura de la rampa, ancho y pendiente de la canaleta. Una grabación en cámara lenta desde fuera, con las protecciones puestas, sirve para medir la velocidad del expulsor, el giro y si las dos filas salen a la vez. Incluir una referencia de escala y anotar los cuadros por segundo.
-- **Resto del equipo.** El cálculo de choques abarca solo la descarga de conformes. Rechazo, aspiración, cierre y dosificación son movimientos didácticos: respetan los contactos dibujados, pero no calculan fuerzas ni aire. El siguiente candidato es el rechazo de la posición 7.
+- **Resto del equipo.** El cálculo de choques abarca la descarga de conformes y el rechazo. Alimentación, vacío, cierre, dosificación y limpieza son movimientos didácticos: respetan los contactos dibujados, pero no calculan fuerzas ni aire.
+
+## Rechazo · 7
+
+- **Hecho.** Simulación con botadores, choques y campo de aire en el visor y en el [video](GKF2600_Rechazo.mp4), con comprobar_rechazo.py como control.
+- **Corregido.** El estribo atravesaba el árbol del segmento inferior al subir. Su reposo sube 18 u y la carrera baja de 22,7 a 12,5 u. La entrada del embudo se recortó 0,4 u para librar el brazo.
+- **Sin resolver.** Con el estribo quieto, el barrido del giro de la torreta todavía muestra contacto entre el segmento inferior y el estribo. No se representa en el visor. Hace falta la altura real y el momento en que se mueve cada pieza.
+- **Para medir en planta, con la máquina aislada.** Altura de los botadores en reposo y arriba, diámetro interior del conducto y rectitud de cada botador. Con el equipo en marcha y las protecciones puestas, depresión o caudal de la aspiradora.
+- **Corte 2D y anexo PDF.** El corte animado sigue siendo un esquema. Las láminas del PDF no se regeneraron por el recorte de 0,4 u.
 
 ## Revisión anterior del cierre
 

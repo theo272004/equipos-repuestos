@@ -108,7 +108,7 @@ Abre GKF2600_Recorrido.html en un navegador moderno con WebGL 2 y admite la repr
 
 ## Descarga en 3D y verificación de contactos
 
-[Estudiar la descarga](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/?v=desvio1#choques) · [Video de las dos hileras](GKF2600_Choques.mp4)
+[Estudiar la descarga](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/?v=rechazo1#choques) · [Video de las dos hileras](GKF2600_Choques.mp4)
 
 **Uso.** «Choques en 3D» abre la posición 10. La cámara comienza en corte junto a la cápsula de tapa ámbar. «Vista general» muestra las dos filas y «Seguir cápsula» recupera el acercamiento. «Pausar en el choque» centra un contacto entre las dos hileras. Para ver cómo cambia el giro, retrocede un poco con la barra y reproduce a 0,5×. Fuera del deslizador, la coma y el punto retroceden y avanzan 1/60 s del recorrido. La posición 11 muestra la misma descarga desde otra cápsula.
 
@@ -116,7 +116,7 @@ Abre GKF2600_Recorrido.html en un navegador moderno con WebGL 2 y admite la repr
 
 **Qué hace girar la cápsula.** El pasador la eleva guiada hasta 11,7 u de carrera sobre el contacto. Desde ahí es un cuerpo libre con la misma velocidad del pasador, sin impulso lateral ni giro añadidos. La tapa toca el desvío curvo y ese contacto la inclina hacia la rampa. Rapier integra dieciocho sólidos con gravedad, rotación, fricción, restitución y detección continua de colisiones. Cada sólido usa dos envolventes unidas y las superficies fijas se leen del GLB. El desvío se muestra translúcido en el visor, y el video omite la tapa ranurada y corta el conjunto por el eje de la cápsula.
 
-**Qué sigue siendo hipótesis.** La velocidad y la carrera del pasador, la sincronía de ambas filas, la escala, la masa y los coeficientes de contacto. Con cuatro combinaciones de velocidad, carrera y espera del pasador salieron las 18 cápsulas. No se han medido fuerzas de impacto. Las trayectorias están precalculadas para poder retroceder y repetir el mismo choque. «La segunda línea descarga» usa el mismo cálculo con una sola cápsula. Las demás estaciones conservan sus movimientos didácticos.
+**Qué sigue siendo hipótesis.** La velocidad y la carrera del pasador, la sincronía de ambas filas, la escala, la masa y los coeficientes de contacto. Con cuatro combinaciones de velocidad, carrera y espera del pasador salieron las 18 cápsulas. No se han medido fuerzas de impacto. Las trayectorias están precalculadas para poder retroceder y repetir el mismo choque. «La segunda línea descarga» usa el mismo cálculo con una sola cápsula. El rechazo de la posición 7 tiene su propio cálculo. Las demás estaciones conservan sus movimientos didácticos.
 
 **Reproducción técnica.** En esta carpeta, con Node.js, Python, NumPy y SciPy disponibles, ejecutar
 
@@ -136,6 +136,27 @@ git show 16d71de:manuales/gkf2600/recorrido/GKF2600_Recorrido.mp4 > /tmp/gkf-bas
 python filmar_lote.py /tmp/tomas-gkf
 python montar_lote.py /tmp/gkf-base.mp4 /tmp/tomas-gkf
 ~~~
+
+## Rechazo en 3D · posición 7
+
+[Video del rechazo](GKF2600_Rechazo.mp4). En el visor, abrir «Expulsión de la cápsula entera» y elegir «Modelo 3D».
+
+**Qué se calcula.** Quince tapas correctas y tres cápsulas sin separar. El botador sube y empuja; Rapier resuelve los choques con el embudo, la cubierta y los segmentos del GLB. El aire es un flujo potencial calculado con las paredes del modelo, y arrastra la cápsula según la velocidad relativa en siete puntos. No hay trayectorias dibujadas a mano ni impulsos añadidos.
+
+**Altura de reposo del estribo.** El modelo anterior lo guardaba 18 u más abajo y al subir atravesaba el árbol del segmento inferior. El brazo en voladizo de C105 indica que trabaja por encima. Con las alturas del modelo, el reposo cabe entre 17,6 y 18,9 u sobre la pose anterior. Se usa 18, y la carrera queda en 12,5 u, unos 34 mm estimados. No es una cota de Bosch.
+
+**Qué sigue siendo hipótesis.** El caudal, la carrera, los tiempos, la masa, la fricción y la escala. Se probaron cinco caudales. Con 300 y 400 m³/h salen las tres cápsulas; con 150, 200 y 250 solo la de la fila exterior en el tiempo simulado. Se eligió 300 porque las retira, no porque se haya medido. Equivale a unos 75 m/s en el conducto del modelo, un valor alto que puede indicar que la boca real es más cerrada o el paso mayor. La toma con la mitad del aire es un ejemplo de sensibilidad, no un diagnóstico. El escalón que retiene la tapa en el alojamiento se añadió al cálculo porque el GLB dibuja el taladro liso.
+
+~~~sh
+python generar_aire.py /tmp/aire.bin
+NODE_PATH=/tmp/gkf-rapier/node_modules node generar_rechazo.cjs /tmp/aire.bin
+python comprobar_rechazo.py /tmp/aire.bin
+python filmar_rechazo.py /tmp/tomas-7 /tmp/aire.bin
+git show fde8fe5:manuales/gkf2600/recorrido/GKF2600_Recorrido.mp4 > /tmp/gkf-base7.mp4
+python montar_rechazo.py /tmp/gkf-base7.mp4 /tmp/tomas-7
+~~~
+
+comprobar_rechazo.py revisa penetraciones, el estribo contra las piezas fijas en toda la carrera, la salida del reposo sin saltos y que la aceleración en vuelo coincida con la gravedad y el aire recalculados aparte.
 
 ### Corte individual y referencia anterior
 

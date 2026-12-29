@@ -487,9 +487,11 @@ pared([boca[2],boca[1]],1.4,fondo,lambda x,y:fondo(x,y)+6,'satin')
 T=I
 # Subconjuntos de detalle en el mismo sistema relativo
 # Posición 7. Coordenadas obtenidas cruzando el detalle y la vista de la mesa de C105 y C103.
-# Las láminas muestran el estribo arriba. Aquí se guarda abajo y SUBE es su recorrido hasta esa pose.
-SUBE=22.7
-T7=station(7);ALTO=T7@tr(0,0,SUBE)
+# Las láminas muestran el estribo arriba. SUBE lleva el conjunto fijo a su altura y REPOSO es la
+# espera del estribo: su base pasa sobre el árbol del segmento inferior (cara en 31,3) y las puntas
+# quedan bajo las cápsulas que llegan de la posición 6. Entre 17,6 y 18,9 cumple las dos cosas.
+SUBE,REPOSO=22.7,18
+T7=station(7)@tr(0,0,REPOSO);ALTO=station(7)@tr(0,0,SUBE)
 T=T7@tr(0,100,0)@rot(pi)@tr(0,-100,0)
 grupo(7,'Estribo de expulsión','C105','8-104-308-177','lift',-1)
 # Aristas leídas en C105. El tope y el brazo quedan del lado contrario al pomo del embudo.
@@ -519,14 +521,14 @@ for y0,y1 in [(127.75,145.34),(170.2,175)]:
  q=[(-12.1,y0),(25.8,y0),(25.8,y1),(-12.1,y1)];loft(q,BAJO,q,-31.85,'inox')
 # Repisa de entrada. El arco es concéntrico con la torreta, radio 107,9 arriba y 108,9 abajo.
 def repisa(r):
- x0,x1=-24.35,26.1;fila=[(x0+(x1-x0)*i/28) for i in range(29)]
+ x0,x1=-23.95,26.1;fila=[(x0+(x1-x0)*i/28) for i in range(29)]
  return [(x,sqrt(r*r-x*x)) for x in fila]+[(26.1,121.3),(15.4,127.75),(15.4,119.9),(14.7,116.5),(12.1,115),(-14.5,115),(-17.9,117.2),(-18.4,119.9),(-16.8,127.75),(-20.4,127.75)]
 loft(repisa(108.9),REP0,repisa(107.9),REP1,'inox')
 q=[(26.1,121.3),(26.1,127.75),(15.4,127.75)];loft(q,REP0,q,lambda x,y:min(REP1,BORDE(x,y)),'inox')
 q=[(-20.4,127),(26.1,127),(26.1,128),(-20.4,128)];loft(q,REP0,q,REP0+1,'inox')
 q=[(-12.1,127.75),(26.1,127.75),(26.1,128.7),(-12.1,128.7)];loft(q,PISO,q,REP0+.5,'inox')
 # Conducto. Contorno de la tapa en la vista de la mesa; el interior oculto es una aproximación.
-pared([(-24.5,106.9),(-21.9,111.2),(-16.6,143.65),(-14,149.64),(-14,157.4),(-11.7,169.4),(8,168.1),(4.3,143),(26,128.4),(26.1,105.7)][::-1],1.1,lambda x,y:min(REP1-.02,BORDE(x,y)-4),BORDE,'inox')
+pared([(-24.1,106.9),(-21.9,111.2),(-16.6,143.65),(-14,149.64),(-14,157.4),(-11.7,169.4),(8,168.1),(4.3,143),(26,128.4),(26.1,105.7)][::-1],1.1,lambda x,y:min(REP1-.02,BORDE(x,y)-4),BORDE,'inox')
 pared([(-12.1,128.6),(-12.1,169.4),(8,168.1),(4.3,143),(26,128.4)][::-1],1.1,PISO,lambda x,y:min(REP1,BORDE(x,y)),'inox')
 q=[(-20.4,127.75),(-12.1,127.75),(-12.1,169.4),(-14,157.4),(-14,149.64),(-16.6,143.65)];fondo_=lambda x,y:min(REP0,BORDE(x,y)-3)
 loft(q,fondo_,q,lambda x,y:fondo_(x,y)+1,'inox')

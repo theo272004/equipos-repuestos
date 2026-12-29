@@ -43,6 +43,8 @@ float box(vec3 r,vec3 l,float a,float b){
 void main(){
  // Corte axial del conjunto metálico. La envolvente y el expulsor permanecen enteros.
  if(section==2 && mat<4 && dot(P.xz,vec2(.965926,-.258819))>(mat==3?1.4:0.))discard;
+ if(section==3 && mat<3 && P.z<-102.76)discard; // estación 7, frente
+ if(section==4 && mat<4 && P.x>(mat==3?.66:0.))discard; // estación 7, perfil
  if(section==1 && mat<3 && dot(P.xz,vec2(-.258819,-.965926))>102.76)discard;
  vec3 n=normalize(N); if(dot(n,eye)<0.)n=-n;
  vec3 r=reflect(-eye,n);

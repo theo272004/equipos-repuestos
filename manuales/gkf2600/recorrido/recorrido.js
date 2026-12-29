@@ -263,6 +263,7 @@ const guia=(()=>{
   if(momentoContacto[id]!=null)button($('branch'),'Ver contacto en el corte',()=>{
    pause();mode='anime';seconds=length()*momentoContacto[id];buildView();progress();controls()
   })
+  if(id=='retira')$('detail').textContent=extra+' En «Modelo 3D» el movimiento sale del empuje, los choques y el arrastre del aire, a cámara lenta. El caudal, la carrera y los tiempos son supuestos.'
   if(id=='retira'||id=='estribo')button($('branch'),'Roce de un botador · ejemplo',()=>go(index,false,0,'roce'))
   if(aux=='roce'){
    $('position').textContent='Posición 07 / 12 · Ejemplo'

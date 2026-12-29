@@ -55,7 +55,7 @@ def contorno(pix,etiquetas,xy):
 def proyectar(pg,xyz):
     if pg==105:
         k=21.4852213;angle=11.99839495;e=.277391878
-        o=np.array([50,21.24,100*math.sqrt(.75)])
+        o=np.array([50,39.24,100*math.sqrt(.75)])
         u,v=871.75,2239.83333
     elif pg in (79,191):
         k=4.29466 if pg==79 else 10.73665;angle=5.99839495;e=math.sqrt(.5)

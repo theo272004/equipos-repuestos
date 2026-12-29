@@ -93,7 +93,7 @@ async function createCAD(){
    if(m=='lower'){const ring=desfaseInferior
    o.position.add(radial(e+at+r,(1-r)*ring(e+at)+r*ring(e+at+1)-ring(e),0))}
   }
-  if(m=='lift')o.position.y+=(e==7||e==9?pose:0)+f*({7:22.7-pose,9:12-pose,10:32,11:32,12:21}[e]||0)
+  if(m=='lift')o.position.y+=(e==7||e==9?pose:0)+f*({7:12.5-pose,9:12-pose,10:32,11:32,12:21}[e]||0)
   if(m=='sense')o.position.y-=4*f
   if(m=='mag')o.position.y-=3*f
   if(m=='vac')o.position.y+=1.4*f
@@ -149,10 +149,10 @@ const registros={
  M66:{width:1281,x:640,y:543,w:1281,h:1086,scale:1,page:'Manual · 66',label:'Máquina'},
  C155:{width:9357,x:2182.26,y:2730,w:2800,h:3050,scale:10.72124,page:'Catálogo · 155',label:'Torreta'},
  // Posición 7. La pose sube el estribo hasta donde lo dibuja cada lámina.
- C105:{img:'C105',width:6620,x:850,y:2110,w:1160,h:820,scale:21.4852213,est:7,sen:.267298626,p:[0,100,21.24],uv:[871.75,2239.83333],ref:'8-104-308-177',page:'Catálogo · 105',label:'Estribo'},
+ C105:{img:'C105',width:6620,x:850,y:2110,w:1160,h:820,scale:21.4852213,est:7,sen:.267298626,p:[0,100,39.24],uv:[871.75,2239.83333],ref:'8-104-308-177',page:'Catálogo · 105',label:'Estribo'},
  E105:{img:'C105',width:6620,x:1700,y:2470,w:1760,h:2000,scale:21.4852213,est:7,sen:.267298626,p:[0,100,43.94],uv:[1228.45,2294.97],ref:'8-104-307-336',page:'Catálogo · 105',label:'Embudo'},
- M105:{img:'C105',width:6620,x:5480,y:880,w:820,h:680,scale:7.15598,est:7,sen:.57735027,p:[0,100,43.94],uv:[5345,865],pose:22.7,ver:u=>u.page=='C105',page:'Catálogo · 105',label:'Estación 7 montada'},
- M103:{img:'C103',width:6622,x:5290,y:1040,w:560,h:1060,scale:7.15598,est:7,sen:.57735027,p:[0,100,43.94],uv:[5170,819],pose:26.4,ver:u=>u.page=='C103',page:'Catálogo · 103',label:'Biela y manguera'},
+ M105:{img:'C105',width:6620,x:5480,y:880,w:820,h:680,scale:7.15598,est:7,sen:.57735027,p:[0,100,43.94],uv:[5345,865],pose:4.7,ver:u=>u.page=='C105',page:'Catálogo · 105',label:'Estación 7 montada'},
+ M103:{img:'C103',width:6622,x:5290,y:1040,w:560,h:1060,scale:7.15598,est:7,sen:.57735027,p:[0,100,43.94],uv:[5170,819],pose:8.4,ver:u=>u.page=='C103',page:'Catálogo · 103',label:'Biela y manguera'},
  // Posición 5. Estas láminas miran la mesa desde el lado opuesto a C105 y C103. Los punzones bajan hasta la pose dibujada, dentro del disco.
  G92:{img:'C92',width:4677,x:3745,y:1190,w:1230,h:580,scale:4.29466,est:5,az:5.99839495,sen:.57735027,p:[0,182.51,119],uv:[3738.3,1133],pose:-13,ver:u=>u.page=='C92',page:'Catálogo · 92',label:'Guía de punzones'},
  B94:{img:'C94',width:4677,x:3605,y:1000,w:450,h:680,scale:4.29466,est:5,az:5.99839495,sen:.57735027,p:[0,182.51,119],uv:[3729,1141.9],pose:-13,ver:u=>u.page=='C94'||u.label=='Traspaso',page:'Catálogo · 94',label:'Campana de traspaso'},
