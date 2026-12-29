@@ -9,7 +9,62 @@ tags: [inicio, fracttal, pendiente-fracttal]
 > Exportación tabular lista en `../export-fracttal/ots-para-legalizar-fracttal.csv`.
 > [[MOC-Planta|← Volver al Mapa de Planta]]
 
-## ⏳ Pendientes por legalizar (17)
+## ⏳ Pendientes por legalizar (28)
+
+- [ ] **2026-12-03** · [[17333005 - Encapsuladora BOSCH GKF 2600]] · [[MTTO-2026-12-03-encapsuladora-bosch-gkf-2600|Ver detalle]] (correctiva · Bladimir)
+  - **Zonas:** [[Estación de rechazo]], [[Descarga y limpieza de moldes]], [[Eléctrico, sensores y HMI]]
+  - **Trabajo:** Los botadores de cápsulas no conformes estaban doblados: se reemplazaron los más deteriorados y se enderezaron los demás. En las pruebas algunos seguían rozando las estaciones desp
+  - **Cerrar con:** `npm run mtto -- legalizar --id insp-20261203-17333005-botadores --ot <OT-FRACTTAL>`
+
+- [ ] **2026-11-24** · [[17333005 - Encapsuladora BOSCH GKF 2600]] · [[MTTO-2026-11-24-encapsuladora-bosch-gkf-2600|Ver detalle]] (correctiva · Lucho)
+  - **Zonas:** [[Descarga y limpieza de moldes]]
+  - **Trabajo:** El pin del cilindro del expulsor 2/7 estaba partido. Se reemplazó y quedó operativo. Reporte H20261124-2553.
+  - **Cerrar con:** `npm run mtto -- legalizar --id insp-20261124-17333005-expulsor-2-7 --ot <OT-FRACTTAL>`
+
+- [ ] **2026-11-06** · [[17333005 - Encapsuladora BOSCH GKF 2600]] · [[MTTO-2026-11-06-encapsuladora-bosch-gkf-2600|Ver detalle]] (correctiva · Lucho)
+  - **Zonas:** [[Descarga y limpieza de moldes]]
+  - **Trabajo:** El cilindro 1/1 estaba dañado. Se reemplazó, se armó de nuevo y se alinearon 2 estaciones. Quedó operativo. En el turno siguiente hubo llamados por expulsores y palpadores de cápsu
+  - **Cerrar con:** `npm run mtto -- legalizar --id insp-20261106-17333005-expulsor-1-1 --ot <OT-FRACTTAL>`
+
+- [ ] **2026-10-12** · [[17333005 - Encapsuladora BOSCH GKF 2600]] · [[MTTO-2026-10-12-encapsuladora-bosch-gkf-2600|Ver detalle]] (correctiva · Alexander Algarín)
+  - **Zonas:** [[Dosificación (tamping - disco)]], [[Descarga y limpieza de moldes]]
+  - **Trabajo:** Se extrajo el tornillo partido que sujeta el slitget y se cambió el pin de expulsión doblado. Se entregó al turno siguiente para montar. Reporte H20261012-1615.
+  - **Cerrar con:** `npm run mtto -- legalizar --id insp-20261012-17333005-slitget --ot <OT-FRACTTAL>`
+
+- [ ] **2026-10-09** · [[17333005 - Encapsuladora BOSCH GKF 2600]] · [[MTTO-2026-10-09-encapsuladora-bosch-gkf-2600|Ver detalle]] (correctiva · Yesid Anaya)
+  - **Zonas:** [[Dosificación (tamping - disco)]], [[Estación de cierre]]
+  - **Trabajo:** Los pines tenían fricción al entrar en el disco. De día se ajustó el raspador y se alinearon los discos. De noche el raspador estaba doblado y seguía golpeando después de alinearlo
+  - **Cerrar con:** `npm run mtto -- legalizar --id insp-20261009-17333005-raspador --ot <OT-FRACTTAL>`
+
+- [ ] **2026-10-05** · [[17333005 - Encapsuladora BOSCH GKF 2600]] · [[MTTO-2026-10-05-encapsuladora-bosch-gkf-2600|Ver detalle]] (correctiva · Alexander Algarín)
+  - **Zonas:** [[Alimentación y orientación]]
+  - **Trabajo:** Se cambió el manifold del bloque 2 y las bases de los bloques orientadores y magazines. Se centraron y alinearon los elementos, se probó y se entregó a producción. Reporte H2026100
+  - **Cerrar con:** `npm run mtto -- legalizar --id insp-20261005-17333005-manifold --ot <OT-FRACTTAL>`
+
+- [ ] **2026-10-01** · [[17333005 - Encapsuladora BOSCH GKF 2600]] · [[MTTO-2026-10-01-encapsuladora-bosch-gkf-2600|Ver detalle]] (correctiva · Lucho)
+  - **Zonas:** [[Alimentación y orientación]], [[Eléctrico, sensores y HMI]]
+  - **Trabajo:** Se cambió el cable multipar de 24 hilos, marcando cada hilo para conectarlo en su sitio. También se cambió el cable de 24 V de la HMI, desde la pantalla hasta el tablero principal 
+  - **Cerrar con:** `npm run mtto -- legalizar --id insp-20261001-17333005-cableado --ot <OT-FRACTTAL>`
+
+- [ ] **2026-09-06** · [[17333005 - Encapsuladora BOSCH GKF 2600]] · [[MTTO-2026-09-06-encapsuladora-bosch-gkf-2600|Ver detalle]] (correctiva · Alexander Algarín)
+  - **Zonas:** [[Dosificación (tamping - disco)]], [[Eléctrico, sensores y HMI]]
+  - **Trabajo:** Se cambiaron el motor y el reductor de la estación de dosificación. Se ajustaron los tiempos mecánicos y electrónicos, se probó y se entregó el equipo. Reporte H20260906-0842.
+  - **Cerrar con:** `npm run mtto -- legalizar --id insp-20260906-17333005-motor-dosificacion --ot <OT-FRACTTAL>`
+
+- [ ] **2026-08-18** · [[17333005 - Encapsuladora BOSCH GKF 2600]] · [[MTTO-2026-08-18-encapsuladora-bosch-gkf-2600|Ver detalle]] (correctiva · Jhon)
+  - **Zonas:** [[Torreta, ejes y levas]]
+  - **Trabajo:** La base portatapa de los segmentos estaba doblada y se cambió. Equipo operativo. Reporte H20260818-0413.
+  - **Cerrar con:** `npm run mtto -- legalizar --id insp-20260818-17333005-portatapa --ot <OT-FRACTTAL>`
+
+- [ ] **2026-08-10** · [[17333005 - Encapsuladora BOSCH GKF 2600]] · [[MTTO-2026-08-10-encapsuladora-bosch-gkf-2600|Ver detalle]] (correctiva · Taller)
+  - **Zonas:** [[Descarga y limpieza de moldes]], [[Eléctrico, sensores y HMI]]
+  - **Trabajo:** Un cilindro estaba en mal estado: se reemplazó. Se fijó con Loctite el conector del sensor de expulsión y se aisló la conexión, que fallaba de forma repetida. Reporte H20260810-023
+  - **Cerrar con:** `npm run mtto -- legalizar --id insp-20260810-17333005-expulsor-1-2 --ot <OT-FRACTTAL>`
+
+- [ ] **2026-08-07** · [[17333005 - Encapsuladora BOSCH GKF 2600]] · [[MTTO-2026-08-07-encapsuladora-bosch-gkf-2600|Ver detalle]] (correctiva · Taller)
+  - **Zonas:** [[Estación de rechazo]], [[Estación de cierre]], [[Descarga y limpieza de moldes]]
+  - **Trabajo:** Se ajustó el bloque de cierre porque rechazaba cápsulas en buen estado. Las mangueras del sistema de limpieza estaban en mal estado. Reporte H20260808-0175.
+  - **Cerrar con:** `npm run mtto -- legalizar --id insp-20260807-17333005-mangueras --ot <OT-FRACTTAL>`
 
 - [ ] **2026-11-24** · [[Blíster 8 - Blíster 8]] · [[MTTO-2026-11-24-blister-8|Ver detalle]] (parada · Luis Miguel (Lucho) · Grupo 4-3)
   - **Zonas:** [[Estación de formado]], [[Estación de sellado]], [[Sistema de avance e indexado]], [[Ejes, levas y transmisión]]
@@ -77,7 +132,7 @@ tags: [inicio, fracttal, pendiente-fracttal]
   - **Cerrar con:** `npm run mtto -- legalizar --id insp-20261102-130378002-filtros-manga --ot <OT-FRACTTAL>`
 
 - [ ] **2026-09-02** · [[17333007 - Encapsuladora NJP 1200-2]] · [[MTTO-2026-09-02-encapsuladora-njp-1200-2|Ver detalle]] (parada · Taller)
-  - **Zonas:** [[Descarga y limpieza de moldes]], [[Torreta, ejes y levas]], [[Eléctrico, sensores y HMI]]
+  - **Zonas:** [[Alimentación y orientación]], [[Torreta, ejes y levas]], [[Eléctrico, sensores y HMI]]
   - **Trabajo:** Se desmontó la torreta y se verificó el estado de los rodamientos, encontrándose en buen estado (OK). Se realizó limpieza y engrase general de la torreta. Se limpió el tablero eléc
   - **Cerrar con:** `npm run mtto -- legalizar --id insp-20260902-17333007-torreta --ot <OT-FRACTTAL>`
 

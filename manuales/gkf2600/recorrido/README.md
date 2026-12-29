@@ -73,7 +73,7 @@ Abre GKF2600_Recorrido.html en un navegador moderno con WebGL 2 y admite la repr
 
 Priorizar rechazo en 7, expulsión en 10 y 11 y dosificación en 5. Después revisar cierre, alimentación, vacío y transmisión. Confirmar la versión, formato y equipo real. Aplicar los procedimientos de aislamiento de planta y mantener operativas las protecciones. La prioridad y los puntos de comprobación son orientativos. Ningún hallazgo autoriza sustituir una pieza sin verificarla.
 
-- El reporte H20261203-2811 documenta botadores doblados y roce, sin precisar qué botador ni la causa. La ficha de zonas lo agrupa en alimentación. En el visor se asocia también al rechazo por su descripción. La asignación de la posición 7 sigue M67 y C104, pese a llamadas en alemán de C105 que mencionan Station 6.
+- El reporte H20261203-2811 documenta botadores doblados y roce, sin precisar qué botador ni la causa. La ficha de zonas ya lo agrupa en rechazo. La asignación de la posición 7 sigue M67 y C104, pese a llamadas en alemán de C105 que mencionan Station 6.
 - La lista C112 identifica el casquillo 8-108-100-311, mientras el dibujo C113 llama 8-108-139-351. La equivalencia queda pendiente.
 - En C121, 8-104-237-405 y 8-104-237-406 corresponden a punzones de limpieza. El registro puede denominarlos pines de expulsión. Se conservan ambos nombres.
 

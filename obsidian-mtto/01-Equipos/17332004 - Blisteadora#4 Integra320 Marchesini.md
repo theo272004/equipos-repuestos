@@ -9,7 +9,7 @@ zonas_atacadas: 7
 zonas_pendientes: 2
 zonas_sin_registro: 0
 repuestos_count: 15
-fracttal_pct: 83
+fracttal_pct: 100
 tags: [equipo, familia/blistera, pendiente, fracttal-listo]
 ---
 
@@ -17,7 +17,7 @@ tags: [equipo, familia/blistera, pendiente, fracttal-listo]
 
 > **Ubicación:** SEDE 4 · **Área / CC:** CB · **Familia:** `blistera`
 > **Cobertura de zonas:** ✅ 7 atacadas · ⚠️ 2 por revisar · ⬜ 0 falta atacar
-> **Alistamiento Fracttal:** **83%** · [[MOC-Planta|← Volver al Mapa de Planta]] · [[Preparacion-Fracttal|Alistamiento Fracttal]]
+> **Alistamiento Fracttal:** **100%** · [[MOC-Planta|← Volver al Mapa de Planta]] · [[Preparacion-Fracttal|Alistamiento Fracttal]]
 
 ## 🗺️ Mapa de Zonas / Estaciones (Qué hemos atacado y qué falta)
 
@@ -73,4 +73,8 @@ _Sin inspecciones detalladas registradas aún._
 
 ## 📚 Manuales y Documentación
 
-_Manual pendiente de vincular para Fracttal._
+- [[MANUAL-integra320-calibrado-y-regulaciones|Integra320-calibrado-y-regulaciones.pdf]]
+- [[MANUAL-integra320-cambio-de-formato|Integra320-cambio-de-formato.pdf]]
+- [[MANUAL-integra320-piezas-de-recambio|Integra320-piezas-de-recambio.pdf]]
+- [[MANUAL-seavision-manual-tecnico|SEAVision-manual-tecnico.pdf]]
+- [[MANUAL-seavision-manual-usuario|SEAVision-manual-usuario.pdf]]

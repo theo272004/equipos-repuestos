@@ -9,7 +9,7 @@ zonas_atacadas: 3
 zonas_pendientes: 6
 zonas_sin_registro: 0
 repuestos_count: 33
-fracttal_pct: 83
+fracttal_pct: 100
 tags: [equipo, familia/blistera, pendiente, fracttal-listo]
 ---
 
@@ -17,7 +17,7 @@ tags: [equipo, familia/blistera, pendiente, fracttal-listo]
 
 > **Ubicación:** SEDE 4 · **Área / CC:** X8 · **Familia:** `blistera`
 > **Cobertura de zonas:** ✅ 3 atacadas · ⚠️ 6 por revisar · ⬜ 0 falta atacar
-> **Alistamiento Fracttal:** **83%** · [[MOC-Planta|← Volver al Mapa de Planta]] · [[Preparacion-Fracttal|Alistamiento Fracttal]]
+> **Alistamiento Fracttal:** **100%** · [[MOC-Planta|← Volver al Mapa de Planta]] · [[Preparacion-Fracttal|Alistamiento Fracttal]]
 > BLIS-003 · Sede 4 desde el 31/08/2026. Su historial anterior corresponde a Planta 2.
 
 ## 🗺️ Mapa de Zonas / Estaciones (Qué hemos atacado y qué falta)
@@ -95,4 +95,5 @@ _Sin inspecciones detalladas registradas aún._
 
 ## 📚 Manuales y Documentación
 
-_Manual pendiente de vincular para Fracttal._
+- [[MANUAL-b1240-esquema-electrico-0591812|B1240-esquema-electrico-0591812.pdf]]
+- [[MANUAL-b1240-manual-de-manejo-es-v01|B1240-manual-de-manejo-ES-V01.pdf]]

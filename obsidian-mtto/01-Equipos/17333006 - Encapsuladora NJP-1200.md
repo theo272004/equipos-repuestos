@@ -69,4 +69,4 @@ _Sin inspecciones detalladas registradas aún._
 
 ## 📚 Manuales y Documentación
 
-- [[MANUAL-njp-1200c-manual-espanol-en-es|NJP-1200C Manual (español).en.es.pdf]]
+- [[MANUAL-njp1200c-manual-es|NJP1200C-manual-es.pdf]]

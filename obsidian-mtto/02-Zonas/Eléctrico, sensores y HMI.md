@@ -12,7 +12,7 @@ tags: [zona, pendiente]
 > Nodo transversal de la planta · [[MOC-Planta|← Mapa de Planta]]
 
 ## ⚠️ Equipos con pendiente en esta zona (3)
-- [[17333005 - Encapsuladora BOSCH GKF 2600]] (2026-10-16): Bosch se atiende llamado por qué la columna elevadora no sube con peso y sin peso si sube además de eso el operador colocó más de tres veces la clave incorrecta y bloqueo la pantalla s revisa la columna motor se desatencióna las cadenas por qué estaban muy tensionadas   se entrega a turno entrante
+- [[17333005 - Encapsuladora BOSCH GKF 2600]] (2026-12-12): Bosch se atiende llamado por qué la columna elevadora no sube con peso y sin peso si sube además de eso el operador colocó más de tres veces la clave incorrecta y bloqueo la pantalla s revisa la columna motor se desatencióna las cadenas por qué estaban muy tensionadas   se entrega a turno entrante
 - [[17332003 - Blisteadora#3 B1240 Uhlmann]] (2026-11-25): BLISTER 3: Se corrige posición de palpador, equipo iniciará en turno de día.
 Se cambia cajas partidas,guarda motor y clavija en mal estado de los tanques de móviles del huttlin 400.
 Pendiente corregir tamizadara está trabajando.

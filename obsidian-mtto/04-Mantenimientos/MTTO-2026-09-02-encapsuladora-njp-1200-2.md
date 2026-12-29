@@ -17,7 +17,7 @@ tags: [mantenimiento, cerrado, pendiente-fracttal]
 - **Tipo:** parada
 - **Técnico / Grupo:** —
 - **Estado del trabajo:** cerrada
-- **Zonas atacadas:** [[Descarga y limpieza de moldes]] · [[Torreta, ejes y levas]] · [[Eléctrico, sensores y HMI]]
+- **Zonas atacadas:** [[Alimentación y orientación]] · [[Torreta, ejes y levas]] · [[Eléctrico, sensores y HMI]]
 
 ## Qué se revisó
 Torreta: desmontaje y verificación del estado de los rodamientos. Transmisión. Tablero eléctrico y cableado en contactores. Rectificadores.

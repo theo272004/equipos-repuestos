@@ -134,6 +134,7 @@ function dt(machine, campo) {
             <div id="zonasMaquina">${window.ZONAS_MTTO ? window.ZONAS_MTTO.renderEnFicha(machine) : ""}</div>
             <div class="panel-split"></div>
             <div id="inspMaquina">${renderInspMaquina(machine)}</div>
+            ${renderSeccionesEnFicha(machine, "maintenance")}
             ${(machine.maintenanceTasks ?? []).length ? '<div class="panel-split"></div>' + renderMaintenancePanel(machine) : ""}
             ${procDe(machine) ? '<div class="panel-split"></div>' + renderProcedimientosPanel(machine) : ""}
           </section>
@@ -156,6 +157,7 @@ function dt(machine, campo) {
                 return renderMiniCard(titleHtml, d.status, badges);
               }).join("")}
             </div>
+            ${renderSeccionesEnFicha(machine, "documents")}
           </section>
           ${(machine.schematic || machine.schematicIndex) ? `<section class="profile-panel" data-profile-panel="schematic">
             ${machine.schematic ? renderSchematicExplorer(machine) : renderSchematicIndex(machine)}

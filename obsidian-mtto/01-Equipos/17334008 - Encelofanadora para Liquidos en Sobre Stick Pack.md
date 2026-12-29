@@ -44,4 +44,6 @@ _Sin inspecciones detalladas registradas aún._
 
 ## 📚 Manuales y Documentación
 
-- [[MANUAL-p-i-diagram-hdgc-400-15-19552-v-06|P & I  diagram  HDGC 400  15-19552-V-06.pdf]]
+- [[MANUAL-stickpack-s3240005-calibrado-regulaciones|StickPack-S3240005-calibrado-regulaciones.pdf]]
+- [[MANUAL-stickpack-s3240005-esquema-electrico-es3240005|StickPack-S3240005-esquema-electrico-ES3240005.pdf]]
+- [[MANUAL-stickpack-s3240005-piezas-de-recambio|StickPack-S3240005-piezas-de-recambio.pdf]]

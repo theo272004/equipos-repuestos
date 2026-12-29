@@ -17,6 +17,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync, cpSync } from "node:fs";
 import { join, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
+import { listarManuales } from "./lib/manuales.mjs";
 import vm from "node:vm";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -57,8 +58,7 @@ const MTTO_CAT = MTTO.catalogo?.equipos || [];
 const MTTO_HIST = Array.isArray(MTTO.hist?.registros) ? MTTO.hist.registros : [];
 const COMPRAS_DATA = wCompras.COMPRAS_DATA || { lineas: [] };
 
-// Manuales PDF en la raíz del repositorio
-const MANUALES_PDF = readdirSync(RAIZ).filter((f) => /\.pdf$/i.test(f)).sort();
+const MANUALES_PDF = listarManuales(RAIZ);
 
 // Misma taxonomía de zonas que assets/js/zonas-mtto.js
 const PLANTILLAS = {
@@ -74,14 +74,15 @@ const PLANTILLAS = {
     { id: "electrico", nombre: "Eléctrico, sensores y HMI", kw: /\bsensor|fotocelda|reflector|palpador|plc|hmi|variador|switch|contactor|cable|fusible|motor/ }
   ],
   encapsuladora: [
-    { id: "alimentacion", nombre: "Alimentación y orientación", kw: /\baliment|orientac|tolva|cargador|horquilla|dedo|capsul/ },
-    { id: "vacio", nombre: "Separación por vacío", kw: /\bvacio|separac|succion|bomba de vacio/ },
-    { id: "dosificacion", nombre: "Dosificación (tamping / disco)", kw: /\bdosific|tamping|disco|punzon|polvo|peso|llenado/ },
-    { id: "rechazo", nombre: "Estación de rechazo", kw: /\brechazo|eyector|sin abrir/ },
-    { id: "cierre", nombre: "Estación de cierre", kw: /\bcierre|pines|bloque de cierre/ },
-    { id: "descarga", nombre: "Descarga y limpieza de moldes", kw: /\bdescarga|limpieza|soplado|cepillo|colector|captador/ },
-    { id: "torreta", nombre: "Torreta, ejes y levas", kw: /\btorreta|molde|segmento|eje|leva|indexad|rodamiento|transmision/ },
-    { id: "electrico", nombre: "Eléctrico, sensores y HMI", kw: /\bsensor|plc|hmi|variador|tablero|cable|switch|motor/ }
+    { id: "alimentacion", nombre: "Alimentación y orientación", kw: /\baliment|\borienta[cd]|\btolva|\bcargador|\bhorquilla|\bdedo|\bmaga[cz]|re[cs]tificador|\bcapsulas? vacia|ingresando capsula/ },
+    { id: "vacio", nombre: "Separación por vacío", kw: /\bvacio|\bseparac|\bsuccion/ },
+    { id: "dosificacion", nombre: "Dosificación (tamping / disco)", kw: /\bdosific|\btamping|\bdisco|\bpunzon|\bpolvo|\bpeso(?! y sin| si)|\bllenado|\braspador|\bslitget|\bmicrogran/ },
+    { id: "rechazo", nombre: "Estación de rechazo", kw: /\brechaz|\bdescart|\bno conforme|\bbotador|\beyector|sin abrir|sin separar/ },
+    { id: "cierre", nombre: "Estación de cierre", kw: /\bcierre|\bcapsulas? (?:larga|abierta)|\blongitud de capsula|\bdomos?\b/ },
+    { id: "descarga", nombre: "Descarga y limpieza de moldes", kw: /\bdescarga|\bsoplado|\bcepillo|\bcolector|\brecolector|\bcaptador|\bexpuls|\bexpusor|\bsobrecarga|\bestacion 1[012]\b|\blimpiezas? de (?:segmento|molde|capsula)|\bsistema de limpieza/ },
+    { id: "torreta", nombre: "Torreta, ejes y levas", kw: /\btorreta|\btorre\b|\bmolde|\bsegmento|\bejes?\b|\blevas?\b|\bindexad|\brodamiento|\btransmision|\bslaider|\bsline/ },
+    { id: "electrico", nombre: "Eléctrico, sensores y HMI", kw: /\bsensor|\bplc|\bhmi|\bvariador|\btablero|\bcables?\b|\bswitch|\bmotor|\bconector|\btomacorriente|\bcomunicacion|\bpresostat/ },
+    { id: "elevador", nombre: "Elevador de producto (columna)", solo: ["17333005"], kw: /\belevador|\bcolumna/ }
   ],
   tableteadora: [
     { id: "fillomatic", nombre: "Alimentador / Fill-O-Matic", kw: /\bfill|aliment|cargador|pinon|piñon|fusible mecanico|tolva/ },
@@ -116,6 +117,9 @@ const PLANTILLAS = {
   ]
 };
 
+// "solo": zona propia de algunos equipos de la familia, no de todos.
+const zonasDe = (familia, cod) => (PLANTILLAS[familia] || PLANTILLAS.general).filter((z) => !z.solo || z.solo.includes(String(cod)));
+
 function detectarFamilia(eq) {
   const txt = plano([eq.n, eq.cc, eq.tipo].join(" "));
   if (/blist|uhlmann|integra\s*320|marchesini.*blist/.test(txt)) return "blistera";
@@ -126,17 +130,7 @@ function detectarFamilia(eq) {
   return "general";
 }
 
-function manualesDe(eq) {
-  const txt = plano([eq.n, eq.c, eq.mid].join(" "));
-  return MANUALES_PDF.filter((pdf) => {
-    const p = plano(pdf);
-    if (txt.includes("ms235") || txt.includes("schmucker")) return p.includes("001_90_01");
-    if (txt.includes("njp") && txt.includes("1200")) return p.includes("njp-1200");
-    if (txt.includes("hdgc") || txt.includes("400") || txt.includes("huttlin")) return p.includes("hdgc 400");
-    if (txt.includes("fx30") || txt.includes("prostep") || txt.includes("controlsa")) return p.includes("19021");
-    return false;
-  });
-}
+const manualesDe = (eq) => MANUALES_PDF.filter((m) => m.equipos.includes(String(eq.c)));
 
 // 2. Preparar directorios limpios
 for (const dir of [
@@ -161,12 +155,22 @@ for (const sub of ["01-Equipos", "02-Zonas", "03-Repuestos", "04-Mantenimientos"
   }
 }
 
+// Equipos sin repuestos ni registros que ya estaban en la exportación de activos.
+// Entraron por un vínculo de manual equivocado; se conservan para no quitarlos de Fracttal.
+const CONSERVAR = new Set([
+  "120308039", "125334001", "125334002", "125334004", "125334005", "125334006", "125334007", "130101002",
+  "130101003", "130101007", "130101008", "130107002", "130107003", "130302001", "130302002", "130302003",
+  "130302004", "130302013", "130302014", "130302015", "130302016", "130302017", "130302018", "130302112",
+  "130310002", "130310003", "130317001", "130317002", "130317003", "141373004", "16303002", "16370004",
+  "17304004", "17306002", "17306003", "17334002", "17334006"
+]);
+
 // 3. Indexar relaciones: Equipos ↔ Zonas ↔ Repuestos ↔ Mantenimientos ↔ Manuales
 const zonasGlobales = new Map(); // zonaNombre -> { equipos: [], atacadas: [], pendientes: [], sinRegistro: [] }
 const repuestosGlobales = new Map(); // cod -> { cod, desc, equipos: Map<eqNote, { eq, q, f, u }> }
-const manualesGlobales = new Map(); // pdf -> { pdf, noteName, equipos: Set }
-MANUALES_PDF.forEach((pdf) => {
-  manualesGlobales.set(pdf, { pdf, noteName: `MANUAL-${slug(pdf.replace(/\.pdf$/i, ""))}`, equipos: new Set() });
+const manualesGlobales = new Map(); // ruta -> { pdf, ruta, noteName, equipos: Set }
+MANUALES_PDF.forEach(({ ruta, nombre }) => {
+  manualesGlobales.set(ruta, { pdf: nombre, ruta, noteName: `MANUAL-${slug(nombre.replace(/\.pdf$/i, ""))}`, equipos: new Set() });
 });
 
 // Índice rápido de inspecciones y registros históricos
@@ -193,7 +197,7 @@ const TODOS_EQUIPOS = [...EQUIPOS, ...extraEquipos];
 
 for (const eq of TODOS_EQUIPOS) {
   const familia = detectarFamilia(eq);
-  const zonasDef = PLANTILLAS[familia] || PLANTILLAS.general;
+  const zonasDef = zonasDe(familia, eq.c);
   const alias = new Set([eq.c, eq.n, eq.mid].filter(Boolean).map(plano));
 
   // Buscar inspecciones de este equipo
@@ -210,7 +214,7 @@ for (const eq of TODOS_EQUIPOS) {
   const manuales = manualesDe(eq);
 
   // Solo generar nota individual para equipos con repuestos, inspecciones, historial, ficha rica o manual
-  const esRelevante = repuestos.length > 0 || insps.length > 0 || regs.length > 0 || !!eq.mid || manuales.length > 0;
+  const esRelevante = repuestos.length > 0 || insps.length > 0 || regs.length > 0 || !!eq.mid || manuales.length > 0 || CONSERVAR.has(eq.c);
   if (!esRelevante) continue;
 
   const eqNoteName = safeFile(`${eq.c} - ${eq.n}`);
@@ -306,8 +310,8 @@ for (const eq of TODOS_EQUIPOS) {
   });
 
   // Manuales vinculados
-  manuales.forEach((pdf) => {
-    manualesGlobales.get(pdf)?.equipos.add(eqNoteName);
+  manuales.forEach(({ ruta }) => {
+    manualesGlobales.get(ruta)?.equipos.add(eqNoteName);
   });
 
   // Cálculo de alistamiento Fracttal
@@ -392,7 +396,7 @@ ${insps.length ? insps.map((i) => `- [[MTTO-${i.fecha}-${slug(eq.n).slice(0, 28)
 
 ## 📚 Manuales y Documentación
 
-${manuales.length ? manuales.map((pdf) => `- [[${manualesGlobales.get(pdf).noteName}|${pdf}]]`).join("\n") : "_Manual pendiente de vincular para Fracttal._"}
+${manuales.length ? manuales.map((m) => `- [[${manualesGlobales.get(m.ruta).noteName}|${m.nombre}]]`).join("\n") : "_Manual pendiente de vincular para Fracttal._"}
 `;
   writeFileSync(join(VAULT, "01-Equipos", `${eqNoteName}.md`), md, "utf8");
 }
@@ -455,7 +459,7 @@ for (const i of INSPECCIONES) {
   const eqCod = match ? match.eq.c : i.eq;
   const eqNom = match ? match.eq.n : i.eq;
   const fam = match ? match.familia : "general";
-  const zonasDef = PLANTILLAS[fam] || PLANTILLAS.general;
+  const zonasDef = zonasDe(fam, eqCod);
   const txt = [i.revisado, i.hallazgos, ...(i.piezas || []).map((p) => p.d)].join(" ");
   const zHits = zonasDef.filter((z) => z.kw.test(plano(txt))).map((z) => z.nombre);
   const noteName = `MTTO-${i.fecha}-${slug(match ? match.eq.n : i.eq).slice(0, 28)}`;
@@ -525,7 +529,7 @@ tags: [manual, fracttal]
 
 # Manual: ${info.pdf}
 
-- **Archivo en repositorio:** \`../${info.pdf}\`
+- **Archivo en repositorio:** \`../${info.ruta}\`
 - **Equipos vinculados (${info.equipos.size}):**
 ${info.equipos.size ? [...info.equipos].map((e) => `  - [[${e}]]`).join("\n") : "  - _Pendiente de vincular a su equipo._"}
 `;

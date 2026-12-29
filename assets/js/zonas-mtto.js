@@ -203,14 +203,15 @@
       { id: "electrico", nombre: "Eléctrico, sensores y HMI", kw: /\bsensor|fotocelda|reflector|palpador|plc|hmi|variador|switch|contactor|cable|fusible|motor/ }
     ],
     encapsuladora: [
-      { id: "alimentacion", nombre: "Alimentación y orientación", kw: /\baliment|orientac|tolva|cargador|horquilla|dedo|capsul/ },
-      { id: "vacio", nombre: "Separación por vacío", kw: /\bvacio|separac|succion|bomba de vacio/ },
-      { id: "dosificacion", nombre: "Dosificación (tamping / disco)", kw: /\bdosific|tamping|disco|punzon|polvo|peso|llenado/ },
-      { id: "rechazo", nombre: "Estación de rechazo", kw: /\brechazo|eyector|sin abrir/ },
-      { id: "cierre", nombre: "Estación de cierre", kw: /\bcierre|pines|bloque de cierre/ },
-      { id: "descarga", nombre: "Descarga y limpieza de moldes", kw: /\bdescarga|limpieza|soplado|cepillo|colector|captador/ },
-      { id: "torreta", nombre: "Torreta, ejes y levas", kw: /\btorreta|molde|segmento|eje|leva|indexad|rodamiento|transmision/ },
-      { id: "electrico", nombre: "Eléctrico, sensores y HMI", kw: /\bsensor|plc|hmi|variador|tablero|cable|switch|motor/ }
+      { id: "alimentacion", nombre: "Alimentación y orientación", kw: /\baliment|\borienta[cd]|\btolva|\bcargador|\bhorquilla|\bdedo|\bmaga[cz]|re[cs]tificador|\bcapsulas? vacia|ingresando capsula/ },
+      { id: "vacio", nombre: "Separación por vacío", kw: /\bvacio|\bseparac|\bsuccion/ },
+      { id: "dosificacion", nombre: "Dosificación (tamping / disco)", kw: /\bdosific|\btamping|\bdisco|\bpunzon|\bpolvo|\bpeso(?! y sin| si)|\bllenado|\braspador|\bslitget|\bmicrogran/ },
+      { id: "rechazo", nombre: "Estación de rechazo", kw: /\brechaz|\bdescart|\bno conforme|\bbotador|\beyector|sin abrir|sin separar/ },
+      { id: "cierre", nombre: "Estación de cierre", kw: /\bcierre|\bcapsulas? (?:larga|abierta)|\blongitud de capsula|\bdomos?\b/ },
+      { id: "descarga", nombre: "Descarga y limpieza de moldes", kw: /\bdescarga|\bsoplado|\bcepillo|\bcolector|\brecolector|\bcaptador|\bexpuls|\bexpusor|\bsobrecarga|\bestacion 1[012]\b|\blimpiezas? de (?:segmento|molde|capsula)|\bsistema de limpieza/ },
+      { id: "torreta", nombre: "Torreta, ejes y levas", kw: /\btorreta|\btorre\b|\bmolde|\bsegmento|\bejes?\b|\blevas?\b|\bindexad|\brodamiento|\btransmision|\bslaider|\bsline/ },
+      { id: "electrico", nombre: "Eléctrico, sensores y HMI", kw: /\bsensor|\bplc|\bhmi|\bvariador|\btablero|\bcables?\b|\bswitch|\bmotor|\bconector|\btomacorriente|\bcomunicacion|\bpresostat/ },
+      { id: "elevador", nombre: "Elevador de producto (columna)", solo: ["17333005"], kw: /\belevador|\bcolumna/ }
     ],
     tableteadora: [
       { id: "fillomatic", nombre: "Alimentador / Fill-O-Matic", kw: /\bfill|aliment|cargador|pinon|piñon|fusible mecanico|tolva/ },
@@ -274,8 +275,11 @@
 
   function zonasBaseDe(m) {
     const fam = detectarFamilia(m);
-    const base = (PLANTILLAS[fam] || PLANTILLAS.general).map((z) => ({ ...z, origen: "plantilla" }));
     const key = claveEquipo(m);
+    // "solo": zona propia de algunos equipos de la familia, no de todos.
+    const base = (PLANTILLAS[fam] || PLANTILLAS.general)
+      .filter((z) => !z.solo || z.solo.includes(String(key)))
+      .map((z) => ({ ...z, origen: "plantilla" }));
     const extras = (store.customZones[key] || []).map((z) => ({
       id: z.id || plano(z.nombre).replace(/[^a-z0-9]+/g, "-"),
       nombre: z.nombre,
@@ -448,6 +452,8 @@
       recoger(idx.pendsPorEq, nombresArr, idx.pendsPorPlano).forEach((p) => { if (!pendsSet.has(p)) { pendsSet.add(p); pends.push(p); } });
     }
     pends.forEach((p) => {
+      // Los de inspección ya entraron pieza por pieza, en su zona, en el paso 2.
+      if (p.origen === "inspeccion") return;
       const txt = p.titulo || p.de || p.desc || "";
       const hitZonas = asignarZonasTexto(txt, zonasDef);
       const zn = hitZonas[0] || zonasDef[0]?.nombre || "Estación principal de proceso";

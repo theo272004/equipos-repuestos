@@ -39,4 +39,6 @@ _Sin inspecciones detalladas registradas aún._
 
 ## 📚 Manuales y Documentación
 
-- [[MANUAL-p-i-diagram-hdgc-400-15-19552-v-06|P & I  diagram  HDGC 400  15-19552-V-06.pdf]]
+- [[MANUAL-ml642-esquema-electrico-em6210005|ML642-esquema-electrico-EM6210005.pdf]]
+- [[MANUAL-ml642-esquema-neumatico-wm6210005|ML642-esquema-neumatico-WM6210005.pdf]]
+- [[MANUAL-ml642-piezas-de-recambio-m6210005|ML642-piezas-de-recambio-M6210005.pdf]]

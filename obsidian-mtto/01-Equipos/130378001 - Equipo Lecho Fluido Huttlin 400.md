@@ -63,4 +63,4 @@ tags: [equipo, familia/recubridor, pendiente, fracttal-listo]
 
 ## 📚 Manuales y Documentación
 
-- [[MANUAL-p-i-diagram-hdgc-400-15-19552-v-06|P & I  diagram  HDGC 400  15-19552-V-06.pdf]]
+- [[MANUAL-hdgc400-pid-15-19552-v-06|HDGC400-PID-15-19552-V-06.pdf]]

@@ -1255,6 +1255,11 @@
       .guide-card li strong { color: var(--text); }
 
       .guide-group + .guide-group { margin-top: 14px; }
+      .guide-accordion__body .crit-table--plana td:last-child { font-weight: 400; }
+      @media (max-width: 760px) {
+        .guide-accordion__body .crit-table { display: block; max-width: 100%; overflow-x: auto; }
+        .guide-accordion__body .crit-table :is(th, td) { min-width: 84px; }
+      }
       .guide-group h4 {
         margin: 0 0 8px;
         font-size: 0.92rem;

@@ -14,10 +14,11 @@
 //    npm run mtto -- legalizar --id <insp-id> --ot <OT-FRACTTAL> [--nota "<nota>"]
 // ============================================================================
 
-import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
+import { listarManuales } from "./lib/manuales.mjs";
 import vm from "node:vm";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -46,7 +47,7 @@ const COMPONENTES = wComp.COMPONENTES_SEGUIDOS || [];
 const MTTO = wMtto.MTTO || {};
 const MTTO_CAT = MTTO.catalogo?.equipos || [];
 const MTTO_HIST = Array.isArray(MTTO.hist?.registros) ? MTTO.hist.registros : [];
-const MANUALES_PDF = readdirSync(RAIZ).filter((f) => /\.pdf$/i.test(f)).sort();
+const MANUALES_PDF = listarManuales(RAIZ);
 
 const PLANTILLAS = {
   blistera: [
@@ -61,14 +62,15 @@ const PLANTILLAS = {
     { id: "electrico", nombre: "Eléctrico, sensores y HMI", kw: /\bsensor|fotocelda|reflector|palpador|plc|hmi|variador|switch|contactor|cable|fusible|motor/ }
   ],
   encapsuladora: [
-    { id: "alimentacion", nombre: "Alimentación y orientación", kw: /\baliment|orientac|tolva|cargador|horquilla|dedo|capsul/ },
-    { id: "vacio", nombre: "Separación por vacío", kw: /\bvacio|separac|succion|bomba de vacio/ },
-    { id: "dosificacion", nombre: "Dosificación (tamping / disco)", kw: /\bdosific|tamping|disco|punzon|polvo|peso|llenado/ },
-    { id: "rechazo", nombre: "Estación de rechazo", kw: /\brechazo|eyector|sin abrir/ },
-    { id: "cierre", nombre: "Estación de cierre", kw: /\bcierre|pines|bloque de cierre/ },
-    { id: "descarga", nombre: "Descarga y limpieza de moldes", kw: /\bdescarga|limpieza|soplado|cepillo|colector|captador/ },
-    { id: "torreta", nombre: "Torreta, ejes y levas", kw: /\btorreta|molde|segmento|eje|leva|indexad|rodamiento|transmision/ },
-    { id: "electrico", nombre: "Eléctrico, sensores y HMI", kw: /\bsensor|plc|hmi|variador|tablero|cable|switch|motor/ }
+    { id: "alimentacion", nombre: "Alimentación y orientación", kw: /\baliment|\borienta[cd]|\btolva|\bcargador|\bhorquilla|\bdedo|\bmaga[cz]|re[cs]tificador|\bcapsulas? vacia|ingresando capsula/ },
+    { id: "vacio", nombre: "Separación por vacío", kw: /\bvacio|\bseparac|\bsuccion/ },
+    { id: "dosificacion", nombre: "Dosificación (tamping / disco)", kw: /\bdosific|\btamping|\bdisco|\bpunzon|\bpolvo|\bpeso(?! y sin| si)|\bllenado|\braspador|\bslitget|\bmicrogran/ },
+    { id: "rechazo", nombre: "Estación de rechazo", kw: /\brechaz|\bdescart|\bno conforme|\bbotador|\beyector|sin abrir|sin separar/ },
+    { id: "cierre", nombre: "Estación de cierre", kw: /\bcierre|\bcapsulas? (?:larga|abierta)|\blongitud de capsula|\bdomos?\b/ },
+    { id: "descarga", nombre: "Descarga y limpieza de moldes", kw: /\bdescarga|\bsoplado|\bcepillo|\bcolector|\brecolector|\bcaptador|\bexpuls|\bexpusor|\bsobrecarga|\bestacion 1[012]\b|\blimpiezas? de (?:segmento|molde|capsula)|\bsistema de limpieza/ },
+    { id: "torreta", nombre: "Torreta, ejes y levas", kw: /\btorreta|\btorre\b|\bmolde|\bsegmento|\bejes?\b|\blevas?\b|\bindexad|\brodamiento|\btransmision|\bslaider|\bsline/ },
+    { id: "electrico", nombre: "Eléctrico, sensores y HMI", kw: /\bsensor|\bplc|\bhmi|\bvariador|\btablero|\bcables?\b|\bswitch|\bmotor|\bconector|\btomacorriente|\bcomunicacion|\bpresostat/ },
+    { id: "elevador", nombre: "Elevador de producto (columna)", solo: ["17333005"], kw: /\belevador|\bcolumna/ }
   ],
   tableteadora: [
     { id: "fillomatic", nombre: "Alimentador / Fill-O-Matic", kw: /\bfill|aliment|cargador|pinon|piñon|fusible mecanico|tolva/ },
@@ -113,17 +115,7 @@ function detectarFamilia(eq) {
   return "general";
 }
 
-function manualesDe(eq) {
-  const txt = plano([eq.n, eq.c, eq.mid].join(" "));
-  return MANUALES_PDF.filter((pdf) => {
-    const p = plano(pdf);
-    if (txt.includes("ms235") || txt.includes("schmucker")) return p.includes("001_90_01");
-    if (txt.includes("njp") && txt.includes("1200")) return p.includes("njp-1200");
-    if (txt.includes("hdgc") || txt.includes("400") || txt.includes("huttlin")) return p.includes("hdgc 400");
-    if (txt.includes("fx30") || txt.includes("prostep") || txt.includes("controlsa")) return p.includes("19021");
-    return false;
-  });
-}
+const manualesDe = (eq) => MANUALES_PDF.filter((m) => m.equipos.includes(String(eq.c))).map((m) => m.ruta);
 
 function parseArgs(argv) {
   const pos = [];
@@ -167,7 +159,7 @@ function buscarEquipos(query) {
 
 function construirFicha(eq) {
   const familia = detectarFamilia(eq);
-  const zonasDef = PLANTILLAS[familia] || PLANTILLAS.general;
+  const zonasDef = (PLANTILLAS[familia] || PLANTILLAS.general).filter((z) => !z.solo || z.solo.includes(String(eq.c)));
   const alias = new Set([eq.c, eq.n, eq.mid].filter(Boolean).map(plano));
 
   const insps = INSPECCIONES.filter((i) => {

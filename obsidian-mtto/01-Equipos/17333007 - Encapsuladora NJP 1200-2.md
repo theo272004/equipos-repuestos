@@ -23,12 +23,12 @@ tags: [equipo, familia/encapsuladora, al-dia, fracttal-listo]
 
 | Zona / Estación | Estado | Última fecha | Detalle / Pendiente por revisar |
 |---|---|---|---|
-| [[Alimentación y orientación]] | ⬜ Falta atacar | — | Sin intervención registrada |
+| [[Alimentación y orientación]] | ✅ Atacada | 2026-09-02 | Se desmontó la torreta y se verificó el estado de los rodamientos, encontrándose en buen estado (OK). Se reali |
 | [[Separación por vacío]] | ⬜ Falta atacar | — | Sin intervención registrada |
 | [[Dosificación (tamping - disco)]] | ⬜ Falta atacar | — | Sin intervención registrada |
 | [[Estación de rechazo]] | ⬜ Falta atacar | — | Sin intervención registrada |
 | [[Estación de cierre]] | ⬜ Falta atacar | — | Sin intervención registrada |
-| [[Descarga y limpieza de moldes]] | ✅ Atacada | 2026-09-02 | Se desmontó la torreta y se verificó el estado de los rodamientos, encontrándose en buen estado (OK). Se reali |
+| [[Descarga y limpieza de moldes]] | ⬜ Falta atacar | — | Sin intervención registrada |
 | [[Torreta, ejes y levas]] | ✅ Atacada | 2026-09-02 | Se desmontó la torreta y se verificó el estado de los rodamientos, encontrándose en buen estado (OK). Se reali |
 | [[Eléctrico, sensores y HMI]] | ✅ Atacada | 2026-09-02 | Se desmontó la torreta y se verificó el estado de los rodamientos, encontrándose en buen estado (OK). Se reali |
 
@@ -72,4 +72,4 @@ tags: [equipo, familia/encapsuladora, al-dia, fracttal-listo]
 
 ## 📚 Manuales y Documentación
 
-- [[MANUAL-njp-1200c-manual-espanol-en-es|NJP-1200C Manual (español).en.es.pdf]]
+- [[MANUAL-njp1200c-manual-es|NJP1200C-manual-es.pdf]]

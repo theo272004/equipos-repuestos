@@ -9,7 +9,7 @@ zonas_atacadas: 0
 zonas_pendientes: 0
 zonas_sin_registro: 5
 repuestos_count: 27
-fracttal_pct: 33
+fracttal_pct: 50
 tags: [equipo, familia/general, al-dia, fracttal-pendiente]
 ---
 
@@ -17,7 +17,7 @@ tags: [equipo, familia/general, al-dia, fracttal-pendiente]
 
 > **Ubicación:** SEDE 4 · **Área / CC:** CC · **Familia:** `general`
 > **Cobertura de zonas:** ✅ 0 atacadas · ⚠️ 0 por revisar · ⬜ 5 falta atacar
-> **Alistamiento Fracttal:** **33%** · [[MOC-Planta|← Volver al Mapa de Planta]] · [[Preparacion-Fracttal|Alistamiento Fracttal]]
+> **Alistamiento Fracttal:** **50%** · [[MOC-Planta|← Volver al Mapa de Planta]] · [[Preparacion-Fracttal|Alistamiento Fracttal]]
 
 ## 🗺️ Mapa de Zonas / Estaciones (Qué hemos atacado y qué falta)
 
@@ -67,4 +67,5 @@ _Sin inspecciones detalladas registradas aún._
 
 ## 📚 Manuales y Documentación
 
-_Manual pendiente de vincular para Fracttal._
+- [[MANUAL-fx30prostep-19021-manual|FX30PROSTEP-19021-manual.pdf]]
+- [[MANUAL-fx30prostep-19021-planos-electricos|FX30PROSTEP-19021-planos-electricos.pdf]]

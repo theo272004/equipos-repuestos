@@ -9,7 +9,7 @@ zonas_atacadas: 0
 zonas_pendientes: 0
 zonas_sin_registro: 8
 repuestos_count: 0
-fracttal_pct: 33
+fracttal_pct: 17
 tags: [equipo, familia/encapsuladora, al-dia, fracttal-pendiente]
 ---
 
@@ -17,7 +17,7 @@ tags: [equipo, familia/encapsuladora, al-dia, fracttal-pendiente]
 
 > **Ubicación:** SEDE 4 · **Área / CC:** ENCAP-SOL · ÁREA BLANCA · **Familia:** `encapsuladora`
 > **Cobertura de zonas:** ✅ 0 atacadas · ⚠️ 0 por revisar · ⬜ 8 falta atacar
-> **Alistamiento Fracttal:** **33%** · [[MOC-Planta|← Volver al Mapa de Planta]] · [[Preparacion-Fracttal|Alistamiento Fracttal]]
+> **Alistamiento Fracttal:** **17%** · [[MOC-Planta|← Volver al Mapa de Planta]] · [[Preparacion-Fracttal|Alistamiento Fracttal]]
 
 ## 🗺️ Mapa de Zonas / Estaciones (Qué hemos atacado y qué falta)
 
@@ -42,4 +42,4 @@ _Sin inspecciones detalladas registradas aún._
 
 ## 📚 Manuales y Documentación
 
-- [[MANUAL-njp-1200c-manual-espanol-en-es|NJP-1200C Manual (español).en.es.pdf]]
+_Manual pendiente de vincular para Fracttal._

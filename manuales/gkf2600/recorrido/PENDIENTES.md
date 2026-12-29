@@ -22,7 +22,7 @@ El visor se abre en [comparación](https://theo272004.github.io/equipos-repuesto
 2. **Estaciones 10 y 11**. Confirmar la variante instalada, las guías, la expulsión individual y los sensores.
 3. **Botadores del estribo**. El reporte de roce no identifica qué botador se dobló ni la causa.
 4. **Cotas**. Medir al menos el paso entre alojamientos y el diámetro de la torreta. Con dos medidas se podría dar escala real al modelo.
-5. **Carreras y sincronización** de la estación 5 y de las levas. Confirmar también los módulos opcionales.
+5. **Carreras y sincronización** de la estación 5 y de las levas. Las opciones de fábrica de la serie 745632 ya están leídas en las páginas 15 a 17 del manual (ver la ficha del equipo, pestaña Documentos). Confirmar solo si algo cambió después de la entrega.
 
 ## Criterio de aceptación
 

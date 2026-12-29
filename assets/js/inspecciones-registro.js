@@ -23,6 +23,156 @@
 //   - "estado"   "abierta" si queda trabajo pendiente, "cerrada" si no
 //
 window.INSPECCIONES_REGISTRO = [
+  // Bosch GKF 2600: pasadas a limpio desde los reportes de turno; cada una cita su identificador.
+  {
+    id: "insp-20261203-17333005-botadores",
+    eq: "17333005",
+    fecha: "2026-12-03",
+    tipo: "correctiva",
+    quien: "Bladimir",
+    revisado: "Estación de rechazo (posición 7): botadores de cápsulas no conformes. Estación de limpieza (posición 12): pines de soplado. Tomacorrientes del equipo.",
+    hallazgos: "Los botadores de cápsulas no conformes estaban doblados: se reemplazaron los más deteriorados y se enderezaron los demás. En las pruebas algunos seguían rozando las estaciones después de subir y se ajustaron para reducir el roce. En otro llamado se cambiaron 8 pines de soplado y se recuperaron los faltantes. Un tomacorriente tenía falso contacto y se ajustaron las conexiones. Reportes H20261203-2811, H20261203-2806 y H20261203-2810.",
+    piezas: [
+      { cod: "724002271", d: "Estación de rechazo: seguimiento al roce de los botadores. Si vuelve, cambiar el estribo (Bosch 8-104-308-177)", q: "1", urgencia: "alta" }
+    ],
+    fotos: [],
+    estado: "abierta",
+    createdAt: "2026-12-03T12:00:00.000Z"
+  },
+  {
+    id: "insp-20261124-17333005-expulsor-2-7",
+    eq: "17333005",
+    fecha: "2026-11-24",
+    tipo: "correctiva",
+    quien: "Lucho",
+    revisado: "Expulsor 2/7, estación de expulsión de cápsulas conformes.",
+    hallazgos: "El pin del cilindro del expulsor 2/7 estaba partido. Se reemplazó y quedó operativo. Reporte H20261124-2553.",
+    piezas: [],
+    fotos: [],
+    estado: "cerrada",
+    createdAt: "2026-11-24T12:00:00.000Z"
+  },
+  {
+    id: "insp-20261106-17333005-expulsor-1-1",
+    eq: "17333005",
+    fecha: "2026-11-06",
+    tipo: "correctiva",
+    quien: "Lucho",
+    revisado: "Estación 10 de expulsión, por alarma de sobrecarga.",
+    hallazgos: "El cilindro 1/1 estaba dañado. Se reemplazó, se armó de nuevo y se alinearon 2 estaciones. Quedó operativo. En el turno siguiente hubo llamados por expulsores y palpadores de cápsulas, también corregidos (90 min). Reportes H20261106-2215 y H20261106-2221.",
+    piezas: [],
+    fotos: [],
+    estado: "cerrada",
+    createdAt: "2026-11-06T12:00:00.000Z"
+  },
+  {
+    id: "insp-20261012-17333005-slitget",
+    eq: "17333005",
+    fecha: "2026-10-12",
+    tipo: "correctiva",
+    quien: "Alexander Algarín",
+    revisado: "Dosificación: tornillo de sujeción del slitget. Expulsión: pin doblado.",
+    hallazgos: "Se extrajo el tornillo partido que sujeta el slitget y se cambió el pin de expulsión doblado. Se entregó al turno siguiente para montar. Reporte H20261012-1615.",
+    piezas: [],
+    fotos: [],
+    estado: "cerrada",
+    createdAt: "2026-10-12T12:00:00.000Z"
+  },
+  {
+    id: "insp-20261009-17333005-raspador",
+    eq: "17333005",
+    fecha: "2026-10-09",
+    tipo: "correctiva",
+    quien: "Yesid Anaya",
+    revisado: "Estación de polvo: raspador y alineación de los discos dosificadores.",
+    hallazgos: "Los pines tenían fricción al entrar en el disco. De día se ajustó el raspador y se alinearon los discos. De noche el raspador estaba doblado y seguía golpeando después de alinearlo. Quedó pendiente. No hay un reporte posterior que lo cierre. Reportes H20261009-1558 y H20261009-1578.",
+    piezas: [
+      { cod: "7240022312", d: "Dosificación: confirmar que el raspador quedó alineado y, si sigue doblado, cambiarlo. Hay un soporte de raspador comprado en agosto (OC 239347)", q: "1", urgencia: "media" }
+    ],
+    fotos: [],
+    estado: "abierta",
+    createdAt: "2026-10-09T12:00:00.000Z"
+  },
+  {
+    id: "insp-20261005-17333005-manifold",
+    eq: "17333005",
+    fecha: "2026-10-05",
+    tipo: "correctiva",
+    quien: "Alexander Algarín",
+    revisado: "Manifold del bloque 2, bases de los bloques orientadores de cápsulas y magazines.",
+    hallazgos: "Se cambió el manifold del bloque 2 y las bases de los bloques orientadores y magazines. Se centraron y alinearon los elementos, se probó y se entregó a producción. Reporte H20261005-1490.",
+    piezas: [],
+    fotos: [],
+    estado: "cerrada",
+    createdAt: "2026-10-05T12:00:00.000Z"
+  },
+  {
+    id: "insp-20261001-17333005-cableado",
+    eq: "17333005",
+    fecha: "2026-10-01",
+    tipo: "correctiva",
+    quien: "Lucho",
+    revisado: "Cable multipar de 24 hilos y alimentación de 24 V de la pantalla HMI.",
+    hallazgos: "Se cambió el cable multipar de 24 hilos, marcando cada hilo para conectarlo en su sitio. También se cambió el cable de 24 V de la HMI, desde la pantalla hasta el tablero principal del cuarto técnico. En el turno siguiente el equipo trabajó sin novedad. Reportes H20261001-1415 y H20261001-1426.",
+    piezas: [],
+    fotos: [],
+    estado: "cerrada",
+    createdAt: "2026-10-01T12:00:00.000Z"
+  },
+  {
+    id: "insp-20260906-17333005-motor-dosificacion",
+    eq: "17333005",
+    fecha: "2026-09-06",
+    tipo: "correctiva",
+    quien: "Alexander Algarín",
+    revisado: "Motor y reductor de la estación de dosificación.",
+    hallazgos: "Se cambiaron el motor y el reductor de la estación de dosificación. Se ajustaron los tiempos mecánicos y electrónicos, se probó y se entregó el equipo. Reporte H20260906-0842.",
+    piezas: [],
+    fotos: [],
+    estado: "cerrada",
+    createdAt: "2026-09-06T12:00:00.000Z"
+  },
+  {
+    id: "insp-20260818-17333005-portatapa",
+    eq: "17333005",
+    fecha: "2026-08-18",
+    tipo: "correctiva",
+    quien: "Jhon",
+    revisado: "Base portatapa de los segmentos.",
+    hallazgos: "La base portatapa de los segmentos estaba doblada y se cambió. Equipo operativo. Reporte H20260818-0413.",
+    piezas: [],
+    fotos: [],
+    estado: "cerrada",
+    createdAt: "2026-08-18T12:00:00.000Z"
+  },
+  {
+    id: "insp-20260810-17333005-expulsor-1-2",
+    eq: "17333005",
+    fecha: "2026-08-10",
+    tipo: "correctiva",
+    quien: "",
+    revisado: "Expulsor 1/2 y alarma de sobrecarga de la estación 10.",
+    hallazgos: "Un cilindro estaba en mal estado: se reemplazó. Se fijó con Loctite el conector del sensor de expulsión y se aisló la conexión, que fallaba de forma repetida. Reporte H20260810-0234.",
+    piezas: [],
+    fotos: [],
+    estado: "cerrada",
+    createdAt: "2026-08-10T12:00:00.000Z"
+  },
+  {
+    id: "insp-20260807-17333005-mangueras",
+    eq: "17333005",
+    fecha: "2026-08-07",
+    tipo: "correctiva",
+    quien: "",
+    revisado: "Bloque de cierre y mangueras del sistema de limpieza.",
+    hallazgos: "Se ajustó el bloque de cierre porque rechazaba cápsulas en buen estado. Las mangueras del sistema de limpieza estaban en mal estado. Reporte H20260808-0175.",
+    piezas: [
+      { cod: "724002342", d: "Sistema de limpieza: cambiar las mangueras en mal estado. Hay 8 mangueras de aspiración 38×1,5 pedidas (OC 240607), sin recibir al 25 de noviembre; confirmar que son esas", q: "8", urgencia: "media" }
+    ],
+    fotos: [],
+    estado: "abierta",
+    createdAt: "2026-08-07T12:00:00.000Z"
+  },
   {
     id: "insp-20261124-blister8-formado-avance",
     eq: "Blíster 8",

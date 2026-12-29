@@ -9,7 +9,7 @@ zonas_atacadas: 0
 zonas_pendientes: 0
 zonas_sin_registro: 5
 repuestos_count: 4
-fracttal_pct: 50
+fracttal_pct: 33
 tags: [equipo, familia/general, al-dia, fracttal-pendiente]
 ---
 
@@ -17,7 +17,7 @@ tags: [equipo, familia/general, al-dia, fracttal-pendiente]
 
 > **Ubicación:** PLANTA 2 · **Área / CC:** M0 · **Familia:** `general`
 > **Cobertura de zonas:** ✅ 0 atacadas · ⚠️ 0 por revisar · ⬜ 5 falta atacar
-> **Alistamiento Fracttal:** **50%** · [[MOC-Planta|← Volver al Mapa de Planta]] · [[Preparacion-Fracttal|Alistamiento Fracttal]]
+> **Alistamiento Fracttal:** **33%** · [[MOC-Planta|← Volver al Mapa de Planta]] · [[Preparacion-Fracttal|Alistamiento Fracttal]]
 
 ## 🗺️ Mapa de Zonas / Estaciones (Qué hemos atacado y qué falta)
 
@@ -44,4 +44,4 @@ _Sin inspecciones detalladas registradas aún._
 
 ## 📚 Manuales y Documentación
 
-- [[MANUAL-p-i-diagram-hdgc-400-15-19552-v-06|P & I  diagram  HDGC 400  15-19552-V-06.pdf]]
+_Manual pendiente de vincular para Fracttal._

@@ -336,7 +336,7 @@ function agenda(){
  if(j>=0)item(body,'Revisar esta zona',checks[j][1],()=>inspect(j))
  let group=section('Orden sugerido de inspección','<p class="note">Registrar evidencia y aplicar el aislamiento de energías de planta antes de intervenir. Mantener protecciones y sensores operativos.</p>')
  checks.forEach((a,i)=>item(group,(i<7?'0'+(i+1)+'　':'')+a[1],a[4].split(' ').length+' reportes vinculados',()=>inspect(i)))
- item(body,'Estado según el registro','1 zona atendida · 7 por revisar',()=>{
+ item(body,'Estado según el registro','2 zonas atendidas · 6 por revisar',()=>{
  openPanel('Equipo 17333005','',agenda)
  let el=section('Equipos y Repuestos','<p>Las ocho zonas conservan el estado y la fecha de la ficha de planta. La descarga y la limpieza comparten una zona.</p>')
  data.zonas.forEach(([name,status,d],n)=>item(el,name,status+' · '+date(d),()=>inspect([4,5,2,0,3,1,6,8][n])))

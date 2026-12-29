@@ -63,7 +63,9 @@ Se procede a cambiar sufriera , se encuentra una en el taller se deja para el tu
 
 ## 📚 Manuales y Documentación
 
-- [[MANUAL-4-calibrado-regulaciones-001-90-01m04-ita-spa|4-Calibrado regulaciones_001_90_01M04_ITA_SPA.pdf]]
-- [[MANUAL-4a-cambio-de-formato-optimizacion-de-los-dispositivos-001-90-010|4a-Cambio de formato Optimización de los dispositivos_001_90_01051_ITA_SPA.pdf]]
-- [[MANUAL-5-piezas-de-recambio-001-90-01m05-ita-spa|5-Piezas de recambio_001_90_01M05_ITA_SPA.pdf]]
-- [[MANUAL-instalacion-electrica-001-90-01023-ita-spa|Instalación Eléctrica_001_90_01023_ITA_SPA.pdf]]
+- [[MANUAL-ms235-4-calibrado-regulaciones-s4220003-ita-spa|MS235-4-Calibrado-Regulaciones-S4220003-ITA-SPA.pdf]]
+- [[MANUAL-ms235-4a-cambio-formato-optimizacion-s4220003-ita-spa|MS235-4a-Cambio-Formato-Optimizacion-S4220003-ITA-SPA.pdf]]
+- [[MANUAL-ms235-5-piezas-de-recambio-s4220003-ita-spa|MS235-5-Piezas-de-Recambio-S4220003-ITA-SPA.pdf]]
+- [[MANUAL-ms235-materiales-en-contacto-producto-s4220003-ita-eng|MS235-Materiales-en-Contacto-Producto-S4220003-ITA-ENG.pdf]]
+- [[MANUAL-ms235-recambios-recomendados-2-anos-s4220003-ita-spa|MS235-Recambios-Recomendados-2-Anos-S4220003-ITA-SPA.pdf]]
+- [[MANUAL-ms235-esquema-electrico-es4220003|MS235-esquema-electrico-ES4220003.pdf]]

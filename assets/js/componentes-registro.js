@@ -131,5 +131,110 @@ window.COMPONENTES_SEGUIDOS = [
         nota: "Falta el código. En el maestro hay 724001299 (banda MAT-02H 1.400×160 sin fin UPS300) y 741201010 (banda del troquel B2); confirmar cuál aplica."
       }
     ]
+  },
+  {
+    eq: "17333005", nombre: "Encapsuladora BOSCH GKF 2600", titulo: "Correas",
+    items: [
+      {
+        id: "gkf-correa-principal-z150",
+        ubicacion: "Accionamiento principal",
+        cod: "741203262", d: "Correa dentada Z=150 1200-8M-30 (Bosch 8-108-136-292)",
+        cambios: [],
+        pendiente: { desde: "2026-08-31", nota: "Marcada para cambio en la inspección de agosto de 2026. Comprada y recibida (OC 235570). El plan la mostraba con saldo 1 al 8 de octubre." },
+        nota: "Catálogo, PDF 35."
+      },
+      {
+        id: "gkf-correa-principal-8m960",
+        ubicacion: "Accionamiento principal",
+        cod: "741203259", d: "Correa dentada CXP 8M-960-50 HTD (Bosch 8-108-148-303)",
+        cambios: [],
+        pendiente: { desde: "2026-08-31", nota: "Marcada para cambio en la inspección de agosto de 2026. Comprada y recibida (OC 235570). El plan la mostraba con saldo 1 al 8 de octubre. Va en dos sitios y solo se compró una." },
+        nota: "Catálogo, PDF 36. Tensión según el manual: 154 Hz ±5 en el accionamiento principal (PDF 548) y 90 Hz ±5 en el desplazamiento de segmentos (PDF 549). Confirmar en la máquina a cuál corresponde."
+      },
+      {
+        id: "gkf-correa-dosificadora-8m960",
+        ubicacion: "Estación dosificadora desconectable",
+        cod: "741203259", d: "Correa dentada CXP 8M-960-50 HTD (Bosch 8-108-148-303)",
+        cambios: [],
+        pendiente: { desde: "2026-08-31", nota: "Marcada para cambio en la inspección de agosto de 2026. Falta comprar la segunda unidad." },
+        nota: "Catálogo, PDF 129."
+      },
+      {
+        id: "gkf-correa-dosificadora-3m",
+        ubicacion: "Estación dosificadora desconectable",
+        cod: "741203260", d: "Correa dentada Z=228 684-3M-9 (Bosch 8-108-137-973)",
+        cambios: [],
+        pendiente: { desde: "2026-08-31", nota: "Marcada para cambio en la inspección de agosto de 2026. Comprada y recibida (OC 235570). El plan la mostraba con saldo 1 al 8 de octubre." },
+        nota: "Catálogo, PDF 129."
+      },
+      {
+        id: "gkf-correa-dosificacion-z160",
+        ubicacion: "Accionamiento de la dosificación de polvo",
+        cod: "741203258", d: "Correa dentada Z=160 1280-8M-50 (Bosch 8-108-136-291)",
+        cambios: [],
+        pendiente: { desde: "2026-08-31", nota: "Marcada para cambio en la inspección de agosto de 2026. Comprada y recibida (OC 235570). El plan la mostraba con saldo 1 al 8 de octubre." },
+        nota: "Catálogo, PDF 41. El manual pide 90 y 154 Hz ±5 en las correas de la estación dosificadora (PDF 558-559)."
+      },
+      {
+        id: "gkf-correa-disco",
+        ubicacion: "Regulación del disco dosificador por motor",
+        cod: "741203261", d: "Correa dentada 10T5/885 (Bosch 8-108-136-023)",
+        cambios: [],
+        pendiente: { desde: "2026-08-31", nota: "Marcada para cambio en la inspección de agosto de 2026. Comprada y recibida (OC 235570). El plan la mostraba con saldo 1 al 8 de octubre." },
+        nota: "Catálogo, PDF 136."
+      }
+    ]
+  },
+  {
+    eq: "17333005", nombre: "Encapsuladora BOSCH GKF 2600", titulo: "Cilindros de expulsión",
+    items: [
+      {
+        id: "gkf-expulsor-1-1",
+        ubicacion: "Expulsor 1/1 (estación 10)",
+        cod: "", d: "Cilindro de expulsión",
+        cambios: [{ fecha: "2026-11-06", nota: "Cilindro dañado, con alarma de sobrecarga en la estación 10", fuente: "Reporte H20261106-2215" }],
+        nota: "Bosch solo lista la regleta de 9 cilindros (8-104-236-329, interno 724002177). Anotar marca y referencia del cilindro que se monta."
+      },
+      {
+        id: "gkf-expulsor-1-2",
+        ubicacion: "Expulsor 1/2 (estación 10)",
+        cod: "", d: "Cilindro de expulsión",
+        cambios: [{ fecha: "2026-08-10", nota: "Cilindro en mal estado, con alarma de sobrecarga en la estación 10. El reporte no confirma la posición del cilindro cambiado", fuente: "Reporte H20260810-0234" }],
+        nota: "Bosch solo lista la regleta de 9 cilindros (8-104-236-329, interno 724002177). Anotar marca y referencia del cilindro que se monta."
+      },
+      {
+        id: "gkf-expulsor-2-7",
+        ubicacion: "Expulsor 2/7",
+        cod: "", d: "Pin del cilindro de expulsión",
+        cambios: [{ fecha: "2026-11-24", nota: "Pin del cilindro partido", fuente: "Reporte H20261124-2553" }],
+        nota: "Bosch solo lista la regleta de 9 cilindros (8-104-236-329, interno 724002177). Anotar marca y referencia del cilindro que se monta."
+      }
+    ]
+  },
+  {
+    eq: "17333005", nombre: "Encapsuladora BOSCH GKF 2600", titulo: "Dosificación y segmentos",
+    items: [
+      {
+        id: "gkf-motor-dosificacion",
+        ubicacion: "Estación de dosificación",
+        cod: "", d: "Motor y reductor",
+        cambios: [{ fecha: "2026-09-06", nota: "Cambio de motor y reductor, con ajuste de tiempos mecánicos y electrónicos", fuente: "Reporte H20260906-0842" }],
+        nota: "Falta la referencia de lo que se montó."
+      },
+      {
+        id: "gkf-base-portatapa",
+        ubicacion: "Segmentos",
+        cod: "", d: "Base portatapa",
+        cambios: [{ fecha: "2026-08-18", nota: "Estaba doblada", fuente: "Reporte H20260818-0413" }],
+        nota: "Falta anotar en qué segmento, del 1 al 12."
+      },
+      {
+        id: "gkf-manifold-2",
+        ubicacion: "Bloque 2",
+        cod: "", d: "Manifold",
+        cambios: [{ fecha: "2026-10-05", nota: "Cambio de manifold, con bases de bloques orientadores y magazines", fuente: "Reporte H20261005-1490" }],
+        nota: "Falta el código. En abril se compró la regleta 724002177 (OC 236284); confirmar si es la que se montó."
+      }
+    ]
   }
 ];
