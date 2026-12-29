@@ -8,7 +8,7 @@ tags: [inicio, fracttal]
 > Archivos CSV generados automáticamente en `../export-fracttal/`:
 > 1. `activos-y-subequipos.csv` (778 filas de activos + zonas/sub-equipos)
 > 2. `repuestos-bom.csv` (856 líneas de repuestos por equipo)
-> 3. `pendientes-y-hallazgos.csv` (108 pendientes abiertos por zona)
+> 3. `pendientes-y-hallazgos.csv` (112 pendientes abiertos por zona)
 > 4. `resumen-alistamiento-fracttal.csv` (129 equipos evaluados)
 
 ## Secuencia recomendada de carga en Fracttal
