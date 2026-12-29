@@ -272,7 +272,7 @@ async function route(){
  if(!key||key=='inicio'){guia.home();return}
  if(key=='roce'){guia.roce();return}
  if(key=='asb'){guia.asb();return}
- const direct={apertura:[0,5],llenado:[0,9],compresion:[0,10],traspaso:[0,11],descarte:[1,11],fallo:[1,5],faltante:[2,16],salida:[0,18],limpieza:[0,20]}
+ const direct={apertura:[0,5],llenado:[0,9],compresion:[0,10],traspaso:[0,11],descarte:[1,11],fallo:[1,5],faltante:[2,16],choques:[0,18],salida:[0,18],limpieza:[0,20]}
  if(Object.hasOwn(direct,key)){guia.start(...direct[key]);return}
  if(['conforme','rechazo','cierre'].includes(key)){guia.start(['conforme','rechazo','cierre'].indexOf(key));return}
  guia.explore()

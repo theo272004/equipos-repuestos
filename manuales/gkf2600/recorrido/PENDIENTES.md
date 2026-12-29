@@ -2,7 +2,13 @@
 
 El visor se abre en [comparación](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#comparar). El video incluye una práctica de seis escenas sobre puntos de contacto. El [informe](GKF2600_Comparacion.pdf) muestra el plano y el modelo por separado y superpuestos, en 18 páginas.
 
-## Resuelto en la última revisión
+## Descarga de conformes · 10 y 11
+
+- **Hecho.** El [visor de choques](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/?v=choques1#choques) y las tomas nuevas del video comparten una simulación de 18 cápsulas. La prueba de las 153 parejas y del apoyo en la pendiente está en comprobar_lote.py. El cálculo, sus supuestos y el montaje están documentados en el README.
+- **Para contrastar en planta.** Verificar el formato instalado, las alturas de guía y boca y el perfil de la canaleta. Contrastar el instante de liberación y el desfase entre líneas con una grabación de alta velocidad tomada desde el exterior con las protecciones en servicio. Registrar una referencia de escala y la frecuencia de imagen. Hasta entonces la velocidad de entrada, el giro inicial, la fricción y el rebote son ilustrativos.
+- **Resto del equipo.** La integración de cuerpos rígidos abarca la descarga de conformes. No se ha validado como gemelo dimensional ni como simulación dinámica de la máquina completa.
+
+## Revisión anterior del cierre
 
 - **Estación 9.** Placa de cierre, árbol, guía bajo la mesa, escuadra, poste, presostato y cabezal de sensores rehechos sobre las páginas 107 y 109 del catálogo. Los empujadores salen de la página 111, que es de un modelo anterior, así que su forma es aproximada.
 

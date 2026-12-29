@@ -106,7 +106,36 @@ Abre GKF2600_Recorrido.html en un navegador moderno con WebGL 2 y admite la repr
 - El [ejemplo de roce](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/#roce) compara un botador centrado y otro desviado. La marca ocre aparece cuando la punta toca el borde en el corte.
 - Los recorridos gráficos mantienen relaciones de apoyo y un orden de movimiento. Sus tiempos, fuerzas, holguras y fricción no corresponden a valores medidos.
 
-## Verificación de la salida
+## Descarga en 3D y verificación de contactos
+
+[Estudiar la descarga](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/?v=choques1#choques) · [Video de las dos hileras](GKF2600_Choques.mp4)
+
+**Uso.** «Choques en 3D» abre la posición 10. La cámara comienza en corte junto a la cápsula de tapa ámbar. «Vista general» muestra las dos filas y «Seguir cápsula» recupera el acercamiento. «Pausar en el choque» centra un contacto entre las dos hileras. Para ver cómo cambia el giro, retrocede un poco con la barra y reproduce a 0,5×. Fuera del deslizador, la coma y el punto retroceden y avanzan 1/60 s del recorrido. La posición 11 muestra la misma descarga desde otra cápsula.
+
+**Alcance.** La referencia funcional es la página 81 del manual. El montaje de las filas, la canaleta y las guías se basan en las páginas 113, 117 y 159 del catálogo. La elevación es cinemática hasta que los cuerpos libran la guía. Tras la liberación, Rapier integra dieciocho sólidos independientes con gravedad, rotación, fricción, restitución y detección continua de colisiones. Cada sólido usa dos envolventes unidas. Las superficies fijas se leen del GLB, incluida la tapa ranurada, que se vuelve translúcida en el visor y se omite visualmente en el video de detalle. Durante el retorno se usan cilindros para las puntas de los pasadores.
+
+El impulso y el giro iniciales al salir de la guía son condiciones de entrada ilustrativas. La simulación no resuelve la causa de ese impulso. También son provisionales la escala, la sincronía de ambas filas, la masa y los coeficientes de contacto. No se han medido fuerzas de impacto. Las trayectorias precalculadas permiten repetir el mismo choque al retroceder. Las demás estaciones conservan sus movimientos didácticos.
+
+**Reproducción técnica.** En esta carpeta, con Node.js, Python, NumPy y SciPy disponibles, ejecutar
+
+~~~sh
+npm install --prefix /tmp/gkf-rapier --no-audit --no-fund @dimforge/rapier3d-compat@0.19.3
+NODE_PATH=/tmp/gkf-rapier/node_modules node generar_fisica.cjs
+python comprobar_lote.py
+python montar.py
+~~~
+
+El cálculo usa 9.600 pasos por segundo simulado tras la liberación y guarda 428 poses por cápsula. El verificador interpola hasta 1.709 instantes, compara los 153 pares de envolventes, las alturas durante el empuje y el apoyo en la pendiente, y comprueba el paso por la salida. Los márgenes numéricos están en unidades del modelo. El muestreo no certifica cada instante continuo ni la geometría de la máquina real.
+
+**Video.** Para reproducir el montaje se requiere además ModernGL con EGL, Pillow, las fuentes Liberation Sans y FFmpeg. Usar como base el MP4 de la revisión 16d71de. Los dos capítulos de descarga y el ejercicio final usan el GLB y las poses de dinamica.js. Los nuevos planos tienen 30 fotogramas por segundo. El resto conserva la cadencia de origen.
+
+~~~sh
+git show 16d71de:manuales/gkf2600/recorrido/GKF2600_Recorrido.mp4 > /tmp/gkf-base.mp4
+python filmar_lote.py /tmp/tomas-gkf
+python montar_lote.py /tmp/gkf-base.mp4 /tmp/tomas-gkf
+~~~
+
+### Corte individual y referencia anterior
 
 En las posiciones 10 y 11, el expulsor toca el fondo y sube axialmente con la cápsula. El giro comienza una vez libre el borde y el deslizamiento mantiene el apoyo en la pendiente. «Tapa translúcida» deja ver el tramo bajo la cubierta en la vista 3D. La separación y el tiempo del movimiento ilustran la secuencia del equipo. La fricción, la velocidad y la altura efectiva del desvío requieren datos de planta.
 

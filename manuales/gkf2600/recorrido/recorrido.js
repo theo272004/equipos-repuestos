@@ -6,6 +6,7 @@ const guia=(()=>{
  const root=$('guide'),stageG=$('drawing'),audio=new Audio()
  const entries=[['Llenado y salida','Una cápsula conforme'],['La cápsula no se abre','Rechazo en la posición 7'],['Falta el cuerpo al cerrar','Retirada en la posición 12']]
  let aux=false,routeId=0,index=-1,seconds=0,playing=false,sound=true,rate=1,lastTick=0,mode='anime',lastDraw=-1,atEnd=false,exited=false,ticket=0,waitAudio=false
+ let alCargar=null
  let live3=null,liveLoad=null,rev=0,excursion=false
  const list=()=>paths[routeId],now=()=>aux=='roce'?['roce',7,78]:aux?scriptES.find(s=>s[0]=='asb'):list()[index],length=()=>aux=='roce'?6:duraciones[now()[0]],on=()=>!root.hidden
  const mask=[1,2,3].map((n,i)=>'<svg viewBox="0 0 38 42" stroke-width="1.6" stroke="currentColor" fill="none"><g transform="rotate(32 19 21)"><path d="M11 21V11a8 8 0 0 1 16 0v10Z" fill="#f2c993" stroke="'+(i?'#864b1d':'#f2c993')+'"/>'+(i==2?'<path d="M12 25V31a7 7 0 0 0 14 0V25" stroke-dasharray="3 4"/>':'<path d="M12 22V31a7 7 0 0 0 14 0V22"/>')+(i==0?'<path d="M15 25V31a4 4 0 0 0 8 0V25Z" stroke="none" fill="#eee9de"/>':i==1?'<path d="M7 19H1m3-3 3 3-3 3M31 19h6m-3-3-3 3 3 3"/>':'')+'</g></svg>')
@@ -22,6 +23,7 @@ const guia=(()=>{
  const contents=icon('M3 6H5M3 12H5M3 18H5M9 6H21M9 12H21M9 18H21')
  button($('startAudio'),contents+'Ir a un paso',()=>{routeId=0;$('stepIndex').click()})
  entries.forEach(([title,sub],i)=>button($('pathList'),mask[i]+'<span><strong>'+title+'</strong><i>'+sub+' · '+fmt(paths[i].reduce((s,n)=>s+duraciones[n[0]],0))+'</i></span>'+icoPlay,()=>{routeId=i;go(0,true)}))
+ button($('startAudio'),cube+'Choques en 3D',()=>{routeId=0;go(list().findIndex(r=>r[0]=='sale'),true)})
  function syncSound(){
   btnNarr.innerHTML=(sound?icoAudio:icoMute)+(sound?'Narración activada':'Narración desactivada')
   $('sound').innerHTML=sound?icoAudio:icoMute
@@ -84,7 +86,7 @@ const guia=(()=>{
      if(aux){seconds=length();pause();progress()}
      else if(index<list().length-1)go(index+1,true);else finish()
     }
-    else if(ms-lastDraw>40){lastDraw=ms;progress()}
+    else if(mode=='model'||ms-lastDraw>40){lastDraw=ms;progress()}
   }
   lastTick=ms;requestAnimationFrame(frame)
  }
@@ -166,7 +168,7 @@ const guia=(()=>{
   if(aux=='roce')$('playView').textContent='Corte animado'
   if(aux===true)$('playView').textContent='Soplado ASB'
   if(mode=='model'){
-   let start=()=>{if(on()&&mode=='model'&&rev===request){live3.setup(now(),routeId);live3.update(seconds/length());render(seconds/length())}}
+   let start=()=>{if(on()&&mode=='model'&&rev===request){live3.setup(now(),routeId);render(seconds/length());alCargar?.();alCargar=null}}
    if(live3)start()
    else{
     stageG.textContent='Preparando el conjunto 3D…'
@@ -205,6 +207,7 @@ const guia=(()=>{
   if(mode=='model'){
    if(live3)live3.update(t)
    cue=detalleContacto(id,t)?.texto||'Arrastra para girar · Usa + y − para acercar o alejar'
+   if(esLote(id))cue=t<24/descarga.frames?'El expulsor se aproxima a la base':t<72/descarga.frames?'Contacto y elevación por la guía':t<.27?'Giro y entrada en la canaleta':t<.51?'Las dos hileras convergen y las cápsulas chocan':t<.93?'Deslizamiento hacia la boca de salida':'Salida de producto conforme'
   }else if(id=='mapa'){
    let k=Math.min(1,Math.max(0,(t-.23)/.62)),m=routeId==1?7:12,n=1+Math.round(k*(m-1))
    stageG.querySelectorAll('.pinMap').forEach((b,i)=>{b.classList.toggle('current',i+1==n);b.classList.toggle('visited',i+1<n)})
@@ -222,10 +225,14 @@ const guia=(()=>{
   if($('cue').textContent!==cue)$('cue').textContent=cue
  }
  function go(k,auto=true,q=0,asb=false){
-  pause();aux=asb;if(aux)mode='anime';index=k;seconds=q*length();atEnd=false;if(mode!='model')mode='anime'
+  alCargar=null;pause();aux=asb;if(aux)mode='anime';index=k;seconds=q*length();atEnd=false;if(mode!='model')mode='anime'
   $('stepForward').onclick=()=>aux?go(index,false):index<list().length-1?go(index+1,playing):atEnd?home():finish()
   if(!on()||!$('start').hidden)visible(false)
   const [id,z,pg,h,state,desc,extra]=now()
+  if(esLote(id)&&!$('animated3d').disabled){
+   mode='model'
+   if(id==='sale')alCargar=()=>live3.foco(false,seconds/length())
+  }
   $('position').textContent=id=='mapa'?'Vista general':'Posición '+pad(z)+' / 12'
   $('stepIndex').innerHTML='Paso '+(index+1)+' de '+list().length+icon('M6 9L12 15L18 9')
   $('headline').textContent=h;$('description').textContent=desc;$('detail').textContent=extra
@@ -239,6 +246,20 @@ const guia=(()=>{
   if(id=='mapa'&&routeId==1)alter('Ir a la apertura fallida',1,'fallo')
   if(id=='mapa'&&routeId==2)alter('Ir al cierre incompleto',2,'falta')
   if(id=='mapa'&&routeId==0)button($('branch'),contents+'Elegir un paso',()=>$('stepIndex').click())
+  if(esLote(id)){
+   $('detail').textContent='La tapa ámbar identifica la cápsula de esta línea. Simulación de contacto a cámara lenta. El impulso de salida y la fricción aún no se han medido.'
+   const impacto=impactoSalida
+   function enfocar(choque){
+    const apuntar=()=>live3.foco(choque,seconds/length())
+    if(mode=='model'&&live3)apuntar()
+    else{alCargar=apuntar;mode='model';buildView()}
+   }
+   button($('branch'),'Seguir cápsula',()=>enfocar(false))
+   button($('branch'),'Pausar en el choque',()=>{
+    pause();seconds=length()*Math.ceil(impacto[0])/descarga.frames
+    progress();enfocar(true);controls()
+   })
+  }
   if(momentoContacto[id]!=null)button($('branch'),'Ver contacto en el corte',()=>{
    pause();mode='anime';seconds=length()*momentoContacto[id];buildView();progress();controls()
   })
@@ -270,7 +291,14 @@ const guia=(()=>{
   if(index===list().length-1)button($('branch'),'Plan de inspección'+external,async()=>{await machine();agenda()})
   mapEl($('mini'));buildView();$('explain').scrollTop=0
   if(aux=='roce')audio.removeAttribute('src');else audio.src=asset('voz/'+id+'.mp3');audio.playbackRate=rate;audio.muted=!sound
-  controls();progress();if(auto)play()
+  controls();progress()
+  if(auto){
+   if(mode==='model'&&!live3){
+    const token=rev
+    liveLoad?.then(()=>{if(rev===token&&on()&&index===k&&!playing)play()}).catch(()=>{})
+   }
+   else play()
+  }
  }
  async function openSource(det=false){
   const [id,z,pg]=now();explore()
@@ -314,7 +342,7 @@ const guia=(()=>{
   if(e.target.tagName=='INPUT')return
   if(e.key=='ArrowLeft')$('stepBack').click()
   if(e.key=='ArrowRight')$('stepForward').click()
-  if(e.key==','||e.key=='.'){pause();seek(Math.max(0,Math.min(1,(seconds+(e.key=='.'?1:-1)/24)/length())))}
+  if(e.key==','||e.key=='.'){pause();seek(Math.max(0,Math.min(1,(seconds+(e.key=='.'?1:-1)/60)/length())))}
  }
  return {home,explore,key,on,roce(){routeId=1;go(list().findIndex(r=>r[0]=='retira'),false,0,'roce')},asb(){routeId=0;go(stationIndex(3),false,0,true)},context(){$('stationProcess').hidden=zone<1||zone>12||!paths[0].some(s=>s[1]==zone&&s[0]!='mapa');if(index<0){
    $('guidedBack').innerHTML=back+'Inicio'
