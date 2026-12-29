@@ -31,6 +31,10 @@ uniform int mat,section;
 uniform sampler2D shade;
 in vec3 P,N;
 out vec4 color;
+float fondo(vec2 p){ // misma forma que modelo.py
+ float r=.9659258*-p.y+.2588190*abs(p.x)-108.;
+ return 55.2-max(.321594*(-p.y-111.8099),.315273*r);
+}
 float box(vec3 r,vec3 l,float a,float b){
  vec3 t=normalize(cross(l,vec3(0,1,0)));
  vec2 p=abs(vec2(dot(t,r),dot(cross(l,t),r)));
@@ -38,7 +42,8 @@ float box(vec3 r,vec3 l,float a,float b){
 }
 void main(){
  // Corte axial del conjunto metálico. La envolvente y el expulsor permanecen enteros.
- if(section>0 && mat<3 && dot(P.xz,vec2(-.258819,-.965926))>102.76)discard;
+ if(section==2 && mat<4 && dot(P.xz,vec2(.965926,-.258819))>(mat==3?1.4:0.))discard;
+ if(section==1 && mat<3 && dot(P.xz,vec2(-.258819,-.965926))>102.76)discard;
  vec3 n=normalize(N); if(dot(n,eye)<0.)n=-n;
  vec3 r=reflect(-eye,n);
  float key=box(r,normalize(vec3(-.55,.94,.55)),.60,.17);
@@ -59,7 +64,7 @@ void main(){
   vec3 pigment=mat==4?vec3(.24,.27,.27):mat==5?vec3(1.,.55,.114):vec3(.995,.969,.90);
   rgb=pigment*(.55+.47*diffuse)+vec3(.35*key+.22*rim+.34*strip+.23*f);
  }
- if(mat==2 && P.y>54.+.32*(P.z+109.) && P.y<56.2+.32*(P.z+109.)){
+ if(mat==2 && abs(P.y-fondo(P.xz)+.9)<1.1){
    rgb*=1.-.48*texture(shade,(P.xz+vec2(64.,220.))/128.).r;
  }
  color=vec4(rgb,1.);
@@ -141,8 +146,9 @@ def shadow(points,rotation):
     for p,r in zip(points,rotation):
         for h in np.linspace(-4,3.8,6):
             x,y,z=p+h*r[:,1]
-            dist=max(0,y-56-.32*(z+109)-1.6)
-            if z> -104 or z< -210 or dist>10:continue
+            ala=np.cos(np.pi/12)*-z+np.sin(np.pi/12)*abs(x)-108
+            dist=max(0,y-(55.2-max(.321594*(-z-111.8099),.315273*ala))-1.6)
+            if ala<-3 or z< -210 or dist>10:continue
             x=4*(x+64+.6+dist*.38);z=4*(z+220-.45-dist*.27)
             rad=7.4+dist*.45
             brush.ellipse((x-rad,z-rad,x+rad,z+rad),int(255*np.exp(-.30*dist)))
@@ -153,60 +159,64 @@ text=Path('dinamica.js').read_text()
 data=np.frombuffer(base64.b64decode(text.split('atob("')[1].split('"')[0]),'<f4').reshape(-1,127)
 poses=data[:,1:].reshape(-1,18,7)
 hits=json.loads(text.split('choques:')[1].split(',datos:')[0])
-impact=next(h for h in hits if h[1]<9<=h[2])
+impact=next(h for h in hits if h[1]<9<=h[2] and h[5]>-190)
 rots=[Slerp(np.arange(len(data)),Rotation.from_quat(p[:,3:])) for p in poses.transpose(1,0,2)]
 unit=lambda a:np.array(a)/np.linalg.norm(a)
 def render(t,line):
     mark=impact[line+1]
     # Los cambios de plano conservan la fase de los dos juegos de expulsores.
-    f=np.interp(t,[0,3,5,7,11,15,17.5],[0,43,72,117,211,317,427]) if not line else np.interp(t,[0,3,5,7,8.6,10,14.92],[0,72,123,151,162,209,422])
+    c0=impact[0]
+    f=np.interp(t,[0,2.8,8.2,13,17.5],[8,74,165,400,588]) if not line else np.interp(t,[0,1,5,6.2,8.8,10,14.92],[60,74,168,c0-55,c0+12,c0+45,600])
     k=int(f);d=f-k
     row=data[k]*(1-d)+data[min(k+1,len(data)-1)]*d
     points=row[1:].reshape(18,7)[:,:3]
     a=points[mark]
-    section=not line and t<4.26
-    if section:
+    section=0 if line or t>=8.2 else 1 if t<2.6 else 2
+    if section==1:
         center=a*.7+poses[0,mark,:3]*.3+[0,-3,0]
         eye=[-.26+.09*t,.16,-1]
         size=42-t*2.0
-    elif not line and t<7.1:
-        center=a+[0,0,-2]
-        eye=[-.7,1.08+.35*(t-4),-.58]
-        size=30+4*(t-4.26)
-    elif not line and t<12.6:
-        center=[0,55-.32*(-a[2]-111),a[2]-5]
-        eye=[-1.1,1.6,-.55+.083*(t-7)]
-        size=73-(t-7)*4.5
+    elif section==2:
+        # Corte por el eje de la cápsula, en la misma orientación que la página 81.
+        sigue=np.clip((t-6)/2.2,0,1)
+        center=np.array([-.2588*105.5,54.5,-.9659*105.5])+sigue*np.array([-1.5,-1.5,-5.5])
+        eye=[.9659,.13,-.2588]
+        size=33-1.2*(t-2.6)*(t<6)-4.08*(t>=6)
+    elif not line and t<13:
+        u=(t-8.2)/4.8
+        center=[a[0]*(1-u),50-14*u,-128-38*u]
+        eye=[-.35,1.7,-.75+.35*u]
+        size=88-24*u
     elif not line:
         center=[0,31,-193-.95*(t-13)]
         eye=[-1,1.2,.2-(t-13)*.13]
         size=42+t-12
-    elif t<5:
-        center=a+[9,0,-3]
-        eye=[1,1.4+.08*t,-.48]
-        size=55-4.8*t
+    elif t<5.4:
+        center=[a[0]*.8,57,-103-.6*t]
+        eye=[.35,.62,-1]
+        size=44-2*t
     elif t<9.6:
         center=.5*(a+points[impact[1]])
         eye=[.07*(t-7),1.25,.36]
-        size=24-5*np.sin((t-5)*np.pi/4.6)
+        size=34-5*np.sin((t-5.4)*np.pi/4.2)
     else:
-        center=[0,max(26,a[1]-2),max(-206,a[2]-2)]
+        center=[0,max(26,a[1]-2),max(-200,a[2]-2)]
         eye=[1,1.5,.52-.085*(t-10)]
-        size=36+(t-10)*1.4
+        size=38+(t-10)*1.4
     eye=unit(eye);right=unit(np.cross([0,1,0],eye))
     axes=np.stack([right,np.cross(eye,right),eye])
     rotation=[r(f).as_matrix() for r in rots]
     shadow(points,rotation)
     raw.use();raw.clear(1,1,1,1)
     prog['axes'].write(axes.T.astype('f4',order='C'));prog['eye'].value=tuple(eye)
-    prog['center'].value=tuple(center);prog['size'].value=size;prog['section'].value=int(section)
+    prog['center'].value=tuple(center);prog['size'].value=size;prog['section'].value=section
     prog['model'].write(np.eye(3,dtype='f4'))
     for station,mat,mesh in parts:
         if section and station!=10:continue
         prog['origin'].value=(0,float(row[0]) if mat==3 else 0,0)
         prog['mat'].value=mat;mesh.render()
     for i,p in enumerate(points):
-        if section and i>=9:continue
+        if section and i>=9 or section==2 and 4<i<9:continue
         prog['model'].write(rotation[i].T.astype('f4',order='C'));prog['origin'].value=tuple(p)
         prog['mat'].value=5 if i==mark else 4;cap.render()
         prog['mat'].value=6;body.render()
@@ -218,10 +228,10 @@ def labeled(t,line):
     d=ImageDraw.Draw(img)
     if line==0:
         title='Línea 1'
-        cue='Contacto del pasador con el cuerpo' if t<4.26 else 'La cápsula deja la guía' if t<7.1 else 'Convergencia de las dos hileras' if t<12.6 else 'Salida de cápsulas conformes'
+        cue='Contacto del pasador con el cuerpo' if t<2.6 else 'El desvío curvo gira la cápsula' if t<8.2 else 'Convergencia de las dos hileras' if t<13 else 'Salida de cápsulas conformes'
     else:
         title='Línea 2'
-        cue='Otra cápsula en la misma descarga' if t<5 else 'Contacto entre cápsulas' if t<9.6 else 'Deslizamiento y caída libre'
+        cue='Otra cápsula en la misma descarga' if t<5.4 else 'Contacto entre cápsulas' if t<9.6 else 'Deslizamiento y caída libre'
     d.rectangle((0,H-72,W,H),fill='#f9f9f6')
     d.rectangle((0,H-72,12,H),fill='#b3620c')
     d.text((36,H-34),title,fill='#914b0c',font=fonts[0],anchor='lm')
@@ -232,9 +242,9 @@ if __name__=='__main__':
     start=time.time()
     if len(sys.argv)>2:
         for l in range(2):
-            for t in [0,2,4,5,6,8,10,12,14]:
-                im=labeled(t,l);im.resize((480,270)).save(out/f'{l}-{t:02}.jpg',quality=93)
-        print('s/f',(time.time()-start)/18)
+            for t in [0,2,3.5,4.5,5.5,6.5,7.5,8.5,10,12,14,17][:12-l]:
+                im=labeled(t,l);im.resize((480,270)).save(out/f'{l}-{t:04.1f}.jpg',quality=93)
+        print('s/f',(time.time()-start)/23)
     else:
         with subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(fps),'-i','-','-an','-c:v','libx264','-threads','2','-pix_fmt','yuv420p','-preset','veryfast','-crf','15',str(out/'lote.mp4')],stdin=subprocess.PIPE) as proc:
             for j in range(973):

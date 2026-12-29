@@ -108,13 +108,15 @@ Abre GKF2600_Recorrido.html en un navegador moderno con WebGL 2 y admite la repr
 
 ## Descarga en 3D y verificación de contactos
 
-[Estudiar la descarga](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/?v=choques1#choques) · [Video de las dos hileras](GKF2600_Choques.mp4)
+[Estudiar la descarga](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/?v=desvio1#choques) · [Video de las dos hileras](GKF2600_Choques.mp4)
 
 **Uso.** «Choques en 3D» abre la posición 10. La cámara comienza en corte junto a la cápsula de tapa ámbar. «Vista general» muestra las dos filas y «Seguir cápsula» recupera el acercamiento. «Pausar en el choque» centra un contacto entre las dos hileras. Para ver cómo cambia el giro, retrocede un poco con la barra y reproduce a 0,5×. Fuera del deslizador, la coma y el punto retroceden y avanzan 1/60 s del recorrido. La posición 11 muestra la misma descarga desde otra cápsula.
 
-**Alcance.** La referencia funcional es la página 81 del manual. El montaje de las filas, la canaleta y las guías se basan en las páginas 113, 117 y 159 del catálogo. La elevación es cinemática hasta que los cuerpos libran la guía. Tras la liberación, Rapier integra dieciocho sólidos independientes con gravedad, rotación, fricción, restitución y detección continua de colisiones. Cada sólido usa dos envolventes unidas. Las superficies fijas se leen del GLB, incluida la tapa ranurada, que se vuelve translúcida en el visor y se omite visualmente en el video de detalle. Durante el retorno se usan cilindros para las puntas de los pasadores.
+**Alcance.** La referencia funcional es la página 81 del manual. El desvío curvo con un canal por cápsula, la rampa de la guía y la canaleta en V se basan en ese corte y en las páginas 113, 117 y 159 del catálogo. El radio y las alturas son lecturas de dibujo, no cotas.
 
-El impulso y el giro iniciales al salir de la guía son condiciones de entrada ilustrativas. La simulación no resuelve la causa de ese impulso. También son provisionales la escala, la sincronía de ambas filas, la masa y los coeficientes de contacto. No se han medido fuerzas de impacto. Las trayectorias precalculadas permiten repetir el mismo choque al retroceder. Las demás estaciones conservan sus movimientos didácticos.
+**Qué hace girar la cápsula.** El pasador la eleva guiada hasta 11,7 u de carrera sobre el contacto. Desde ahí es un cuerpo libre con la misma velocidad del pasador, sin impulso lateral ni giro añadidos. La tapa toca el desvío curvo y ese contacto la inclina hacia la rampa. Rapier integra dieciocho sólidos con gravedad, rotación, fricción, restitución y detección continua de colisiones. Cada sólido usa dos envolventes unidas y las superficies fijas se leen del GLB. El desvío se muestra translúcido en el visor, y el video omite la tapa ranurada y corta el conjunto por el eje de la cápsula.
+
+**Qué sigue siendo hipótesis.** La velocidad y la carrera del pasador, la sincronía de ambas filas, la escala, la masa y los coeficientes de contacto. Con cuatro combinaciones de velocidad, carrera y espera del pasador salieron las 18 cápsulas. No se han medido fuerzas de impacto. Las trayectorias están precalculadas para poder retroceder y repetir el mismo choque. «La segunda línea descarga» usa el mismo cálculo con una sola cápsula. Las demás estaciones conservan sus movimientos didácticos.
 
 **Reproducción técnica.** En esta carpeta, con Node.js, Python, NumPy y SciPy disponibles, ejecutar
 
@@ -125,7 +127,7 @@ python comprobar_lote.py
 python montar.py
 ~~~
 
-El cálculo usa 9.600 pasos por segundo simulado tras la liberación y guarda 428 poses por cápsula. El verificador interpola hasta 1.709 instantes, compara los 153 pares de envolventes, las alturas durante el empuje y el apoyo en la pendiente, y comprueba el paso por la salida. Los márgenes numéricos están en unidades del modelo. El muestreo no certifica cada instante continuo ni la geometría de la máquina real.
+El cálculo usa 9.600 pasos por segundo simulado y guarda 651 poses por cápsula. comprobar_lote.py revisa la continuidad de velocidad al terminar la guía, que las 18 toquen el desvío, que la energía no crezca, la caída libre a la salida, las distancias a todas las piezas fijas y los 153 pares de cápsulas. El muestreo no certifica cada instante continuo ni la geometría de la máquina real.
 
 **Video.** Para reproducir el montaje se requiere además ModernGL con EGL, Pillow, las fuentes Liberation Sans y FFmpeg. Usar como base el MP4 de la revisión 16d71de. Los dos capítulos de descarga y el ejercicio final usan el GLB y las poses de dinamica.js. Los nuevos planos tienen 30 fotogramas por segundo. El resto conserva la cadencia de origen.
 
@@ -139,7 +141,7 @@ python montar_lote.py /tmp/gkf-base.mp4 /tmp/tomas-gkf
 
 En las posiciones 10 y 11, el expulsor toca el fondo y sube axialmente con la cápsula. El giro comienza una vez libre el borde y el deslizamiento mantiene el apoyo en la pendiente. «Tapa translúcida» deja ver el tramo bajo la cubierta en la vista 3D. La separación y el tiempo del movimiento ilustran la secuencia del equipo. La fricción, la velocidad y la altura efectiva del desvío requieren datos de planta.
 
-`python comprobar_salida.py` comprueba 1001 poses del corte y 241 poses por hilera contra piezas del GLB, mediante envolventes de la cápsula. `python revisar_movimiento.py VIDEO MODELO_PIPER CARPETA_SALIDA` remonta las secuencias corregidas sobre la edición de 43 capítulos.
+`python comprobar_salida.py` comprueba 1001 poses del corte animado. El modelo 3D lo cubre comprobar_lote.py. `python revisar_movimiento.py VIDEO MODELO_PIPER CARPETA_SALIDA` remonta las secuencias corregidas sobre la edición de 43 capítulos.
 
 ## Criterios de inspección
 

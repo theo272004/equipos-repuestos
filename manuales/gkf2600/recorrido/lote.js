@@ -1,5 +1,5 @@
 // Marco de la canaleta C117. Un solo reloj para pasadores, cápsulas y contactos.
-const impactoSalida=descarga.choques.find(e=>e[1]<9&&e[2]>=9)
+const impactoSalida=descarga.choques.find(e=>e[1]<9&&e[2]>=9&&e[5]>-190)
 const esLote=id=>id==='sale'||id==='linea2'
 function crearLote(T,base,cam,controls,vec){
  const grupo=new T.Group(),eje=(2-10.5)*Math.PI/6
@@ -31,7 +31,9 @@ function crearLote(T,base,cam,controls,vec){
   return new T.MeshMatcapMaterial({matcap:map,side:T.DoubleSide})
  }
  const pulido=superficie([181,186,185],true),cepillado=superficie([190,194,194],true),oscuro=superficie([122,130,132],true)
- const material=u=>u.mov=='lift'||u.label.startsWith('Desvío')?pulido:u.mov=='salidaComun'||u.label.startsWith('Guía')?cepillado:oscuro
+ // El desvío C159 es un bloque cerrado. Se deja translúcido para ver el giro.
+ const desvio=superficie([181,186,185],true);desvio.transparent=true;desvio.opacity=.3;desvio.depthWrite=false
+ const material=u=>u.label.startsWith('Desvío')?desvio:u.mov=='lift'?pulido:u.mov=='salidaComun'||u.label.startsWith('Guía')?cepillado:oscuro
  const brillo=superficie([250,244,228])
  const tapa=[superficie([63,70,70]),superficie([251,143,32])]
  const halo=lienzo(128,128),g=halo.createRadialGradient(64,64,1,64,64,64)
@@ -56,7 +58,7 @@ function crearLote(T,base,cam,controls,vec){
   const sombra=new T.Mesh(plano,new T.MeshBasicMaterial({transparent:true,map:textura,depthWrite:false}))
   grupo.add(sombra);sombras.push(sombra)
  }
- const normal=vec(0,1,-.32).normalize(),arriba=vec(0,1,0)
+ const normal=vec(0,1,-pliegueSalida).normalize(),arriba=vec(0,1,0)
  function setup(id){
   seguir=false;grupo.visible=esLote(id)
   seleccion=id==='sale'?foco[1]:foco[2]
@@ -77,14 +79,14 @@ function crearLote(T,base,cam,controls,vec){
    const j=1+i*7
    b.position.set(lerp(j),lerp(j+1),lerp(j+2))
    b.quaternion.fromArray(film,m+j+3).slerp(q.fromArray(film,n+j+3),d)
-   const {x,y,z}=b.position,s=sombras[i],h=56+.32*(z+109),v=arriba.clone().applyQuaternion(b.quaternion)
+   const {x,y,z}=b.position,s=sombras[i],{ala,y:h}=fondoSalida(x,z),v=arriba.clone().applyQuaternion(b.quaternion)
    const dist=y-h-3.8*Math.abs(v.dot(normal))-1.72
-   s.visible=z< -109&&z> -206&&dist<12
+   s.visible=ala>0&&z> -206&&dist<12
    if(s.visible){
     const eje=v.projectOnPlane(normal).normalize()
     s.position.set(x,h+.04,z)
     s.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(eje.clone().cross(normal),eje,normal))
-    s.scale.set(6.8,14,1);s.material.opacity=.74*Math.exp(-Math.max(0,dist)*.35)*Math.min(1,(-109-z)/6,(206+z)/6)
+    s.scale.set(6.8,14,1);s.material.opacity=.74*Math.exp(-Math.max(0,dist)*.35)*Math.min(1,ala/6,(206+z)/6)
    }
   })
   if(seguir){

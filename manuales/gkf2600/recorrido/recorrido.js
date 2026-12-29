@@ -207,7 +207,7 @@ const guia=(()=>{
   if(mode=='model'){
    if(live3)live3.update(t)
    cue=detalleContacto(id,t)?.texto||'Arrastra para girar · Usa + y − para acercar o alejar'
-   if(esLote(id))cue=t<24/descarga.frames?'El expulsor se aproxima a la base':t<72/descarga.frames?'Contacto y elevación por la guía':t<.27?'Giro y entrada en la canaleta':t<.51?'Las dos hileras convergen y las cápsulas chocan':t<.93?'Deslizamiento hacia la boca de salida':'Salida de producto conforme'
+   if(esLote(id))cue=t<24/descarga.frames?'El expulsor se aproxima a la base':t<90/descarga.frames?'Contacto y elevación por la guía':t<.24?'El desvío curvo la gira hacia la canaleta':t<.5?'Las dos hileras convergen y las cápsulas chocan':'Deslizamiento y salida por la boca'
   }else if(id=='mapa'){
    let k=Math.min(1,Math.max(0,(t-.23)/.62)),m=routeId==1?7:12,n=1+Math.round(k*(m-1))
    stageG.querySelectorAll('.pinMap').forEach((b,i)=>{b.classList.toggle('current',i+1==n);b.classList.toggle('visited',i+1<n)})
@@ -247,7 +247,7 @@ const guia=(()=>{
   if(id=='mapa'&&routeId==2)alter('Ir al cierre incompleto',2,'falta')
   if(id=='mapa'&&routeId==0)button($('branch'),contents+'Elegir un paso',()=>$('stepIndex').click())
   if(esLote(id)){
-   $('detail').textContent='La tapa ámbar identifica la cápsula de esta línea. Simulación de contacto a cámara lenta. El impulso de salida y la fricción aún no se han medido.'
+   $('detail').textContent='La tapa ámbar identifica la cápsula de esta línea. Simulación de contacto a cámara lenta. El giro nace del contacto con el desvío curvo. La velocidad del expulsor y la fricción aún no se han medido.'
    const impacto=impactoSalida
    function enfocar(choque){
     const apuntar=()=>live3.foco(choque,seconds/length())

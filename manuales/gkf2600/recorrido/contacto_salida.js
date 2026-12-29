@@ -46,23 +46,11 @@ function poseCorteSalida(t){
  return {x,y,angulo,punta,apoyo,contacto:[x+ax,y+ay]}
 }
 
-// Marco de C117. La envolvente de radio variable conserva el extremo real
-// de cada mitad y añade unas centésimas para cubrir el aro dibujado.
-function superficiesSalidaModelo(t,across,forward){
- const p=fasesSalida(t)
- const slope=.32,base=56,entrance=109
- const launch=64.81
- const angle=Math.atan2(1,-slope)*suaveSalida(intervaloSalida(p.flight,.20,.76))
- const advance=6*suaveSalida(intervaloSalida(p.flight,0,.29))
- const arriving=suaveSalida(intervaloSalida(p.flight,.52,1))
- const oral=forward+advance+(113-forward)*arriving+97*p.slide
- const lateral=across*(1-.22*arriving)*(1-p.slide)**1.65
- const floor=base-slope*(oral-entrance)
- const normalSupport=Math.cos(angle)+slope*Math.sin(angle)
- const pad=Math.hypot(1,slope)
- const clearance=-Math.min(2.56*normalSupport-1.84*pad,-5.25*normalSupport-1.62*pad)
- const onFloor=floor+clearance
- let y=Math.max(42.6,26+9.79*p.approach+22.21*p.lift+6.81)
- if(p.flight>0||p.slide>0)y=onFloor+(launch-onFloor)*(1-p.flight*p.flight)
- return {oral,lateral,y,angle,onFloor}
+// Fondo de la canaleta C117 en su marco: dos alas y un plano central (modelo.py, fondo).
+const alaSalida=108,verticeSalida=alaSalida/Math.cos(Math.PI/12)
+const pliegueSalida=20/(174-verticeSalida)
+const laderaSalida=20/(Math.cos(Math.PI/12)*174+Math.sin(Math.PI/12)*13-alaSalida)
+function fondoSalida(x,z){
+ const r=Math.cos(Math.PI/12)*-z+Math.sin(Math.PI/12)*Math.abs(x)-alaSalida
+ return {ala:r,y:55.2-Math.max(pliegueSalida*(-z-verticeSalida),laderaSalida*r)}
 }

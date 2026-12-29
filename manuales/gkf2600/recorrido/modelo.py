@@ -111,6 +111,34 @@ def pernos(x,y,r,z,count):
 def cap(x,y,z,sign,m):
  lat(x,y,z,[(0,0),(1.63,0),(1.63,sign*4),(1.46,sign*4.7),(.95,sign*5.25),(0,sign*5.5)],m,16)
 def station(n):return rot((2-n)*pi/6)
+# Salida de conformes. Alturas y radio de las alas provisionales.
+RAMPA,ENTRADA,ALA=57.2,55.2,108
+def desvio(fila):
+ # C159, Pos. 2, y corte de M81: un canal por cápsula que sube recto detrás del
+ # taladro y se curva hacia la canaleta. Semiejes y altura leídos del corte.
+ A,B,z0=4.4,7.4,RAMPA+2.4;yc=fila-1.95+A;xs=[-24.05]
+ for i in range(-4,5):xs+=[i*5.5+1.95*sin(pi/2*k/8) for k in range(-8,9)]
+ xs.append(24.05)
+ def sep(x):
+  u=min(abs(x-i*5.5) for i in range(-4,5));return max(.86,sqrt(max(0,1.95**2-u*u)))
+ perfil=[(0,RAMPA+.1),(0,z0)]+[(pi/2*k/16,None) for k in range(1,17)]
+ M,N=len(xs),len(perfil);v=[]
+ for x in xs:
+  d=1.95-sep(x)
+  v+=[(x,yc-(A-d)*cos(a),z if z is not None else z0+(B-d)*sin(a)) for a,z in perfil]
+ for x in xs:v+=[(x,yc-(A+2.05)*cos(a),z if z is not None else z0+(B+1.8)*sin(a)) for a,z in perfil]
+ K=M*N;f=[]
+ for i in range(M-1):
+  for j in range(N-1):
+   a=i*N+j;f+=[(a,a+1,a+N+1,a+N),(a+K,a+N+K,a+N+1+K,a+1+K)]
+  for j in (0,N-1):
+   a=i*N+j;f.append((a,a+N,a+N+K,a+K) if j==0 else (a,a+K,a+N+K,a+N))
+ for i in (0,M-1):
+  for j in range(N-1):
+   a=i*N+j;f.append((a,a+K,a+1+K,a+1) if i==0 else (a,a+1,a+1+K,a+K))
+ mesh(v,f,'satin')
+ # Montantes extremos con los que se apoya en la guía.
+ for s in (-1,1):box(s*24.85,(fila-4+ALA)/2,(49.8+z0+B+1.8)/2,1.5,ALA-fila+4,z0+B+1.8-49.8,'satin',.3)
 # M66. Coordenadas de dibujo de la vista recortada (96,150,523,512) a 3 px/pt.
 # La proyección determina los contornos aparentes, no las cotas ni las caras ocultas.
 # u crece a la derecha, d hacia el observador. (u, v) = (640 + x, 661 - z*c + d*s).
@@ -392,12 +420,14 @@ for n in range(1,13):
    for z0 in [-79,-39]:cyl(0,fila+10,z0,4.5,4.2,'satin',24,1.65,'Y')
    # C159. Guía por formato. Se representa el perfil; confirmar formato montado.
    grupo(n,'Guía de cápsulas · formato CS 0','C159','8-104-236-530',ex=2)
-   placa([(-25,fila-4),(25,fila-4),(25,fila+5),(-25,fila+5)],
-         [aro(i*5.5,fila,1.85) for i in range(-4,5)],51,2.5,'inox')
+   # Pletina con los nueve taladros y rampa hasta la canaleta (C159, M81).
+   canto=fila+1.95
+   placa([(-24.05,fila-4),(24.05,fila-4),(24.05,canto),(-24.05,canto)],
+         [aro(i*5.5,fila,1.85) for i in range(-4,5)],(49.8+RAMPA)/2,RAMPA-49.8,'inox')
+   q=[(-24.05,canto),(24.05,canto),(24.05,ALA-.05),(-24.05,ALA-.05)]
+   loft(q,49.8,q,lambda x,y:RAMPA-(RAMPA-ENTRADA)*(y-canto)/(ALA-canto),'inox')
    grupo(n,'Desvío de cápsulas · formato CS 0','C159','8-104-236-540',ex=2)
-   # Cara trasera del desvío: se mantiene fuera de la envolvente de
-   # la fila durante el ascenso y deja libre el lado de la canaleta.
-   pared([(-25,fila-2.7),(25,fila-2.7),(25,fila-4.3)],-1.55,55,66,'satin')
+   desvio(fila)
    # C115: equipo opcional, separado del básico en el visor.
    grupo(n,'Regleta de cilindros · variante individual','C115','8-104-236-329',mov='opcional',ex=-2)
    box(0,fila+10,-7,51,8,9,'mecanismo',1)
@@ -421,26 +451,39 @@ T=I
 # C117. Una canaleta común con garganta y boca de salida. Las dos ramas
 # reciben en torno al punto medio angular de 10 y 11.
 T=station(10.5)
-canal=[(-50,109),(49,109),(13,174),(9,187),(-9,187),(-13,174)]
-pendiente_salida=lambda x,y:56-.32*(y-109)
+# El borde trasero sigue las dos alas de C117: una recta por estación, a ALA
+# unidades del eje. Las dos aristas del fondo parten del vértice de la V.
+VERT=ALA/cos(pi/12);PLIEGUE=(ENTRADA-35.2)/(174-VERT)
+ESQ=(26*cos(pi/12)+ALA*sin(pi/12),ALA*cos(pi/12)-26*sin(pi/12))
+def fondo(x,y):
+ r=cos(pi/12)*y+sin(pi/12)*abs(x)-ALA
+ return ENTRADA-max(PLIEGUE*(y-VERT),LADERA*r)
+LADERA=(ENTRADA-35.2)/(cos(pi/12)*174+sin(pi/12)*13-ALA)
+hueco=lambda x,y:13.2-5*min(1,max(0,(y-97)/77))
+der=[ESQ,(13,174)];izq=[(-13,174),(-ESQ[0],ESQ[1])]
 grupo(10,'Canaleta común en V','C117','8-104-307-122','salidaComun',2)
-loft(canal,lambda x,y:pendiente_salida(x,y)-1.7,canal,pendiente_salida,'inox')
-for lateral in [canal[1:4], [canal[4],canal[5],canal[0]]]:
- pared(lateral,1.3,pendiente_salida,lambda x,y:pendiente_salida(x,y)+9,'satin')
+for q in [[(0,VERT),ESQ,(13,174)],[(0,VERT),(13,174),(-13,174)],[(0,VERT),(-13,174),(-ESQ[0],ESQ[1])],[(13,174),(9,187),(-9,187),(-13,174)]]:
+ loft(q,lambda x,y:fondo(x,y)-1.7,q,fondo,'inox')
+for lateral in [[ESQ,(13,174),(9,187)],[(-9,187),(-13,174),(-ESQ[0],ESQ[1])]]:
+ pared(lateral,-1.3,lambda x,y:fondo(x,y)-1.7,lambda x,y:fondo(x,y)+hueco(x,y),'satin')
 grupo(10,'Tapa ranurada de canaleta','C117','8-104-307-158','salidaComun',3)
-# Nervios convergentes, superficies abiertas entre ellos.
-for j in range(-8,9):
- x=j*5
- fr=j*.86
- q=[(x-.55,117),(x+.55,117),(fr+.55,177),(fr-.55,177)]
- loft(q,lambda x,y:pendiente_salida(x,y)+8.2,q,lambda x,y:pendiente_salida(x,y)+9.2,'satin')
+# Dos alas con ranuras: marco cerrado y nervios que convergen en la garganta.
+for s in [-1,1]:
+ borde=lambda u,v:((1-v)*s*ESQ[0]*u+v*s*13*u,(1-v)*(VERT+(ESQ[1]-VERT)*u)+v*174)
+ def paño(u0,u1,v0,v1):
+  q=[borde(u0,v0),borde(u1,v0),borde(u1,v1),borde(u0,v1)]
+  loft(q,lambda x,y:fondo(x,y)+hueco(x,y),q,lambda x,y:fondo(x,y)+hueco(x,y)+1,'satin')
+ paño(0,1,0,.12);paño(0,1,.9,1);paño(0,.08,.12,.9);paño(.95,1,.12,.9)
+ for k in range(1,9):paño(.08+k*.0967-.055,.08+k*.0967+.0,.12,.9)
 grupo(10,'Barra de soporte de canaleta','C117','8-104-237-964','salidaComun',-1)
-box(0,112,49,101,5,5,'inox',1.2)
+for s in [-1,1]:
+ T=station(10.5)@rot(-s*pi/12);box(0,ALA+3,48.5,50,5,5,'inox',1.2)
+T=station(10.5)
 grupo(10,'Boca de salida de conformes','C117','8-104-307-196','salidaComun',2)
 boca=[(-9,187),(9,187),(9,206),(-9,206)]
-loft(boca,lambda x,y:pendiente_salida(x,y)-1.8,boca,pendiente_salida,'inox')
-pared([boca[0],boca[3]],1.4,pendiente_salida,lambda x,y:pendiente_salida(x,y)+6,'satin')
-pared([boca[2],boca[1]],1.4,pendiente_salida,lambda x,y:pendiente_salida(x,y)+6,'satin')
+loft(boca,lambda x,y:fondo(x,y)-1.8,boca,fondo,'inox')
+pared([boca[0],boca[3]],1.4,fondo,lambda x,y:fondo(x,y)+6,'satin')
+pared([boca[2],boca[1]],1.4,fondo,lambda x,y:fondo(x,y)+6,'satin')
 T=I
 # Subconjuntos de detalle en el mismo sistema relativo
 # Posición 7. Coordenadas obtenidas cruzando el detalle y la vista de la mesa de C105 y C103.

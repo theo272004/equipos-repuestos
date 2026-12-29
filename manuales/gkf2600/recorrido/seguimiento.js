@@ -97,7 +97,7 @@ async function seguidor3D(){
   if(z==7){h=40;height=70;e=5.48;angle=.3}
   if(id=='estribo'){h=17;r=100;height=42;e=5.98;angle=.28}
   if(z==9){h=43;angle=.31;height=62;e=10.72}
-  if(z==10||z==11){e=z+2.4;r=129;h=42;height=145}
+  if(z==10||z==11){e=z+2.4;r=129;h=42;height=145;if(z==11)angle=1.25}
   if(z==12){height=98;h=36;e=13.48}
   if(id=='mapa'){h=17;height=319;angle=2.6;e=8}
   zoomCenter=id=='mapa'?vec(0,h,0):station(z,r,h)
@@ -138,7 +138,7 @@ async function seguidor3D(){
    active.push(o)
    if(o.edge)o.edge.visible=!esLote(id)
    if(esLote(id)){o.material=lote.material(o.userData);continue}
-   const ghost=id!='mapa'&&(/Depósito|Embudo|Cubierta|Bloque orientador|Almacén|Guía de salida|Poste de cierre|Perno de apriete del poste|Manguera de cables|Mando de apriete del cabezal/.test(label)||z==5&&mov=='disk'||z==5&&id=='comprime'&&mov=='press')
+   const ghost=id!='mapa'&&(/Depósito|Embudo|Cubierta|Bloque orientador|Almacén|Guía de salida|Poste de cierre|Perno de apriete del poste|Manguera de cables|Mando de apriete del cabezal|Desvío de cápsulas/.test(label)||z==5&&mov=='disk'||z==5&&id=='comprime'&&mov=='press')
    o.material=ghost?glass:mov&&!['upper','lower','torre','feed'].includes(mov)?motion:white
    if(!o.edge&&o.geometry.attributes.position.count<100000){
     o.edge=new T.LineSegments(new T.EdgesGeometry(o.geometry,35),edge);o.add(o.edge)
@@ -148,13 +148,16 @@ async function seguidor3D(){
   showThroughLid($('lid3').getAttribute('aria-pressed')=='true')
   config()
  }
- function salida3D(t,n){
-  const outer=station(10.5,1,0)
-  const right=outer.clone().cross(vec(0,1,0)).negate()
-  const seat=station(n,n==11?97.25:102.75,0)
-  const {oral,lateral,y,angle}=superficiesSalidaModelo(t,seat.dot(right),seat.dot(outer))
-  const axis=outer.clone().multiplyScalar(Math.sin(angle)).add(vec(0,Math.cos(angle),0))
-  return {position:outer.multiplyScalar(oral).addScaledVector(right,lateral).add(vec(0,y,0)),axis}
+ function salida3D(t){
+  // Descarga calculada de una cápsula sola, con las fases del corte.
+  const s=salidaFases,marcas=[[0,0],[s.toque,24],[s.libera,descarga.tope],[s.aterriza,175],[s.fin,430],[1,460]]
+  const j=Math.max(1,marcas.findIndex(m=>t<=m[0])),[a,b]=[marcas[j-1],marcas[j]]
+  const f=Math.min(descarga.frames,a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0])),k=Math.floor(f)
+  const fila=i=>descarga.sola.subarray(8*i,8*i+8),p=fila(k),q=fila(Math.min(k+1,descarga.frames)),e=f-k
+  const v=i=>p[i]+(q[i]-p[i])*e,eje=(2-10.5)*Math.PI/6,arriba=vec(0,1,0)
+  const giro=new T.Quaternion(p[4],p[5],p[6],p[7]).slerp(new T.Quaternion(q[4],q[5],q[6],q[7]),e)
+  const axis=arriba.clone().applyQuaternion(giro).applyAxisAngle(arriba,eje)
+  return {position:vec(v(1),v(2),v(3)).applyAxisAngle(arriba,eje).addScaledVector(axis,1.235),axis,subida:v(0)}
  }
  function update(t){
   const smooth=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},f=(a,b)=>smooth((t-a)/(b-a)),pulse=(a,b,c,d)=>f(a,b)-f(c,d)
@@ -168,9 +171,8 @@ async function seguidor3D(){
    }
    flag();return
   }
-  const pSalida=fasesSalida(t)
-  const ascenso=9.79*pSalida.approach+22.21*pSalida.lift-32*pSalida.returning
-  const lift=z==7?22.7*pulse(.26,.58,.73,.94):id=='cierra'||id=='falta'?12.59*pulse(.17,.53,.68,.96):z==10&&!late||z==11?ascenso:z==12?19*pulse(.16,.41,.72,.94):0
+  const ascenso=z==11?salida3D(t).subida:0
+  const lift=z==7?22.7*pulse(.26,.58,.73,.94):id=='cierra'||id=='falta'?12.59*pulse(.17,.53,.68,.96):z==11?ascenso:z==12?19*pulse(.16,.41,.72,.94):0
   const map=id=='mapa',at=map?Math.max(0,Math.min(1,(t-.23)/.62))*(failed?6:11):0,from=Math.floor(at),step=from+smooth((at-from-.47)/.53),portion=step-from
   const ring=desfaseInferior
   for(let o of active){
@@ -238,11 +240,9 @@ async function seguidor3D(){
    otroCuerpo.position.copy(otraTapa.position);otroCuerpo.position.y-=3.6*f(.53,.85)
    otraTapa.rotation.set(0,0,0);otroCuerpo.rotation.set(0,0,0)
   }
-  if(id=='sale'||z==11){
-   // Trayectoria en el marco de la canaleta C117. Un ascenso axial, un
-   // tramo libre antes de la tapa y un deslizamiento bajo sus nervios.
-   const {position,axis}=salida3D(t,z)
-   for(const o of z==11?[otraTapa,otroCuerpo]:[tapa,cuerpo]){
+  if(z==11){
+   const {position,axis}=salida3D(t)
+   for(const o of [otraTapa,otroCuerpo]){
     o.position.copy(position)
     o.quaternion.setFromUnitVectors(vec(0,1,0),axis)
    }

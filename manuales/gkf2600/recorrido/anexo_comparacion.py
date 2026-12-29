@@ -31,8 +31,8 @@ items = [
      'Cada estación tiene nueve árboles. En el montaje reconstruido, la placa guía queda por debajo del segmento inferior. La cota provisional de la cara alta es 30,9 unidades del modelo.',
      'El modelo separa la variante individual de la expulsión básica. Verificar en planta la altura mesa–torreta, los casquillos y la dotación de cilindros, sensores y muelles.'),
     (11, 'Una canaleta para las dos líneas', ['C117','C159'],
-     'Las dos hileras confluyen en una canaleta en V. Se representan la tapa ranurada, la barra de soporte, la garganta y la boca de descarga.',
-     'El perfil de las guías depende del formato. Los espesores y las alturas interiores de la canaleta requieren una vista acotada o medición.'),
+     'Las dos hileras confluyen en una canaleta en V. El borde trasero forma dos alas, una frente a cada estación. El desvío curvo tiene un canal por cápsula y la guía baja en rampa.',
+     'El radio del desvío se leyó del corte de la página 81 y depende del formato. Los espesores y las alturas interiores de la canaleta requieren una vista acotada o medición.'),
 ]
 root = 'https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/'
 buffer = BytesIO()
