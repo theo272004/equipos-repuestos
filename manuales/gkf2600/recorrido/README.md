@@ -1,6 +1,6 @@
 # Bosch GKF 2600 · Seguimiento de una cápsula
 
-[Abrir el visor](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/) · [Video de 10 min 08 s](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/GKF2600_Recorrido.mp4) · [Subtítulos en español](GKF2600_Recorrido.srt) · [Modelo Blender](GKF2600.blend) · [Correspondencias](Correspondencias.csv)
+[Abrir el visor](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/) · [Informe de comparación](GKF2600_Comparacion.pdf) · [Video de 10 min 08 s](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/recorrido/GKF2600_Recorrido.mp4) · [Subtítulos en español](GKF2600_Recorrido.srt) · [Modelo Blender](GKF2600.blend) · [Correspondencias](Correspondencias.csv)
 
 Esta carpeta es autónoma. Los PDF de Bosch están en la carpeta superior. La versión modular se abre con un servidor HTTP y se puede empaquetar para uso sin conexión con Python 3 mediante `python empacar.py`.
 
@@ -65,7 +65,7 @@ Priorizar rechazo en 7, expulsión en 10 y 11 y dosificación en 5. Después rev
 
 ## Límites de la reconstrucción
 
-El visor utiliza los trazos de los documentos para la lectura principal. Algunas piezas abren el conjunto completo cuando no se ha verificado la ubicación individual. El archivo de Blender y su exportación GLB comparten la misma geometría ilustrativa. Hay 36 referencias con malla seleccionable y otros elementos representados por conjunto. Las comparaciones de la máquina, torreta y estribo son visuales, con encuadres ajustados por proporción. No existe validación dimensional de caras ocultas, tolerancias, recorridos, sincronización o fijaciones. El movimiento sirve para estudiar relaciones generales. No usar para fabricación, reglaje, diagnóstico definitivo o sustitución automática.
+El visor utiliza los trazos de los documentos para la lectura principal. Algunas piezas abren el conjunto completo cuando no se ha verificado la ubicación individual. El archivo de Blender y su exportación GLB comparten la misma geometría ilustrativa. Hay 36 referencias con malla seleccionable y otros elementos representados por conjunto. Las comparaciones de máquina, torreta y estribo usan una proyección ortográfica ajustada a cada lámina. No existe validación dimensional de caras ocultas, tolerancias, recorridos, sincronización o fijaciones. El movimiento sirve para estudiar relaciones generales. No usar para fabricación, reglaje, diagnóstico definitivo o sustitución automática.
 
 ## Edición
 
@@ -74,6 +74,7 @@ Los archivos de trabajo están en esta carpeta. Abre GKF2600.blend con Blender 4
 - El texto de las rutas y la narración están en historia.js. Los audios de voz sintética se incluyen en voz. Las duraciones están en tiempos.js.
 - cortes.js controla las secciones. seguimiento.js usa el modelo GLB para las tomas 3D. recorrido.js gestiona la reproducción, las rutas y la navegación.
 - Ejecuta `python montar.py` tras editar los módulos para actualizar index.html y visor.js. Ejecuta `python empacar.py` para generar GKF2600_Recorrido.html en la carpeta superior. La versión autónoma usa DecompressionStream para los planos vectoriales.
-- Los programas pelicula_guia.py, tomas.py , montar_video.py y cierre_video.py documentan el montaje del video en Linux con ffmpeg, Node.js, Python, Pillow, resvg-py, Playwright, Chromium y fuentes Liberation Sans. Para reproducir las tomas locales, el visor debe estar disponible en 127.0.0.1:3000. Los audios ya están generados. Las herramientas de renderizado se ejecutan por separado del visor.
+- Los programas pelicula_guia.py, tomas.py, montar_video.py y cierre_video.py documentan el montaje del video en Linux con ffmpeg, Node.js, Python, Pillow, resvg-py, Playwright, Chromium y fuentes Liberation Sans. Para reproducir las tomas locales, el visor debe estar disponible en 127.0.0.1:3000. Los audios ya están generados. Las herramientas de renderizado se ejecutan por separado del visor. Puedes indicar la dirección del visor, incluida la barra final, con GKF_URL. Usa un directorio GKF_TOMAS vacío para obtener tomas nuevas tras cambiar el modelo.
+- Para regenerar el informe, ejecuta comprobar_registro.py, capturas_registro.py e informe_registro.py en ese orden. Las capturas requieren Chromium con WebGL 2 y Playwright. El informe usa ReportLab y Liberation Sans.
 
 Los datos de planta y las fuentes se incluyen para revisión técnica interna. El visor no se conecta al almacén ni modifica órdenes de trabajo.

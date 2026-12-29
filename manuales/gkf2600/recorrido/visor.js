@@ -1110,7 +1110,11 @@ async function createCAD(){
  vec3 b=texture2D(n,st+off).rgb*2.-1.;float z=texture2D(d,st+off).r;
  return max(smoothstep(.19,.40,1.-dot(v,b)),smoothstep(.00056,.0021,abs(z-2.*h+texture2D(d,st-off).r)));}
  void main(){vec3 a=texture2D(n,st).rgb*2.-1.;float h=texture2D(d,st).r;
- if(h>.9999){gl_FragColor=vec4(1.);return;}
+ if(h>.9999){
+   vec2 dx=vec2(px.x,0.),dy=vec2(0.,px.y);
+   float nearest=min(min(texture2D(d,st+dx).r,texture2D(d,st-dx).r),min(texture2D(d,st+dy).r,texture2D(d,st-dy).r));
+   gl_FragColor=vec4(nearest<.9999?mix(vec3(1.),ink,.78):vec3(1.),1.);return;
+ }
  float e=max(max(stroke(vec2(px.x,0.),a,h),stroke(vec2(0.,px.y),a,h)),max(stroke(vec2(-px.x,0.),a,h),stroke(vec2(0.,-px.y),a,h)));
  float value=.977+.023*dot(a,normalize(vec3(-.38,.8,.6)));
  gl_FragColor=vec4(mix(vec3(value),ink,e*.95),1.);}`})
@@ -1119,7 +1123,8 @@ async function createCAD(){
  let id=0,scale=1,last=0,clock=0,play=false,drawLater=true,cut=false,chosen='',localCenter,spread=0,dist=400,focus=null
  function resize(){let w=host.clientWidth,h=host.clientHeight;if(!w||!h)return
  const ratio=Math.min(2.25,Math.max(compareMode?2:1.55,devicePixelRatio),3060/w);ren.setPixelRatio(ratio);ren.setSize(w,h)
- rt.setSize(Math.floor(w*ratio),Math.floor(h*ratio));shader.uniforms.px.value.set(1/rt.width,1/rt.height)
+ rt.setSize(Math.floor(w*ratio),Math.floor(h*ratio));const lineSize=compareMode&&w>1000&&ratio>1.6?1.55:1
+ shader.uniforms.px.value.set(lineSize/rt.width,lineSize/rt.height)
  const reg=compareMode?placeRef(w,h):null
  scale=reg?reg.k:Math.min(w/(dist*1.2),h/dist)
  const x=reg?reg.x:w/2,y=reg?reg.y:h/2

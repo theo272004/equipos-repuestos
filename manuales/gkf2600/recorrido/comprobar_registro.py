@@ -68,7 +68,7 @@ def obtener(pg):
                 point=(top.min(axis=0)+top.max(axis=0))/2
                 yield [pg,prop['label'],z,i+5,'A' if j<0 else 'B'],proyectar(pg,point)
 with open('Registro_proyecciones.csv','w',encoding='utf-8-sig',newline='') as f:
-    w=csv.writer(f,delimiter=';')
+    w=csv.writer(f,delimiter=';',lineterminator='\n')
     w.writerow(['Página catálogo','Pieza','Posición en el modelo','Columna visual','Hilera visual','U modelo','V modelo','U plano','V plano','Distancia en píxeles','Estado'])
     for pg in (105,155):
         tree=detectar(pg);errors=[];used=set();total=0

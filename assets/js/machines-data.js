@@ -3050,6 +3050,7 @@ const initialMachines = [
             { name: "Catálogo de repuestos 8100745632 (196 págs.)", status: "Disponible", file: "manuales/gkf2600/GKF2600-catalogo-repuestos-es.pdf" },
             { name: "Standardized PM Kits GKF 2600 (Bosch)", status: "Disponible", file: "manuales/gkf2600/GKF2600-PM-Kits-Bosch.pdf" },
             { name: "Sigue una cápsula · GKF 2600", status: "Recorrido por las 12 posiciones con cortes, planos Bosch y modelo 3D ilustrativo", file: "manuales/gkf2600/recorrido/index.html", format: "Visor interactivo" },
+            { name: "Superposición del modelo y los planos Bosch", status: "Máquina, torreta y estribo · 6 láminas comparativas", file: "manuales/gkf2600/recorrido/GKF2600_Comparacion.pdf" },
             { name: "Apertura, llenado, rechazo y plan de inspección", status: "10 min 08 s · Narración y subtítulos en español", file: "manuales/gkf2600/recorrido/GKF2600_Recorrido.mp4", format: "Video MP4" },
             { name: "Correspondencia de piezas y planos Bosch", status: "Referencias por conjunto y página", file: "manuales/gkf2600/recorrido/Correspondencias.csv", format: "Tabla CSV" },
             { name: "Modelo editable GKF 2600", status: "Blender 4.3 · Geometría pendiente de verificar", file: "manuales/gkf2600/recorrido/GKF2600.blend", format: "Blender" },
