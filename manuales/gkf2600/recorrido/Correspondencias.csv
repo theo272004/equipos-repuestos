@@ -1,0 +1,635 @@
+﻿Sección;Grupo;OEM;Pieza;Cota documental;Cantidad;Página PDF;Código interno;Origen;Despiece PDF;Malla estimada;Existencia histórica 08/10/2026;Estante;Nombre de almacén;Nombre en Equipos y Repuestos;Sistema de planta;Criticidad;Función de planta;ABC Bosch
+1;-/-;8-104-322-451;Módulos básicos;;1ST;8;;Lista Bosch;;;;;;;;;;
+1;-/-;8-104-322-481;Módulos estándar específicos al pedido;;1ST;8;;Lista Bosch;;;;;;;;;;
+1;-/-;8-104-322-483;Módulos de formato;;1ST;8;;Lista Bosch;;;;;;;;;;
+1.1;8-104-322-451;8-104-322-444;Despiece de montaje;;1ST;9;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-099;Bastidor;;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-097;Cabina;;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-309-818;Claxon;;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-002;Cubierta de tubo de alimentación;;3ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-030;Accionamiento principal (grupo básico);;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-031;Accionamiento de la estación de dosificación de polvo (grupo básico);;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-107;Accionamiento estación de dosificación de polvo, grupo de complemento;;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-010;Grupo básico concentricidad de segmento;;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-014;Leva de segmento;;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-120;Accionamiento alimentación del polvo;;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-118;Alimentación del polvo (grupo básico);;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-104;Consulta a la tolva de polvo;;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-309-884;Sensor;;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-324-975;Estación de clasificación con estación de separación completa;;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-053;Estación de clasificación con ASB (grupo complementario);;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-190;Vacío de la estación de separación estándar;;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-066;Accionamiento de leva de la estación de separación;;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-106;Estación de dosificación de polvo del grupo básico;;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-113;Soporte para rascador completo;;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-309-887;Sistema de alojamiento de corredera;;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-112;Regulación del disco dosificador arriba;;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-105;Guía de punzón completa;;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-122;Campana de traspaso;;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-123;Campana alojamiento de pistones de compresión;;3ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-309-885;Brida completa con corredera (grupo básico);;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-232-782;Exploración nivel de polvo;;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-022;Expulsión de cápsulas defectuosas;;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-024;Cápsula defectuosa de la estación 7 (grupo complementario);;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-042;Estación de cierre (grupo básico);;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-040;Estación de cierre de cápsulas con exploración (grupo complementario);;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-232-538;Estación de cerrado, grupo de complemento;;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-036;Expulsión de cápsulas conformes (grupo básico);;1ST;10;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-080;Expulsión de cápsulas conformes (grupo complementario de la expulsión de cápsula única);;1ST;11;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-069;Expulsión de cápsulas conformes (grupo complementario);;1ST;11;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-033;Estación de limpieza de segmentos grupo básico;;1ST;11;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-041;Estación de limpieza de segmentos reforzada (grupo complementario);;1ST;11;;Lista Bosch;;;;;;;;;;
+1.1.1;8-104-322-444;8-104-322-086;Grupo neumático (grupo básico);;1ST;11;;Lista Bosch;;;;;;;;;;
+1.1.1.1;8-104-322-099;8-104-322-161;Puerta de soporte 1 completa;;1ST;12;;Lista Bosch;13,14;;;;;;;;;
+1.1.1.1;8-104-322-099;8-104-322-162;Puerta de soporte 2 completa;;1ST;12;;Lista Bosch;13,14;;;;;;;;;
+1.1.1.1;8-104-322-099;8-104-322-163;Puerta de soporte 3 completa;;1ST;12;;Lista Bosch;13,14;;;;;;;;;
+1.1.1.1;8-104-322-099;8-104-322-164;Puerta de soporte 4 completa;;1ST;12;;Lista Bosch;13,14;;;;;;;;;
+1.1.1.1;8-104-322-099;8-104-322-165;Tapa trasera completa;;1ST;12;;Lista Bosch;13,14;;;;;;;;;
+1.1.1.1;8-104-322-099;8-108-148-977;Manguera AIRDUC PUR 351 EL;70X4,5;1ST;12;724002343;Lista Bosch;13,14;;;;MANGUERA ASPIRACION BOSCH GFK2600 8-108-148-977;Manguera AIRDUC PUR 351 EL 70x4,5 y abrazaderas con toma de tierra;Aspiración;Media;Aspiración antiestática de polvo;A
+1.1.1.1;8-104-322-099;8-108-157-482;Talón a bayoneta;38MM;4ST;12;;Lista Bosch;13,14;;;;;;;;;B
+1.1.1.1;8-104-322-099;8-108-178-979;Cable de conexión 7000-13221-6431000;;4ST;12;;Lista Bosch;13,14;;;;;;;;;B
+1.1.1.1;8-104-322-099;8-108-180-219;Sensor de seguridad Adam con información DYN M12-5;;4ST;12;;Lista Bosch;13,14;;;;;Interruptor de seguridad TV10S 335-02z + adaptador Tina 3A + sensores Adam/Eva;Seguridad;Alta;Vigilancia de las puertas de protección (fallos 358, 368, 389–395);B
+1.1.1.1;8-104-322-099;8-108-179-810;Sensor de seguridad Eva General code;;4ST;12;;Lista Bosch;13,14;;;;;Interruptor de seguridad TV10S 335-02z + adaptador Tina 3A + sensores Adam/Eva;Seguridad;Alta;Vigilancia de las puertas de protección (fallos 358, 368, 389–395);B
+1.1.1.1.1;8-104-322-161;8-104-309-751;Puerta de soporte 1 izquierda;;1ST;15;;Lista Bosch;;;;;;;;;;
+1.1.1.1.1;8-104-322-161;8-108-147-736;Cierre de aldabilla n.º BOS0000218719;VKT8;1ST;15;;Lista Bosch;;;;;;;;;;B
+1.1.1.1.1;8-104-322-161;8-108-147-523;Lengüeta de cierre n.º 3070-0304-32-00;B=30;1ST;15;;Lista Bosch;;;;;;;;;;B
+1.1.1.1.1;8-104-322-161;8-108-198-579;Perfil de junta de puerta EPDM;8,6X26;1ST;15;;Lista Bosch;;;;;;;;;;B
+1.1.1.1.1.1;8-104-309-751;8-108-136-301;Mango acodado n.º 0-54-117-0;;1ST;16;;Lista Bosch;;;;;;;;;;B
+1.1.1.1.2;8-104-322-162;8-104-309-752;Puerta de soporte 2 derecha;;1ST;17;;Lista Bosch;;;;;;;;;;
+1.1.1.1.2;8-104-322-162;8-108-147-736;Cierre de aldabilla n.º BOS0000218719;VKT8;1ST;17;;Lista Bosch;;;;;;;;;;B
+1.1.1.1.2;8-104-322-162;8-108-147-523;Lengüeta de cierre n.º 3070-0304-32-00;B=30;1ST;17;;Lista Bosch;;;;;;;;;;B
+1.1.1.1.2;8-104-322-162;8-108-198-579;Perfil de junta de puerta EPDM;8,6X26;1ST;17;;Lista Bosch;;;;;;;;;;B
+1.1.1.1.2.1;8-104-309-752;8-108-136-301;Mango acodado n.º 0-54-117-0;;1ST;18;;Lista Bosch;;;;;;;;;;B
+1.1.1.1.3;8-104-322-163;8-104-309-753;Puerta de soporte 3 izquierda;;1ST;19;;Lista Bosch;;;;;;;;;;
+1.1.1.1.3;8-104-322-163;8-108-147-736;Cierre de aldabilla n.º BOS0000218719;VKT8;1ST;19;;Lista Bosch;;;;;;;;;;B
+1.1.1.1.3;8-104-322-163;8-108-147-523;Lengüeta de cierre n.º 3070-0304-32-00;B=30;1ST;19;;Lista Bosch;;;;;;;;;;B
+1.1.1.1.3;8-104-322-163;8-108-198-579;Perfil de junta de puerta EPDM;8,6X26;1ST;19;;Lista Bosch;;;;;;;;;;B
+1.1.1.1.3.1;8-104-309-753;8-108-136-301;Mango acodado n.º 0-54-117-0;;1ST;20;;Lista Bosch;;;;;;;;;;B
+1.1.1.1.4;8-104-322-164;8-104-309-754;Puerta de soporte 4 derecha;;1ST;21;;Lista Bosch;;;;;;;;;;
+1.1.1.1.4;8-104-322-164;8-108-147-736;Cierre de aldabilla n.º BOS0000218719;VKT8;1ST;21;;Lista Bosch;;;;;;;;;;B
+1.1.1.1.4;8-104-322-164;8-108-147-523;Lengüeta de cierre n.º 3070-0304-32-00;B=30;1ST;21;;Lista Bosch;;;;;;;;;;B
+1.1.1.1.4;8-104-322-164;8-108-198-579;Perfil de junta de puerta EPDM;8,6X26;1ST;21;;Lista Bosch;;;;;;;;;;B
+1.1.1.1.4.1;8-104-309-754;8-108-136-301;Mango acodado n.º 0-54-117-0;;1ST;22;;Lista Bosch;;;;;;;;;;B
+1.1.1.1.5;8-104-322-165;8-108-147-736;Cierre de aldabilla n.º BOS0000218719;VKT8;1ST;23;;Lista Bosch;;;;;;;;;;B
+1.1.1.1.5;8-104-322-165;8-108-147-521;Lengüeta de cierre n.º 3070-0304-20-00;B=22;1ST;23;;Lista Bosch;;;;;;;;;;B
+1.1.1.1.5;8-104-322-165;8-104-308-468;Tapón de cierre;D=16;1ST;23;;Lista Bosch;;;;;;;;;;B
+1.1.1.2;8-104-322-097;8-104-322-101;Mecanismo de puerta;;1ST;24;;Lista Bosch;25,26,27,28;;;;;;;;;
+1.1.1.2;8-104-322-097;8-104-322-096;Puerta de protección;;4ST;24;;Lista Bosch;25,26,27,28;;;;;;;;;B
+1.1.1.2;8-104-322-097;8-104-222-521;Distancia;;2ST;24;;Lista Bosch;25,26,27,28;;;;;;;;;A
+1.1.1.2;8-104-322-097;8-108-145-810;Mango con asa izquierda;202X22;1ST;24;;Lista Bosch;25,26,27,28;;;;;;;;;B
+1.1.1.2;8-104-322-097;8-108-145-810;Mango con asa izquierda;202X22;1ST;24;;Lista Bosch;25,26,27,28;;;;;;;;;B
+1.1.1.2;8-104-322-097;8-108-191-649;Anillo V-180S NBR;;1ST;24;;Lista Bosch;25,26,27,28;;;;;;;;;A
+1.1.1.2;8-104-322-097;8-108-137-431;Anillo V-120S NBR;;4ST;24;;Lista Bosch;25,26,27,28;;;;;;;;;A
+1.1.1.2;8-104-322-097;8-108-180-159;Iluminación de la máquina MSAL 90 S;;1ST;24;;Lista Bosch;25,26,27,28;;;;;;;;;B
+1.1.1.2;8-104-322-097;8-108-168-066;Conector de enchufe circular serie 713 de 5 polos;;1ST;24;;Lista Bosch;25,26,27,28;;;;;;;;;B
+1.1.1.2;8-104-322-097;8-108-126-821;Anillo en O;8X3;4ST;24;;Lista Bosch;25,26,27,28;;;;;;;;;A
+1.1.1.2.1;8-104-322-101;8-101-200-217;Casquillo deslizante;16/18X20;16ST;29;;Lista Bosch;30;;;;;;;;;A
+1.1.1.2.1;8-104-322-101;8-108-106-065;Disco de arranque Delrin;12,2/22X1;16ST;29;;Lista Bosch;30;;;;;;;;;B
+1.1.1.2.1;8-104-322-101;8-108-115-655;Muelle de gas G1428008530297AG43AU270 1150N/4;;8ST;29;713302076;Lista Bosch;30;;;;RESORTE DE GAS BOSCH P/N: 8-108-115-655;Muelle de gas 1150 N de las puertas de protección (8 uds);Cabina;Media;Sostiene las puertas de la cabina;A
+1.1.1.2.1;8-104-322-101;8-108-106-068;Disco de arranque Delrin;16,2/27,8X1,5;16ST;29;;Lista Bosch;30;;;;;;;;;B
+1.1.1.2.1;8-104-322-101;8-108-167-256;Interruptor de seguridad TV10S 335-02z;;4ST;29;;Lista Bosch;30;;;;;Interruptor de seguridad TV10S 335-02z + adaptador Tina 3A + sensores Adam/Eva;Seguridad;Alta;Vigilancia de las puertas de protección (fallos 358, 368, 389–395);B
+1.1.1.2.1;8-104-322-101;8-108-174-328;Aparato adaptador Tina 3A;;4ST;29;;Lista Bosch;30;;;;;Interruptor de seguridad TV10S 335-02z + adaptador Tina 3A + sensores Adam/Eva;Seguridad;Alta;Vigilancia de las puertas de protección (fallos 358, 368, 389–395);B
+1.1.1.2.1;8-104-322-101;8-108-178-979;Cable de conexión 7000-13221-6431000;;4ST;29;;Lista Bosch;30;;;;;;;;;B
+1.1.1.2.2;8-104-322-096;8-108-145-809;Mango con asa derecha;300X26;1ST;31;;Lista Bosch;;;;;;;;;;B
+1.1.1.2.2;8-104-322-096;8-108-113-842;Junta;6,6X7,25;1ST;31;;Lista Bosch;;;;;;;;;;A
+1.1.1.3;8-104-309-818;8-108-177-587;Avisador acústico PA 1;;1ST;32;;Lista Bosch;33;;;;;;;;;B
+1.1.1.4;8-104-322-002;8-104-308-526;Placa de filtro DN100;;1ST;34;;Lista Bosch;;;;;;;;;;A
+1.1.1.4;8-104-322-002;8-108-142-725;Grapa;DN100;1ST;34;;Lista Bosch;;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-104-307-130;Eje;;1ST;35;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-104-307-395;Arbol principal;;1ST;35;;Lista Bosch;37;Sí;;;;;;;;B
+1.1.1.5;8-104-322-030;8-108-178-806;Rodamiento ranurado de bolas 3212-2RS;60/110X36,5;1ST;35;;Lista Bosch;37;;;;;;;;;A
+1.1.1.5;8-104-322-030;8-108-137-447;Rodamiento ranurado de bolas 3214-2RS;70/125X39,7;1ST;35;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-103-710-718;Tuerca ranurada KM12 11H;M60X2;1ST;35;;Lista Bosch;37;;;;;;;;;A
+1.1.1.5;8-104-322-030;8-108-115-525;Chapa de seguridad MB12;60/86X1,5;1ST;35;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-109-514-579;Chaveta paralela AS;8X7X32;1ST;35;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-109-514-576;Chaveta paralela AS;8X7X18;1ST;35;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-104-238-307;Rueda dentada recta Z=60;;1ST;35;;Lista Bosch;37;Sí;;;;;;;;B
+1.1.1.5;8-104-322-030;8-108-136-290;Casquillo de sujeción CAL-PB;D70/90;1ST;35;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-104-307-396;Arbol principal;;1ST;35;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-108-100-054;Rodamiento ranurado de bolas 6208-2Z;40/80X18;1ST;35;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-104-235-144;Polea para correa dentad Z=64;;1ST;35;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-104-307-351;Polea para correa dentad Z=64;;1ST;35;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-108-132-639;Soltar el juego de tensión (7006);40X65X23;1ST;35;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-108-136-292;Correa dentada Z=150 1200-8M-30;;1ST;35;741203262;Lista Bosch;37;;1;R04/E0307;CORREA DENTADA Z=150 1200-8M-30 8-108-136-292;Correa dentada del accionamiento principal 1200-8M-30 (Z=150);Accionamiento principal;Media;Transmisión del árbol principal — tensar a 154 Hz ±5 Hz;A
+1.1.1.5;8-104-322-030;8-108-100-056;Rodamiento ranurado de bolas 6209-2Z;45/85X19;1ST;35;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-104-307-177;Soporte del rodillo tensor del accionamiento de cápsulas;;1ST;35;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-108-136-806;Polea tensora M60/120-0;D120;1ST;35;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-104-307-170;Rueda dentada recta Z=60;;1ST;35;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-108-132-639;Soltar el juego de tensión (7006);40X65X23;1ST;35;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-104-307-168;Disco de leva para cierre;;1ST;35;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-108-136-239;Rodillo de la pinza;;4ST;35;;Lista Bosch;37;;;;;;;;;A
+1.1.1.5;8-104-322-030;8-104-235-115;Disco de leva para cápsulas no conformes;;1ST;35;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-104-235-120;Disco de leva para estación de clasificación y distribución;;1ST;35;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-104-235-106;Palanca para estación de cierre;;1ST;35;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-108-131-087;Rodamiento ranurado de bolas 6006-2RS1NR;30/55X13;8ST;35;;Lista Bosch;37;;;;;;;;;A
+1.1.1.5;8-104-322-030;8-108-107-207;Bulón hexagonal;12/M12;5ST;35;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-108-101-392;Cabezal articulado A;12/M12;1ST;35;;Lista Bosch;37;;;;;;;;;A
+1.1.1.5;8-104-322-030;8-108-101-374;Cabezal articulado-I KJ12D;12/M12;1ST;35;;Lista Bosch;37;;;;;;;;;A
+1.1.1.5;8-104-322-030;8-104-235-116;Palanca para estación de expulsión de cápsulas no conformes;;1ST;35;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-108-116-051;Barra articulada-A;12/M12 L216-240;1ST;35;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-104-307-129;Palanca de la estación de clasificación;;1ST;36;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-108-116-051;Barra articulada-A;12/M12 L216-240;1ST;36;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-104-236-324;Palanca con respecto a la curva;;1ST;36;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-108-148-013;Engranaje planetario PLN115-12/ELAU SH140;;1ST;36;;Lista Bosch;37;;;;;Servomotor AC SH140/30200 con reductor PLN115-12;Accionamiento principal;Alta;Accionamiento principal de la máquina;B
+1.1.1.5;8-104-322-030;8-104-238-305;Rueda de correa dentada Z=45 DB=60H7;;1ST;36;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-108-148-303;Correa dentada CXP 8M-960-50 HTD;;1ST;36;741203259;Lista Bosch;37;;1;R04/E0307;CORREA DENTADA CXP 8M-960-50 HTD 8-108-148-303;Correa dentada CXP 8M-960-50 HTD;Accionamientos;Media;Reductor planetario → árbol principal y accionamiento de la estación dosificadora;A
+1.1.1.5;8-104-322-030;8-108-149-208;Muelle de compresión;1,5/25X45;1ST;36;;Lista Bosch;37;;;;;;;;;A
+1.1.1.5;8-104-322-030;8-108-137-135;Acoplamiento elástico 10H7 315-050-2-3;D10H7;1ST;36;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5;8-104-322-030;8-109-521-634;Servomotor AC SH140/30200;;1ST;36;;Lista Bosch;37;;;;;Servomotor AC SH140/30200 con reductor PLN115-12;Accionamiento principal;Alta;Accionamiento principal de la máquina;B
+1.1.1.5;8-104-322-030;8-108-177-348;Codificador angular AFS60A-S4EB262144;;1ST;36;;Lista Bosch;37;;;;;Codificador angular AFS60A-S4EB262144 y AFM60A-S4EB018X12;Accionamientos;Alta;Posición del árbol principal / realimentación de la regulación del disco dosificador (fallos 57, 95, 96, 97);B
+1.1.1.5;8-104-322-030;8-108-166-045;Acoplamiento recto con 10 m de cable, 3 hilos;;1ST;36;;Lista Bosch;37;;;;;;;;;B
+1.1.1.5.1;8-108-136-806;8-105-054-062;Rodamiento ranurado de bolas 6012-2RS;60/95X18;2ST;38;;Lista Bosch;;;;;;;;;;B
+1.1.1.5.2;8-108-116-051;8-108-106-988;Barra articulada-E;M12/M12L L160;1ST;39;;Lista Bosch;;;;;;;;;;B
+1.1.1.5.2;8-108-116-051;8-108-101-374;Cabezal articulado-I KJ12D;12/M12;1ST;39;;Lista Bosch;;;;;;;;;;A
+1.1.1.5.2;8-108-116-051;8-108-101-383;Cabezal articulado I KJL12D;12/M12L;1ST;39;;Lista Bosch;;;;;;;;;;A
+1.1.1.5.3;8-108-116-051;8-108-106-988;Barra articulada-E;M12/M12L L160;1ST;40;;Lista Bosch;;;;;;;;;;B
+1.1.1.5.3;8-108-116-051;8-108-101-374;Cabezal articulado-I KJ12D;12/M12;1ST;40;;Lista Bosch;;;;;;;;;;A
+1.1.1.5.3;8-108-116-051;8-108-101-383;Cabezal articulado I KJL12D;12/M12L;1ST;40;;Lista Bosch;;;;;;;;;;A
+1.1.1.6;8-104-322-031;8-104-235-197;Leva compresión;;1ST;41;;Lista Bosch;42;;;;;;;;;B
+1.1.1.6;8-104-322-031;8-108-136-344;Rodillo de leva PWKR 80-2RS;;1ST;41;;Lista Bosch;42;;;;;;;;;B
+1.1.1.6;8-104-322-031;8-104-235-196;Leva para corredera;;1ST;41;;Lista Bosch;42;;;;;;;;;
+1.1.1.6;8-104-322-031;8-104-242-001;Mecanismo paso a paso para dosificación;;1ST;41;;Lista Bosch;42;;;;;Mecanismo paso a paso de dosificación HTSG 133-6-H150;Estación dosificadora;Alta;"Indexado de la estación dosificadora; revisión a 5000 h y recambio de obturaciones/rodamientos a 30000 h";B
+1.1.1.6;8-104-322-031;8-103-707-613;Casquillo deslizante;18/20X20;1ST;41;;Lista Bosch;42;;;;;;;;;A
+1.1.1.6;8-104-322-031;8-104-235-143;Acoplamiento de sobrecarga para engranaje polvo;;1ST;41;;Lista Bosch;42;;;;;Acoplamiento de sobrecarga del engranaje de polvo;Estación dosificadora;Alta;Protege la estación dosificadora ante bloqueo (fallo 290), vigilado por detector IEK3002 8-108-166-023;B
+1.1.1.6;8-104-322-031;8-108-146-357;Chaveta paralela AS;10X8X56;1ST;41;;Lista Bosch;42;;;;;;;;;B
+1.1.1.6;8-104-322-031;8-104-235-146;Rueda dentada recta Z=60;;1ST;41;;Lista Bosch;42;;;;;;;;;B
+1.1.1.6;8-104-322-031;8-108-136-806;Polea tensora M60/120-0;D120;1ST;41;;Lista Bosch;42;;;;;;;;;B
+1.1.1.6;8-104-322-031;8-108-136-291;Correa dentada Z=160 1280-8M-50;;1ST;41;741203258;Lista Bosch;42;;1;R04/E0307;CORREA DENTADA Z=160 1280-8M-50 8-108-136-291;Correa dentada 1280-8M-50 (Z=160) y 684-3M-9 (Z=228);Estación dosificadora;Media;Accionamiento de la estación de dosificación de polvo;A
+1.1.1.6;8-104-322-031;8-104-235-237;Resorte de tracción con rosca;;4ST;41;;Lista Bosch;42;;;;;;;;;B
+1.1.1.6;8-104-322-031;8-108-102-256;Casquillo deslizante;8/10X10;1ST;41;;Lista Bosch;42;;;;;;;;;A
+1.1.1.6;8-104-322-031;8-108-102-255;Casquillo deslizante;8/10X8;2ST;41;;Lista Bosch;42;;;;;;;;;A
+1.1.1.6;8-104-322-031;8-108-166-023;Conmutador de proximidad inductivo IEK3002;;1ST;41;;Lista Bosch;42;;;;;;;;;B
+1.1.1.6;8-104-322-031;8-108-166-042;Acoplamiento recto con 5 m de cable, 3 hilos;;1ST;41;;Lista Bosch;42;;;;;;;;;B
+1.1.1.6;8-104-322-031;8-108-114-898;Disco de arranque Delrin;8,2/16X1;2ST;41;;Lista Bosch;42;;;;;;;;;B
+1.1.1.6.1;8-104-235-196;8-101-201-867;Anillo interior;;2ST;43;;Lista Bosch;;;;;;;;;;B
+1.1.1.6.2;8-108-136-806;8-105-054-062;Rodamiento ranurado de bolas 6012-2RS;60/95X18;2ST;44;;Lista Bosch;;;;;;;;;;B
+1.1.1.7;8-104-322-107;8-104-233-679;Guía de columna;;1ST;45;;Lista Bosch;46;;;;;;;;;B
+1.1.1.7;8-104-322-107;8-108-101-454;Casquillo de bolas;60/90X125;4ST;45;;Lista Bosch;46;;;;;Casquillo de bolas 60/90X125 (4 uds) y anillo rascador 60/70X10/13,8;Estación dosificadora;Media;Guía de columna de la estación de dosificación;A
+1.1.1.7;8-104-322-107;8-104-233-678;Disco de protección;;2ST;45;;Lista Bosch;46;;;;;;;;;B
+1.1.1.7;8-104-322-107;8-104-233-670;Anillo rascador;60/70X10/13,8;2ST;45;;Lista Bosch;46;;;;;Casquillo de bolas 60/90X125 (4 uds) y anillo rascador 60/70X10/13,8;Estación dosificadora;Media;Guía de columna de la estación de dosificación;A
+1.1.1.8;8-104-322-010;8-104-308-571;Portasegmentos;;1ST;47;;Lista Bosch;48;;;;;;;;;B
+1.1.1.8;8-104-322-010;8-108-136-623;Casquillo de bolas;12/19X28;48ST;47;;Lista Bosch;48;;;;;Casquillo de bolas 12/19X28 (48 uds) y anillo rascador 12/19X6,7/10,7 (24 uds);Transporte de segmentos;Media;Guía lineal de los segmentos portacápsulas;A
+1.1.1.8;8-104-322-010;8-108-136-624;Casquillo de bolas;20/28X30;24ST;47;;Lista Bosch;48;Sí;;;;Casquillo de bolas 20/28X30 y anillo rascador 20/28X9;Varias estaciones;Media;Guías de segmentos, expulsión de defectuosas, bloques de separación y limpieza de segmentos (28 y 15 uds en total);A
+1.1.1.8;8-104-322-010;8-104-234-336;Anillo rascador;20/28X9;12ST;47;;Lista Bosch;48;Sí;;;;Casquillo de bolas 20/28X30 y anillo rascador 20/28X9;Varias estaciones;Media;Guías de segmentos, expulsión de defectuosas, bloques de separación y limpieza de segmentos (28 y 15 uds en total);A
+1.1.1.8;8-104-322-010;8-104-234-316;Anillo rascador;12/19X6,7/10,7;24ST;47;;Lista Bosch;48;;;;;Casquillo de bolas 12/19X28 (48 uds) y anillo rascador 12/19X6,7/10,7 (24 uds);Transporte de segmentos;Media;Guía lineal de los segmentos portacápsulas;A
+1.1.1.8;8-104-322-010;8-101-200-162;Rodamiento ranurado de bolas 6013-2RS;65/100X18;1ST;47;;Lista Bosch;48;;;;;;;;;B
+1.1.1.8;8-104-322-010;8-104-234-308;Mecanismo paso a paso para desplazamiento circular de los segmentos portacápsulas;;1ST;47;;Lista Bosch;48;;;;;Mecanismo paso a paso del desplazamiento circular de segmentos;Transporte de segmentos;Alta;Indexa el giro del portasegmentos;B
+1.1.1.8;8-104-322-010;8-109-514-582;Chaveta paralela AS;8X7X45;1ST;47;;Lista Bosch;48;;;;;;;;;B
+1.1.1.8;8-104-322-010;8-104-307-066;Soporte de segmento de parte superior;;12ST;47;;Lista Bosch;48;;;;;;;;;B
+1.1.1.8;8-104-322-010;8-104-307-199;Disco roscado;;24ST;47;;Lista Bosch;48;;;;;;;;;A
+1.1.1.8;8-104-322-010;8-108-108-448;Tornillo de cabeza cilíndrica;M6X20;24ST;47;;Lista Bosch;48;;;;;;;;;A
+1.1.1.8;8-104-322-010;8-104-234-318;Tornillo para fijación de segmento;M6X21;12ST;47;724002269;Lista Bosch;48;;;;TORNILLO PARA SEGMENTOS SYNTEGON 8-104-234-318;;;;;B
+1.1.1.8;8-104-322-010;8-104-307-067;Travesaño;;12ST;47;;Lista Bosch;48;;;;;;;;;A
+1.1.1.8;8-104-322-010;8-108-338-114;Arandela;D6/11X1,6;24ST;47;;Lista Bosch;48;;;;;;;;;A
+1.1.1.8;8-104-322-010;8-104-234-323;Tornillo de ajuste;;12ST;47;;Lista Bosch;48;;;;;;;;;A
+1.1.1.8;8-104-322-010;8-108-100-014;Rodamiento ranurado de bolas 627-2RS;7/22X7;12ST;47;;Lista Bosch;48;;;;;;;;;B
+1.1.1.8;8-104-322-010;8-104-307-064;Fijador parte inferior, compl.;;12ST;47;;Lista Bosch;48;;;;;;;;;A
+1.1.1.8;8-104-322-010;8-104-234-318;Tornillo para fijación de segmento;M6X21;12ST;47;724002269;Lista Bosch;48;;;;TORNILLO PARA SEGMENTOS SYNTEGON 8-104-234-318;;;;;B
+1.1.1.8;8-104-322-010;8-104-234-310;Arrastrador para movimiento horizontal;;12ST;47;;Lista Bosch;48;;;;;;;;;A
+1.1.1.8;8-104-322-010;8-104-234-324;Tornillo de ajuste hexagonal;M8X25;12ST;47;;Lista Bosch;48;;;;;;;;;A
+1.1.1.8;8-104-322-010;8-105-051-998;Arandela de ajuste;8/14X1;24ST;47;;Lista Bosch;48;;;;;;;;;A
+1.1.1.8;8-104-322-010;8-105-054-004;Rodamiento ranurado de bolas 608-2RS;8/22X7;24ST;47;;Lista Bosch;48;;;;;;;;;B
+1.1.1.8;8-104-322-010;8-104-234-312;Estrella de guía;;1ST;47;;Lista Bosch;48;;;;;;;;;B
+1.1.1.8;8-104-322-010;8-104-234-317;Anillo deslizante para desplazamiento circular de los segmentos portacápsulas;;1ST;47;;Lista Bosch;48;;;;;;;;;A
+1.1.1.8;8-104-322-010;8-104-234-307;Junta mesa de máquina en el desplazamiento circular de los segmentos portacápsulas;;1ST;47;;Lista Bosch;48;;;;;;;;;B
+1.1.1.8.1;8-104-307-064;8-104-608-048;Clavija cilindrica;;2ST;49;;Lista Bosch;;;;;;;;;;B
+1.1.1.9;8-104-322-014;8-104-307-027;Leva de desplazamiento de segmento;;1ST;50;;Lista Bosch;51;Sí;;;;;;;;B
+1.1.1.10;8-104-322-120;8-104-307-690;Acoplamiento;;1ST;52;;Lista Bosch;53;;;;;;;;;A
+1.1.1.10;8-104-322-120;8-108-126-400;Junta radial PTFE-GV HN2380;22X35X7;1ST;52;;Lista Bosch;53;;;;;;;;;A
+1.1.1.10;8-104-322-120;8-109-514-568;Chaveta paralela AS;6X6X25;1ST;52;;Lista Bosch;53;;;;;;;;;B
+1.1.1.10;8-104-322-120;8-108-170-987;Motor de engranajes cónicos GKR04-2M-HAK-071C32;;1ST;52;;Lista Bosch;53;;;;;Motor de engranajes cónicos GKR04-2M-HAK-071C32;Alimentación de producto;Alta;"Acciona el árbol transportador de polvo; cambio de lubricante y retenes a 10000 h";B
+1.1.1.11;8-104-322-118;8-104-503-971;Junta para tolva de polvo;;1ST;54;;Lista Bosch;55;;;;;;;;;A
+1.1.1.11;8-104-322-118;8-104-308-211;Tubo alimentador;;1ST;54;;Lista Bosch;55;;;;;;;;;B
+1.1.1.11;8-104-322-118;8-108-128-628;Anillo en O;60,2X3;1ST;54;724002339;Lista Bosch;55;;;;O-RING ALIMENTADOR BOSCH 8-108-128-628;;;;;A
+1.1.1.11;8-104-322-118;8-108-174-333;Caja de aparatos;;1ST;54;;Lista Bosch;55;;;;;;;;;B
+1.1.1.11;8-104-322-118;8-108-132-222;Anillo en O;24X1;2ST;54;;Lista Bosch;55;;;;;;;;;A
+1.1.1.11;8-104-322-118;8-108-173-377;Tapa BRE.2K.200.NAS;;2ST;54;;Lista Bosch;55;;;;;;;;;B
+1.1.1.11;8-104-322-118;8-108-175-026;Caja de aparatos;;1ST;54;;Lista Bosch;55;;;;;;;;;B
+1.1.1.12;8-104-322-104;8-104-307-696;Cristal de ventana;;1ST;56;;Lista Bosch;57;;;;;;;;;B
+1.1.1.12;8-104-322-104;8-108-000-479;Cordón perfilado VMQ 55 Shore A;4,2X4,2;50CM;56;;Lista Bosch;57;;;;;;;;;A
+1.1.1.12;8-104-322-104;8-108-177-154;Conmutador de proximidad KAS-80-A13-A-Y5;;2ST;56;;Lista Bosch;57;;;;;;;;;B
+1.1.1.12;8-104-322-104;8-108-173-379;Clavija de enchufe FFA.2E.304.CLAC 70 ZN;;1ST;56;;Lista Bosch;57;;;;;;;;;B
+1.1.1.12;8-104-322-104;8-108-166-043;Acoplamiento angular con 5 m de cable;;1ST;56;;Lista Bosch;57;;;;;;;;;B
+1.1.1.12;8-104-322-104;8-108-175-024;Clavija FFA.2E.305.CLAC60Z;;1ST;56;;Lista Bosch;57;;;;;;;;;B
+1.1.1.12;8-104-322-104;8-108-174-172;Manguito de protección contra dobladuras tipo: GMA.2B.057.RG;;1ST;56;;Lista Bosch;57;;;;;;;;;B
+1.1.1.13;8-104-309-884;8-108-165-854;Interruptor de proximidad inductivo IFK3004;;1ST;58;;Lista Bosch;59;;;;;;;;;B
+1.1.1.13;8-104-309-884;8-108-166-043;Acoplamiento angular con 5 m de cable;;1ST;58;;Lista Bosch;59;;;;;;;;;B
+1.1.1.14;8-104-324-975;8-104-307-774;Caja estación de clasificación y distribución 1;;1ST;60;;Lista Bosch;61,62,63;;;;;;;;;B
+1.1.1.14;8-104-324-975;8-108-024-197;Anillo rascador;16X22X3X4;2ST;60;;Lista Bosch;61,62,63;;;;;;;;;A
+1.1.1.14;8-104-324-975;8-108-136-624;Casquillo de bolas;20/28X30;4ST;60;;Lista Bosch;61,62,63;Sí;;;;Casquillo de bolas 20/28X30 y anillo rascador 20/28X9;Varias estaciones;Media;Guías de segmentos, expulsión de defectuosas, bloques de separación y limpieza de segmentos (28 y 15 uds en total);A
+1.1.1.14;8-104-324-975;8-104-307-775;Caja estación de clasificación y distribución 2;;1ST;60;;Lista Bosch;61,62,63;;;;;;;;;B
+1.1.1.14;8-104-324-975;8-108-000-479;Cordón perfilado VMQ 55 Shore A;4,2X4,2;2,00M;60;;Lista Bosch;61,62,63;;;;;;;;;A
+1.1.1.14;8-104-324-975;8-104-307-780;Placa intermedia;;1ST;60;;Lista Bosch;61,62,63;;;;;;;;;B
+1.1.1.14;8-104-324-975;8-104-291-152;Tornillo hexagonal;M6X12;2ST;60;;Lista Bosch;61,62,63;;;;;;;;;B
+1.1.1.14;8-104-324-975;8-104-307-787;Perno de fijación;;2ST;60;;Lista Bosch;61,62,63;;;;;;;;;B
+1.1.1.14;8-104-324-975;8-104-233-011;Soporte de bloque de clasificación;;1ST;60;;Lista Bosch;61,62,63;;;;;;;;;B
+1.1.1.14;8-104-324-975;8-108-136-625;Casquillo de bolas;25/35X40;2ST;60;;Lista Bosch;61,62,63;;;;;Casquillo de bolas 25/35X40 + rascador 25/35X11;Cierre / clasificación;Media;Guía de la placa de cierre y del soporte de bloque de clasificación;A
+1.1.1.14;8-104-324-975;8-104-234-110;Anillo rascador;25/35X11;1ST;60;;Lista Bosch;61,62,63;;;;;Casquillo de bolas 25/35X40 + rascador 25/35X11;Cierre / clasificación;Media;Guía de la placa de cierre y del soporte de bloque de clasificación;A
+1.1.1.14;8-104-324-975;8-104-233-013;Soporte de riel;;2ST;60;;Lista Bosch;61,62,63;;;;;;;;;A
+1.1.1.14;8-104-324-975;8-108-136-226;Carro de guía tamaño 20 tipo KWSE20;;2ST;60;;Lista Bosch;61,62,63;;;;;;;;;A
+1.1.1.14;8-104-324-975;8-108-136-225;Riel lineal TKSD 20/130;L=130;2ST;60;;Lista Bosch;61,62,63;;;;;;;;;B
+1.1.1.14;8-104-324-975;8-108-102-452;Boquilla de engrase cónica A;M6;2ST;60;;Lista Bosch;61,62,63;;;;;;;;;B
+1.1.1.14;8-104-324-975;8-108-110-602;Perno de collar hexagonal;D10H6/M8;2ST;60;;Lista Bosch;61,62,63;;;;;;;;;B
+1.1.1.14;8-104-324-975;8-105-054-037;Rodamiento ranurado de bolas 6000-2RS;10/26X8;4ST;60;;Lista Bosch;61,62,63;;;;;;;;;B
+1.1.1.14;8-104-324-975;8-104-233-015;Soporte de magazines;;1ST;60;724002309;Lista Bosch;61,62,63;;;;SOPORTE DE MAGAZINES BOSCH 8-104-233-015;;;;;B
+1.1.1.14;8-104-324-975;8-104-233-020;Colisa de clasificación;;2ST;60;;Lista Bosch;61,62,63;;;;;;;;;A
+1.1.1.14;8-104-324-975;8-104-233-041;Árbol de precisión para corredera de clasificación;;2ST;60;;Lista Bosch;61,62,63;;;;;;;;;A
+1.1.1.14;8-104-324-975;8-108-120-489;Arandela de seguridad 10,5 WNr 1.4301;10,5;2ST;60;;Lista Bosch;61,62,63;;;;;;;;;B
+1.1.1.14;8-104-324-975;8-104-233-035;Sujetador para corredera de clasificación;;2ST;60;;Lista Bosch;61,62,63;;;;;;;;;A
+1.1.1.14;8-104-324-975;8-104-233-787;Tornillo hexagonal con collar;M8X26;12ST;60;;Lista Bosch;61,62,63;;;;;;;;;B
+1.1.1.14;8-104-324-975;8-104-322-055;Bloque de separación de la primera estación;;1ST;60;;Lista Bosch;61,62,63;;;;;;;;;
+1.1.1.14;8-104-324-975;8-104-322-054;Bloque de separación de la segunda estación;;1ST;60;;Lista Bosch;61,62,63;;;;;;;;;
+1.1.1.14;8-104-324-975;8-104-233-099;Sensor ultrasónico;;1ST;60;;Lista Bosch;61,62,63;;;;;Sensor ultrasónico de la estación de clasificación;Clasificación;Alta;Vigilancia de la clasificación de cápsulas;B
+1.1.1.14;8-104-324-975;8-108-166-043;Acoplamiento angular con 5 m de cable;;1ST;60;;Lista Bosch;61,62,63;;;;;;;;;B
+1.1.1.14.1;8-104-233-015;8-109-514-938;Chaveta paralela AS;5X5X12;1ST;64;;Lista Bosch;;;;;;;;;;B
+1.1.1.14.2;8-104-322-055;8-108-133-146;Muelle de compresión;1/8X19;2ST;65;;Lista Bosch;66;;;;;;;;;A
+1.1.1.14.2;8-104-322-055;8-108-127-927;Casquillo de bolas;20/28X30;2ST;65;;Lista Bosch;66;;;;;Casquillo de bolas 20/28X30 y anillo rascador 20/28X9;Varias estaciones;Media;Guías de segmentos, expulsión de defectuosas, bloques de separación y limpieza de segmentos (28 y 15 uds en total);B
+1.1.1.14.2;8-104-322-055;8-104-234-336;Anillo rascador;20/28X9;1ST;65;;Lista Bosch;66;Sí;;;;Casquillo de bolas 20/28X30 y anillo rascador 20/28X9;Varias estaciones;Media;Guías de segmentos, expulsión de defectuosas, bloques de separación y limpieza de segmentos (28 y 15 uds en total);A
+1.1.1.14.3;8-104-322-054;8-108-133-146;Muelle de compresión;1/8X19;2ST;67;;Lista Bosch;68;;;;;;;;;A
+1.1.1.14.3;8-104-322-054;8-108-127-927;Casquillo de bolas;20/28X30;2ST;67;;Lista Bosch;68;;;;;Casquillo de bolas 20/28X30 y anillo rascador 20/28X9;Varias estaciones;Media;Guías de segmentos, expulsión de defectuosas, bloques de separación y limpieza de segmentos (28 y 15 uds en total);B
+1.1.1.14.3;8-104-322-054;8-104-234-336;Anillo rascador;20/28X9;1ST;67;;Lista Bosch;68;Sí;;;;Casquillo de bolas 20/28X30 y anillo rascador 20/28X9;Varias estaciones;Media;Guías de segmentos, expulsión de defectuosas, bloques de separación y limpieza de segmentos (28 y 15 uds en total);A
+1.1.1.15;8-104-322-053;8-104-025-665;Tuerca de sombrerete;M8;2ST;69;;Lista Bosch;70;;;;;;;;;B
+1.1.1.15;8-104-322-053;8-104-322-051;Habilitación de cápsulas en el almacén;;1ST;69;;Lista Bosch;70;;;;;;;;;
+1.1.1.15;8-104-322-053;R-480-722-530;Isla de válvulas AV03 11 veces;;1ST;69;;Lista Bosch;70;;;;;Isla de válvulas AV03 EtherCAT (11 y 20 vías);Neumática;Alta;Mando neumático de la ASB y de los 18 expulsores individuales;B
+1.1.1.15;8-104-322-053;1-820-712-110;Tubo de plástico PA11 negro;4X1;1ST;69;;Lista Bosch;70;;;;;;;;;B
+1.1.1.15;8-104-322-053;8-108-178-937;Cable;;1ST;69;;Lista Bosch;70;;;;;;;;;B
+1.1.1.15;8-104-322-053;8-108-171-590;Acoplamiento recto con 10 m de cable, de 4 polos;M12X1;1ST;69;;Lista Bosch;70;;;;;;;;;B
+1.1.1.15.1;8-104-322-051;8-109-526-573;Anillo rascador;12/22X6/9;2ST;71;;Lista Bosch;72;;;;;;;;;B
+1.1.1.15.1;8-104-322-051;8-108-190-788;Rodamiento ranurado de bolas 625-2Z;5/16X5;2ST;71;;Lista Bosch;72;;;;;;;;;B
+1.1.1.15.1;8-104-322-051;8-108-100-733;Clavija cilindrica;M6X20;2ST;71;;Lista Bosch;72;;;;;;;;;B
+1.1.1.15.1;8-104-322-051;0-822-010-600;Cilindro de carrera corta de doble efecto;D12-H5;1ST;71;;Lista Bosch;72;;;;;Cilindro neumático de carrera corta D12-H5 doble efecto;Clasificación;Media;Habilitación de cápsulas en el almacén (ASB);B
+1.1.1.15.1;8-104-322-051;0-822-010-600;Cilindro de carrera corta de doble efecto;D12-H5;1ST;71;;Lista Bosch;72;;;;;Cilindro neumático de carrera corta D12-H5 doble efecto;Clasificación;Media;Habilitación de cápsulas en el almacén (ASB);B
+1.1.1.15.1;8-104-322-051;1-820-712-110;Tubo de plástico PA11 negro;4X1;1ST;71;;Lista Bosch;72;;;;;;;;;B
+1.1.1.16;8-104-322-190;8-108-169-726;Contratuerca SM;M50X1,5;1ST;73;;Lista Bosch;74;;;;;;;;;B
+1.1.1.16;8-104-322-190;8-108-137-912;Anillo en O;75,87X2,62;1ST;73;;Lista Bosch;74;;;;;;;;;A
+1.1.1.16;8-104-322-190;1-823-391-258;Boquilla doble desmontable;R1;2ST;73;;Lista Bosch;74;;;;;;;;;B
+1.1.1.16;8-104-322-190;8-108-102-958;Válvula reguladora de presión n.º 73600705;;1ST;73;;Lista Bosch;74;;;;;Interruptor de presión de vacío 33D y válvula reguladora;Vacío;Alta;Ajuste y vigilancia del vacío (fallo 275);B
+1.1.1.16;8-104-322-190;8-108-129-857;Abrazadera de manguera;D=25-40;1ST;73;;Lista Bosch;74;;;;;;;;;B
+1.1.1.16;8-104-322-190;8-108-137-912;Anillo en O;75,87X2,62;1ST;73;;Lista Bosch;74;;;;;;;;;A
+1.1.1.16;8-104-322-190;1-823-391-258;Boquilla doble desmontable;R1;1ST;73;;Lista Bosch;74;;;;;;;;;B
+1.1.1.16;8-104-322-190;8-108-129-857;Abrazadera de manguera;D=25-40;1ST;73;;Lista Bosch;74;;;;;;;;;B
+1.1.1.16;8-104-322-190;8-108-136-294;Filtro de vacio;"G2 1/2""";1ST;73;;Lista Bosch;74;;;;;Filtro de vacío G2½' y cartucho Micro-Top C 15-124/1;Vacío;Media;Filtra el aire aspirado del circuito de vacío;A
+1.1.1.16;8-104-322-190;8-108-002-021;Manguera;30X5;1ST;73;;Lista Bosch;74;;;;;;;;;A
+1.1.1.16;8-104-322-190;8-108-126-338;Abrazadera de manguera;D=40-60;1ST;73;;Lista Bosch;74;;;;;;;;;B
+1.1.1.16;8-104-322-190;8-108-002-019;Manguera Truflex 54-09;20X4;1ST;73;;Lista Bosch;74;;;;;;;;;B
+1.1.1.16;8-104-322-190;8-108-103-089;Abrazadera de manguera;D=23-35;2ST;73;;Lista Bosch;74;;;;;;;;;B
+1.1.1.16;8-104-322-190;8-108-171-948;Interruptor de presión 33D n.º de pedido 0863012;;1ST;73;;Lista Bosch;74;;;;;Interruptor de presión de vacío 33D y válvula reguladora;Vacío;Alta;Ajuste y vigilancia del vacío (fallo 275);B
+1.1.1.16;8-104-322-190;1-820-712-032;Tubo de plástico PUR azul;6X1,05;1ST;73;;Lista Bosch;74;;;;;;;;;A
+1.1.1.16;8-104-322-190;8-108-168-045;Acoplamiento recto con 10 m de cable, de 5 polos;;1ST;73;;Lista Bosch;74;;;;;;;;;B
+1.1.1.16.1;8-108-136-294;8-108-643-460;Cartucho de filtro Micro-Top C 15-124/1;;1ST;75;;Lista Bosch;;;;;;Filtro de vacío G2½' y cartucho Micro-Top C 15-124/1;Vacío;Media;Filtra el aire aspirado del circuito de vacío;A
+1.1.1.17;8-104-322-066;8-104-236-096;Disco de leva para estación de separación;;1ST;76;;Lista Bosch;77;;;;;;;;;A
+1.1.1.17;8-104-322-066;8-108-136-239;Rodillo de la pinza;;1ST;76;;Lista Bosch;77;;;;;;;;;A
+1.1.1.17;8-104-322-066;8-108-131-087;Rodamiento ranurado de bolas 6006-2RS1NR;30/55X13;2ST;76;;Lista Bosch;77;;;;;;;;;B
+1.1.1.17;8-104-322-066;8-108-101-286;Tornillo de palanca de apriete;M6X25;1ST;76;;Lista Bosch;77;;;;;;;;;B
+1.1.1.17;8-104-322-066;8-108-148-873;Indicación de posición DA04-02-40;;1ST;76;;Lista Bosch;77;;;;;;;;;B
+1.1.1.17;8-104-322-066;8-108-132-234;Casquillo reductor RH04-12;12/14X17;1ST;76;;Lista Bosch;77;;;;;;;;;B
+1.1.1.17;8-104-322-066;8-108-106-986;Barra articulada-E;M12/M12L L120;1ST;76;;Lista Bosch;77;;;;;;;;;B
+1.1.1.17;8-104-322-066;8-108-101-383;Cabezal articulado I KJL12D;12/M12L;1ST;76;;Lista Bosch;77;;;;;;;;;A
+1.1.1.17;8-104-322-066;8-108-107-207;Bulón hexagonal;12/M12;1ST;76;;Lista Bosch;77;;;;;;;;;B
+1.1.1.18;8-104-322-106;8-104-322-108;Anillo básico completo;;1ST;78;;Lista Bosch;79,80;;;;;;;;;
+1.1.1.18;8-104-322-106;8-104-322-109;Aspiración;;1ST;78;;Lista Bosch;79,80;;;;;;;;;
+1.1.1.18;8-104-322-106;8-105-054-052;Rodamiento ranurado de bolas 6005-2RS;25/47X12;1ST;78;;Lista Bosch;79,80;;;;;;;;;B
+1.1.1.18;8-104-322-106;8-108-136-239;Rodillo de la pinza;;1ST;78;;Lista Bosch;79,80;;;;;;;;;A
+1.1.1.18;8-104-322-106;8-104-235-906;Anillo de polvo;;1ST;78;;Lista Bosch;79,80;Sí;;;;;;;;B
+1.1.1.18.1;8-104-322-108;8-105-054-052;Rodamiento ranurado de bolas 6005-2RS;25/47X12;1ST;81;;Lista Bosch;82;;;;;;;;;B
+1.1.1.18.1;8-104-322-108;8-101-202-214;Anillo en O;9X4;1ST;81;;Lista Bosch;82;;;;;;;;;A
+1.1.1.18.1;8-104-322-108;8-103-239-717;Rodamiento ranurado de bolas 61904-2RS1;20/37X9;2ST;81;;Lista Bosch;82;;;;;;;;;B
+1.1.1.18.1;8-104-322-108;8-109-514-567;Chaveta paralela AS;6X6X20;1ST;81;;Lista Bosch;82;;;;;;;;;B
+1.1.1.18.1;8-104-322-108;8-105-054-228;Rodillo de leva KR19PPSK;;1ST;81;;Lista Bosch;82;;;;;;;;;A
+1.1.1.18.1;8-104-322-108;8-104-235-385;Riel;;1ST;81;;Lista Bosch;82;;;;;;;;;B
+1.1.1.18.1;8-104-322-108;R-412-005-240;Racor giratorio angular;;1ST;81;;Lista Bosch;82;;;;;;;;;B
+1.1.1.18.2;8-104-322-109;8-108-160-149;Manguera;38X1,5;4ST;83;;Lista Bosch;84;Sí;;;;;;;;B
+1.1.1.18.2;8-104-322-109;8-108-143-935;Válvula de cierre VK 725/718;;2ST;83;;Lista Bosch;84;;;;;;;;;B
+1.1.1.18.2;8-104-322-109;8-108-148-977;Manguera AIRDUC PUR 351 EL;70X4,5;1ST;83;724002343;Lista Bosch;84;;;;MANGUERA ASPIRACION BOSCH GFK2600 8-108-148-977;Manguera AIRDUC PUR 351 EL 70x4,5 y abrazaderas con toma de tierra;Aspiración;Media;Aspiración antiestática de polvo;A
+1.1.1.18.2;8-104-322-109;8-104-307-749;Corredera de cierre;;1ST;83;;Lista Bosch;84;;;;;;;;;B
+1.1.1.19;8-104-322-113;8-103-806-936;Anillo en O;32,2X3;1ST;85;;Lista Bosch;86;;;;;;;;;A
+1.1.1.20;8-104-309-887;8-103-806-936;Anillo en O;32,2X3;5ST;87;;Lista Bosch;88;;;;;;;;;A
+1.1.1.20;8-104-309-887;8-104-307-676;Anillo de apoyo;;1ST;87;;Lista Bosch;88;;;;;;;;;A
+1.1.1.21;8-104-322-112;8-108-132-871;Anillo en O;47X3;1ST;89;;Lista Bosch;90;;;;;;;;;A
+1.1.1.21;8-104-322-112;8-108-115-433;Anillo en O;119,2X5,7;1ST;89;;Lista Bosch;90;;;;;;;;;A
+1.1.1.21;8-104-322-112;8-105-054-048;Rodamiento ranurado de bolas 6004-2RS;20/42X12;2ST;89;;Lista Bosch;90;;;;;;;;;B
+1.1.1.21;8-104-322-112;8-103-800-104;Rodamiento axial de bolas 51204;20/40X14;2ST;89;;Lista Bosch;90;;;;;;;;;B
+1.1.1.21;8-104-322-112;8-104-234-336;Anillo rascador;20/28X9;1ST;89;;Lista Bosch;90;Sí;;;;Casquillo de bolas 20/28X30 y anillo rascador 20/28X9;Varias estaciones;Media;Guías de segmentos, expulsión de defectuosas, bloques de separación y limpieza de segmentos (28 y 15 uds en total);A
+1.1.1.21;8-104-322-112;8-103-800-104;Rodamiento axial de bolas 51204;20/40X14;2ST;89;;Lista Bosch;90;;;;;;;;;B
+1.1.1.22;8-104-322-105;8-104-308-421;Anillo de guía de pistón de compresión;;1ST;91;;Lista Bosch;92;Sí;;;;Anillo de guía de pistón de compresión;Estación dosificadora;Media;"Guía los pistones; los casquillos se comprueban con probeta y se sustituyen si están usados";B
+1.1.1.23;8-104-322-122;8-104-233-610;Campana alojamiento de los pistones de transferencia;;1ST;93;;Lista Bosch;94;Sí;;;;;;;;A
+1.1.1.23;8-104-322-122;8-104-233-762;Base;;1ST;93;;Lista Bosch;94;;;;;;;;;B
+1.1.1.23;8-104-322-122;8-104-233-609;Peine alojamiento para pistón de compresión;;1ST;93;724002158;Lista Bosch;94;Sí;;;BASE EYECTOR PELLETS LLENADO GKF2600 8-104-233-609;Campana de alojamiento de pistones de compresión / peine / portapunzón;Estación dosificadora;Media;Alojan y guían los 18 pistones de compresión;A
+1.1.1.23;8-104-322-122;8-104-234-137;Tornillo hexagonal con mango;M6X33;1ST;93;;Lista Bosch;94;;;;;;;;;B
+1.1.1.23;8-104-322-122;8-104-233-665;Perno de retención, 3 piezas;;1ST;93;;Lista Bosch;94;;;;;;;;;A
+1.1.1.24;8-104-322-123;8-104-233-607;Campana alojamiento de pistones de compresión;;1ST;95;724002161;Lista Bosch;96;Sí;;;BLOQUE EYECTOR PELLETS GKF2600 8-104-233-607;Campana de alojamiento de pistones de compresión / peine / portapunzón;Estación dosificadora;Media;Alojan y guían los 18 pistones de compresión;A
+1.1.1.24;8-104-322-123;8-104-233-609;Peine alojamiento para pistón de compresión;;1ST;95;724002158;Lista Bosch;96;Sí;;;BASE EYECTOR PELLETS LLENADO GKF2600 8-104-233-609;Campana de alojamiento de pistones de compresión / peine / portapunzón;Estación dosificadora;Media;Alojan y guían los 18 pistones de compresión;A
+1.1.1.24;8-104-322-123;8-104-233-662;Tornillo regulador;;1ST;95;;Lista Bosch;96;;;;;;;;;A
+1.1.1.24;8-104-322-123;8-104-233-663;Tornillo de retención;;1ST;95;724002157;Lista Bosch;96;;;;TORNILLO PEINE EYECTOR GKF2600 8-104-233-663;;;;;A
+1.1.1.24;8-104-322-123;8-104-233-608;Portapunzon;;1ST;95;;Lista Bosch;96;;;;;Campana de alojamiento de pistones de compresión / peine / portapunzón;Estación dosificadora;Media;Alojan y guían los 18 pistones de compresión;A
+1.1.1.24;8-104-322-123;8-104-237-970;Perno de presión;;18ST;95;;Lista Bosch;96;;;;;Perno de presión del pistón de compresión;Estación dosificadora;Media;Transmite la fuerza del resorte al pistón (18 por campana);A
+1.1.1.24;8-104-322-123;8-108-138-607;Muelle de compresión;2/10X39;18ST;95;;Lista Bosch;96;;;;;Muelle de compresión 2/10X39 del pistón;Estación dosificadora;Media;Muelle de cada pistón de compresión (18 por campana). Resortes 1–4 con fuerza 5/64/105/200 N y elevación útil máx. 9/6/4/3 mm;A
+1.1.1.24;8-104-322-123;8-104-233-680;Arandela;;1ST;95;;Lista Bosch;96;;;;;;;;;A
+1.1.1.24;8-104-322-123;8-104-234-318;Tornillo para fijación de segmento;M6X21;1ST;95;724002269;Lista Bosch;96;;;;TORNILLO PARA SEGMENTOS SYNTEGON 8-104-234-318;;;;;B
+1.1.1.24;8-104-322-123;8-104-233-669;Placa cubierta;;1ST;95;;Lista Bosch;96;;;;;;;;;B
+1.1.1.24;8-104-322-123;8-104-233-665;Perno de retención, 3 piezas;;1ST;95;;Lista Bosch;96;;;;;;;;;A
+1.1.1.25;8-104-309-885;8-101-203-605;Casquillo de bolas;10/17X26;24ST;97;;Lista Bosch;98;;;;;Rascador 10/17X3 (12 uds) y casquillo de bolas 10/17X26 (24 uds);Estación dosificadora;Media;Guías de la brida con corredera de la estación dosificadora;B
+1.1.1.25;8-104-309-885;8-104-242-289;Rascador;10/17X3;12ST;97;;Lista Bosch;98;;;;;Rascador 10/17X3 (12 uds) y casquillo de bolas 10/17X26 (24 uds);Estación dosificadora;Media;Guías de la brida con corredera de la estación dosificadora;A
+1.1.1.25;8-104-309-885;8-108-142-924;Anillo en O;143X2;1ST;97;;Lista Bosch;98;;;;;;;;;A
+1.1.1.25;8-104-309-885;8-108-143-924;Anillo en O;192X2;1ST;97;;Lista Bosch;98;;;;;;;;;A
+1.1.1.25;8-104-309-885;8-104-242-257;Anillo de obturación;;1ST;97;724002283;Lista Bosch;98;;;;ANILLO DE SELLO EN DOSIFICACION 8-104-242-257;;;;;B
+1.1.1.25;8-104-309-885;8-104-235-364;Tornillo para fijación del distribuidor;M6X14;12ST;97;;Lista Bosch;98;;;;;;;;;A
+1.1.1.26;8-104-232-782;8-101-202-680;Tornillo de palanca de apriete;M8X16;1ST;99;;Lista Bosch;100,101;;;;;;;;;B
+1.1.1.26;8-104-232-782;8-108-149-144;Sensor de polvo KAS-80-23-170-A-PEEK/VA-Y5;;1ST;99;;Lista Bosch;100,101;;;;;Sensor de polvo capacitivo KAS-80-23-170-A-PEEK/VA-Y5;Estación dosificadora;Alta;Nivel de polvo sobre el disco dosificador (fallos 288, 291, 294);B
+1.1.1.26;8-104-232-782;8-108-180-702;Cable de conexión AL-WAK4-5/P00;;1ST;99;;Lista Bosch;100,101;;;;;;;;;B
+1.1.1.26;8-104-232-782;8-108-002-478;Manguera PVC CONDUFLEX;7X2;1ST;99;;Lista Bosch;100,101;;;;;;;;;B
+1.1.1.26;8-104-232-782;8-108-173-379;Clavija de enchufe FFA.2E.304.CLAC 70 ZN;;1ST;99;;Lista Bosch;100,101;;;;;;;;;B
+1.1.1.26;8-104-232-782;8-108-174-333;Caja de aparatos;;1ST;99;;Lista Bosch;100,101;;;;;;;;;B
+1.1.1.26;8-104-232-782;8-108-173-377;Tapa BRE.2K.200.NAS;;1ST;99;;Lista Bosch;100,101;;;;;;;;;B
+1.1.1.27;8-104-322-022;8-104-234-006;Biela con alojamiento;;1ST;102;;Lista Bosch;103;Sí;;;;;;;;A
+1.1.1.27;8-104-322-022;8-104-234-112;Escuadra de guía;;1ST;102;;Lista Bosch;103;Sí;;;;;;;;B
+1.1.1.27;8-104-322-022;8-105-054-040;Rodamiento ranurado de bolas 6001-2RS;12/28X8;1ST;102;;Lista Bosch;103;Sí;;;;;;;;B
+1.1.1.27;8-104-322-022;8-108-136-624;Casquillo de bolas;20/28X30;2ST;102;;Lista Bosch;103;Sí;;;;Casquillo de bolas 20/28X30 y anillo rascador 20/28X9;Varias estaciones;Media;Guías de segmentos, expulsión de defectuosas, bloques de separación y limpieza de segmentos (28 y 15 uds en total);B
+1.1.1.27;8-104-322-022;8-104-234-336;Anillo rascador;20/28X9;1ST;102;;Lista Bosch;103;Sí;;;;Casquillo de bolas 20/28X30 y anillo rascador 20/28X9;Varias estaciones;Media;Guías de segmentos, expulsión de defectuosas, bloques de separación y limpieza de segmentos (28 y 15 uds en total);A
+1.1.1.27;8-104-322-022;8-104-234-005;Tornillo calibrado hexagonal;;1ST;102;;Lista Bosch;103;Sí;;;;;;;;B
+1.1.1.27;8-104-322-022;8-104-234-012;Arandela de ajuste, tamaño de cápsula 2/1/0/00/000;;1ST;102;;Lista Bosch;103;Sí;;;;;;;;B
+1.1.1.27;8-104-322-022;8-108-160-149;Manguera;38X1,5;1ST;102;;Lista Bosch;103;Sí;;;;;;;;B
+1.1.1.28;8-104-322-024;8-104-308-177;Estribo de expulsión para cápsula no conforme;;1ST;104;724002271;Lista Bosch;105;Sí;;;EXPULSOR DE CAPSULAS SYNTEGON 8-104-308-177;Estribo de expulsión de cápsula no conforme y anillos de formato;Estación de cápsulas defectuosas;Media;Sube la cápsula defectuosa para que la aspiración la retire;A
+1.1.1.29;8-104-322-042;8-104-234-110;Anillo rascador;25/35X11;1ST;106;;Lista Bosch;107;;;;;Casquillo de bolas 25/35X40 + rascador 25/35X11;Cierre / clasificación;Media;Guía de la placa de cierre y del soporte de bloque de clasificación;A
+1.1.1.29;8-104-322-042;8-104-234-112;Escuadra de guía;;1ST;106;;Lista Bosch;107;Sí;;;;;;;;B
+1.1.1.29;8-104-322-042;8-104-234-113;Pieza de apriete;;1ST;106;;Lista Bosch;107;;;;;;;;;B
+1.1.1.29;8-104-322-042;8-105-054-040;Rodamiento ranurado de bolas 6001-2RS;12/28X8;1ST;106;;Lista Bosch;107;Sí;;;;;;;;B
+1.1.1.29;8-104-322-042;8-104-234-103;Tornillo regulador;;1ST;106;;Lista Bosch;107;;;;;;;;;B
+1.1.1.29;8-104-322-042;8-108-100-876;Muelle belleville;12,2/23X1;2ST;106;724002274;Lista Bosch;107;;;;ARANDELA CONCAVA SYNTEGON P/N 8-108-100-876;;;;;B
+1.1.1.29;8-104-322-042;8-108-136-625;Casquillo de bolas;25/35X40;2ST;106;;Lista Bosch;107;;;;;Casquillo de bolas 25/35X40 + rascador 25/35X11;Cierre / clasificación;Media;Guía de la placa de cierre y del soporte de bloque de clasificación;A
+1.1.1.29;8-104-322-042;8-104-234-136;Placa de cierre con árbol;;1ST;106;;Lista Bosch;107;;;;;;;;;A
+1.1.1.29;8-104-322-042;8-104-234-137;Tornillo hexagonal con mango;M6X33;1ST;106;;Lista Bosch;107;;;;;;;;;B
+1.1.1.29;8-104-322-042;8-108-157-482;Talón a bayoneta;38MM;2ST;106;;Lista Bosch;107;;;;;;;;;B
+1.1.1.29;8-104-322-042;8-108-160-149;Manguera;38X1,5;2ST;106;;Lista Bosch;107;Sí;;;;;;;;B
+1.1.1.29;8-104-322-042;8-108-168-189;Presostato diferencial LGW 10A2;;1ST;106;;Lista Bosch;107;;;;;Presostato diferencial LGW 10A2;Estación de cierre;Media;Vigila la aspiración de la estación de cierre;B
+1.1.1.29;8-104-322-042;1-820-712-032;Tubo de plástico PUR azul;6X1,05;1ST;106;;Lista Bosch;107;;;;;;;;;B
+1.1.1.30;8-104-322-040;8-108-127-897;Muelle de compresión;2/12,8X51;1ST;108;;Lista Bosch;109;;;;;;;;;A
+1.1.1.30;8-104-322-040;8-108-136-533;Casquillo deslizante de collarín;4/5,5/9,5X6/0,75;18ST;108;724002264;Lista Bosch;109;;;;BUJE DE CIERRE SYNTEGON GKF2600 8108136533;;;;;A
+1.1.1.30;8-104-322-040;8-108-136-532;Casquillo deslizante;4/5,5X4;18ST;108;;Lista Bosch;109;;;;;;;;;A
+1.1.1.30;8-104-322-040;8-108-137-943;Muelle de compresión;0,6/6,4X10,5;18ST;108;724002263;Lista Bosch;109;;;;RESORTE CIERRE SYNTEGON GKF2600 8108137943#51157;;;;;A
+1.1.1.30;8-104-322-040;8-108-167-613;Interruptor de proximidad inductivo IFS 5036;;18ST;108;711202222;Lista Bosch;109;Sí;;;SENSOR INDUCTIVO IFM IY5036 P/N 8-108-167-613;Sensor inductivo IFS 5036 (18 uds) + cable AL-SKP3-10/P00;Estación de cierre;Alta;Exploración de cierre, una por cavidad;B
+1.1.1.30;8-104-322-040;8-108-180-642;Cable de conexión AL-SKP3-10/P00;;18ST;108;;Lista Bosch;109;;;;;Sensor inductivo IFS 5036 (18 uds) + cable AL-SKP3-10/P00;Estación de cierre;Alta;Exploración de cierre, una por cavidad;B
+1.1.1.30;8-104-322-040;8-108-168-338;Enchufe FGG.5B.354.CYC.D25;;1ST;108;;Lista Bosch;109;;;;;;;;;B
+1.1.1.30;8-104-322-040;8-108-178-981;Caja de aparatos;;1ST;108;;Lista Bosch;109;;;;;;;;;B
+1.1.1.31;8-104-232-538;8-104-234-133;Dispositivo portaempujador;;1ST;110;;Lista Bosch;111;Sí;;;;Empujador de cierre (18 uds) y portaempujadores;Estación de cierre;Media;Cierran la cápsula empujando el cuerpo dentro de la tapa;A
+1.1.1.31;8-104-232-538;8-104-227-073;Empujador, cierre;;18ST;110;;Lista Bosch;111;Sí;;;;Empujador de cierre (18 uds) y portaempujadores;Estación de cierre;Media;Cierran la cápsula empujando el cuerpo dentro de la tapa;A
+1.1.1.32;8-104-322-036;8-104-236-195;Árbol de guía;;18ST;112;724002273;Lista Bosch;113;Sí;;;PIN EXPULSOR SYNTEGON 8-104-236-195;;;;;B
+1.1.1.32;8-104-322-036;8-108-149-511;Carro de guía tamaño 15 PAE15ARS;;2ST;112;;Lista Bosch;113;;;;;;;;;B
+1.1.1.32;8-104-322-036;8-108-125-924;Bola de cabezal articulado I BRF8L;8/M8L;1ST;112;;Lista Bosch;113;;;;;;;;;A
+1.1.1.32;8-104-322-036;8-108-125-802;Bola de cabezal articulado I BRF8;8/M8;1ST;112;;Lista Bosch;113;;;;;;;;;A
+1.1.1.32;8-104-322-036;8-108-100-311;Casquillo de bolas;6/12X19;36ST;112;;Lista Bosch;113;;;;;Casquillo de bolas 6/12X19 (36 uds) + rascador 6/14X4/6 (18) + casquillo XFM-0405-06 (18);Expulsión;Media;Guía de los 18 árboles de la expulsión de cápsulas conformes;A
+1.1.1.32;8-104-322-036;8-104-236-330;Anillo rascador;6/14X4/6;18ST;112;;Lista Bosch;113;;;;;Casquillo de bolas 6/12X19 (36 uds) + rascador 6/14X4/6 (18) + casquillo XFM-0405-06 (18);Expulsión;Media;Guía de los 18 árboles de la expulsión de cápsulas conformes;A
+1.1.1.32;8-104-322-036;8-101-210-194;Casquillo deslizante de collarín XFM-0405-06;;18ST;112;724002341;Lista Bosch;113;;;;COLLARIN ENCAPSULADORA BOSCH GFK2600 8-101-210-194;Casquillo de bolas 6/12X19 (36 uds) + rascador 6/14X4/6 (18) + casquillo XFM-0405-06 (18);Expulsión;Media;Guía de los 18 árboles de la expulsión de cápsulas conformes;A
+1.1.1.33;8-104-322-080;8-108-149-511;Carro de guía tamaño 15 PAE15ARS;;2ST;114;;Lista Bosch;115;;;;;;;;;B
+1.1.1.33;8-104-322-080;8-108-774-574;Tornillo de tope Vulkollan;M6X26;2ST;114;;Lista Bosch;115;;;;;;;;;B
+1.1.1.33;8-104-322-080;8-108-146-562;Imán permanente circular;6X11,5/M3;18ST;114;;Lista Bosch;115;;;;;Sensor inductivo IEB3004-BPKG (18 uds) e imanes 6X11,5/M3 (18);Expulsión;Alta;Confirmación de la expulsión de cápsula única;B
+1.1.1.33;8-104-322-080;8-104-236-329;Regleta de cilindro 9 veces;;2ST;114;724002177;Lista Bosch;115;;0;;MANIFOLD CILINDROS EXPULSION GKF2600 8104236329;;;;;B
+1.1.1.33;8-104-322-080;8-108-106-564;Resorte de tracción;1,6/15,5X120;2ST;114;;Lista Bosch;115;;;;;;;;;A
+1.1.1.33;8-104-322-080;R-480-722-515;Isla de válvulas AV03 20 veces;;1ST;114;;Lista Bosch;115;;;;;Isla de válvulas AV03 EtherCAT (11 y 20 vías);Neumática;Alta;Mando neumático de la ASB y de los 18 expulsores individuales;B
+1.1.1.33;8-104-322-080;8-108-171-590;Acoplamiento recto con 10 m de cable, de 4 polos;M12X1;1ST;114;;Lista Bosch;115;;;;;;;;;B
+1.1.1.33;8-104-322-080;8-108-178-937;Cable;;1ST;114;;Lista Bosch;115;;;;;;;;;B
+1.1.1.33;8-104-322-080;1-820-712-110;Tubo de plástico PA11 negro;4X1;1ST;114;;Lista Bosch;115;;;;;;;;;B
+1.1.1.33;8-104-322-080;8-109-516-270;Interruptor de proximidad inductivo IEB3004-BPKG/;;18ST;114;;Lista Bosch;115;;;;;Sensor inductivo IEB3004-BPKG (18 uds) e imanes 6X11,5/M3 (18);Expulsión;Alta;Confirmación de la expulsión de cápsula única;B
+1.1.1.33;8-104-322-080;8-108-166-028;Acoplamiento angular con 5 m de cable;;18ST;114;;Lista Bosch;115;;;;;;;;;B
+1.1.1.33;8-104-322-080;8-108-140-470;Interruptor de proximidad IE5328;;2ST;114;;Lista Bosch;115;;;;;;;;;B
+1.1.1.33;8-104-322-080;8-108-166-028;Acoplamiento angular con 5 m de cable;;2ST;114;;Lista Bosch;115;;;;;;;;;B
+1.1.1.33;8-104-322-080;8-108-140-649;Soporte de apriete BES 08,0-BS-1;;2ST;114;;Lista Bosch;115;;;;;;;;;B
+1.1.1.34;8-104-322-069;8-104-236-204;Polea de la expulsión de cápsula única;;1ST;116;;Lista Bosch;117;;;;;;;;;B
+1.1.1.34;8-104-322-069;8-108-180-158;Interruptor de proximidad CM18-08BPP-EC1;;1ST;116;;Lista Bosch;117;;;;;;;;;B
+1.1.1.34;8-104-322-069;8-108-166-044;Acoplamiento recto con 5 m de cable, de 4 polos;;1ST;116;;Lista Bosch;117;;;;;;;;;B
+1.1.1.35;8-104-322-033;8-104-237-408;Portatoberas;;1ST;118;724002147;Lista Bosch;119,120;Sí;0;;BASE PINES EXPULSION BOSCH GKF 2600 8-104-237-408;;;;;
+1.1.1.35;8-104-322-033;8-104-234-336;Anillo rascador;20/28X9;1ST;118;;Lista Bosch;119,120;Sí;;;;Casquillo de bolas 20/28X30 y anillo rascador 20/28X9;Varias estaciones;Media;Guías de segmentos, expulsión de defectuosas, bloques de separación y limpieza de segmentos (28 y 15 uds en total);A
+1.1.1.35;8-104-322-033;8-108-127-927;Casquillo de bolas;20/28X30;2ST;118;;Lista Bosch;119,120;;;;;Casquillo de bolas 20/28X30 y anillo rascador 20/28X9;Varias estaciones;Media;Guías de segmentos, expulsión de defectuosas, bloques de separación y limpieza de segmentos (28 y 15 uds en total);B
+1.1.1.35;8-104-322-033;8-108-160-149;Manguera;38X1,5;1ST;118;;Lista Bosch;119,120;Sí;;;;;;;;B
+1.1.1.35;8-104-322-033;8-108-103-087;Abrazadera de manguera;8-16/9;2ST;118;;Lista Bosch;119,120;;;;;;;;;B
+1.1.1.35;8-104-322-033;1-820-209-014;Junta plana;13,4/17,9X2;1ST;118;;Lista Bosch;119,120;;;;;;;;;A
+1.1.1.35;8-104-322-033;8-108-001-988;Manguera;9X3;1,00M;118;;Lista Bosch;119,120;;;;;;;;;A
+1.1.1.35;8-104-322-033;8-180-000-878;Válvula de 5/2 vías;;1ST;118;;Lista Bosch;119,120;;;;;;;;;B
+1.1.1.35;8-104-322-033;1-827-000-000;Amortiguador del sonido;G1/8;2ST;118;;Lista Bosch;119,120;;;;;;;;;B
+1.1.1.35;8-104-322-033;8-108-166-374;Clavija de válvula con 10 m de cable;;1ST;118;;Lista Bosch;119,120;;;;;;;;;B
+1.1.1.35;8-104-322-033;8-108-148-655;Expulsor por impulsos R495;;1ST;118;;Lista Bosch;119,120;;;;;;;;;B
+1.1.1.35.1;8-104-237-408;8-104-237-405;Punzón de limpieza;D=4 L=71;9ST;121;724002145;Lista Bosch;;Sí;0;;PIN DE EXPULSION BOSCH GKF 2600 PN 8-104-237-405;Punzón de limpieza Ø4 mm;Estación de limpieza;Media;Limpian los taladros de los segmentos;A
+1.1.1.35.1;8-104-237-408;8-104-237-406;Punzón de limpieza;D=4 L=78;9ST;121;724002146;Lista Bosch;;Sí;0;;PIN DE EXPULSION BOSCH GKF 2600 PN 8-104-237-406;Punzón de limpieza Ø4 mm;Estación de limpieza;Media;Limpian los taladros de los segmentos;A
+1.1.1.36;8-104-322-041;8-104-307-161;Bloque de limpieza abajo;;1ST;122;;Lista Bosch;123;Sí;;;;;;;;B
+1.1.1.36;8-104-322-041;8-104-237-404;Bloque de limpieza arriba;;1ST;122;;Lista Bosch;123;Sí;;;;;;;;B
+1.1.1.36;8-104-322-041;8-104-234-257;Cubierta estación de limpieza;;1ST;122;;Lista Bosch;123;;;;;;;;;B
+1.1.1.36;8-104-322-041;8-104-234-254;Chapa de rascador;;1ST;122;;Lista Bosch;123;;;;;;;;;B
+1.1.1.37;8-104-322-086;R-412-007-261;Válvula de cierre;;1ST;124;;Lista Bosch;125,126,127;;;;;Filtro-regulador G1/2 con manómetro 0–16 bar y válvula 3/2 G1/2;Neumática;Alta;Unidad de mantenimiento de aire comprimido (fallo 274);B
+1.1.1.37;8-104-322-086;1-827-000-022;Amortiguador del sonido;G1/2;1ST;124;;Lista Bosch;125,126,127;;;;;;;;;B
+1.1.1.37;8-104-322-086;R-412-007-367;Juego de bloqueo AS3-MBR-X000-W05;;1ST;124;;Lista Bosch;125,126,127;;;;;;;;;B
+1.1.1.37;8-104-322-086;1-820-209-003;Junta plana;21,2/25,9X1,5;1ST;124;;Lista Bosch;125,126,127;;;;;;;;;B
+1.1.1.37;8-104-322-086;8-108-103-088;Abrazadera de manguera;D=12-22;3ST;124;;Lista Bosch;125,126,127;;;;;;;;;B
+1.1.1.37;8-104-322-086;R-412-007-269;Válvula electromagnética de 3/2 vías;G1/2;1ST;124;;Lista Bosch;125,126,127;;;;;Filtro-regulador G1/2 con manómetro 0–16 bar y válvula 3/2 G1/2;Neumática;Alta;Unidad de mantenimiento de aire comprimido (fallo 274);B
+1.1.1.37;8-104-322-086;1-827-000-022;Amortiguador del sonido;G1/2;1ST;124;;Lista Bosch;125,126,127;;;;;;;;;B
+1.1.1.37;8-104-322-086;R-412-007-371;Juego de bloqueo AS3-MBR-X000-W04;;3ST;124;;Lista Bosch;125,126,127;;;;;;;;;B
+1.1.1.37;8-104-322-086;8-108-103-088;Abrazadera de manguera;D=12-22;1ST;124;;Lista Bosch;125,126,127;;;;;;;;;B
+1.1.1.37;8-104-322-086;R-412-007-197;Válvula reguladora de presión de filtro;G1/2;1ST;124;;Lista Bosch;125,126,127;;;;;Filtro-regulador G1/2 con manómetro 0–16 bar y válvula 3/2 G1/2;Neumática;Alta;Unidad de mantenimiento de aire comprimido (fallo 274);B
+1.1.1.37;8-104-322-086;R-412-007-872;Manómetro PG1 0-16 bar;G1/4;1ST;124;;Lista Bosch;125,126,127;;;;;Filtro-regulador G1/2 con manómetro 0–16 bar y válvula 3/2 G1/2;Neumática;Alta;Unidad de mantenimiento de aire comprimido (fallo 274);B
+1.1.1.37;8-104-322-086;R-412-010-773;Interruptor de presión;;1ST;124;;Lista Bosch;125,126,127;;;;;Interruptor de presión de aire comprimido PE5-A1;Neumática;Alta;Vigilancia eléctrica de la presión de aire;B
+1.1.1.37;8-104-322-086;8-108-103-088;Abrazadera de manguera;D=12-22;2ST;124;;Lista Bosch;125,126,127;;;;;;;;;B
+1.1.1.37;8-104-322-086;8-108-191-537;Junta plana;21/26X2;6ST;124;;Lista Bosch;125,126,127;;;;;;;;;A
+1.1.1.37;8-104-322-086;8-108-103-088;Abrazadera de manguera;D=12-22;2ST;124;;Lista Bosch;125,126,127;;;;;;;;;B
+1.1.1.37;8-104-322-086;1-820-712-304;Manguera;13X3,5;1ST;124;;Lista Bosch;125,126,127;;;;;;;;;B
+1.1.1.37;8-104-322-086;8-108-166-953;Clavija de válvula con 10 m de cable;;1ST;124;;Lista Bosch;125,126,127;;;;;;;;;B
+1.1.1.37;8-104-322-086;8-108-166-043;Acoplamiento angular con 5 m de cable;;1ST;124;;Lista Bosch;125,126,127;;;;;;;;;B
+1.2;8-104-322-481;8-104-322-032;Accionamiento de la estación dosificadora desconectable (grupo complementario);;1ST;128;;Lista Bosch;;;;;;;;;;
+1.2;8-104-322-481;8-104-198-957;Accionamiento de la estación dosificadora desconectable (grupo complementario);;1ST;128;;Lista Bosch;;;;;;;;;;
+1.2;8-104-322-481;8-104-322-136;Unidad neumática de la suspensión de comprensión;;1ST;128;;Lista Bosch;;;;;;;;;;
+1.2;8-104-322-481;8-104-322-137;Campana de la suspensión neumática;;2ST;128;;Lista Bosch;;;;;;;;;;
+1.2;8-104-322-481;8-104-323-111;Regulación del disco dosificador por motor (grupo complementario);;1ST;128;;Lista Bosch;;;;;;;;;;
+1.2;8-104-322-481;8-104-198-956;Regulación eléctrica del disco dosificador (grupo complementario);;1ST;128;;Lista Bosch;;;;;;;;;;
+1.2;8-104-322-481;8-104-322-117;Agitador de polvo completo con tornillo sinfín;;1ST;128;;Lista Bosch;;;;;;;;;;
+1.2;8-104-322-481;8-104-322-083;Exploración de la parte superior;;1ST;128;;Lista Bosch;;;;;;;;;;
+1.2;8-104-322-481;8-104-309-896;Transportador de cápsulas vacías;;1ST;128;;Lista Bosch;;;;;;;;;;
+1.2;8-104-322-481;8-104-232-441;Bomba de vacío;;1ST;128;;Lista Bosch;;;;;;;;;;
+1.2;8-104-322-481;8-104-231-063;Manguera de la aspiradora de polvo completa;D70 5M;2ST;128;;Lista Bosch;;;;;;Manguera AIRDUC PUR 351 EL 70x4,5 y abrazaderas con toma de tierra;Aspiración;Media;Aspiración antiestática de polvo;
+1.2.1;8-104-322-032;8-108-148-013;Engranaje planetario PLN115-12/ELAU SH140;;1ST;129;;Lista Bosch;130;;;;;Servomotor AC SH140/30200 con reductor PLN115-12;Accionamiento principal;Alta;Accionamiento principal de la máquina;B
+1.2.1;8-104-322-032;8-108-148-303;Correa dentada CXP 8M-960-50 HTD;;1ST;129;741203259;Lista Bosch;130;;1;R04/E0307;CORREA DENTADA CXP 8M-960-50 HTD 8-108-148-303;Correa dentada CXP 8M-960-50 HTD;Accionamientos;Media;Reductor planetario → árbol principal y accionamiento de la estación dosificadora;A
+1.2.1;8-104-322-032;8-104-238-305;Rueda de correa dentada Z=45 DB=60H7;;1ST;129;;Lista Bosch;130;;;;;;;;;B
+1.2.1;8-104-322-032;8-108-149-208;Muelle de compresión;1,5/25X45;1ST;129;;Lista Bosch;130;;;;;;;;;A
+1.2.1;8-104-322-032;8-104-234-937;Rueda de correa dentada Z=64 DB=10H7;;2ST;129;;Lista Bosch;130;;;;;;;;;B
+1.2.1;8-104-322-032;8-108-137-973;Correa dentada Z=228 684-3M-9;;1ST;129;741203260;Lista Bosch;130;;1;R04/E0307;CORREA DENTADA Z=228 684-3M-9 8-108-137-973;Correa dentada 1280-8M-50 (Z=160) y 684-3M-9 (Z=228);Estación dosificadora;Media;Accionamiento de la estación de dosificación de polvo;A
+1.2.1;8-104-322-032;8-108-175-006;Servomotor AC SH140/30120;;1ST;129;;Lista Bosch;130;;;;;Servomotor AC SH140/30120 y unidad de control (servoamplificador);Estación dosificadora;Alta;Accionamiento desconectable de la estación dosificadora;B
+1.2.1;8-104-322-032;8-108-169-614;Emisor principal SinCos-50-Singleturn SRS50;;1ST;129;;Lista Bosch;130;;;;;;;;;B
+1.2.1;8-104-322-032;8-103-440-623;Cable de transductor principal E-FB-065;L=25M;1ST;129;;Lista Bosch;130;;;;;;;;;B
+1.2.2;8-104-198-957;8-108-178-457;Unidad de control del servoaccionamiento;;1ST;131;;Lista Bosch;;;;;;Servomotor AC SH140/30120 y unidad de control (servoamplificador);Estación dosificadora;Alta;Accionamiento desconectable de la estación dosificadora;B
+1.2.3;8-104-322-136;8-108-108-207;Pieza de acoplamiento AG-G1/8 MCR02.1150;;2ST;132;;Lista Bosch;133;;;;;;;;;B
+1.2.3;8-104-322-136;8-108-108-208;Boquilla enchufable para manguera MCR 02-6902;;2ST;132;;Lista Bosch;133;;;;;;;;;B
+1.2.3;8-104-322-136;1-820-712-112;Tubo de plástico PA11 negro;8X1;1ST;132;;Lista Bosch;133;;;;;;;;;B
+1.2.3;8-104-322-136;R-414-002-411;Válvula reguladora de presión ED02 n.º R414002411;;1ST;132;;Lista Bosch;133;;;;;Válvula reguladora de presión proporcional ED02;Estación dosificadora;Alta;Regula la presión de la suspensión neumática de los pistones de compresión (fallo 99);B
+1.2.3;8-104-322-136;8-108-178-979;Cable de conexión 7000-13221-6431000;;1ST;132;;Lista Bosch;133;;;;;;;;;B
+1.2.4;8-104-322-137;8-104-233-607;Campana alojamiento de pistones de compresión;;1ST;134;724002161;Lista Bosch;135;Sí;;;BLOQUE EYECTOR PELLETS GKF2600 8-104-233-607;Campana de alojamiento de pistones de compresión / peine / portapunzón;Estación dosificadora;Media;Alojan y guían los 18 pistones de compresión;A
+1.2.4;8-104-322-137;8-108-191-612;Junta plana;6/10X1;1ST;134;;Lista Bosch;135;;;;;;;;;A
+1.2.4;8-104-322-137;8-104-233-609;Peine alojamiento para pistón de compresión;;1ST;134;724002158;Lista Bosch;135;Sí;;;BASE EYECTOR PELLETS LLENADO GKF2600 8-104-233-609;Campana de alojamiento de pistones de compresión / peine / portapunzón;Estación dosificadora;Media;Alojan y guían los 18 pistones de compresión;A
+1.2.4;8-104-322-137;1-820-209-015;Junta plana;17,1/21,8X2;1ST;134;;Lista Bosch;135;;;;;;;;;A
+1.2.4;8-104-322-137;1-820-209-013;Junta plana;10,2/13X1,5;1ST;134;;Lista Bosch;135;;;;;;;;;A
+1.2.4;8-104-322-137;8-108-136-597;Pieza de acoplamiento de rosca;G1/8;1ST;134;;Lista Bosch;135;;;;;;;;;B
+1.2.4;8-104-322-137;1-820-712-110;Tubo de plástico PA11 negro;4X1;1ST;134;;Lista Bosch;135;;;;;;;;;B
+1.2.4;8-104-322-137;8-108-136-642;Anillo turcon;12X7,1X2,2;18ST;134;;Lista Bosch;135;;;;;Anillo turcon 12X7,1X2,2 + anillo en O 6,07X1,78;Estación dosificadora (regulación neumática);Media;Sello dinámico de cada pistón en la campana de suspensión neumática (18+18);A
+1.2.4;8-104-322-137;8-106-001-242;Anillo en O;6,07X1,78;18ST;134;;Lista Bosch;135;;;;;Anillo turcon 12X7,1X2,2 + anillo en O 6,07X1,78;Estación dosificadora (regulación neumática);Media;Sello dinámico de cada pistón en la campana de suspensión neumática (18+18);A
+1.2.4;8-104-322-137;8-104-234-318;Tornillo para fijación de segmento;M6X21;1ST;134;724002269;Lista Bosch;135;;;;TORNILLO PARA SEGMENTOS SYNTEGON 8-104-234-318;;;;;B
+1.2.4;8-104-322-137;8-104-233-665;Perno de retención, 3 piezas;;1ST;134;;Lista Bosch;135;;;;;;;;;A
+1.2.4;8-104-322-137;8-104-233-662;Tornillo regulador;;1ST;134;;Lista Bosch;135;;;;;;;;;A
+1.2.4;8-104-322-137;8-104-233-663;Tornillo de retención;;1ST;134;724002157;Lista Bosch;135;;;;TORNILLO PEINE EYECTOR GKF2600 8-104-233-663;;;;;A
+1.2.4;8-104-322-137;8-108-136-579;Valvula de retencion RVP 130-5 BA 3 C;;1ST;134;;Lista Bosch;135;;;;;;;;;B
+1.2.4;8-104-322-137;8-108-138-515;Manómetro 0-25bar;G1/8;1ST;134;;Lista Bosch;135;;;;;;;;;B
+1.2.4;8-104-322-137;1-820-209-014;Junta plana;13,4/17,9X2;1ST;134;;Lista Bosch;135;;;;;;;;;B
+1.2.4;8-104-322-137;1-820-209-013;Junta plana;10,2/13X1,5;2ST;134;;Lista Bosch;135;;;;;;;;;B
+1.2.5;8-104-323-111;8-108-141-483;Acoplamiento elástico 315-050-2-1;D8/10H7;1ST;136;;Lista Bosch;137;;;;;;;;;B
+1.2.5;8-104-323-111;8-108-114-898;Disco de arranque Delrin;8,2/16X1;2ST;136;;Lista Bosch;137;;;;;;;;;B
+1.2.5;8-104-323-111;8-108-136-023;Correa dentada 10T5/885;;1ST;136;741203261;Lista Bosch;137;;1;R04/E0307;CORREA DENTADA 10T5/885 8-108-136-023;;;;;A
+1.2.5;8-104-323-111;8-108-178-437;Codificador angular;;1ST;136;;Lista Bosch;137;;;;;Codificador angular AFS60A-S4EB262144 y AFM60A-S4EB018X12;Accionamientos;Alta;Posición del árbol principal / realimentación de la regulación del disco dosificador (fallos 57, 95, 96, 97);A
+1.2.5;8-104-323-111;8-108-178-937;Cable;;1ST;136;;Lista Bosch;137;;;;;;;;;B
+1.2.5;8-104-323-111;8-108-178-940;Cable;;1ST;136;;Lista Bosch;137;;;;;;;;;B
+1.2.5;8-104-323-111;8-108-166-045;Acoplamiento recto con 10 m de cable, 3 hilos;;1ST;136;;Lista Bosch;137;;;;;;;;;B
+1.2.5;8-104-323-111;8-108-169-938;Motorreductor;;1ST;136;;Lista Bosch;137;;;;;;;;;B
+1.2.6;8-104-198-956;8-101-307-399;Borne de la fuente de alimentación EL9410;;1ST;138;;Lista Bosch;;;;;;;;;;B
+1.2.6;8-104-198-956;8-108-179-143;Borne de salida EL2042;;1ST;138;;Lista Bosch;;;;;;;;;;B
+1.2.6;8-104-198-956;8-108-178-826;Borne de salida de relé de dos canales EL2622;;1ST;138;;Lista Bosch;;;;;;;;;;B
+1.2.7;8-104-322-117;8-104-322-308;Árbol mezclador completo;;1ST;139;;Lista Bosch;140;;;;;;;;;
+1.2.7;8-104-322-117;8-104-236-126;Tornillo sinfín de transporte D55;;1ST;139;;Lista Bosch;140;Sí;;;;;;;;B
+1.2.7;8-104-322-117;8-104-307-697;Ajustar;;1ST;139;;Lista Bosch;140;;;;;;;;;A
+1.2.7;8-104-322-117;8-104-308-449;Tornillo hexagonal;;1ST;139;;Lista Bosch;140;;;;;;;;;B
+1.2.7.1;8-104-322-308;8-104-307-752;Árbol mezclador;;1ST;141;;Lista Bosch;;;;;;;;;;A
+1.2.7.1;8-104-322-308;8-104-307-753;Acoplamiento de árbol mezclador;;2ST;141;;Lista Bosch;;;;;;;;;;B
+1.2.7.1;8-104-322-308;8-104-307-754;Casquillo de acoplamiento;;1ST;141;;Lista Bosch;;;;;;;;;;B
+1.2.8;8-104-322-083;8-108-136-533;Casquillo deslizante de collarín;4/5,5/9,5X6/0,75;18ST;142;724002264;Lista Bosch;143;;;;BUJE DE CIERRE SYNTEGON GKF2600 8108136533;;;;;A
+1.2.8;8-104-322-083;8-108-136-532;Casquillo deslizante;4/5,5X4;18ST;142;;Lista Bosch;143;;;;;;;;;A
+1.2.8;8-104-322-083;8-108-136-531;Muelle de compresión;0,4/5,4X35,8;18ST;142;;Lista Bosch;143;;;;;;;;;B
+1.2.8;8-104-322-083;8-105-056-194;Casquillo de bolas;40/52X60;2ST;142;;Lista Bosch;143;;;;;Casquillo de bolas 40/52X60 + rascador 40/55X10/13;Exploración de cápsula;Media;Guía de la exploración de la parte superior;A
+1.2.8;8-104-322-083;8-104-233-316;Anillo rascador;40/55X10/13;1ST;142;;Lista Bosch;143;;;;;Casquillo de bolas 40/52X60 + rascador 40/55X10/13;Exploración de cápsula;Media;Guía de la exploración de la parte superior;B
+1.2.8;8-104-322-083;8-108-177-881;Interruptor de proximidad inductivo IQ08-02BPSKT0;;18ST;142;;Lista Bosch;143;;;;;Sensor inductivo IQ08-02BPSKT0 (18 uds);Exploración de cápsula;Alta;Exploración de la parte superior de la cápsula;B
+1.2.8;8-104-322-083;8-108-180-642;Cable de conexión AL-SKP3-10/P00;;18ST;142;;Lista Bosch;143;;;;;Sensor inductivo IFS 5036 (18 uds) + cable AL-SKP3-10/P00;Estación de cierre;Alta;Exploración de cierre, una por cavidad;B
+1.2.9;8-104-309-896;1-823-351-017;Clavija de acoplamiento;3-G3/8;1ST;144;;Lista Bosch;145,146,147;;;;;;;;;B
+1.2.9;8-104-309-896;8-108-146-946;Clamp junta;DN50;8ST;144;;Lista Bosch;145,146,147;;;;;;;;;A
+1.2.9;8-104-309-896;8-108-142-728;Abrazadera;DN50;8ST;144;;Lista Bosch;145,146,147;;;;;;;;;B
+1.2.9;8-104-309-896;8-104-236-098;Abrazadera de tubo;DN50;2ST;144;;Lista Bosch;145,146,147;;;;;;;;;B
+1.2.9;8-104-309-896;8-108-148-595;Anillo en O;52X5;1ST;144;;Lista Bosch;145,146,147;;;;;;;;;A
+1.2.9;8-104-309-896;8-108-149-591;Clamp junta;DN100;1ST;144;;Lista Bosch;145,146,147;;;;;;;;;A
+1.2.9;8-104-309-896;8-108-142-725;Grapa;DN100;1ST;144;;Lista Bosch;145,146,147;;;;;;;;;B
+1.2.9;8-104-309-896;8-108-103-088;Abrazadera de manguera;D=12-22;2ST;144;;Lista Bosch;145,146,147;;;;;;;;;B
+1.2.9;8-104-309-896;1-820-712-304;Manguera;13X3,5;1ST;144;;Lista Bosch;145,146,147;;;;;;;;;B
+1.2.9;8-104-309-896;1-823-391-254;Boquilla doble desmontable;R1/4;1ST;144;;Lista Bosch;145,146,147;;;;;;;;;B
+1.2.9;8-104-309-896;0-821-300-922;Válvula electromagnética de 3/2 vías NL2;G1/4;1ST;144;;Lista Bosch;145,146,147;;;;;;;;;B
+1.2.9;8-104-309-896;8-108-166-372;Clavija de válvula con 10 m de cable;;1ST;144;;Lista Bosch;145,146,147;;;;;;;;;B
+1.2.9;8-104-309-896;1-827-000-001;Amortiguador del sonido;G1/4;1ST;144;;Lista Bosch;145,146,147;;;;;;;;;A
+1.2.9;8-104-309-896;1-827-009-359;Pieza de union NL2;;1ST;144;;Lista Bosch;145,146,147;;;;;;;;;B
+1.2.9;8-104-309-896;0-821-302-515;Válvula reguladora de presión NL2;G1/4;1ST;144;;Lista Bosch;145,146,147;;;;;Válvula de seguridad 0,5 bar DN8-G3/8 y reguladora NL2 con manómetro 0–4 bar;Transportador de cápsulas vacías;Alta;Protección y regulación del transporte neumático de cápsulas vacías;B
+1.2.9;8-104-309-896;R-412-007-869;Manómetro PG1 0-4 bar;G1/4;1ST;144;;Lista Bosch;145,146,147;;;;;Válvula de seguridad 0,5 bar DN8-G3/8 y reguladora NL2 con manómetro 0–4 bar;Transportador de cápsulas vacías;Alta;Protección y regulación del transporte neumático de cápsulas vacías;B
+1.2.9;8-104-309-896;8-108-103-088;Abrazadera de manguera;D=12-22;2ST;144;;Lista Bosch;145,146,147;;;;;;;;;B
+1.2.9;8-104-309-896;1-820-712-304;Manguera;13X3,5;1ST;144;;Lista Bosch;145,146,147;;;;;;;;;B
+1.2.9;8-104-309-896;1-823-376-013;Caja de acoplamiento;3-G1/4;1ST;144;;Lista Bosch;145,146,147;;;;;;;;;B
+1.2.9;8-104-309-896;1-823-373-001;Clavija de acoplamiento;3-G1/4;1ST;144;;Lista Bosch;145,146,147;;;;;;;;;B
+1.2.9;8-104-309-896;1-823-376-001;Caja de acoplamiento;3-G1/4;1ST;144;;Lista Bosch;145,146,147;;;;;;;;;B
+1.2.9;8-104-309-896;1-823-373-001;Clavija de acoplamiento;3-G1/4;1ST;144;;Lista Bosch;145,146,147;;;;;;;;;B
+1.2.9;8-104-309-896;8-108-103-088;Abrazadera de manguera;D=12-22;2ST;144;;Lista Bosch;145,146,147;;;;;;;;;B
+1.2.9;8-104-309-896;1-820-712-304;Manguera;13X3,5;1ST;144;;Lista Bosch;145,146,147;;;;;;;;;B
+1.2.9;8-104-309-896;1-823-376-013;Caja de acoplamiento;3-G1/4;1ST;144;;Lista Bosch;145,146,147;;;;;;;;;B
+1.2.9;8-104-309-896;8-108-146-467;Válvula de seguridad 0,5bar;DN8-G3/8;1ST;144;;Lista Bosch;145,146,147;;;;;Válvula de seguridad 0,5 bar DN8-G3/8 y reguladora NL2 con manómetro 0–4 bar;Transportador de cápsulas vacías;Alta;Protección y regulación del transporte neumático de cápsulas vacías;B
+1.2.10;8-104-232-441;8-108-169-805;Bomba de vacío ELMO-G;;1ST;148;;Lista Bosch;149;;;;;Bomba de vacío ELMO-G 2BH7420-0AH26-7 y sus retenes;Vacío;Alta;Genera el vacío de separación de cápsulas;B
+1.2.10;8-104-232-441;8-105-055-588;Abrazadera de manguera;32-50X9;2ST;148;;Lista Bosch;149;;;;;;;;;B
+1.2.10;8-104-232-441;8-108-002-021;Manguera;30X5;1ST;148;;Lista Bosch;149;;;;;;;;;A
+1.2.10;8-104-232-441;8-108-104-568;Carcasa de manguito HAN6B n.º: 09300061540;;1ST;148;;Lista Bosch;149;;;;;;;;;B
+1.2.10;8-104-232-441;8-108-104-571;Inserto de clavija HAN6E n.º: 09330062601;;1ST;148;;Lista Bosch;149;;;;;;;;;B
+1.2.10;8-104-232-441;8-108-162-875;Espiga de guía nº de pedido 09330009908;;2ST;148;;Lista Bosch;149;;;;;;;;;B
+1.2.10;8-104-232-441;8-108-162-876;Casquillo-guía nº de pedido 09330009909;;2ST;148;;Lista Bosch;149;;;;;;;;;B
+1.2.10.1;8-108-169-805;8-108-180-518;Anillo-retén;30/47X7;1ST;150;;Lista Bosch;;;;;;Bomba de vacío ELMO-G 2BH7420-0AH26-7 y sus retenes;Vacío;Alta;Genera el vacío de separación de cápsulas;B
+1.2.10.1;8-108-169-805;8-108-180-519;Anillo-retén;35/47X7;1ST;150;;Lista Bosch;;;;;;Bomba de vacío ELMO-G 2BH7420-0AH26-7 y sus retenes;Vacío;Alta;Genera el vacío de separación de cápsulas;B
+1.2.11;8-104-231-063;8-108-148-977;Manguera AIRDUC PUR 351 EL;70X4,5;1ST;151;724002343;Lista Bosch;;;;;MANGUERA ASPIRACION BOSCH GFK2600 8-108-148-977;Manguera AIRDUC PUR 351 EL 70x4,5 y abrazaderas con toma de tierra;Aspiración;Media;Aspiración antiestática de polvo;A
+1.2.11;8-104-231-063;8-108-175-841;Abrazadera con toma de tierra n.º 212-0065-2879;;2ST;151;;Lista Bosch;;;;;;Manguera AIRDUC PUR 351 EL 70x4,5 y abrazaderas con toma de tierra;Aspiración;Media;Aspiración antiestática de polvo;B
+1.3;8-104-322-483;8-104-322-250;Piezas de formato tamaño de cápsula 0;;1ST;152;;Lista Bosch;;;;;;;;;;
+1.3;8-104-322-483;8-104-322-251;Piezas de formato, tamaño de cápsula 1;;1ST;152;;Lista Bosch;;;;;;;;;;
+1.3;8-104-322-483;8-104-322-252;Piezas de formato tamaño de cápsula 2;;1ST;152;;Lista Bosch;;;;;;;;;;
+1.3;8-104-322-483;8-104-322-253;Piezas de formato, tamaño de cápsula 3;;1ST;152;;Lista Bosch;;;;;;;;;;
+1.3;8-104-322-483;8-104-322-400;Disco dosificador ajustable tamaño de cápsula 0;;1ST;152;;Lista Bosch;;;;;;Disco dosificador ajustable (pieza de formato);Estación dosificadora;Media;"Define el volumen de dosificación; altura ajustable mecánica o eléctricamente";
+1.3;8-104-322-483;8-104-322-401;Disco dosificador ajustable, tamaño de cápsula 1;;1ST;152;;Lista Bosch;;;;;;Disco dosificador ajustable (pieza de formato);Estación dosificadora;Media;"Define el volumen de dosificación; altura ajustable mecánica o eléctricamente";
+1.3;8-104-322-483;8-104-322-402;Disco dosificador ajustable tamaño de cápsula 2;;1ST;152;;Lista Bosch;;;;;;Disco dosificador ajustable (pieza de formato);Estación dosificadora;Media;"Define el volumen de dosificación; altura ajustable mecánica o eléctricamente";
+1.3;8-104-322-483;8-104-322-403;Disco dosificador ajustable, tamaño de cápsula 3;;1ST;152;;Lista Bosch;;;;;;Disco dosificador ajustable (pieza de formato);Estación dosificadora;Media;"Define el volumen de dosificación; altura ajustable mecánica o eléctricamente";
+1.3;8-104-322-483;8-104-232-321;Pistón de compresión fijo tamaño de cápsula 1, ajustable tamaño de cápsula 0;;1ST;152;;Lista Bosch;;;;;;;;;;
+1.3;8-104-322-483;8-104-232-331;Pistón de compresión, disco dosificador ajustable, tamaño de cápsula 1;;1ST;152;;Lista Bosch;;;;;;;;;;
+1.3;8-104-322-483;8-104-232-332;Pistón de compresión, disco dosificador ajustable, tamaño de cápsula 2;;1ST;152;;Lista Bosch;;;;;;;;;;
+1.3;8-104-322-483;8-104-232-333;Pistón de compresión, disco dosificador ajustable, tamaño de cápsula 3;;1ST;152;;Lista Bosch;;;;;;;;;;
+1.3;8-104-322-483;8-104-322-291;Chapas de empujador para el formato de cápsula 1;;1ST;152;;Lista Bosch;;;;;;;;;;
+1.3;8-104-322-483;8-104-236-980;Piezas de formato para el deflector tamaño de la cápsula 0;;1ST;152;;Lista Bosch;;;;;;;;;;
+1.3;8-104-322-483;8-104-236-981;Piezas de formato para el deflector, tamaño de cápsula 1;;1ST;152;;Lista Bosch;;;;;;;;;;
+1.3;8-104-322-483;8-104-236-982;Piezas de formato para el deflector tamaño de la cápsula 2;;1ST;152;;Lista Bosch;;;;;;;;;;
+1.3;8-104-322-483;8-104-236-983;Piezas de formato para el deflector, tamaño de la cápsula 3;;1ST;152;;Lista Bosch;;;;;;;;;;
+1.3.1;8-104-322-250;8-104-322-230;Formato de segmento, tamaño de cápsula 0;;1ST;153;;Lista Bosch;;;;;;;;;;
+1.3.1;8-104-322-250;8-104-237-154;Formato de clasificación, tamaño de cápsula 0;;1ST;153;;Lista Bosch;;;;;;;;;;
+1.3.1;8-104-322-250;8-104-232-960;Expulsión de cápsulas conformes del formato de cápsula 0;;2ST;153;;Lista Bosch;;;;;;;;;;
+1.3.1.1;8-104-322-230;8-108-219-740;Perno enchufable, tamaño de cápsula 0;;2ST;154;;Lista Bosch;155;;;;;Perno enchufable del formato de segmento (2 uds);Segmentos;Media;Fija y posiciona el formato de segmento;A
+1.3.1.2;8-104-237-154;8-104-233-017;Cancamo;;2ST;156;;Lista Bosch;157;;;;;;;;;B
+1.3.1.2;8-104-237-154;8-108-132-861;Casquillo deslizante;8/10X8;4ST;156;;Lista Bosch;157;;;;;;;;;B
+1.3.1.2;8-104-237-154;8-104-227-819;Muelle de hojas para bloquear de capsulas;;18ST;156;;Lista Bosch;157;;;;;Muelle de hojas para bloqueo de cápsulas (18 uds);Clasificación;Media;Retiene la cápsula en cada cavidad durante la clasificación (común a todos los formatos);A
+1.3.1.2;8-104-237-154;8-108-106-456;Muelle de compresión;0,63/7,27X31;2ST;156;;Lista Bosch;157;;;;;;;;;A
+1.3.1.2;8-104-237-154;8-104-233-110;Perno;D8H9X143;2ST;156;;Lista Bosch;157;;;;;;;;;B
+1.3.1.2;8-104-237-154;8-104-233-018;Leva para liberación cápsula;;2ST;156;;Lista Bosch;157;;;;;;;;;B
+1.3.1.2;8-104-237-154;8-104-237-234;Pasador clasificador, tamaño de la cápsula 0;;2ST;156;;Lista Bosch;157;;;;;Pasador clasificador (2 uds, pieza de formato);Clasificación;Media;Única pieza que cambia con el tamaño dentro del formato de clasificación;A
+1.3.1.3;8-104-232-960;8-104-236-530;Guía de cápsulas;;1ST;158;;Lista Bosch;159;Sí;;;;Guía de cápsulas de la expulsión de conformes;Expulsión;Media;Encauza la cápsula terminada por tamaño;B
+1.3.2;8-104-322-251;8-104-322-231;Formato de segmento, tamaño de cápsula 1;;1ST;160;;Lista Bosch;;;;;;;;;;
+1.3.2;8-104-322-251;8-104-237-155;Formato de clasificación, tamaño de cápsula 1;;1ST;160;;Lista Bosch;;;;;;;;;;
+1.3.2;8-104-322-251;8-104-232-961;Expulsión de cápsulas conformes del formato de cápsula 1;;2ST;160;;Lista Bosch;;;;;;;;;;
+1.3.2.1;8-104-322-231;8-108-219-750;Perno enchufable, tamaño de cápsula 1;;2ST;161;;Lista Bosch;162;;;;;;;;;A
+1.3.2.2;8-104-237-155;8-104-233-017;Cancamo;;2ST;163;;Lista Bosch;164;;;;;;;;;B
+1.3.2.2;8-104-237-155;8-108-132-861;Casquillo deslizante;8/10X8;4ST;163;;Lista Bosch;164;;;;;;;;;B
+1.3.2.2;8-104-237-155;8-104-227-819;Muelle de hojas para bloquear de capsulas;;18ST;163;;Lista Bosch;164;;;;;Muelle de hojas para bloqueo de cápsulas (18 uds);Clasificación;Media;Retiene la cápsula en cada cavidad durante la clasificación (común a todos los formatos);A
+1.3.2.2;8-104-237-155;8-108-106-456;Muelle de compresión;0,63/7,27X31;2ST;163;;Lista Bosch;164;;;;;;;;;A
+1.3.2.2;8-104-237-155;8-104-233-110;Perno;D8H9X143;2ST;163;;Lista Bosch;164;;;;;;;;;B
+1.3.2.2;8-104-237-155;8-104-233-018;Leva para liberación cápsula;;2ST;163;;Lista Bosch;164;;;;;;;;;B
+1.3.2.2;8-104-237-155;8-104-237-235;Pasador clasificador, tamaño de la cápsula 1;;2ST;163;;Lista Bosch;164;;;;;;;;;A
+1.3.2.3;8-104-232-961;8-104-236-531;Guía de cápsulas;;1ST;165;;Lista Bosch;166;;;;;;;;;B
+1.3.3;8-104-322-252;8-104-322-232;Formato de segmento, tamaño de cápsula 2;;1ST;167;;Lista Bosch;;;;;;;;;;
+1.3.3;8-104-322-252;8-104-237-156;Formato de clasificación, tamaño de cápsula 2;;1ST;167;;Lista Bosch;;;;;;;;;;
+1.3.3;8-104-322-252;8-104-232-962;Expulsión de cápsulas conformes del formato de cápsula 2;;2ST;167;;Lista Bosch;;;;;;;;;;
+1.3.3.1;8-104-322-232;8-108-219-760;Perno enchufable, tamaño de cápsula 2;;2ST;168;;Lista Bosch;169;;;;;;;;;A
+1.3.3.2;8-104-237-156;8-104-233-017;Cancamo;;2ST;170;;Lista Bosch;171;;;;;;;;;B
+1.3.3.2;8-104-237-156;8-108-132-861;Casquillo deslizante;8/10X8;4ST;170;;Lista Bosch;171;;;;;;;;;B
+1.3.3.2;8-104-237-156;8-104-227-819;Muelle de hojas para bloquear de capsulas;;18ST;170;;Lista Bosch;171;;;;;Muelle de hojas para bloqueo de cápsulas (18 uds);Clasificación;Media;Retiene la cápsula en cada cavidad durante la clasificación (común a todos los formatos);A
+1.3.3.2;8-104-237-156;8-108-106-456;Muelle de compresión;0,63/7,27X31;2ST;170;;Lista Bosch;171;;;;;;;;;A
+1.3.3.2;8-104-237-156;8-104-233-110;Perno;D8H9X143;2ST;170;;Lista Bosch;171;;;;;;;;;B
+1.3.3.2;8-104-237-156;8-104-233-018;Leva para liberación cápsula;;2ST;170;;Lista Bosch;171;;;;;;;;;B
+1.3.3.2;8-104-237-156;8-104-237-236;Pasador clasificador, tamaño de la cápsula 2;;2ST;170;;Lista Bosch;171;;;;;;;;;A
+1.3.3.3;8-104-232-962;8-104-236-532;Guía de cápsulas;;1ST;172;;Lista Bosch;173;;;;;;;;;B
+1.3.4;8-104-322-253;8-104-322-233;Formato de segmento, tamaño de cápsula 3;;1ST;174;;Lista Bosch;;;;;;;;;;
+1.3.4;8-104-322-253;8-104-237-157;Formato de clasificación, tamaño de cápsula 3;;1ST;174;;Lista Bosch;;;;;;;;;;
+1.3.4;8-104-322-253;8-104-232-963;Expulsión de cápsulas conformes del formato de cápsula 3;;2ST;174;;Lista Bosch;;;;;;;;;;
+1.3.4.1;8-104-322-233;8-108-219-770;Perno enchufable, tamaño de cápsula 3;;2ST;175;;Lista Bosch;176;;;;;;;;;A
+1.3.4.2;8-104-237-157;8-104-233-017;Cancamo;;2ST;177;;Lista Bosch;178;;;;;;;;;B
+1.3.4.2;8-104-237-157;8-108-132-861;Casquillo deslizante;8/10X8;4ST;177;;Lista Bosch;178;;;;;;;;;B
+1.3.4.2;8-104-237-157;8-104-227-819;Muelle de hojas para bloquear de capsulas;;18ST;177;;Lista Bosch;178;;;;;Muelle de hojas para bloqueo de cápsulas (18 uds);Clasificación;Media;Retiene la cápsula en cada cavidad durante la clasificación (común a todos los formatos);A
+1.3.4.2;8-104-237-157;8-108-106-456;Muelle de compresión;0,63/7,27X31;2ST;177;;Lista Bosch;178;;;;;;;;;A
+1.3.4.2;8-104-237-157;8-104-233-110;Perno;D8H9X143;2ST;177;;Lista Bosch;178;;;;;;;;;B
+1.3.4.2;8-104-237-157;8-104-233-018;Leva para liberación cápsula;;2ST;177;;Lista Bosch;178;;;;;;;;;B
+1.3.4.2;8-104-237-157;8-104-237-237;Pasador clasificador, tamaño de la cápsula 3;;2ST;177;;Lista Bosch;178;;;;;;;;;A
+1.3.4.3;8-104-232-963;8-104-236-533;Guía de cápsulas;;1ST;179;;Lista Bosch;180;;;;;;;;;B
+1.3.5;8-104-322-400;8-108-140-300;Anillo en O;355X4;1ST;181;;Lista Bosch;;;;;;Anillo en O del disco dosificador ajustable 355X4;Estación dosificadora;Media;Sella el disco dosificador (mismo para tamaños 0, 1, 2 y 3);A
+1.3.5;8-104-322-400;8-104-235-370;Tornillo hexagonal con collar;M8X30;6ST;181;;Lista Bosch;;;;;;;;;;B
+1.3.5;8-104-322-400;8-104-233-813;Punzón de ajuste, tamaño de cápsulas 0;;2ST;181;;Lista Bosch;;;;;;Punzón de ajuste del disco dosificador (2 uds);Estación dosificadora;Media;Reglaje del disco dosificador por tamaño de cápsula;A
+1.3.6;8-104-322-401;8-108-140-300;Anillo en O;355X4;1ST;182;;Lista Bosch;;;;;;Anillo en O del disco dosificador ajustable 355X4;Estación dosificadora;Media;Sella el disco dosificador (mismo para tamaños 0, 1, 2 y 3);A
+1.3.6;8-104-322-401;8-104-235-370;Tornillo hexagonal con collar;M8X30;6ST;182;;Lista Bosch;;;;;;;;;;B
+1.3.6;8-104-322-401;8-104-233-814;Punzón de ajuste, tamaño de cápsulas 1;;2ST;182;;Lista Bosch;;;;;;;;;;A
+1.3.7;8-104-322-402;8-108-140-300;Anillo en O;355X4;1ST;183;;Lista Bosch;;;;;;Anillo en O del disco dosificador ajustable 355X4;Estación dosificadora;Media;Sella el disco dosificador (mismo para tamaños 0, 1, 2 y 3);A
+1.3.7;8-104-322-402;8-104-233-787;Tornillo hexagonal con collar;M8X26;6ST;183;;Lista Bosch;;;;;;;;;;B
+1.3.7;8-104-322-402;8-104-233-815;Punzón de ajuste, tamaño de cápsulas 2;;2ST;183;;Lista Bosch;;;;;;;;;;A
+1.3.8;8-104-322-403;8-108-140-300;Anillo en O;355X4;1ST;184;;Lista Bosch;;;;;;Anillo en O del disco dosificador ajustable 355X4;Estación dosificadora;Media;Sella el disco dosificador (mismo para tamaños 0, 1, 2 y 3);A
+1.3.8;8-104-322-403;8-104-233-787;Tornillo hexagonal con collar;M8X26;6ST;184;;Lista Bosch;;;;;;;;;;B
+1.3.8;8-104-322-403;8-104-233-816;Punzón de ajuste, tamaño de cápsulas 3;;2ST;184;;Lista Bosch;;;;;;;;;;A
+1.3.9;8-104-232-321;8-104-233-801;Pistón de compresión;;108ST;185;;Lista Bosch;186;Sí;;;;Pistón de compresión (juego de 108 uds);Estación dosificadora;Media;"Compacta el polvo en los taladros del disco; identificados con S (disco fijo) o V (disco ajustable) + formato";B
+1.3.10;8-104-232-331;8-104-233-807;Pistón de compresión;;108ST;187;;Lista Bosch;;;;;;Pistón de compresión (juego de 108 uds);Estación dosificadora;Media;"Compacta el polvo en los taladros del disco; identificados con S (disco fijo) o V (disco ajustable) + formato";B
+1.3.11;8-104-232-332;8-104-233-808;Pistón de compresión;;108ST;188;;Lista Bosch;;;;;;Pistón de compresión (juego de 108 uds);Estación dosificadora;Media;"Compacta el polvo en los taladros del disco; identificados con S (disco fijo) o V (disco ajustable) + formato";B
+1.3.12;8-104-232-333;8-104-233-809;Pistón de compresión;;108ST;189;;Lista Bosch;;;;;;Pistón de compresión (juego de 108 uds);Estación dosificadora;Media;"Compacta el polvo en los taladros del disco; identificados con S (disco fijo) o V (disco ajustable) + formato";B
+1.3.13;8-104-322-291;8-104-307-911;Corredera;;6ST;190;;Lista Bosch;191;Sí;;;;Corredera (chapa de empujador) formato 1 (6 uds);Estación dosificadora;Media;Chapas de empujador del tamaño de cápsula 1;B
+1.3.14;8-104-236-980;8-104-233-865;Pistón de compresión;;18ST;192;;Lista Bosch;193;;;;;Pistón de compresión del deflector (18 uds) e inserto;Estación dosificadora;Media;Piezas de formato del deflector;B
+1.3.14;8-104-236-980;8-104-236-680;Inserto tamaño de cápsula 0;;1ST;192;;Lista Bosch;193;;;;;Pistón de compresión del deflector (18 uds) e inserto;Estación dosificadora;Media;Piezas de formato del deflector;B
+1.3.15;8-104-236-981;8-104-233-861;Pistón de compresión;;18ST;194;;Lista Bosch;;;;;;;;;;B
+1.3.15;8-104-236-981;8-104-236-681;Inserto tamaño de cápsula 1;;1ST;194;;Lista Bosch;;;;;;;;;;B
+1.3.16;8-104-236-982;8-104-233-862;Pistón de compresión;;18ST;195;;Lista Bosch;;;;;;;;;;B
+1.3.16;8-104-236-982;8-104-236-682;Inserto tamaño de cápsula 2;;1ST;195;;Lista Bosch;;;;;;;;;;B
+1.3.17;8-104-236-983;8-104-233-863;Pistón de compresión;;18ST;196;;Lista Bosch;;;;;;;;;;B
+1.3.17;8-104-236-983;8-104-236-683;Inserto tamaño de cápsula 3;;1ST;196;;Lista Bosch;;;;;;;;;;B
+1.1.1.28;8-104-322-024;8-104-307-135;Cubierta del embudo;;;105;;Llamada de dibujo;105;Sí;;;;;;;;
+1.1.1.28;8-104-322-024;8-104-307-136;Perno de apriete;;;105;;Llamada de dibujo;105;Sí;;;;;;;;
+1.1.1.28;8-104-322-024;8-104-308-204;Perno con resalto;;2ST;105;;Llamada de dibujo;105;Sí;;;;;;;;
+1.1.1.28;8-104-322-024;8-108-130-637;Tornillo prisionero;;;105;;Llamada de dibujo;105;Sí;;;;;;;;
+1.1.1.28;8-104-322-024;8-104-307-336;Embudo de aspiración;;;105;;Llamada de dibujo;105;Sí;;;;;;;;
+1.1.1.28;8-104-322-024;8-104-307-333;Corredera de rechazo;;;105;;Llamada de dibujo;105;Sí;;;;;;;;

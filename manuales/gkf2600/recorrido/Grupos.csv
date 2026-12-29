@@ -1,0 +1,110 @@
+﻿Sección;Grupo OEM;Nombre;Páginas de lista PDF;Láminas PDF del grupo
+1;-/-;GKF 2600 FARMACAPSULAS 745632;8;
+1.1;8-104-322-451;Módulos básicos;9;
+1.1.1;8-104-322-444;Despiece de montaje;10, 11;
+1.1.1.1;8-104-322-099;Bastidor;12;13, 14
+1.1.1.1.1;8-104-322-161;Puerta de soporte 1 completa;15;
+1.1.1.1.1.1;8-104-309-751;Puerta de soporte 1 izquierda;16;
+1.1.1.1.2;8-104-322-162;Puerta de soporte 2 completa;17;
+1.1.1.1.2.1;8-104-309-752;Puerta de soporte 2 derecha;18;
+1.1.1.1.3;8-104-322-163;Puerta de soporte 3 completa;19;
+1.1.1.1.3.1;8-104-309-753;Puerta de soporte 3 izquierda;20;
+1.1.1.1.4;8-104-322-164;Puerta de soporte 4 completa;21;
+1.1.1.1.4.1;8-104-309-754;Puerta de soporte 4 derecha;22;
+1.1.1.1.5;8-104-322-165;Tapa trasera completa;23;
+1.1.1.2;8-104-322-097;Cabina;24;25, 26, 27, 28
+1.1.1.2.1;8-104-322-101;Mecanismo de puerta;29;30
+1.1.1.2.2;8-104-322-096;Puerta de protección;31;
+1.1.1.3;8-104-309-818;Claxon;32;33
+1.1.1.4;8-104-322-002;Cubierta de tubo de alimentación;34;
+1.1.1.5;8-104-322-030;Accionamiento principal (grupo básico);35, 36;37
+1.1.1.5.1;8-108-136-806;Polea tensora M60/120-0;38;
+1.1.1.5.2;8-108-116-051;Barra articulada-A;39;
+1.1.1.5.3;8-108-116-051;Barra articulada-A;40;
+1.1.1.6;8-104-322-031;Accionamiento de la estación de dosificación de polvo (grupo básico);41;42
+1.1.1.6.1;8-104-235-196;Leva para corredera;43;
+1.1.1.6.2;8-108-136-806;Polea tensora M60/120-0;44;
+1.1.1.7;8-104-322-107;Accionamiento estación de dosificación de polvo, grupo de complemento;45;46
+1.1.1.8;8-104-322-010;Grupo básico concentricidad de segmento;47;48
+1.1.1.8.1;8-104-307-064;Fijador parte inferior, compl.;49;
+1.1.1.9;8-104-322-014;Leva de segmento;50;51
+1.1.1.10;8-104-322-120;Accionamiento alimentación del polvo;52;53
+1.1.1.11;8-104-322-118;Alimentación del polvo (grupo básico);54;55
+1.1.1.12;8-104-322-104;Consulta a la tolva de polvo;56;57
+1.1.1.13;8-104-309-884;Sensor;58;59
+1.1.1.14;8-104-324-975;Estación de clasificación con estación de separación completa;60;61, 62, 63
+1.1.1.14.1;8-104-233-015;Soporte de magazines;64;
+1.1.1.14.2;8-104-322-055;Bloque de separación de la primera estación;65;66
+1.1.1.14.3;8-104-322-054;Bloque de separación de la segunda estación;67;68
+1.1.1.15;8-104-322-053;Estación de clasificación con ASB (grupo complementario);69;70
+1.1.1.15.1;8-104-322-051;Habilitación de cápsulas en el almacén;71;72
+1.1.1.16;8-104-322-190;Vacío de la estación de separación estándar;73;74
+1.1.1.16.1;8-108-136-294;Filtro de vacio;75;
+1.1.1.17;8-104-322-066;Accionamiento de leva de la estación de separación;76;77
+1.1.1.18;8-104-322-106;Estación de dosificación de polvo del grupo básico;78;79, 80
+1.1.1.18.1;8-104-322-108;Anillo básico completo;81;82
+1.1.1.18.2;8-104-322-109;Aspiración;83;84
+1.1.1.19;8-104-322-113;Soporte para rascador completo;85;86
+1.1.1.20;8-104-309-887;Sistema de alojamiento de corredera;87;88
+1.1.1.21;8-104-322-112;Regulación del disco dosificador arriba;89;90
+1.1.1.22;8-104-322-105;Guía de punzón completa;91;92
+1.1.1.23;8-104-322-122;Campana de traspaso;93;94
+1.1.1.24;8-104-322-123;Campana alojamiento de pistones de compresión;95;96
+1.1.1.25;8-104-309-885;Brida completa con corredera (grupo básico);97;98
+1.1.1.26;8-104-232-782;Exploración nivel de polvo;99;100, 101
+1.1.1.27;8-104-322-022;Expulsión de cápsulas defectuosas;102;103
+1.1.1.28;8-104-322-024;Cápsula defectuosa de la estación 7 (grupo complementario);104;105
+1.1.1.29;8-104-322-042;Estación de cierre (grupo básico);106;107
+1.1.1.30;8-104-322-040;Estación de cierre de cápsulas con exploración (grupo complementario);108;109
+1.1.1.31;8-104-232-538;Estación de cerrado, grupo de complemento;110;111
+1.1.1.32;8-104-322-036;Expulsión de cápsulas conformes (grupo básico);112;113
+1.1.1.33;8-104-322-080;Expulsión de cápsulas conformes (grupo complementario de la expulsión de cápsula única);114;115
+1.1.1.34;8-104-322-069;Expulsión de cápsulas conformes (grupo complementario);116;117
+1.1.1.35;8-104-322-033;Estación de limpieza de segmentos grupo básico;118;119, 120
+1.1.1.35.1;8-104-237-408;Portatoberas;121;
+1.1.1.36;8-104-322-041;Estación de limpieza de segmentos reforzada (grupo complementario);122;123
+1.1.1.37;8-104-322-086;Grupo neumático (grupo básico);124;125, 126, 127
+1.2;8-104-322-481;Módulos estándar específicos al pedido;128;
+1.2.1;8-104-322-032;Accionamiento de la estación dosificadora desconectable (grupo complementario);129;130
+1.2.2;8-104-198-957;Accionamiento de la estación dosificadora desconectable (grupo complementario);131;
+1.2.3;8-104-322-136;Unidad neumática de la suspensión de comprensión;132;133
+1.2.4;8-104-322-137;Campana de la suspensión neumática;134;135
+1.2.5;8-104-323-111;Regulación del disco dosificador por motor (grupo complementario);136;137
+1.2.6;8-104-198-956;Regulación eléctrica del disco dosificador (grupo complementario);138;
+1.2.7;8-104-322-117;Agitador de polvo completo con tornillo sinfín;139;140
+1.2.7.1;8-104-322-308;Árbol mezclador completo;141;
+1.2.8;8-104-322-083;Exploración de la parte superior;142;143
+1.2.9;8-104-309-896;Transportador de cápsulas vacías;144;145, 146, 147
+1.2.10;8-104-232-441;Bomba de vacío;148;149
+1.2.10.1;8-108-169-805;Bomba de vacío ELMO-G;150;
+1.2.11;8-104-231-063;Manguera de la aspiradora de polvo completa;151;
+1.3;8-104-322-483;Módulos de formato;152;
+1.3.1;8-104-322-250;Piezas de formato tamaño de cápsula 0;153;
+1.3.1.1;8-104-322-230;Formato de segmento, tamaño de cápsula 0;154;155
+1.3.1.2;8-104-237-154;Formato de clasificación, tamaño de cápsula 0;156;157
+1.3.1.3;8-104-232-960;Expulsión de cápsulas conformes del formato de cápsula 0;158;159
+1.3.2;8-104-322-251;Piezas de formato, tamaño de cápsula 1;160;
+1.3.2.1;8-104-322-231;Formato de segmento, tamaño de cápsula 1;161;162
+1.3.2.2;8-104-237-155;Formato de clasificación, tamaño de cápsula 1;163;164
+1.3.2.3;8-104-232-961;Expulsión de cápsulas conformes del formato de cápsula 1;165;166
+1.3.3;8-104-322-252;Piezas de formato tamaño de cápsula 2;167;
+1.3.3.1;8-104-322-232;Formato de segmento, tamaño de cápsula 2;168;169
+1.3.3.2;8-104-237-156;Formato de clasificación, tamaño de cápsula 2;170;171
+1.3.3.3;8-104-232-962;Expulsión de cápsulas conformes del formato de cápsula 2;172;173
+1.3.4;8-104-322-253;Piezas de formato, tamaño de cápsula 3;174;
+1.3.4.1;8-104-322-233;Formato de segmento, tamaño de cápsula 3;175;176
+1.3.4.2;8-104-237-157;Formato de clasificación, tamaño de cápsula 3;177;178
+1.3.4.3;8-104-232-963;Expulsión de cápsulas conformes del formato de cápsula 3;179;180
+1.3.5;8-104-322-400;Disco dosificador ajustable tamaño de cápsula 0;181;
+1.3.6;8-104-322-401;Disco dosificador ajustable, tamaño de cápsula 1;182;
+1.3.7;8-104-322-402;Disco dosificador ajustable tamaño de cápsula 2;183;
+1.3.8;8-104-322-403;Disco dosificador ajustable, tamaño de cápsula 3;184;
+1.3.9;8-104-232-321;Pistón de compresión fijo tamaño de cápsula 1, ajustable tamaño de cápsula 0;185;186
+1.3.10;8-104-232-331;Pistón de compresión, disco dosificador ajustable, tamaño de cápsula 1;187;
+1.3.11;8-104-232-332;Pistón de compresión, disco dosificador ajustable, tamaño de cápsula 2;188;
+1.3.12;8-104-232-333;Pistón de compresión, disco dosificador ajustable, tamaño de cápsula 3;189;
+1.3.13;8-104-322-291;Chapas de empujador para el formato de cápsula 1;190;191
+1.3.14;8-104-236-980;Piezas de formato para el deflector tamaño de la cápsula 0;192;193
+1.3.15;8-104-236-981;Piezas de formato para el deflector, tamaño de cápsula 1;194;
+1.3.16;8-104-236-982;Piezas de formato para el deflector tamaño de la cápsula 2;195;
+1.3.17;8-104-236-983;Piezas de formato para el deflector, tamaño de la cápsula 3;196;

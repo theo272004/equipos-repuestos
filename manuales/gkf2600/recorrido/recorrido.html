@@ -1,0 +1,42 @@
+<div id="guide" hidden>
+ <div class="ghead"><button id="gbrand" aria-label="Inicio del recorrido">GKF 2600 <span>Farmacápsulas</span></button>
+ <div class="grow"></div><button id="cases">Cambiar recorrido</button><button id="gExplore">Explorar máquina</button><button id="gFull" title="Pantalla completa" aria-label="Pantalla completa"></button></div>
+ <div id="start">
+  <div id="startArt"><img id="startImg" alt="Vista general Bosch, manual página 66"><button id="openMachine">Abrir el plano de la máquina</button></div>
+  <div id="startText">
+   <small>Manual interactivo &nbsp; / &nbsp; Bosch</small>
+   <h1>Sigue una cápsula</h1>
+   <p>Elige un recorrido para ver qué pasa dentro de la máquina. Puedes pausarlo y avanzar paso a paso.</p>
+   <div id="pathList"></div>
+   <div id="startAudio"></div>
+  </div>
+ </div>
+ <div id="work" hidden>
+  <div id="view">
+   <div class="tools"><button id="playView">Corte animado</button><button id="animated3d">3D</button><button id="paperView">Plano Bosch</button><div class="grow"></div><button id="solidView">Ver en 3D ↗</button></div>
+   <div id="drawing"></div>
+   <div id="cue"></div>
+  </div>
+  <div id="explain">
+   <div id="exTop"><small id="position"></small><button id="stepIndex" title="Elegir paso"></button></div>
+   <h1 id="headline"></h1>
+   <p id="description"></p>
+   <div id="detail"></div>
+   <div id="branch"></div>
+   <div class="grow"></div>
+   <div id="locator"><div id="mini"></div><div id="locInfo"><small>Seguimiento</small><strong id="status"></strong><span id="kind"></span></div></div>
+   <button id="gSource"></button>
+  </div>
+ </div>
+ <div id="player" hidden>
+  <div id="track"><span id="time"></span><input id="seek" type="range" min="0" max="1000" step="1" aria-label="Avance del paso"><span id="endTime"></span></div>
+  <div id="buttons">
+   <button id="gPlay"></button><button id="repeat" aria-label="Repetir paso" title="Repetir paso"></button><button id="sound" aria-label="Narración"></button>
+   <select id="speed" aria-label="Velocidad" title="Velocidad de reproducción"><option value=".5">0,5×</option><option value=".75">0,75×</option><option selected value="1">1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select>
+   <div class="grow"></div>
+   <button id="stepBack" aria-label="Paso anterior"></button>
+   <button id="stepForward"></button>
+  </div>
+ </div>
+ <dialog id="chapters"><div class="chapterTitle"><strong>Ir a un paso</strong><button id="xChapters" aria-label="Cerrar índice"></button></div><div id="choices"></div></dialog>
+</div>

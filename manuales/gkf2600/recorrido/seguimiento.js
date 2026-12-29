@@ -1,0 +1,194 @@
+// La cámara sigue un orificio de la primera línea. Se conserva el sistema local del modelo.
+// El ámbar es una ayuda de seguimiento en proyección, no un material de fabricación.
+let baseGLB
+async function modeloCompartido(loader){
+ if(!baseGLB)baseGLB=new loader().loadAsync(asset('GKF2600.glb')).catch(err=>{baseGLB=null;throw err})
+ return (await baseGLB).scene.clone(true)
+}
+async function seguidor3D(){
+ const [T,{OrbitControls},{GLTFLoader}]=await Promise.all([import('three'),import('orbit'),import('loader')])
+ const machine=await modeloCompartido(GLTFLoader),stage=$('drawing'),base=new T.Scene(),mark=new T.Scene()
+ const cam=new T.OrthographicCamera(-60,60,60,-60,.5,2000),renderer=new T.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:true})
+ const view=renderer.domElement,controls=new OrbitControls(cam,view),vec=(x=0,y=0,z=0)=>new T.Vector3(x,y,z)
+ controls.enableDamping=false;controls.minZoom=.2;controls.maxZoom=9;controls.screenSpacePanning=true
+ renderer.setClearColor(0xffffff);renderer.autoClear=false
+ const light=(scene)=>{let d=new T.DirectionalLight(0xffffff,2.05);d.position.set(-50,95,52);scene.add(new T.HemisphereLight(0xffffff,0xf4eee2,1.9),d)}
+ light(base);light(mark);base.add(machine)
+ let stageParts=[],edge=new T.LineBasicMaterial({color:0x383d39,transparent:true,opacity:.72}),weak=new T.LineBasicMaterial({color:0x696d67,transparent:true,opacity:.3})
+ const white=new T.MeshStandardMaterial({color:0xe1e3df,roughness:.95,metalness:.07,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})
+ const glass=new T.MeshStandardMaterial({color:0xe7e9e8,transparent:true,opacity:.21,depthWrite:false})
+ const motion=new T.MeshStandardMaterial({color:0x92988f,roughness:.83,metalness:.12,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})
+ machine.traverse(o=>{if(o.isMesh){stageParts.push(o);o.visible=false;o.material=white}})
+ 
+ function shell(r,cy,up,color){
+  let profile=[]
+  for(let i=0;i<=12;i++){let a=(1-i/12)*Math.PI/2;profile.push(new T.Vector2(r*Math.cos(a),up*(cy+r*Math.sin(a))))}
+  profile.push(new T.Vector2(r,up*-.33),new T.Vector2(r-.13,up*-.33),new T.Vector2(r-.13,up*cy))
+  let obj=new T.Mesh(new T.LatheGeometry(profile,48),new T.MeshStandardMaterial({color,roughness:.44,side:T.DoubleSide}))
+  let rim=new T.Mesh(new T.TorusGeometry(r,.057,8,48),new T.MeshBasicMaterial({color:0x6a370c}))
+  rim.rotation.x=Math.PI/2;rim.position.y=-.33*up;obj.add(rim)
+  mark.add(obj);return obj
+ }
+ let tapa=shell(1.78,2.56,1,0xf5a032),cuerpo=shell(1.56,5.25,-1,0xf8c375)
+ const otraTapa=shell(1.78,2.56,1,0xa4aaa2),otroCuerpo=shell(1.56,5.25,-1,0xd0d4ce)
+ let dose=new T.Mesh(new T.CylinderGeometry(1.23,1.23,4.8,40),new T.MeshStandardMaterial({color:0x875821}));mark.add(dose)
+ const station=(z,r,h,dx=0)=>{let a=(2-z)*Math.PI/6;return vec(-Math.sin(a)*r+dx*Math.cos(a),h,-Math.cos(a)*r-dx*Math.sin(a))}
+ let id='',z=0,height=90,zoomCenter,active=[],pending=false,caseId=0
+ let overlay=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ overlay.setAttribute('class','labels3d')
+ function caption(obj,name,side,dy){
+  if(!obj.visible)return ''
+  let p=obj.position.clone().project(cam),w=stage.clientWidth,h=stage.clientHeight
+  let x=(p.x+1)*w/2,y=(1-p.y)*h/2
+  if(x<0||y<0||x>w||y>h)return ''
+  let x2=side<0?Math.min(x-30,w*.22):Math.max(x+30,w*.78),y2=Math.min(h-15,Math.max(17,y+dy))
+  if(x2<65||x2>w-65)return ''
+  let align=side<0?'end':'start',at=x2+side*7
+  return '<path d="M'+x+' '+y+'L'+(x2-side*16)+' '+y2+'H'+x2+'" fill="none" stroke="white" stroke-width="3"/><path d="M'+x+' '+y+'L'+(x2-side*16)+' '+y2+'H'+x2+'" fill="none" stroke="#874715" stroke-width="1.1"/><text x="'+at+'" y="'+(y2+5)+'" text-anchor="'+align+'" stroke="#fff" stroke-width="4" paint-order="stroke" fill="#68350a" font-size="'+(w<600?13:16)+'" font-weight="600">'+name+'</text>'
+ }
+ function draw(){
+  if(!view.isConnected||!stage.clientWidth||!stage.clientHeight)return
+  renderer.clear();renderer.render(base,cam);renderer.clearDepth();renderer.render(mark,cam)
+  let whole=tapa.visible&&cuerpo.visible&&tapa.position.distanceTo(cuerpo.position)<1
+  overlay.innerHTML=(whole?caption(tapa,'Cápsula',-1,-29):caption(tapa,'Tapa',-1,-38)+caption(cuerpo,'Cuerpo',1,34))+caption(dose,'Dosis',1,-40)+caption(otraTapa,'Línea 2',1,-55)
+ }
+ function flag(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;draw()})}}
+ function resize(){
+  if(!view.isConnected)return
+  let w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return
+  let hh=Math.max(height,height*1.27*h/w)
+  renderer.setPixelRatio(Math.min(1.6,window.devicePixelRatio||1));renderer.setSize(w,h,false)
+  cam.top=hh/2;cam.bottom=-hh/2;cam.left=-hh*w/h/2;cam.right=-cam.left;cam.updateProjectionMatrix();flag()
+ }
+ new ResizeObserver(resize).observe(stage);controls.addEventListener('change',flag)
+ function config(){
+  let r=102.65,h=37,angle=.45,e=z+.98; height=58
+  if(z==1){
+   if(id=='tolva'){height=157;h=139}
+   if(id=='bloqueo'){height=87;h=80}
+   if(id=='orienta'||id=='asiento'){h=52;height=60}
+  }
+  if(z===3){h=54;height=76}
+  if([4,6,8].includes(z)){height=76;r=114;angle=.82;e=z+1.69}
+  if(z==5){
+   r=119;e=z+2;h=44;height=57
+   if(id=='polvo'){r=170;h=126;height=228}
+   if(id=='comprime'){e=8;r=172;h=68;height=142;angle=1.23}
+  }
+  if(z==7){h=40;height=70;e=5.48;angle=.3}
+  if(id=='estribo'){h=17;r=100;height=42;e=5.98;angle=.28}
+  if(z==9){h=43;angle=.31;height=62;e=10.72}
+  if(z==10||z==11){e=z+2.4;r=125;h=46;height=100}
+  if(z==12){height=98;h=36;e=13.48}
+  if(id=='mapa'){h=17;height=319;angle=2.6;e=8}
+  zoomCenter=id=='mapa'?vec(0,h,0):station(z,r,h)
+  cam.position.copy(zoomCenter).addScaledVector(station(e,1,angle),400)
+  cam.zoom=1;controls.target.copy(zoomCenter);controls.update()
+  resize()
+ }
+ function setup(s,kind){
+  id=s[0];z=s[1];caseId=kind;active=[];stage.replaceChildren(view,overlay)
+  for(let o of stageParts){
+   let {est,mov,label,ref}=o.userData
+   o.visible=id=='mapa'?est==14||['upper','lower'].includes(mov):est==z
+   if(id=='estribo')o.visible=ref=='8-104-308-177'
+   if(id=='linea')o.visible=est==2&&['upper','lower','vac'].includes(mov)
+   if(z==1&&['asiento','orienta','bloqueo'].includes(id)&&label=='Guías de clasificación')o.visible=false
+   if(z==1&&['vacio','fallo'].includes(id)&&!['upper','lower','vac'].includes(mov))o.visible=false
+   if(z==5&&['traspaso','sin5'].includes(id)&&!['upper','lower','gates','disk'].includes(mov)&&label!='Traspaso')o.visible=false
+   if(z==5&&id=='comprime'&&!(mov=='disk'||mov=='gates'||mov=='press'&&/^(Compresión|Traspaso)/.test(label)))o.visible=false
+   if(z==5&&id=='polvo'&&mov=='press')o.visible=false
+   if(!o.visible)continue
+   active.push(o)
+   const ghost=id!='mapa'&&(/Depósito|Embudo|Cubierta|Bloque orientador|Almacén|Guía de salida/.test(label)||z==5&&mov=='disk'||z==5&&id=='comprime'&&mov=='press')
+   o.material=ghost?glass:mov&&!['upper','lower','torre','feed'].includes(mov)?motion:white
+   if(!o.edge&&o.geometry.attributes.position.count<100000){
+    o.edge=new T.LineSegments(new T.EdgesGeometry(o.geometry,35),edge);o.add(o.edge)
+   }
+   if(o.edge)o.edge.material=ghost?weak:edge
+  }
+  config()
+ }
+ function update(t){
+  const smooth=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},f=(a,b)=>smooth((t-a)/(b-a)),pulse=(a,b,c,d)=>f(a,b)-f(c,d)
+  const failed=caseId==1,late=caseId==2
+  const lift=z==7?21*pulse(.26,.58,.73,.94):z==9?9*pulse(.17,.53,.68,.96):z==10&&!late||z==11?30*pulse(.1,.47,.57,.88):z==12?19*pulse(.16,.41,.72,.94):0
+  const map=id=='mapa',at=map?Math.max(0,Math.min(1,(t-.23)/.62))*(failed?6:11):0,from=Math.floor(at),step=from+smooth((at-from-.47)/.53),portion=step-from
+  const ring=i=>((i-1)%12+1>=4&&(i-1)%12+1<=8)?24:0
+  for(let o of active){
+   let {est,mov,label}=o.userData
+   o.position.set(0,0,0);o.rotation.set(0,0,0)
+   if(map&&['upper','lower','torre'].includes(mov)){
+    o.rotation.y=-step*Math.PI/6
+    if(mov=='lower')o.position.copy(station(est+step,(1-portion)*ring(est+from)+portion*ring(est+from+1)-ring(est),0))
+   }
+   if(mov=='upper'&&z==9&&id=='alinea')o.position.copy(station(z,-20*(1-f(.18,.74)),0))
+   if(mov=='upper'&&z==4)o.position.copy(station(z,24*(1-f(.15,.8)),0))
+   if(mov=='lift'&&id!='estribo')o.position.y=lift
+   if(mov=='mag')o.position.y=-3*pulse(.04,.29,.81,.99)
+   if(mov=='slide')o.position.copy(station(z,-7*pulse(.1,.58,.8,.97),0))
+   if(mov=='sense'&&z==3)o.position.y=-6*pulse(.13,.48,.7,.91)
+   if(mov=='disk'&&id=='comprime'){
+    const u=Math.min(4.999,f(.04,.93)*5),j=Math.floor(u),a=(j+(j===4?0:smooth((u-j-.8)/.2)))*Math.PI/3
+    o.rotation.y=a;o.position.x=172*(1-Math.cos(a));o.position.z=172*Math.sin(a)
+   }
+   if(mov=='screw'){let a=t*12*Math.PI;o.rotation.y=a;o.position.x=172*(1-Math.cos(a));o.position.z=172*Math.sin(a)}
+   if(mov=='press'&&id=='comprime'&&label.startsWith('Compresión')){
+    let j=+label.slice(-1)-1,u=Math.min(4.999,f(.04,.93)*5)-j
+    o.position.y=-10*(smooth((u-.15)/.31)-smooth((u-.53)/.26))
+   }
+   if(mov=='press'&&id=='traspaso'&&label=='Traspaso')o.position.y=-17*pulse(.31,.54,.58,.76)
+   if(mov=='gates'&&id=='traspaso')o.position.z=6*pulse(.12,.29,.76,.9)
+  }
+  let upperR=102.65,lowerR=upperR+ring(z),yc=42.6,yb=33.9,ang=0
+  if(z==1){
+   yc=id=='tolva'?185-f(.1,.9)*91:id=='bloqueo'?94-38*f(.15,.67):id=='orienta'?56:id=='asiento'?56-13.4*f(.32,.86):42.6
+   ang=id=='tolva'||id=='bloqueo'?Math.PI:id=='orienta'?Math.PI+Math.PI*.5*f(.13,.7):id=='asiento'?-Math.PI*.5*(1-f(.29,.63)):0
+   yb=yc-(id=='vacio'?8.7*f(.25,.71):0)
+  }
+  if(z==4)upperR+=24*(1-f(.15,.8))
+  if(z==7&&failed)yc+=14*f(.33,.6)+6*f(.64,.92)
+  if(failed){yb=yc;lowerR=upperR}
+  if(z==9&&id=='alinea')upperR-=20*(1-f(.18,.74))
+  if(id=='cierra')yb+=8.7*f(.17,.53)
+  if(id=='sale'){
+   let slide=f(.46,.94)
+   upperR+=68*slide;lowerR=upperR;yb=yc=42.6+17*f(.1,.46)-12*slide;ang=-1.28*smooth(slide*2)
+  }
+  if(id=='aspira')yc+=12*f(.3,.75)
+  if(map){
+   upperR=102.65;lowerR=upperR+(failed?0:(1-portion)*ring(1+from)+portion*ring(2+from))
+   yb=failed||step>8?yc:33.9
+  }
+  let place=map?step+1:z
+  tapa.position.copy(station(place,upperR,yc));cuerpo.position.copy(station(place,lowerR,yb))
+  tapa.visible=id!='estribo'&&!(failed&&id=='retira'&&t>.87)&&!(id=='sale'&&t>.97)&&!(id=='aspira'&&t>.78)&&!(z>10&&!late)
+  cuerpo.visible=tapa.visible&&!(late&&z>=9)
+  for(let obj of [tapa,cuerpo])obj.quaternion.setFromAxisAngle(station(z+3,1,0),ang)
+  dose.visible=id=='comprime'||id=='traspaso'
+  if(id=='traspaso')dose.position.copy(station(5,126.65,43-12*f(.31,.54)))
+  if(id=='comprime'){
+   let u=Math.min(4.999,f(.04,.93)*5),j=Math.floor(u),theta=(j+1+(j===4?0:smooth((u-j-.8)/.2)))*Math.PI/3
+   dose.position.set(172-45.35*Math.cos(theta),43,45.35*Math.sin(theta))
+  }
+  otraTapa.visible=otroCuerpo.visible=id=='linea'||z==11&&t<.98
+  if(id=='linea'){
+   otraTapa.position.copy(station(2,97.35,60-17.4*f(.16,.51)))
+   otroCuerpo.position.copy(otraTapa.position);otroCuerpo.position.y-=8.7*f(.53,.85)
+   otraTapa.rotation.set(0,0,0);otroCuerpo.rotation.set(0,0,0)
+  }
+  if(z==11){
+   const slide=f(.46,.94)
+   otraTapa.position.copy(station(11,97.35+68*slide,42.6+17*f(.1,.46)-12*slide))
+   otroCuerpo.position.copy(otraTapa.position)
+   for(let o of [otraTapa,otroCuerpo])o.quaternion.setFromAxisAngle(station(z+3,1,0),-1.28*smooth(slide*2))
+  }
+  if(id=='comprime'){tapa.visible=false;cuerpo.visible=false}
+  if(map){
+   if(!failed&&step>8.9||failed&&step>5.9){tapa.visible=false;cuerpo.visible=false}
+   if(late&&step>7.95){cuerpo.visible=false;tapa.visible=step<10.9}
+  }
+  flag()
+ }
+ return {setup,update,config}
+}

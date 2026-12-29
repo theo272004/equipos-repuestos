@@ -1,0 +1,634 @@
+1
+00:00:00,000 --> 00:00:03,490
+La pieza que sujeta las cápsulas se llama segmento.
+
+2
+00:00:03,490 --> 00:00:08,007
+Tiene dos partes. Una lleva las tapas y la otra lleva los cuerpos.
+
+3
+00:00:08,007 --> 00:00:10,949
+Observa los números impresos en la torreta.
+
+4
+00:00:10,949 --> 00:00:13,618
+El recorrido se lee en sentido horario.
+
+5
+00:00:13,618 --> 00:00:16,834
+Vamos a seguir una cápsula de la primera línea.
+
+6
+00:00:18,083 --> 00:00:22,087
+Identifica el depósito de cápsulas vacías y la abertura hacia el
+
+7
+00:00:22,087 --> 00:00:26,404
+almacén. El movimiento vertical del almacén favorece que las cápsulas
+
+8
+00:00:26,404 --> 00:00:30,595
+entren en sus canales. Nuestra cápsula ha quedado con la tapa hacia
+
+9
+00:00:30,595 --> 00:00:34,599
+abajo. El clasificador tendrá que invertirla antes de pasarla al
+
+10
+00:00:34,599 --> 00:00:35,162
+segmento.
+
+11
+00:00:36,417 --> 00:00:41,027
+Ahora mira el bloqueo. En el descenso del almacén se libera una cápsula
+
+12
+00:00:41,027 --> 00:00:43,755
+de cada guía hacia el bloque clasificador.
+
+13
+00:00:43,755 --> 00:00:47,326
+La corredera está atrás y deja libre el punto de caída.
+
+14
+00:00:47,326 --> 00:00:51,418
+La cápsula inmediatamente superior queda retenida para el ciclo
+
+15
+00:00:51,418 --> 00:00:52,067
+siguiente.
+
+16
+00:00:53,333 --> 00:00:57,897
+Observa los dos casos del manual. En el de arriba la tapa está hacia
+
+17
+00:00:57,897 --> 00:01:01,656
+arriba. En el de abajo, nuestra cápsula llega invertida.
+
+18
+00:01:01,656 --> 00:01:06,421
+La corredera empuja y el estrechamiento deja pasar al cuerpo, que tiene
+
+19
+00:01:06,421 --> 00:01:09,240
+el diámetro menor. La tapa queda retenida.
+
+20
+00:01:09,240 --> 00:01:12,327
+En ambos casos, el cuerpo termina por delante.
+
+21
+00:01:13,583 --> 00:01:18,303
+La cápsula avanza hasta la guía. El cuerpo entra primero en el orificio
+
+22
+00:01:18,303 --> 00:01:22,889
+del segmento, con la tapa arriba. Aunque está bien orientada, todavía
+
+23
+00:01:22,889 --> 00:01:27,143
+está cerrada. La separación se produce con otro mecanismo, justo
+
+24
+00:01:27,143 --> 00:01:27,608
+debajo.
+
+25
+00:01:28,833 --> 00:01:31,886
+Fíjate en la unión entre la tapa y el cuerpo.
+
+26
+00:01:31,886 --> 00:01:36,159
+El vacío de la zapata actúa por debajo y el pasador acompaña la
+
+27
+00:01:36,159 --> 00:01:40,568
+separación. El cuerpo desciende y la tapa se queda en el segmento
+
+28
+00:01:40,568 --> 00:01:45,112
+superior. Ahora es posible apartar la tapa sin moverla junto con el
+
+29
+00:01:45,112 --> 00:01:45,587
+cuerpo.
+
+30
+00:01:46,833 --> 00:01:50,022
+El mismo segmento llega a la segunda posición.
+
+31
+00:01:50,022 --> 00:01:54,875
+Allí se alimenta otra fila. La cápsula seguida ya entró por la primera
+
+32
+00:01:54,875 --> 00:01:58,826
+línea. La segunda línea trabaja con sus propias cápsulas.
+
+33
+00:01:58,826 --> 00:02:03,540
+Observa que la marca se mantiene en la misma fila durante el avance.
+
+34
+00:02:04,833 --> 00:02:08,868
+El pasador encuentra la tapa en la primera posición del ejemplo.
+
+35
+00:02:08,868 --> 00:02:11,075
+A su lado hay un orificio sin tapa.
+
+36
+00:02:11,075 --> 00:02:14,290
+La exploración comunica esas posiciones al control.
+
+37
+00:02:14,290 --> 00:02:18,703
+Esta comprobación no mide el peso de la dosis ni demuestra por sí sola
+
+38
+00:02:18,703 --> 00:02:20,658
+que la cápsula se haya abierto.
+
+39
+00:02:21,917 --> 00:02:26,033
+Antes de dosificar, los dos alojamientos quedan desplazados.
+
+40
+00:02:26,033 --> 00:02:28,502
+Así queda libre el acceso al cuerpo.
+
+41
+00:02:28,502 --> 00:02:33,373
+Mira la boca abierta. En la configuración de Farmacápsulas, la posición
+
+42
+00:02:33,373 --> 00:02:37,695
+cuatro no tiene estación de llenado de pellets ni de pastillas.
+
+43
+00:02:38,917 --> 00:02:42,403
+Ahora seguimos el polvo que va a entrar en la cápsula.
+
+44
+00:02:42,403 --> 00:02:46,471
+El tornillo alimentador lleva el producto al disco dosificador.
+
+45
+00:02:46,471 --> 00:02:49,118
+El sensor controla el nivel en el anillo.
+
+46
+00:02:49,118 --> 00:02:53,444
+El polvo entra en los taladros. Todavía no cae al cuerpo porque las
+
+47
+00:02:53,444 --> 00:02:55,252
+correderas cierran el fondo.
+
+48
+00:02:56,500 --> 00:03:01,217
+Hemos desplegado el recorrido del disco en línea, como en el dibujo del
+
+49
+00:03:01,217 --> 00:03:05,468
+manual. Observa la misma porción de polvo al pasar por los cinco
+
+50
+00:03:05,468 --> 00:03:09,454
+puntos. En cada uno, la corredera mantiene cerrado el fondo.
+
+51
+00:03:09,454 --> 00:03:14,104
+El pistón comprime y se retira. La profundidad se ajusta por separado.
+
+52
+00:03:14,104 --> 00:03:16,562
+El resultado es una dosis compactada.
+
+53
+00:03:17,833 --> 00:03:21,592
+En el punto de traspaso cambia lo que sucede bajo el disco.
+
+54
+00:03:21,592 --> 00:03:24,585
+El separador impide la entrada de polvo suelto.
+
+55
+00:03:24,585 --> 00:03:28,917
+La corredera se abre y el pistón introduce la dosis compactada en el
+
+56
+00:03:28,917 --> 00:03:33,249
+cuerpo. Cuando termina el traspaso se retira el pistón, se cierra la
+
+57
+00:03:33,249 --> 00:03:36,051
+corredera y la aspiración recoge los restos.
+
+58
+00:03:37,333 --> 00:03:41,463
+En la posición seis no hay dosificador instalado según la ficha de
+
+59
+00:03:41,463 --> 00:03:44,717
+fábrica. El cuerpo lleno y su tapa siguen separados.
+
+60
+00:03:44,717 --> 00:03:47,971
+Observa que cada uno ocupa una trayectoria distinta.
+
+61
+00:03:47,971 --> 00:03:52,101
+El cuerpo lleno no queda en el camino de los botadores de rechazo.
+
+62
+00:03:53,333 --> 00:03:57,837
+Compara los dos alojamientos. A la izquierda está nuestra tapa, abierta
+
+63
+00:03:57,837 --> 00:04:02,276
+por debajo. El botador entra en su hueco y la aspiración no la extrae.
+
+64
+00:04:02,276 --> 00:04:06,589
+A la derecha, el botador encuentra el extremo de una cápsula entera.
+
+65
+00:04:06,589 --> 00:04:09,634
+Al elevarla la pone al alcance de la aspiración.
+
+66
+00:04:10,917 --> 00:04:15,179
+Llegamos a la posición ocho. El manual contempla variantes de llenado,
+
+67
+00:04:15,179 --> 00:04:18,527
+pero la ficha del equipo no marca ningún llenador aquí.
+
+68
+00:04:18,527 --> 00:04:21,754
+Mira dónde está la tapa con respecto al cuerpo lleno.
+
+69
+00:04:21,754 --> 00:04:24,129
+Los dos tendrán que coincidir de nuevo.
+
+70
+00:04:25,417 --> 00:04:29,790
+La parte superior del segmento se desplaza hasta quedar encima de la
+
+71
+00:04:29,790 --> 00:04:34,292
+inferior. Observa el eje común. El contrasoporte está arriba, sobre la
+
+72
+00:04:34,292 --> 00:04:38,858
+tapa. El pasador de cierre está abajo, alineado con el fondo del cuerpo
+
+73
+00:04:38,858 --> 00:04:39,244
+lleno.
+
+74
+00:04:40,500 --> 00:04:45,233
+Sigue el pasador de abajo. El cuerpo, con la dosis dentro, sube y entra
+
+75
+00:04:45,233 --> 00:04:49,500
+en la tapa. El contrasoporte evita que la tapa se levante con el
+
+76
+00:04:49,500 --> 00:04:52,833
+cuerpo. La presión del conjunto acciona el sensor.
+
+77
+00:04:52,833 --> 00:04:55,233
+A continuación el pasador se retira.
+
+78
+00:04:56,500 --> 00:05:01,132
+En la posición diez, el pasador de la primera línea levanta la cápsula
+
+79
+00:05:01,132 --> 00:05:05,830
+conforme. Cuando sale del orificio, la guía la conduce a la canaleta de
+
+80
+00:05:05,830 --> 00:05:09,072
+salida. Aquí termina el viaje de nuestra cápsula.
+
+81
+00:05:09,072 --> 00:05:12,777
+A partir de ahora seguiremos el orificio que dejó vacío.
+
+82
+00:05:14,000 --> 00:05:18,054
+La segunda línea tiene su propia expulsión en la posición once.
+
+83
+00:05:18,054 --> 00:05:22,365
+El ejemplo muestra otra cápsula. El orificio de la primera línea ya
+
+84
+00:05:22,365 --> 00:05:26,870
+está vacío. Ninguna cápsula correctamente expulsada pasa dos veces por
+
+85
+00:05:26,870 --> 00:05:27,642
+la canaleta.
+
+86
+00:05:28,917 --> 00:05:33,386
+Al llegar a la posición doce, la aspiración limpia ambos segmentos.
+
+87
+00:05:33,386 --> 00:05:37,055
+La configuración de fábrica incluye limpieza reforzada.
+
+88
+00:05:37,055 --> 00:05:41,257
+Las toberas entran y reciben aire a presión de forma periódica.
+
+89
+00:05:41,257 --> 00:05:45,126
+Los restos de producto y de cápsulas salen por aspiración.
+
+90
+00:05:45,126 --> 00:05:48,062
+El alojamiento vacío puede volver al inicio.
+
+91
+00:05:49,333 --> 00:05:53,980
+En este segundo recorrido, observa la cápsula cuando acaba la fase de
+
+92
+00:05:53,980 --> 00:05:56,471
+vacío. Las dos mitades siguen unidas.
+
+93
+00:05:56,471 --> 00:06:00,848
+Al desplazarse los segmentos, la cápsula completa permanece en el
+
+94
+00:06:00,848 --> 00:06:03,946
+superior. El alojamiento inferior queda vacío.
+
+95
+00:06:03,946 --> 00:06:06,505
+No conocemos la causa de este ejemplo.
+
+96
+00:06:07,750 --> 00:06:10,793
+El desplazamiento permite ver qué ha sucedido.
+
+97
+00:06:10,793 --> 00:06:14,761
+La cápsula cerrada está en el segmento superior, mientras el
+
+98
+00:06:14,761 --> 00:06:19,457
+alojamiento inferior está vacío. Seguiremos la cápsula entera hasta que
+
+99
+00:06:19,457 --> 00:06:20,846
+el estribo la retire.
+
+100
+00:06:22,083 --> 00:06:26,408
+En la posición cinco, la cápsula sin separar está fuera del traspaso.
+
+101
+00:06:26,408 --> 00:06:29,228
+El orificio del segmento inferior está vacío.
+
+102
+00:06:29,228 --> 00:06:32,487
+No hay un cuerpo abierto que pueda recibir la dosis.
+
+103
+00:06:32,487 --> 00:06:36,561
+No se presupone qué hace el control con el producto en este caso.
+
+104
+00:06:37,833 --> 00:06:42,191
+La posición seis está libre. Observa hasta dónde llega el extremo
+
+105
+00:06:42,191 --> 00:06:46,482
+inferior de la cápsula intacta. Sobresale más que una tapa sola.
+
+106
+00:06:46,482 --> 00:06:51,243
+Esta diferencia permite entender el rechazo mecánico que veremos ahora.
+
+107
+00:06:52,500 --> 00:06:55,416
+Ahora sigue la cápsula marcada a la derecha.
+
+108
+00:06:55,416 --> 00:06:59,723
+El botador encuentra un extremo cerrado y la empuja hacia arriba.
+
+109
+00:06:59,723 --> 00:07:03,832
+La aspiración se la lleva. La tapa del ejemplo de la izquierda
+
+110
+00:07:03,832 --> 00:07:08,007
+permanece en su alojamiento. El estribo también permite retirar
+
+111
+00:07:08,007 --> 00:07:10,658
+cápsulas mal colocadas o con doble tapa.
+
+112
+00:07:11,917 --> 00:07:16,159
+En el despiece identifica la hilera de botadores sobre la base del
+
+113
+00:07:16,159 --> 00:07:20,723
+estribo. El reporte de diciembre menciona deformación y roce después de
+
+114
+00:07:20,723 --> 00:07:24,902
+subir. No identifica los botadores concretos ni la causa inicial.
+
+115
+00:07:24,902 --> 00:07:29,337
+Para el seguimiento interesa comparar rectitud, altura y centrado con
+
+116
+00:07:29,337 --> 00:07:31,073
+el procedimiento de planta.
+
+117
+00:07:32,333 --> 00:07:35,194
+Vamos a cambiar de condición en el cierre.
+
+118
+00:07:35,194 --> 00:07:38,328
+Supongamos que al llegar aquí falta el cuerpo.
+
+119
+00:07:38,328 --> 00:07:41,598
+El ejemplo no atribuye una causa a esa ausencia.
+
+120
+00:07:41,598 --> 00:07:46,434
+Sin las dos partes, la cápsula no presiona el sensor del contrasoporte.
+
+121
+00:07:46,434 --> 00:07:49,363
+El control recibe la posición del faltante.
+
+122
+00:07:49,363 --> 00:07:51,339
+Sigue la tapa que ha quedado.
+
+123
+00:07:52,583 --> 00:07:56,665
+La posición señalada no se expulsa hacia la canaleta de producto
+
+124
+00:07:56,665 --> 00:08:00,491
+conforme. En este ejemplo la tapa sigue dentro del segmento.
+
+125
+00:08:00,491 --> 00:08:05,019
+La estación siete ya quedó atrás. La siguiente oportunidad de retirarla
+
+126
+00:08:05,019 --> 00:08:06,295
+está en la limpieza.
+
+127
+00:08:07,583 --> 00:08:11,738
+En la posición once se expulsa una cápsula conforme de la segunda
+
+128
+00:08:11,738 --> 00:08:16,277
+línea. Observa el otro orificio. La tapa que estamos siguiendo continúa
+
+129
+00:08:16,277 --> 00:08:18,961
+dentro y avanza hacia la zona de limpieza.
+
+130
+00:08:20,250 --> 00:08:24,786
+En la posición doce, la aspiración recoge la tapa que había quedado en
+
+131
+00:08:24,786 --> 00:08:28,933
+el segmento. La limpieza reforzada aporta pulsos de aire por las
+
+132
+00:08:28,933 --> 00:08:32,432
+toberas. La tapa no entra en la canaleta de conformes.
+
+133
+00:08:32,432 --> 00:08:36,191
+Una vez libre el alojamiento, la torreta vuelve al inicio.
+
+134
+00:08:37,750 --> 00:08:42,270
+Antes de intervenir, aísla las energías
+según el procedimiento de planta y
+
+135
+00:08:42,270 --> 00:08:44,379
+mantén las protecciones operativas.
+
+136
+00:08:44,713 --> 00:08:50,088
+Empieza por el rechazo, en la posición
+siete. Se reportaron botadores doblados
+
+137
+00:08:50,088 --> 00:08:50,564
+y roce.
+
+138
+00:08:50,897 --> 00:08:56,392
+Compara su rectitud, altura y centrado. El
+informe no identifica el botador
+
+139
+00:08:56,392 --> 00:08:57,910
+afectado ni la causa.
+
+140
+00:08:59,083 --> 00:09:02,903
+Después revisa la expulsión en las
+posiciones diez y once.
+
+141
+00:09:03,236 --> 00:09:08,025
+Identifica la línea afectada y comprueba el
+retorno de los pasadores, las
+
+142
+00:09:08,025 --> 00:09:10,226
+guías y la señal de los cilindros.
+
+143
+00:09:11,417 --> 00:09:16,632
+En la posición cinco se registraron, en
+ocasiones distintas, polvo compactado,
+
+144
+00:09:16,632 --> 00:09:19,603
+contacto con los pines y un raspador
+doblado.
+
+145
+00:09:19,936 --> 00:09:25,462
+Busca marcas en el disco y comprueba la
+alineación y la fase según el manual.
+
+146
+00:09:26,667 --> 00:09:31,647
+En el cierre, compara la altura, el
+centrado y el apoyo de la tapa.
+
+147
+00:09:31,981 --> 00:09:35,464
+Un rechazo por sí solo no demuestra una
+falla del sensor.
+
+148
+00:09:36,667 --> 00:09:41,487
+En alimentación, revisa la fijación de los
+almacenes y la orientación de las
+
+149
+00:09:41,487 --> 00:09:43,053
+cápsulas en ambas líneas.
+
+150
+00:09:44,250 --> 00:09:49,738
+Si falla la separación, comprueba el
+filtro, la zapata de aspiración y la
+
+151
+00:09:49,738 --> 00:09:51,518
+disponibilidad de vacío.
+
+152
+00:09:52,750 --> 00:09:57,799
+Por último, contrasta la tensión de la
+correa, la fase y los juegos con el
+
+153
+00:09:57,799 --> 00:09:59,751
+procedimiento del fabricante.
+
+154
+00:10:00,084 --> 00:10:04,805
+Registra la evidencia y confirma el estado
+de cada pieza antes de decidir si
+
+155
+00:10:04,805 --> 00:10:05,970
+necesita reemplazo.
+
