@@ -12,10 +12,10 @@ tags: [inicio, moc, planta]
 - **Equipos documentados en la red:** 129 (de 346 en plan DMM-179)
 - **Zonas / Estaciones conectadas:** 39
 - **Repuestos compartidos (≥2 equipos):** 125
-- **Mantenimientos fechados:** 28
+- **Mantenimientos fechados:** 29
 - **Manuales PDF indexados:** 31
 - **Ruta a Fracttal:** [[Preparacion-Fracttal]]
-- **Cola de legalización Fracttal:** [[Cola-Legalizacion-Fracttal]] (28 pendientes)
+- **Cola de legalización Fracttal:** [[Cola-Legalizacion-Fracttal]] (29 pendientes)
 - **Alertas de stock y consumo regular:** [[Consumo-y-Alertas]]
 - **Guía para agentes autónomos:** [[Guia-Agentes]]
 

@@ -23,6 +23,63 @@
 //   - "estado"   "abierta" si queda trabajo pendiente, "cerrada" si no
 //
 window.INSPECCIONES_REGISTRO = [
+  {
+    "id": "insp-20261229-17333005-pantalla-hmi",
+    "eq": "17333005",
+    "fecha": "2026-12-29",
+    "tipo": "correctiva",
+    "quien": "",
+    "revisado": "Pantalla HMI (panel de mando), PC industrial VPB40.3 y alarma 78.",
+    "hallazgos": "La pantalla de mando quedó en blanco de forma progresiva y no permitía operar. Se conectó un monitor externo a la salida XDVI del PC industrial, con los cables XVID (negro) y XSER (violeta) de la pantalla desconectados, y apareció el programa de la máquina: el PC funciona y la falla está en la pantalla o en su cable. Luego salió la alarma 78, «Error de datos en PLC (sesión finalizada sin SAI)», y el equipo no se movía. Se restableció con un apagado y encendido completos desde el interruptor principal. Queda con monitor provisional. Reporte con fotos en la pestaña Documentos.",
+    "piezas": [
+      {
+        "cod": "",
+        "d": "Pantalla HMI Bosch Rexroth VDP40.3ALN-D1-NN-NN-01 (R-911-173-921): revisión electrónica, y cambio si no se puede reparar. Comparar la referencia con la placa trasera antes de pedir",
+        "q": "1",
+        "urgencia": "alta"
+      },
+      {
+        "cod": "",
+        "d": "SAI Bosch Rexroth VAU01.1U (R-911-171-024): revisar cable USB y acumulador",
+        "q": "1",
+        "urgencia": "media",
+        "tipo": "mecanica"
+      },
+      {
+        "cod": "",
+        "d": "Fijar el monitor provisional y sus cables, y anotar si el cable XSER quedó conectado",
+        "q": "1",
+        "urgencia": "media",
+        "tipo": "mecanica"
+      },
+      {
+        "cod": "",
+        "d": "Validar parada de emergencia, puertas, marcha a pasos, receta y contadores, y avisar a Calidad",
+        "q": "1",
+        "urgencia": "alta",
+        "tipo": "mecanica"
+      }
+    ],
+    "fotos": [
+      {
+        "data": "manuales/gkf2600/reportes/2026-12-29-pantalla-blanca.jpg",
+        "nombre": "Pantalla original en blanco",
+        "fecha": "2026-12-29"
+      },
+      {
+        "data": "manuales/gkf2600/reportes/2026-12-29-monitor-alarma-78.jpg",
+        "nombre": "Monitor externo con la alarma 78",
+        "fecha": "2026-12-29"
+      }
+    ],
+    "estado": "abierta",
+    "fracttal": {
+      "estado": "pendiente",
+      "ot": "",
+      "fechaLegalizado": ""
+    },
+    "createdAt": "2026-12-29T20:45:00.000Z"
+  },
   // Bosch GKF 2600: pasadas a limpio desde los reportes de turno; cada una cita su identificador.
   {
     id: "insp-20261203-17333005-botadores",

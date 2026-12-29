@@ -9,7 +9,12 @@ tags: [inicio, fracttal, pendiente-fracttal]
 > Exportación tabular lista en `../export-fracttal/ots-para-legalizar-fracttal.csv`.
 > [[MOC-Planta|← Volver al Mapa de Planta]]
 
-## ⏳ Pendientes por legalizar (28)
+## ⏳ Pendientes por legalizar (29)
+
+- [ ] **2026-12-29** · [[17333005 - Encapsuladora BOSCH GKF 2600]] · [[MTTO-2026-12-29-encapsuladora-bosch-gkf-2600|Ver detalle]] (correctiva · Taller)
+  - **Zonas:** [[Eléctrico, sensores y HMI]]
+  - **Trabajo:** La pantalla de mando quedó en blanco de forma progresiva y no permitía operar. Se conectó un monitor externo a la salida XDVI del PC industrial, con los cables XVID (negro) y XSER 
+  - **Cerrar con:** `npm run mtto -- legalizar --id insp-20261229-17333005-pantalla-hmi --ot <OT-FRACTTAL>`
 
 - [ ] **2026-12-03** · [[17333005 - Encapsuladora BOSCH GKF 2600]] · [[MTTO-2026-12-03-encapsuladora-bosch-gkf-2600|Ver detalle]] (correctiva · Bladimir)
   - **Zonas:** [[Estación de rechazo]], [[Descarga y limpieza de moldes]], [[Eléctrico, sensores y HMI]]

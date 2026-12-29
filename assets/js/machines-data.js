@@ -3091,6 +3091,7 @@ const initialMachines = [
             { name: "Apertura, llenado, rechazo y plan de inspección", status: "10 min 08 s · Narración y subtítulos en español", file: "manuales/gkf2600/recorrido/GKF2600_Recorrido.mp4", format: "Video MP4" },
             { name: "Correspondencia de piezas y planos Bosch", status: "Referencias por conjunto y página", file: "manuales/gkf2600/recorrido/Correspondencias.csv", format: "Tabla CSV" },
             { name: "Modelo editable GKF 2600", status: "Blender 5.3 · Geometría pendiente de verificar", file: "manuales/gkf2600/recorrido/GKF2600.blend", format: "Blender" },
+            { name: "Reporte de falla: pantalla HMI en blanco y alarma 78", status: "29/12/2026 · Solución provisional con monitor externo", file: "manuales/gkf2600/reportes/2026-12-29-pantalla-hmi.pdf" },
             { name: "Esquema eléctrico con lista de aparatos (en el armario)", status: "Pendiente de digitalizar" },
             { name: "Tarjeta USB Technical Documentation (piezas OEM)", status: "Pendiente de digitalizar" }
           ]
