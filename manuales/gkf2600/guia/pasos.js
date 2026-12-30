@@ -113,7 +113,7 @@ export const casos=[
  pasos:[
  {t:'¿Qué está pasando?',d:'Son dos problemas distintos.',cam:[5,182,95,125,3.3,.45],vista:'estacion5',luz:/Tornillo de transporte|Depósito de polvo/,nombre:'Tornillo que baja el polvo',
   opciones:[['Falta producto','Alarma 291, 294 o 460','falta'],['Está frenada','Alarma 290, no gira','frenada']]},
- {id:'falta',t:'Mira el nivel',d:'¿Hay polvo en el depósito? Si hay y no baja, puede ir lento el tornillo que lo empuja.',cam:[5,182,190,110,3.3,.45],vista:'estacion5',luz:/Depósito de polvo|Tornillo de transporte/,nombre:'Depósito de polvo',pag:331},
+ {id:'falta',t:'Mira el nivel',d:'¿Hay polvo en el depósito? Si hay y no baja, puede ir lento el tornillo que lo empuja.',cam:[5,184,235,155,3.3,.2],vista:'estacion5',ancla:/Depósito de polvo/,luz:/Depósito de polvo|Tornillo de transporte/,nombre:'Depósito de polvo',pag:331},
  {id:'sensor',t:'Limpia el sensor',d:'Asegura la máquina y mira que el sensor esté enchufado. Si tiene polvo pegado, cree que está lleno: límpialo. Revisa también el cable.',seguro:1,cam:[5,205,82,62,.7,.45],vista:'estacion5',solo:1,luz:/Sensor de nivel/,nombre:'Sensor de nivel',pag:331,
   planta:['H20261016-1783','16 oct 2026. El microgránulo se pegaba al sensor. Se limpió y volvió a bajar.'],ir:'probar'},
  {id:'frenada',...seguro},

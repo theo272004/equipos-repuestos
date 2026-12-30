@@ -71,6 +71,8 @@ function comoEnPlanta(){
  // La cara recta mira al centro de la torreta.
  pon(3,'sense','Caja de exploración','oscuro',[en(caja,punto(3,71,57),(2-3)*PI/6)])
  pon(5,'','Collar de la tolva','rechazo',[en(torno([[11,0],[17,0],[17,11],[14,16],[11,16]],40),V(183,184,-32))])
+ // Tolva: cono grande con tapa, proporción leída en la foto del 30/12/2026. Da los 17 litros del plano (manual, pág. 51).
+ pon(5,'','Depósito de polvo','inox',[en(torno([[9.6,0],[11,0],[11,11],[72,141],[74,141],[74,144],[72,144],[72,146.5],[0,148]],72),V(183,205,-32))])
  return r
 }
 
@@ -86,7 +88,7 @@ export async function crearMaquina(lienzo,avance){
  for(const m of comoEnPlanta())gltf.scene.add(m)
  const piezas=[]
  for(const o of [...gltf.scene.children]){
-  const u=o.userData;if(!('est' in u))continue
+  const u=o.userData;if(!('est' in u)||u.label==='Depósito de polvo')continue
   // La cuantización deja escala y posición en la malla: se mueve un grupo que la envuelve.
   const g=new T.Group();g.add(o)
   const mallas=[];o.traverse(m=>{if(m.isMesh){mallas.push(m);m.userData.pieza=g}})
