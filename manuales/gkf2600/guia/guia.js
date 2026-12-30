@@ -1,8 +1,10 @@
-import {crearMaquina} from './maquina.js?v=1'
-import {funciona,casos} from './pasos.js?v=1'
+import {crearMaquina} from './maquina.js?v=2'
+import {funciona,casos} from './pasos.js?v=2'
+import {fotos,paradas,fotoDe} from './fotos.js?v=2'
 const $=i=>document.getElementById(i),B=document.body
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
 const libro='<svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg>'
+const camara='<svg viewBox="0 0 24 24"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4zM12 16.500a3.500 3.500 0 100-7 3.500 3.500 0 000 7z"/></svg>'
 const marcar=(modo)=>{$('lamina').hidden=true;B.dataset.modo=modo;for(const k of ['inicio','casos','ficha','carga'])$(k).hidden=k!==modo;$('atras').hidden=modo==='inicio'||modo==='carga'}
 const ancha=()=>matchMedia('(min-width:900px) and (orientation:landscape),(orientation:landscape) and (max-height:520px)').matches
 
@@ -28,10 +30,17 @@ function decir(t){if(!puede)return;speechSynthesis.cancel();if(!hablar||!t)retur
 $('voz').onclick=()=>{hablar=!hablar;$('voz').setAttribute('aria-pressed',hablar);$('voz').querySelector('span').textContent=hablar?'Hablando':'Escuchar';hablar?decir(texto):speechSynthesis?.cancel()}
 
 // ---- Manual
-function abrirHoja(p){const h=$('hoja');h.querySelector('b').textContent='Manual Bosch · página '+p;const im=h.querySelector('img');im.src='paginas/'+p+'.webp';im.alt='Página '+p+' del manual de instrucciones GKF 2600';h.showModal();h.lastElementChild.scrollTop=0}
+function abrirHoja(p){const h=$('hoja');h.querySelector('b').textContent='Manual Bosch · página '+p;const im=h.querySelector('img');$('puntos').innerHTML='';$('pie').innerHTML='';im.style.aspectRatio='';im.src='paginas/'+p+'.webp';im.alt='Página '+p+' del manual de instrucciones GKF 2600';h.showModal();h.lastElementChild.scrollTop=0}
+// ---- La máquina de verdad
+function abrirFoto(f,e){const h=$('hoja'),x=fotos[f],mia=n=>String(n).split(' y ').some(k=>+k===+e||(+e===10.5&&+k===10))
+ h.querySelector('b').textContent=x.t;const im=h.querySelector('img');im.style.aspectRatio=x.w+'/'+x.h;im.src=x.src;im.alt='Foto real de la GKF 2600: '+x.t.toLowerCase()
+ $('puntos').innerHTML=x.p.map(([n,a,b])=>'<i style="left:'+a+'%;top:'+b+'%"'+(mia(n)?' class="aqui"':'')+'>'+n+'</i>').join('')
+ const ns=x.p.filter(p=>+p[0][0]).sort((a,b)=>parseInt(a[0])-parseInt(b[0]))
+ $('pie').innerHTML='<ul>'+ns.map(([n])=>'<li'+(mia(n)?' class="aqui"':'')+'><b>'+n+'</b>'+(n==='10 y 11'?'Salida':paradas[n])+'</li>').join('')+'</ul><div class="mas">'+Object.keys(fotos).filter(k=>k!==f).map(k=>'<button data-foto="'+k+'" data-est="'+(e??'')+'"><img src="'+fotos[k].src+'" alt=""><span>'+fotos[k].t+'</span></button>').join('')+'</div>'
+ if(!h.open)h.showModal();h.lastElementChild.scrollTop=0}
 $('hoja').querySelector('button').onclick=()=>$('hoja').close();$('hoja').onclick=e=>{if(e.target===$('hoja'))$('hoja').close()}
 const botonPag=p=>'<button data-pag="'+p+'">'+libro+'Manual, pág. '+p+'</button>'
-document.addEventListener('click',e=>{const b=e.target.closest('[data-pag]');if(b)abrirHoja(b.dataset.pag)})
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pag]');if(b)abrirHoja(b.dataset.pag);const c=e.target.closest('[data-foto]');if(c)abrirFoto(c.dataset.foto,c.dataset.est||null)})
 
 // ---- Pasos
 let ruta=null,camino=[],texto='',intro=true
@@ -52,7 +61,7 @@ function pinta(id,i){
  if(p.conecta)x+='<p class="ojo">Con la máquina conectada. Manos fuera mientras se mueve.</p>'
  if(p.nota)x+='<p>'+esc(p.nota)+'</p>'
  if(p.planta)x+='<p class="planta"><b>Ya pasó aquí.</b> '+esc(p.planta[1])+'</p>'
- if(p.pag)x+='<div class="paginas">'+botonPag(p.pag)+(p.pag2?'<button data-pag="'+p.pag2+'">Pág. '+p.pag2+'</button>':'')+'</div>'
+ const fo=fotoDe(p);if(p.pag)x+='<div class="paginas">'+botonPag(p.pag)+(p.pag2?'<button data-pag="'+p.pag2+'">Pág. '+p.pag2+'</button>':'')+(fo?'<button data-foto="'+fo.f+'" data-est="'+fo.e+'" aria-label="Ver en la foto real">'+camara+(p.pag2?'Foto':'Foto real')+'</button>':'')+'</div>'
  $('extra').innerHTML=x
  const op=$('opciones');op.hidden=!p.opciones;op.className=p.opciones?.length>3?'muchas':''
  op.innerHTML=(p.opciones||[]).map(o=>'<button data-ir="'+o[2]+'"><b>'+esc(o[0])+'</b><span>'+esc(o[1])+'</span></button>').join('')

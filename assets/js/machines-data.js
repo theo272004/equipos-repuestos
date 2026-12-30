@@ -2469,6 +2469,13 @@ const initialMachines = [
               `
             },
             {
+              id: "gkf-fotos",
+              title: "Fotos reales de la máquina",
+              content: `
+<p>Tomadas en planta a través de las puertas. Toca una foto para verla grande. La <a href="manuales/gkf2600/guia/index.html">guía viva</a> marca cada estación sobre estas mismas fotos.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;align-items:start"><div class="guide-media__img"><a href="assets/gkf2600/fotos/general.jpg" target="_blank" rel="noopener"><img src="assets/gkf2600/fotos/general.jpg" alt="Recinto completo, con las 12 posiciones" loading="lazy"></a><p style="margin:0;padding:9px 12px">Recinto completo, con las 12 posiciones</p></div><div class="guide-media__img"><a href="assets/gkf2600/fotos/entrada.jpg" target="_blank" rel="noopener"><img src="assets/gkf2600/fotos/entrada.jpg" alt="Estaciones 1 a 3: entrada, apertura y exploración" loading="lazy"></a><p style="margin:0;padding:9px 12px">Estaciones 1 a 3: entrada, apertura y exploración</p></div><div class="guide-media__img"><a href="assets/gkf2600/fotos/dosificacion.jpg" target="_blank" rel="noopener"><img src="assets/gkf2600/fotos/dosificacion.jpg" alt="Estación 5: tolva y dosificación de polvo" loading="lazy"></a><p style="margin:0;padding:9px 12px">Estación 5: tolva y dosificación de polvo</p></div><div class="guide-media__img"><a href="assets/gkf2600/fotos/rechazo.jpg" target="_blank" rel="noopener"><img src="assets/gkf2600/fotos/rechazo.jpg" alt="Estación 7: rechazo, con la 5 al fondo" loading="lazy"></a><p style="margin:0;padding:9px 12px">Estación 7: rechazo, con la 5 al fondo</p></div></div><p>Las estaciones 4, 6 y 8 son opcionales y en estas fotos se ven libres.</p>
+              `
+            },
+            {
               id: "gkf-como-funciona",
               title: "¿Cómo funciona? — qué hace y cómo lo hace",
               content: `
@@ -8173,7 +8180,7 @@ const initialMachines = [
           { title: "¿Cómo funciona?", hint: "Qué hace la máquina, cómo lo hace paso a paso y el flujo entradas–salidas",
             ids: ["gkf-como-funciona","gkf-flujo","gkf-estaciones"] },
           { title: "Ficha técnica", hint: "Identificación, datos técnicos, parámetros de ajuste y panel de mando",
-            ids: ["gkf-ficha","gkf-parametros","gkf-hmi"] },
+            ids: ["gkf-ficha", "gkf-fotos","gkf-parametros","gkf-hmi"] },
           { title: "Mantenimiento Bosch", hint: "Qué falla según los reportes, plan por horas, PM Kits, lubricación y repuestos hallados en la inspección",
             ids: ["gkf-historial","gkf-plan-mtto","gkf-pmkits","gkf-lubricacion","gkf-inspeccion-ago2026"] },
           { title: "Operación y seguridad", hint: "Equipamiento de fábrica, tablas de ajuste, cambio de formato y bloqueo de energía (LOTO)",

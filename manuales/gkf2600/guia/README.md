@@ -1,0 +1,32 @@
+# Guía viva de la GKF 2600
+
+[Abrir la guía](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/guia/)
+
+Entrada sencilla a la máquina, pensada para el celular. Tiene dos caminos: **Cómo funciona** (9 pasos) y **Me pasó algo** (9 fallas de turno). El [recorrido técnico](../recorrido/README.md), con planos y piezas, sigue en su sitio.
+
+## De dónde sale cada paso
+
+- `pag` en `pasos.js` es la página del PDF `GKF2600-manual-instrucciones-es.pdf` que lo respalda. La guía abre esa página.
+- «Ya pasó aquí» resume un reporte de la bitácora. El código está junto al texto.
+- `alarmas.json` trae 211 fallas y mensajes de las páginas 303 a 362, sacados del PDF por `preparar.py`.
+
+## Lo que no se sabe
+
+- El manual no trae la marca mecánica entre el disco dosificador y la torreta. La guía lo dice y remite al técnico que ya la ha puesto en planta. Falta fotografiarla.
+- La falla 47 y la 91 piden un «desplazamiento de referencia» y remiten al capítulo 5. Ese capítulo no tiene un procedimiento con ese nombre; el más cercano es la puesta a cero (páginas 260 y 261).
+- El reparto del tiempo dentro de cada paso es ilustrativo. El desfase del disco se exagera. El modelo tiene geometría estimada.
+- El rechazo de la 7 y la salida de la 10 y 11 usan el movimiento calculado del recorrido, con sus mismas hipótesis.
+- Falta probarla en celulares reales y que un técnico de planta revise los textos.
+
+## Archivos
+
+| Archivo | Qué hace |
+|---|---|
+| `pasos.js` | Textos, fuentes y vista de cada paso |
+| `maquina.js` | Escena 3D, movimiento y cámara |
+| `fotos.js` | Fotos reales y dónde queda cada parada en ellas |
+| `guia.js` | Pantallas, buscador de alarmas, rueda y voz del teléfono |
+| `aligerar.mjs` | Pasa el modelo de 20 MB a 4 MB (`maquina.glb`) |
+| `preparar.py` | Alarmas y páginas del manual |
+
+Para probar: `python3 -m http.server` en la raíz del repositorio y abrir `/manuales/gkf2600/guia/`.
