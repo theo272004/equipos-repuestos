@@ -5,8 +5,8 @@ nombre: "Encapsuladora BOSCH GKF 2600"
 sede: "SEDE 4"
 centro_costo: "DU"
 familia: "encapsuladora"
-zonas_atacadas: 2
-zonas_pendientes: 7
+zonas_atacadas: 1
+zonas_pendientes: 8
 zonas_sin_registro: 0
 repuestos_count: 37
 fracttal_pct: 100
@@ -16,16 +16,16 @@ tags: [equipo, familia/encapsuladora, pendiente, fracttal-listo]
 # Encapsuladora BOSCH GKF 2600 (`17333005`)
 
 > **Ubicación:** SEDE 4 · **Área / CC:** DU · **Familia:** `encapsuladora`
-> **Cobertura de zonas:** ✅ 2 atacadas · ⚠️ 7 por revisar · ⬜ 0 falta atacar
+> **Cobertura de zonas:** ✅ 1 atacadas · ⚠️ 8 por revisar · ⬜ 0 falta atacar
 > **Alistamiento Fracttal:** **100%** · [[MOC-Planta|← Volver al Mapa de Planta]] · [[Preparacion-Fracttal|Alistamiento Fracttal]]
 
 ## 🗺️ Mapa de Zonas / Estaciones (Qué hemos atacado y qué falta)
 
 | Zona / Estación | Estado | Última fecha | Detalle / Pendiente por revisar |
 |---|---|---|---|
-| [[Alimentación y orientación]] | ✅ Atacada | 2026-11-23 | - BOSH: Se realizó inspección a sistema de extracción y tubería del la tolva de cápsulas ya el operario manife |
+| [[Alimentación y orientación]] | ⚠️ Por revisar | 2026-12-29 | **Falta:** Conector suelto junto a la tolva: identificar a qué sensor o equipo pertenece. Si es el del nivel de producto, enchufarlo con la máquina asegurada; si es de una opción que no se usa, rotularlo y sujetarlo |
 | [[Separación por vacío]] | ✅ Atacada | 2026-09-30 | BOSCH: LLamado por alarma de vacío, se limpian filtros de captador, se corrige maltrato de capsulas y se corri |
-| [[Dosificación (tamping - disco)]] | ⚠️ Por revisar | 2026-12-08 | **Falta:** Dosificación: confirmar que el raspador quedó alineado y, si sigue doblado, cambiarlo. Hay un soporte de raspador comprado en agosto (OC 239347); Bosch: Se atiende primer llamado por problemas en el cierre de cápsulas, se limpia y se lubrica el eje de cierre. Segundo llamado porque se parten pines de expulsión de cápsulas, se cambian y se alinean las estaciones por reguero de cápsulas.
+| [[Dosificación (tamping - disco)]] | ⚠️ Por revisar | 2026-12-29 | **Falta:** Dosificación: confirmar que el raspador quedó alineado y, si sigue doblado, cambiarlo. Hay un soporte de raspador comprado en agosto (OC 239347); Bosch: Se atiende primer llamado por problemas en el cierre de cápsulas, se limpia y se lubrica el eje de cierre. Segundo llamado porque se parten pines de expulsión de cápsulas, se cambian y se alinean las estaciones por reguero de cápsulas.
 Tercer llamado por fallo de accionamiento en estación de polvo, se desmonta todo el sistema de dosificación y se evidencia producto compactado y pegado en el disco de dosificación evitando que bajen los pines, se desmonta y se manda a lavar se entrega al turno siguiente para hacer seguimiento.; BOSCH: Se recibe equipo Bosch para hacer seguimiento en montaje por alarma de accionamiento de estación de polvo. Se evidencian choque entre disco y pines eyectores.
 La alarma se queda pegada no de dejaba restablecer. Se logra restablecer alarma y colocar estación de polvo en tiempo ha las 3 am se monta equipo y se pone en marcha. Nuevamente después de 1:30 de trabajo se vuelve a realizar llamada por la misma novedad. Se entrega equipo a turno entrante; Bosch: se atiende llamado por qué no alinea el raspador está doblado se intenta alinear pero todavía golpea pendiente seguir alineando la máquina está en espera de resultados.; BOSCH: LLamado por tornillo partido (sujesion de slitget) y pin de expulsión doblado, se extrae tornillo y se cambia pin, se entrega a turno entrante montar. |
 | [[Estación de rechazo]] | ⚠️ Por revisar | 2026-12-03 | **Falta:** Estación de rechazo: seguimiento al roce de los botadores. Si vuelve, cambiar el estribo (Bosch 8-104-308-177); BOSCH: Se recibe equipo Bosch para hacer seguimiento en montaje por alarma de accionamiento de estación de polvo. Se evidencian choque entre disco y pines eyectores.
@@ -83,6 +83,7 @@ Tercer llamado por fallo de accionamiento en estación de polvo, se desmonta tod
 
 ## 📅 Últimos Mantenimientos e Inspecciones
 
+- [[MTTO-2026-12-29-encapsuladora-bosch-gkf-2600|2026-12-29 — rutina]] (Taller): En la foto se ve un cable gris con conector metálico colgando sin conectar junto a la tolva. No se sabe todavía de qué es ni si va siempre suelto. No se intervi
 - [[MTTO-2026-12-29-encapsuladora-bosch-gkf-2600|2026-12-29 — correctiva]] (Taller): La pantalla de mando quedó en blanco de forma progresiva y no permitía operar. Se conectó un monitor externo a la salida XDVI del PC industrial, con los cables 
 - [[MTTO-2026-12-03-encapsuladora-bosch-gkf-2600|2026-12-03 — correctiva]] (Bladimir): Los botadores de cápsulas no conformes estaban doblados: se reemplazaron los más deteriorados y se enderezaron los demás. En las pruebas algunos seguían rozando
 - [[MTTO-2026-11-24-encapsuladora-bosch-gkf-2600|2026-11-24 — correctiva]] (Lucho): El pin del cilindro del expulsor 2/7 estaba partido. Se reemplazó y quedó operativo. Reporte H20261124-2553.

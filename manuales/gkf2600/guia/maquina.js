@@ -3,6 +3,7 @@
 import * as T from 'three'
 import {OrbitControls} from 'orbit'
 import {GLTFLoader} from 'loader'
+import {mergeGeometries} from 'utils'
 import {MeshoptDecoder} from './lib/meshopt.js'
 
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),PI=Math.PI,ARRIBA=V(0,1,0)
@@ -15,7 +16,7 @@ const desSup=n=>({4:4.2,5:-.64,6:4.42,7:6.69})[mod12(n)]||0
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches
 
 // Luz de estudio pintada en una esfera: se ve a metal pulido y no le cuesta nada al celular.
-function superficie(rgb,metal){
+function superficie(rgb,metal,brillo=1){
  const c=document.createElement('canvas');c.width=c.height=192
  const g=c.getContext('2d'),im=g.createImageData(192,192)
  for(let y=0;y<192;y++)for(let x=0;x<192;x++){
@@ -23,7 +24,7 @@ function superficie(rgb,metal){
   const luz=(a,b,w,h)=>Math.exp(-(((rx-a)/w)**6+((ry-b)/h)**6))*Math.max(0,rz+.45)
   const br=.6*luz(-.46,.52,.32,.085)+.56*luz(.64,.21,.074,.52)+.31*luz(-.81,.15,.048,.52)
   const k=metal?.83+.14*ry+.12*Math.sin(5*rx+rz*3)+.1*v:.71+.22*z+.15*v-.08*u,i=(192*y+x)*4
-  for(let j=0;j<3;j++)im.data[i+j]=rgb[j]*k+255*(br*(metal?.77:.57)+.13*(1-z)**3)
+  for(let j=0;j<3;j++)im.data[i+j]=rgb[j]*k+255*(brillo*br*(metal?.77:.57)+.13*(1-z)**3)
   im.data[i+3]=255
  }
  g.putImageData(im,0,0)
@@ -32,7 +33,7 @@ function superficie(rgb,metal){
 const mapas={inox:superficie([132,141,144],1),satin:superficie([172,177,177],1),oscuro:superficie([72,80,84],1),negro:superficie([44,49,51],1),
  bronce:superficie([176,128,80],1),mecanismo:superficie([98,108,112],1),polvo:superficie([232,214,184]),blanco:superficie([214,216,212]),
  crema:superficie([250,244,228]),tapa:superficie([63,70,70]),ambar:superficie([251,143,32]),choque:superficie([214,52,38]),vidrio:superficie([206,216,218])}
-mapas.rechazo=mapas.choque;mapas.capsula=mapas.crema
+mapas.lamina=superficie([164,158,146],1,.3);mapas.perla=superficie([214,210,200]);mapas.rechazo=mapas.choque;mapas.capsula=mapas.crema
 
 function mitad(r,h,s){
  const p=[];for(let j=0;j<=12;j++){const a=(1-j/12)*PI/2;p.push(new T.Vector2(r*Math.cos(a),s*(h+r*Math.sin(a))))}
@@ -43,6 +44,26 @@ const script=src=>new Promise((ok,mal)=>{const s=document.createElement('script'
 const datos={}
 const cargar=k=>datos[k]||=script(k==='rechazo'?'../recorrido/dinamica7.js?v=1':'../recorrido/dinamica.js?v=1')
 
+// Lo que se ve en las fotos de planta y no traen las láminas. El tamaño sale de comparar con las piezas vecinas: es aproximado.
+function comoEnPlanta(){
+ const r=[],pon=(est,mov,label,base,geos)=>{const m=new T.Mesh(geos.length>1?mergeGeometries(geos):geos[0],new T.MeshBasicMaterial({name:base}));m.userData={est,mov,label:label+' (según foto)'};r.push(m)}
+ const en=(g,p,y=0)=>g.rotateY(y).translate(p.x,p.y,p.z),torno=(p,n=32)=>new T.LatheGeometry(p.map(q=>new T.Vector2(...q)),n)
+ const cabeza=()=>torno([[4.35,0],[4.35,1.5],[4,3],[3.1,4.4],[1.7,5.2],[0,5.4]],24)
+ const sello=()=>torno([[0,.9],[3.3,.9],[4.3,0]],24),sellos=[]
+ for(let s=1;s<=12;s++){
+  pon(s,'upper','Cabezas de columna','perla',[-9.6,9.6].map(x=>en(cabeza(),punto(s,78.4,41.3+desSup(s),x))))
+  for(const x of [-9.6,9.6])sellos.push(en(sello(),punto(s,78.4,35.6,x)))
+ }
+ pon(14,'torre','Sellos de columna','rechazo',sellos)
+ pon(14,'torre','Tapa central','mecanismo',[torno([[0,42.4],[53.5,42.4],[56,39.4],[56,37]],96)])
+ const f=new T.Shape(),e=3;f.moveTo(-24.5+e,0);f.lineTo(24.5-e,0);f.quadraticCurveTo(24.5,0,24.5,e);f.lineTo(24.5,14);f.lineTo(12,42);f.quadraticCurveTo(10,46,6,46);f.lineTo(-6,46);f.quadraticCurveTo(-10,46,-12,42);f.lineTo(-24.5,14);f.lineTo(-24.5,e);f.quadraticCurveTo(-24.5,0,-24.5+e,0)
+ const caja=new T.ExtrudeGeometry(f,{depth:40,bevelEnabled:true,bevelSize:1,bevelThickness:1,bevelSegments:3,curveSegments:8}).rotateX(-PI/2)
+ // La cara recta mira al centro de la torreta.
+ pon(3,'sense','Caja de exploración','oscuro',[en(caja,punto(3,71,57),(2-3)*PI/6)])
+ pon(5,'','Collar de la tolva','rechazo',[en(torno([[11,0],[17,0],[17,11],[14,16],[11,16]],40),V(183,184,-32))])
+ return r
+}
+
 export async function crearMaquina(lienzo,avance){
  const ren=new T.WebGLRenderer({canvas:lienzo,antialias:true,alpha:true,powerPreference:'high-performance'})
  const escena=new T.Scene(),cam=new T.PerspectiveCamera(24,1,4,6000),mesa=new T.Group()
@@ -52,6 +73,7 @@ export async function crearMaquina(lienzo,avance){
  const orb=new OrbitControls(cam,lienzo);orb.enableDamping=true;orb.dampingFactor=.09;orb.rotateSpeed=.75;orb.enablePan=false;orb.minPolarAngle=.12;orb.maxPolarAngle=1.95
  const cargador=new GLTFLoader();cargador.setMeshoptDecoder(MeshoptDecoder)
  const gltf=await new Promise((ok,mal)=>cargador.load('maquina.glb?v=1',ok,e=>avance(e.loaded/3989024),mal))
+ for(const m of comoEnPlanta())gltf.scene.add(m)
  const piezas=[]
  for(const o of [...gltf.scene.children]){
   const u=o.userData;if(!('est' in u))continue
@@ -60,7 +82,7 @@ export async function crearMaquina(lienzo,avance){
   const mallas=[];o.traverse(m=>{if(m.isMesh){mallas.push(m);m.userData.pieza=g}})
   const vidrio=/vidrio/.test(mallas[0].material.name)
   Object.assign(g,{u,clave:u.est+'|'+(u.mov||'')+'|'+u.label,mallas,alfa:1,meta:1,tono:'',vidrio})
-  for(const m of mallas){m.base=m.material.name.split('.')[0];m.capa={}}
+  for(const m of mallas){m.base=u.label==='Cubierta del embudo'?'lamina':m.material.name.split('.')[0];m.capa={}}
   ;(u.est===0?escena:mesa).add(g);piezas.push(g)
  }
  escena.updateMatrixWorld(true)

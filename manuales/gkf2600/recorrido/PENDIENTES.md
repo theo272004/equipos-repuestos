@@ -65,6 +65,12 @@ Medidas ya tomadas, para no repetirlas (1 u ≈ 2,727 mm, estimado):
 3. **Resto del ciclo**. Repetir la superposición en alimentación, vacío y transmisión.
 4. **Detalles menores**. Chavetero del eje, anillos bajo el plato, tuercas de la caja y herrajes del exterior.
 
+## Visto en las fotos de planta (29/12/2026)
+
+- **Coincide.** Orden de las doce posiciones, segmentos de 2 × 9 huecos, 4, 6 y 8 sin equipo de llenado, tapa ranurada en la salida y cabezal de la 9 con manguera lateral.
+- **Agregado a la [guía viva](../guia/README.md), sin medir.** Cabezas claras y sellos rojos de las columnas, tapa central, caja de la estación 3 y collar rojo de la tolva. El modelo Blender y el visor técnico todavía no los tienen.
+- **Distinto.** La entrada 1 y 2 lleva una cubierta de lámina recta y frentes ranurados donde el modelo muestra dos depósitos cilíndricos. La tolva es facetada, no cónica. Hacen falta fotos de frente y una medida para rehacerlas.
+
 ## Hay que verlo en la máquina
 
 1. **Vástago del alojamiento 9·B**. Comprobar si existe en los segmentos superiores instalados y para qué sirve. La lista no lo identifica.
@@ -72,7 +78,7 @@ Medidas ya tomadas, para no repetirlas (1 u ≈ 2,727 mm, estimado):
 3. **Botadores del estribo**. El reporte de roce no identifica qué botador se dobló ni la causa.
 4. **Cotas**. Medir el paso entre alojamientos (se espera cerca de 15 mm), la distancia del centro del disco a un grupo de punzones (cerca de 170 mm) y la distancia entre el eje de la torreta y el del disco (cerca de 498 mm). Si las tres coinciden, el modelo tiene escala.
 5. **Corredera de dosificación**. Leer el grabado. La lámina 191 da 8-104-307-909 para polvo y la lista trae 8-104-307-911, que en la lámina es para pellets de tamaño 1.
-6. **Orientación de la torreta**. Ver qué posición queda frente a cada puerta.
+6. **Orientación de la torreta**. Resuelto en parte con las [fotos de planta](../../../assets/gkf2600/fotos/general.jpg): desde la puerta por la que se tomaron, la 9 queda al frente, la 7 a la derecha y la 10 y 11 a la izquierda. Coincide con la página 67. Faltan las otras puertas.
 7. **Separación del embudo** y el segmento superior, y posición del segundo pasador Ø6.
 8. **Carreras y sincronización** de la estación 5 y de las levas. Las opciones de fábrica de la serie 745632 ya están leídas en las páginas 15 a 17 del manual (ver la ficha del equipo, pestaña Documentos). Confirmar solo si algo cambió después de la entrega.
 

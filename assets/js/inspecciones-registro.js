@@ -24,6 +24,38 @@
 //
 window.INSPECCIONES_REGISTRO = [
   {
+    "id": "insp-20261229-17333005-conector-tolva",
+    "eq": "17333005",
+    "fecha": "2026-12-29",
+    "tipo": "rutina",
+    "quien": "",
+    "revisado": "Estación de dosificación (posición 5): fotos del recinto tomadas a través de las puertas.",
+    "hallazgos": "En la foto se ve un cable gris con conector metálico colgando sin conectar junto a la tolva. No se sabe todavía de qué es ni si va siempre suelto. No se intervino la máquina. Referencia: el manual (pág. 331) indica que la alarma 294 sale cuando el sensor de nivel de producto está desenchufado o dañado, y que se corrige enchufándolo.",
+    "piezas": [
+      {
+        "cod": "",
+        "d": "Conector suelto junto a la tolva: identificar a qué sensor o equipo pertenece. Si es el del nivel de producto, enchufarlo con la máquina asegurada; si es de una opción que no se usa, rotularlo y sujetarlo",
+        "q": "1",
+        "urgencia": "media",
+        "tipo": "mecanica"
+      }
+    ],
+    "fotos": [
+      {
+        "data": "assets/gkf2600/fotos/dosificacion.jpg",
+        "nombre": "Conector suelto, a la derecha de la tolva",
+        "fecha": "2026-12-29"
+      }
+    ],
+    "estado": "abierta",
+    "fracttal": {
+      "estado": "pendiente",
+      "ot": "",
+      "fechaLegalizado": ""
+    },
+    "createdAt": "2026-12-30T01:40:00.000Z"
+  },
+  {
     "id": "insp-20261229-17333005-pantalla-hmi",
     "eq": "17333005",
     "fecha": "2026-12-29",

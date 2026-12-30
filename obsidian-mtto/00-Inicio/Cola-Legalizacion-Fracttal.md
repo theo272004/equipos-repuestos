@@ -9,7 +9,12 @@ tags: [inicio, fracttal, pendiente-fracttal]
 > Exportación tabular lista en `../export-fracttal/ots-para-legalizar-fracttal.csv`.
 > [[MOC-Planta|← Volver al Mapa de Planta]]
 
-## ⏳ Pendientes por legalizar (29)
+## ⏳ Pendientes por legalizar (30)
+
+- [ ] **2026-12-29** · [[17333005 - Encapsuladora BOSCH GKF 2600]] · [[MTTO-2026-12-29-encapsuladora-bosch-gkf-2600|Ver detalle]] (rutina · Taller)
+  - **Zonas:** [[Alimentación y orientación]], [[Dosificación (tamping - disco)]], [[Eléctrico, sensores y HMI]]
+  - **Trabajo:** En la foto se ve un cable gris con conector metálico colgando sin conectar junto a la tolva. No se sabe todavía de qué es ni si va siempre suelto. No se intervino la máquina. Refer
+  - **Cerrar con:** `npm run mtto -- legalizar --id insp-20261229-17333005-conector-tolva --ot <OT-FRACTTAL>`
 
 - [ ] **2026-12-29** · [[17333005 - Encapsuladora BOSCH GKF 2600]] · [[MTTO-2026-12-29-encapsuladora-bosch-gkf-2600|Ver detalle]] (correctiva · Taller)
   - **Zonas:** [[Eléctrico, sensores y HMI]]

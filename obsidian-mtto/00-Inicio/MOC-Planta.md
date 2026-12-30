@@ -12,15 +12,15 @@ tags: [inicio, moc, planta]
 - **Equipos documentados en la red:** 129 (de 346 en plan DMM-179)
 - **Zonas / Estaciones conectadas:** 39
 - **Repuestos compartidos (≥2 equipos):** 125
-- **Mantenimientos fechados:** 29
+- **Mantenimientos fechados:** 30
 - **Manuales PDF indexados:** 31
 - **Ruta a Fracttal:** [[Preparacion-Fracttal]]
-- **Cola de legalización Fracttal:** [[Cola-Legalizacion-Fracttal]] (29 pendientes)
+- **Cola de legalización Fracttal:** [[Cola-Legalizacion-Fracttal]] (30 pendientes)
 - **Alertas de stock y consumo regular:** [[Consumo-y-Alertas]]
 - **Guía para agentes autónomos:** [[Guia-Agentes]]
 
 ## ⚠️ Equipos con zonas pendientes por revisar (11)
-- [[17333005 - Encapsuladora BOSCH GKF 2600]] — ⚠️ 7 pendiente(s) · ✅ 2 atacadas · ⬜ 0 sin tocar
+- [[17333005 - Encapsuladora BOSCH GKF 2600]] — ⚠️ 8 pendiente(s) · ✅ 1 atacadas · ⬜ 0 sin tocar
 - [[Blíster 8 - Blíster 8]] — ⚠️ 7 pendiente(s) · ✅ 2 atacadas · ⬜ 0 sin tocar
 - [[17332003 - Blisteadora#3 B1240 Uhlmann]] — ⚠️ 6 pendiente(s) · ✅ 3 atacadas · ⬜ 0 sin tocar
 - [[17334017 - Encelofanadora Marchesini MS235]] — ⚠️ 5 pendiente(s) · ✅ 1 atacadas · ⬜ 0 sin tocar
@@ -34,7 +34,7 @@ tags: [inicio, moc, planta]
 
 ## ✅ Equipos con historial de zonas atacadas (18)
 - [[17332004 - Blisteadora#4 Integra320 Marchesini]] (`blistera`) — ✅ 7 · ⚠️ 2 · 🔧 15 repuestos · Fracttal 100%
-- [[17333005 - Encapsuladora BOSCH GKF 2600]] (`encapsuladora`) — ✅ 2 · ⚠️ 7 · 🔧 37 repuestos · Fracttal 100%
+- [[17333005 - Encapsuladora BOSCH GKF 2600]] (`encapsuladora`) — ✅ 1 · ⚠️ 8 · 🔧 37 repuestos · Fracttal 100%
 - [[17332003 - Blisteadora#3 B1240 Uhlmann]] (`blistera`) — ✅ 3 · ⚠️ 6 · 🔧 33 repuestos · Fracttal 100%
 - [[Blíster 8 - Blíster 8]] (`blistera`) — ✅ 2 · ⚠️ 7 · 🔧 0 repuestos · Fracttal 50%
 - [[Blíster 9 - Blíster 9]] (`blistera`) — ✅ 4 · ⚠️ 5 · 🔧 0 repuestos · Fracttal 50%
@@ -67,7 +67,7 @@ tags: [inicio, moc, planta]
 - [[Estación principal de proceso]] — ✅ 2 · ⚠️ 0
 - [[Ejes, transmisión y rodamientos]] — ✅ 2 · ⚠️ 0
 - [[Filtros, limpieza y seguridad]] — ✅ 1 · ⚠️ 1
-- [[Alimentación y orientación]] — ✅ 2 · ⚠️ 0
+- [[Alimentación y orientación]] — ✅ 1 · ⚠️ 1
 - [[Torreta, ejes y levas]] — ✅ 1 · ⚠️ 1
 - [[Alimentador - Fill-O-Matic]] — ✅ 1 · ⚠️ 1
 - [[Manejadora de aire y calefacción]] — ✅ 0 · ⚠️ 1
