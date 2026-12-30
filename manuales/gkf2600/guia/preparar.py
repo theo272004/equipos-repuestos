@@ -20,7 +20,7 @@ for p in range(303,363):
         alarmas.append([int(m[1]),t,p,tipo])
 (aqui/'alarmas.json').write_text(json.dumps(alarmas,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 print(len(alarmas),'alarmas y mensajes')
-citadas={29,67,73,74,76,78,80,81,82,102,260,261,267,268,388,389,390,393,395,396,417,420,458,459,461,497,498,499,546,548,549,553,558,559}|set(range(297,363))
+citadas={29,67,73,74,76,78,80,81,82,102,260,261,267,268,388,389,390,393,394,395,396,417,420,458,459,461,497,498,499,546,548,549,553,558,559}|set(range(297,363))
 with tempfile.TemporaryDirectory() as d:
     for p in sorted(citadas):
         subprocess.run(['pdftoppm','-r','110','-png','-singlefile','-f',str(p),'-l',str(p),str(pdf),f'{d}/p'],check=True)

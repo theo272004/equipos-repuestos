@@ -11,6 +11,6 @@ export const paradas={1:'Entrada y apertura, 1.ª línea',2:'Entrada y apertura,
 const cual={0:'general',1:'entrada',2:'entrada',3:'entrada',5:'dosificacion',7:'rechazo',9:'general',10:'entrada',10.5:'entrada',11:'entrada',12:'entrada'}
 // Qué foto acompaña a un paso; nada en los que muestran lo de adentro o la pantalla.
 export function fotoDe(p){
- if(p.opciones||p.seguro||p.fin==='caso'||['motor','motor5','panel','inicio','entera'].includes(p.vista))return null
+ if(p.opciones||p.hoja||p.seguro||p.fin==='caso'||['motor','motor5','panel','inicio','entera'].includes(p.vista))return null
  const e=p.cam?.[0];return cual[e]&&{f:cual[e],e}
 }

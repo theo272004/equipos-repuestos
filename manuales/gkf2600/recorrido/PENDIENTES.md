@@ -71,6 +71,11 @@ Medidas ya tomadas, para no repetirlas (1 u ≈ 2,727 mm, estimado):
 - **Falta.** La fuerza de cierre no se calcula: no hay datos de rozamiento ni de rigidez de la cápsula. En el visor técnico el cabezal sigue en el punto alto de su reglaje.
 - **Para medir.** Lectura de las dos escalas de la estación con el formato instalado.
 
+## Separación · 1 y 2, en la guía viva
+
+- **Hecho.** Se añadieron los pasadores de separación, que acompañan el cuerpo y salen antes del giro (manual, 73, 394 y 395), y un control que muestra poco y demasiado vacío (396). El visor técnico todavía no los tiene.
+- **Para anotar en planta.** Número del cabezal digital y vacío real con el formato instalado. Con la página 394 se comprueba si corresponden al tamaño de cápsula.
+
 ## Visto en las fotos de planta (29/12/2026)
 
 - **Coincide.** Orden de las doce posiciones, segmentos de 2 × 9 huecos, 4, 6 y 8 sin equipo de llenado, tapa ranurada en la salida y cabezal de la 9 con manguera lateral.

@@ -1,6 +1,6 @@
-import {crearMaquina} from './maquina.js?v=4'
-import {funciona,casos} from './pasos.js?v=4'
-import {fotos,paradas,fotoDe} from './fotos.js?v=4'
+import {crearMaquina} from './maquina.js?v=5'
+import {funciona,casos} from './pasos.js?v=5'
+import {fotos,paradas,fotoDe} from './fotos.js?v=5'
 const $=i=>document.getElementById(i),B=document.body
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
 const libro='<svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg>'
@@ -43,7 +43,12 @@ const botonPag=p=>'<button data-pag="'+p+'">'+libro+'Manual, pág. '+p+'</button
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pag]');if(b)abrirHoja(b.dataset.pag);const c=e.target.closest('[data-foto]');if(c)abrirFoto(c.dataset.foto,c.dataset.est||null)})
 
 // ---- Pasos
-let estado='',ruta=null,camino=[],texto='',intro=true
+// Controles que se mueven con el dedo: del centro hacia los lados todo empeora.
+const controles={
+ cierre:{a:'Baja',b:'Alta',dice:'Altura de los empujadores',pon(v){maq.ajuste=v<0?.6*v:.5*v;return v<0?'Queda larga':v>0?'La aplasta':'Bien cerrada'}},
+ vacio:{a:'Poco',b:'Mucho',dice:'Vacío',pon(v){maq.vacio=v/5;return !v?'Abren bien':v>0?'El cuerpo rebota':v<-4.4?'No abren':'Algunas no abren'}}
+}
+let malo=false,ruta=null,camino=[],texto='',intro=true
 function lista(id){return id==='funciona'?funciona:casos.find(c=>c.id===id)?.pasos}
 function irA(h){if(location.hash==='#'+h)encaminar();else location.hash=h}
 function pinta(id,i){
@@ -60,6 +65,7 @@ function pinta(id,i){
  let x=''
  if(p.conecta)x+='<p class="ojo">Con la máquina conectada. Manos fuera mientras se mueve.</p>'
  if(p.nota)x+='<p>'+esc(p.nota)+'</p>'
+ if(p.tabla)x+='<table><caption>'+esc(p.tabla[0])+'</caption><tr>'+p.tabla[1].map(c=>'<th scope="col">'+c[0]+'</th>').join('')+'</tr><tr>'+p.tabla[1].map(c=>'<td>'+c[1]+'</td>').join('')+'</tr></table>'
  if(p.planta)x+='<p class="planta"><b>Ya pasó aquí.</b> '+esc(p.planta[1])+'</p>'
  const fo=fotoDe(p);if(p.pag)x+='<div class="paginas">'+botonPag(p.pag)+(p.pag2?'<button data-pag="'+p.pag2+'">Pág. '+p.pag2+'</button>':'')+(fo?'<button data-foto="'+fo.f+'" data-est="'+fo.e+'" aria-label="Ver en la foto real">'+camara+(p.pag2?'Foto':'Foto real')+'</button>':'')+'</div>'
  $('extra').innerHTML=x
@@ -71,7 +77,7 @@ function pinta(id,i){
  // El hilo muestra lo andado y lo que falta por la ruta más corta.
  const faltan=[];if(!p.opciones||id==='funciona'){let k=i,v=0;while(v++<30){const q=pasos[k];const s=q.opciones?null:q.ir?pasos.findIndex(z=>z.id===q.ir):k+1;if(s==null||s>=pasos.length||s<0)break;faltan.push(k=s)}}
  $('hilo').innerHTML=camino.map(()=>'<i class="ya"></i>').join('')+faltan.map(()=>'<i></i>').join('')
- $('corrido').hidden=!p.desfase&&!p.ajuste;$('corrido').className=p.ajuste?'altura':'';estado='';{const [a,b]=$('corrido').querySelectorAll('span'),r=$('corrido').querySelector('input');a.textContent=p.ajuste?'Baja':'A tiempo';b.textContent=p.ajuste?'Alta':'Corrido';r.setAttribute('aria-label',p.ajuste?'Altura de los empujadores':'Correr el disco')}
+ $('corrido').hidden=!p.desfase&&!p.ajuste;$('corrido').className=p.ajuste?'altura':'';malo=false;{const c=controles[p.ajuste]||{a:'A tiempo',b:'Corrido',dice:'Correr el disco'},[a,b]=$('corrido').querySelectorAll('span');a.textContent=c.a;b.textContent=c.b;$('corrido').querySelector('input').setAttribute('aria-label',c.dice)}
  $('rueda').hidden=!!p.fin&&p.fin!=='funciona'||['entera','panel'].includes(p.vista)
  $('marca').hidden=true;$('marca').querySelector('b').textContent=p.nombre||''
  $('ficha').scrollTop=0
@@ -82,7 +88,7 @@ function pinta(id,i){
   const demo=t=>{if(ruta!==id||$('corrido').hidden||demo.fin)return;const k=Math.min(1,Math.max(0,(t-ini-1700)/1500));r.value=6*k*k*(3-2*k);maq.desfase=+r.value;if(k<1)requestAnimationFrame(demo)}
   r.oninput=()=>{demo.fin=1;maq.desfase=Math.abs(r.value)<.7?0:+r.value};requestAnimationFrame(demo)}
  if(p.ajuste){const r=$('corrido').querySelector('input');r.value=5;let suelto=false;const ini=performance.now()
-  const pon=()=>{let v=+r.value-5;if(Math.abs(v)<.7)v=0;maq.ajuste=v<0?.6*v:.5*v;estado=v<0?'Queda larga':v>0?'La aplasta':'Bien cerrada';$('marca').querySelector('b').textContent=estado;r.setAttribute('aria-valuetext',estado)}
+  const pon=()=>{let v=+r.value-5;if(Math.abs(v)<.7)v=0;const estado=controles[p.ajuste].pon(v);malo=v!==0&&p.ajuste==='vacio';$('marca').querySelector('b').textContent=estado;r.setAttribute('aria-valuetext',estado)}
   const demo=t=>{if(ruta!==id||$('corrido').className!=='altura'||suelto)return;const u=(t-ini-1800)/6000;r.value=u<=0||u>=1?5:5-4.6*Math.sin(2*Math.PI*u);pon();if(u<1)requestAnimationFrame(demo)}
   r.oninput=()=>{suelto=true;pon()};requestAnimationFrame(demo)}
  texto=p.t+'. '+p.d+(p.conecta?' Con la máquina conectada. Manos fuera mientras se mueve.':'')+(p.nota?' '+p.nota:'')+(p.opciones?' '+p.opciones.map(o=>o[0]+': '+o[1]).join('. '):'');decir(texto)
@@ -145,7 +151,7 @@ maq.alMover=({n,choca,etiqueta,volando})=>{
  rueda.firstElementChild.style.transform='translateX('+(-(n*260)%12)+'px)';rueda.setAttribute('aria-valuenow',Math.round((n%1)*100))
  const ver=etiqueta&&$('lamina').hidden&&B.dataset.modo==='ficha'&&!volando&&marca.lastElementChild.textContent
  if(ver){marca.hidden=false;const w=marca.lastElementChild.offsetWidth/2+10,x=Math.min(innerWidth-w,Math.max(w,etiqueta[0]));marca.style.transform='translate('+x+'px,'+Math.max(118,etiqueta[1])+'px)'}else marca.hidden=true
- marca.classList.toggle('choca',choca)
+ marca.classList.toggle('choca',choca||malo)
 }
 
 function encaminar(){

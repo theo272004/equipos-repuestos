@@ -16,6 +16,12 @@ const desSup=n=>({4:4.2,5:-.64,6:4.42,7:6.69})[mod12(n)]||0
 // Cierre: el empujador reposa en 23,2 y sube 12,59; el cuerpo solo se mueve cuando lo toca.
 // El cabezal del modelo venía en el punto alto de su reglaje: aquí baja hasta dejar 0,5 mm sobre la cápsula cerrada (manual, pág. 499).
 const PUNTA9=23.2,SUBE9=12.59,FONDO=6.81,JUEGO9=.18,BAJA9=-5.88,CABEZAL9=/Contrasoporte|Tapa del cabezal|Placa guía de palp|Palpadores|Sensores de cierre|reglaje del cabezal|Mando de apriete del cabezal|Manguera de cables/
+// Separación: el pasador sube hasta el fondo de la cápsula cerrada, baja con el cuerpo y sale del segmento antes del giro.
+// Largo 46 mm (manual, pág. 394). Punta arriba a 35,8: son 15 mm bajo el borde; el manual pide 15,8 para el tamaño 1.
+const PUNTA1=35.79,ABRE=3.6,FUERA1=23
+const separador=(p,mal)=>{const t=FUERA1+(PUNTA1-FUERA1)*tramo(p,.06,.22)-ABRE*tramo(p,.34,.52)-(PUNTA1-ABRE-FUERA1)*tramo(p,.52,.61);return mal?Math.min(t,27.5):t}
+// Orden en que empiezan a fallar los huecos al mover el vacío: es un ejemplo, no un cálculo.
+const TURNO=[.62,.35,.8,.48,.16,.7,.28,.9,.55]
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches
 
 // Luz de estudio pintada en una esfera: se ve a metal pulido y no le cuesta nada al celular.
@@ -49,7 +55,7 @@ const cargar=k=>datos[k]||=script(k==='rechazo'?'../recorrido/dinamica7.js?v=1':
 
 // Lo que se ve en las fotos de planta y no traen las láminas. El tamaño sale de comparar con las piezas vecinas: es aproximado.
 function comoEnPlanta(){
- const r=[],pon=(est,mov,label,base,geos)=>{const m=new T.Mesh(geos.length>1?mergeGeometries(geos):geos[0],new T.MeshBasicMaterial({name:base}));m.userData={est,mov,label:label+' (según foto)'};r.push(m)}
+ const r=[],pon=(est,mov,label,base,geos)=>{const m=new T.Mesh(geos.length>1?mergeGeometries(geos):geos[0],new T.MeshBasicMaterial({name:base}));m.userData={est,mov,label:label+(mov==='sep'?'':' (según foto)')};r.push(m)}
  const en=(g,p,y=0)=>g.rotateY(y).translate(p.x,p.y,p.z),torno=(p,n=32)=>new T.LatheGeometry(p.map(q=>new T.Vector2(...q)),n)
  const cabeza=()=>torno([[4.35,0],[4.35,1.5],[4,3],[3.1,4.4],[1.7,5.2],[0,5.4]],24)
  const sello=()=>torno([[0,.9],[3.3,.9],[4.3,0]],24),sellos=[]
@@ -59,6 +65,7 @@ function comoEnPlanta(){
  }
  pon(14,'torre','Sellos de columna','rechazo',sellos)
  pon(14,'torre','Tapa central','mecanismo',[torno([[0,42.4],[53.5,42.4],[56,39.4],[56,37]],96)])
+ for(const s of [1,2])pon(s,'sep','Pasadores de separación','satin',Array.from({length:9},(_,i)=>en(torno([[0,-16.9],[.75,-16.9],[.75,-.25],[.5,0],[0,0]],14),punto(s,s===1?102.75:97.25,FUERA1,(i-4)*PASO))))
  const f=new T.Shape(),e=3;f.moveTo(-24.5+e,0);f.lineTo(24.5-e,0);f.quadraticCurveTo(24.5,0,24.5,e);f.lineTo(24.5,14);f.lineTo(12,42);f.quadraticCurveTo(10,46,6,46);f.lineTo(-6,46);f.quadraticCurveTo(-10,46,-12,42);f.lineTo(-24.5,14);f.lineTo(-24.5,e);f.quadraticCurveTo(-24.5,0,-24.5+e,0)
  const caja=new T.ExtrudeGeometry(f,{depth:40,bevelEnabled:true,bevelSize:1,bevelThickness:1,bevelSegments:3,curveSegments:8}).rotateX(-PI/2)
  // La cara recta mira al centro de la torreta.
@@ -113,7 +120,7 @@ export async function crearMaquina(lienzo,avance){
  const M=new T.Matrix4(),Q=new T.Quaternion(),E=V(1,1,1),CERO=new T.Matrix4().makeScale(0,0,0)
  const poner=(m,i,p,q,s=E)=>m.setMatrixAt(i,p?M.compose(p,q||Q.identity(),s):CERO)
 
- let n=0,vel=1,marcha=true,paso={},vuelo=null,ancho=1,alto=1,margen={abajo:0,izq:0},desfase=0,ajuste=0,aplasta=0,choca=false,arrastre=0,anclas=null,reposo=0,tiempo=0
+ let n=0,vel=1,marcha=true,paso={},vuelo=null,ancho=1,alto=1,margen={abajo:0,izq:0},desfase=0,ajuste=0,vacio=0,aplasta=0,choca=false,arrastre=0,anclas=null,reposo=0,tiempo=0
  const periodo=4.2
 
  function girar5(g,a,z=0){g.rotation.y=a;g.position.x+=R5-R5*Math.cos(a)-z*Math.sin(a);g.position.z+=z+R5*Math.sin(a)-z*Math.cos(a)}
@@ -149,6 +156,7 @@ export async function crearMaquina(lienzo,avance){
    else if(mov==='sense')g.position.y=est===9?0:-6*f
    else if(mov==='mag')g.position.y=-3*pulso(p,.04,.16,.4,.58)
    else if(mov==='vac')g.position.y=1.4*pulso(p,.25,.32,.5,.6)
+   else if(mov==='sep')g.position.y=separador(p,vacio>0)-FUERA1
    else if(mov==='slide')g.position.copy(punto(est,-7*pulso(p,.02,.16,.3,.5),0))
    else if(mov==='press')g.position.y=-baja5+(golpe?Math.sin(tiempo*70)*.25:0)
    else if(mov==='screw')girar5(g,n*2*PI,-26.3)
@@ -163,17 +171,18 @@ export async function crearMaquina(lienzo,avance){
   if(hayTorreta)for(let s=1;s<=12;s++){
    const S=mod12(s+at),st=S+r,rI=(1-r)*desInf(S)+r*desInf(S+1),yS=42.6+(1-r)*desSup(S)+r*desSup(S+1)
    for(let i=0;i<18;i++){
-    const L=i<9?1:2,R=L===1?102.75:97.25,dx=(i%9-4)*PASO,guia=i===4,entera=(falla==='entera'&&guia)||(paso.modo==='rechazo'&&S===7)
+    const L=i<9?1:2,R=L===1?102.75:97.25,dx=(i%9-4)*PASO,guia=i===4,malo=S>=L&&Math.abs(vacio)>TURNO[i%9],entera=malo||(falla==='entera'&&guia)||(paso.modo==='rechazo'&&S===7)
     let yT=yS,yC=39,rC=R+rI,vT=S>=L&&S<=9+L,vC=vT,q=null,extra=null
     if(falla==='vacia'&&guia)vT=vC=false
-    if(S===L){yT=60-17.4*tramo(p,.02,.24);yC=yT-3.6*tramo(p,.34,.52);if(p<.02)vT=vC=false}
+    if(S===L){yT=60-17.4*tramo(p,.02,.24);yC=yT-ABRE*tramo(p,.34,.52);if(p<.02)vT=vC=false}
     if(S<L)vT=vC=false
     if(entera){yC=yT;rC=R}
     let forma=null
+    if(malo&&vacio>0&&S===L){yC=yT-ABRE*tramo(p,.34,.41)+3.1*tramo(p,.42,.47)-.9*pulso(p,.47,.5,.5,.55);rC=R}
     if(S===9){yC=Math.max(39,PUNTA9+ajuste+SUBE9*tramo(p,.08,.27)+FONDO);const sobra=Math.max(0,yC-yS),alza=Math.min(JUEGO9,sobra),mella=sobra-alza;yT+=alza;yC=Math.min(yC,yT);if(mella>0)forma=V(1+.13*mella,1-mella/FONDO,1+.13*mella)}
     if(S>9)yC=yT+Math.min(0,ajuste)
     if(S===7&&paso.modo==='rechazo'&&filaR)vT=vC=false
-    if(entera&&falla&&S>=7){if(S===7&&p<.62){const v=tramo(p,.2,.5);yT=yC=yS+26*v;extra=2*v}else vT=vC=false}
+    if(entera&&(falla||malo)&&S>=7){if(S===7&&p<.62){const v=tramo(p,.2,.5);yT=yC=yS+26*v;extra=2*v}else vT=vC=false}
     if(S===9+L&&vT){
      if(paso.modo==='salida'||!haySalida)vT=vC=false
      else{const u=tramo(p,.1,.3),w=lim((p-.27)/.33);yT=yC=42.6+16*u-30*w*w;extra=62*w;if(w>0)q=new T.Quaternion().setFromAxisAngle(punto(S+3,1,0),PI/2*suave(w*2));if(p>.6)vT=vC=false}
@@ -280,12 +289,12 @@ export async function crearMaquina(lienzo,avance){
   if(!paso.nombre||!paso.luz)return
   // Ancla el nombre a la pieza iluminada más cercana al centro de la vista.
   const c=encuadre(paso.cam).centro;let mejor=null,dm=1e9
-  for(const g of piezas)if(g.meta>.5&&(paso.ancla||paso.luz).test(g.clave)){const q=g.caja.getCenter(V()),d=q.distanceTo(c);if(d<dm){dm=d;mejor=g}}
+  for(const g of piezas)if(g.meta>(paso.ancla?.01:.5)&&(paso.ancla||paso.luz).test(g.clave)){const q=g.caja.getCenter(V()),d=q.distanceTo(c);if(d<dm){dm=d;mejor=g}}
   if(mejor){const q=mejor.caja.getCenter(V());q.y=mejor.caja.max.y;anclas={g:mejor,q,y:mejor.caja.max.y}}
  }
  async function mostrar(p,ms){
   if(p.modo==='rechazo'||p.modo==='salida')await cargar(p.modo).catch(()=>{})
-  paso=p;desfase=0;ajuste=0
+  paso=p;desfase=0;ajuste=0;vacio=0
   for(const g of piezas){g.meta=metaDe(g);g.tono=p.luz?.test(g.clave)?'ambar':'';if(ms===0)g.alfa=g.meta;else if(g.meta>.01&&g.alfa<.02)g.alfa=.02;vestir(g)}
   if(p.modo)n=Math.floor(n)
   if(p.fijo!=null){n=Math.floor(n)+p.fijo;marcha=false}else marcha=true
@@ -329,7 +338,7 @@ export async function crearMaquina(lienzo,avance){
  return {mostrar,tocar,volar,piezas,
   empujar(d){arrastre+=d},pausa(x){marcha=x??!marcha;return marcha},
   fase(x){n=x},get n(){return n},
-  set desfase(x){desfase=x},set ajuste(x){ajuste=x},get choca(){return choca},
+  set desfase(x){desfase=x},set ajuste(x){ajuste=x},set vacio(x){vacio=x},get choca(){return choca},
   set alMover(f){alMover=f},
   margenes(m){margen=m;medir()},
   situar(c){volar(c,0)}}

@@ -60,6 +60,7 @@ body>header button{pointer-events:auto;min-height:48px;display:flex;align-items:
 #extra{display:grid;gap:8px;margin-top:10px}#extra:empty{display:none}
 #extra p{font-size:16px;line-height:1.36;color:var(--suave);padding-left:14px;border-left:3px solid var(--linea);max-width:48ch}
 #extra p.planta b{color:var(--tinta)}#extra p.ojo{border-color:var(--ambar);color:var(--tinta)}
+#extra table{width:100%;border-collapse:collapse;text-align:center;font-size:17px;table-layout:fixed}#extra caption{text-align:left;font-size:15px;color:var(--suave);padding-bottom:4px}#extra th{font-weight:400;padding:5px 0 2px}#extra td{font-weight:650;font-size:20px;padding:0 0 6px}#extra tr:first-of-type th{border-top:1px solid var(--linea)}
 #extra .paginas{display:flex;gap:8px;flex-wrap:wrap}
 #extra .paginas button{min-height:44px;padding:0 16px;border-radius:22px;background:var(--placa);font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px}
 #extra .paginas svg{width:19px;height:19px}
