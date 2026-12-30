@@ -58,7 +58,7 @@ El embudo queda en 68 % por el collarín interior supuesto y por un desfase pequ
 
 - **Estribo girado 180°.** La versión anterior lo montaba al revés, con el embudo del lado de la torreta. Los 18 botadores son simétricos y por eso la comparación aislada no lo delataba. La vista montada de C105 lo resuelve.
 - **Escala de la estación 5.** Los seis grupos de punzones estaban a 48 unidades del centro del disco y ahora están a 62,35. El eje del disco pasó de 168,16 a 182,51 unidades del eje de la torreta.
-- **Posición del proceso en el recinto.** Con la estación 5 en su tamaño, la cubierta salía por la puerta. La mesa de C94 muestra la torreta descentrada unas 76 unidades y girada 30° respecto al recinto. Así todo cabe, salvo la guía de salida de la posición 11. La lámina no dice hacia qué puerta mira cada estación, así que esa orientación está por confirmar.
+- **Posición del proceso en el recinto.** Con la estación 5 en su tamaño, la cubierta salía por la puerta. La primera colocación (torreta girada 30°) dejaba la salida de cápsulas mirando al armario. Corregido el 30/12/2026: la mesa va a 45° de los ejes de la cabina, la dosificación queda atrás y la salida de las posiciones 10 y 11 al frente. Lo sostienen el plano de emplazamiento 8-104-324-207 (manual, página 51), que acota las bocas del techo, los bloques de 10 y 11 en la mesa de C94 y la boca de salida de la página 66. El centro de la torreta se tomó en el origen de esas cotas; medido sobre C94 cae a unos 4 cm. Ahora todo cabe en el recinto.
 
 **Escala orientativa.** Si el paso entre alojamientos fuera de 15 mm, una unidad del modelo equivaldría a 2,73 mm. Los grupos de punzones quedarían a unos 170 mm del centro del disco y los dos ejes a unos 498 mm. Es una hipótesis hasta medir.
 

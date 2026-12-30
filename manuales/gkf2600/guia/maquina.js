@@ -77,9 +77,9 @@ function comoEnPlanta(){
 export async function crearMaquina(lienzo,avance){
  const ren=new T.WebGLRenderer({canvas:lienzo,antialias:true,alpha:true,powerPreference:'high-performance'})
  const escena=new T.Scene(),cam=new T.PerspectiveCamera(24,1,4,6000),mesa=new T.Group()
- // La torreta va descentrada y girada 30° en la mesa (lámina 8-104-308-377).
- const giro=new T.Quaternion().setFromAxisAngle(ARRIBA,PI/6)
- mesa.quaternion.copy(giro);mesa.position.copy(V(75.5,0,11).applyQuaternion(giro).negate());escena.add(mesa);mesa.updateMatrixWorld()
+ // La mesa va a 45° de los ejes de la cabina. Dosificación atrás, salida de cápsulas al frente (manual, pág. 51; catálogo, C94).
+ const giro=new T.Quaternion().setFromAxisAngle(ARRIBA,5*PI/12)
+ mesa.quaternion.copy(giro);mesa.position.set(-4,0,45);escena.add(mesa);mesa.updateMatrixWorld()
  const orb=new OrbitControls(cam,lienzo);orb.enableDamping=true;orb.dampingFactor=.09;orb.rotateSpeed=.75;orb.enablePan=false;orb.minPolarAngle=.12;orb.maxPolarAngle=1.95
  const cargador=new GLTFLoader();cargador.setMeshoptDecoder(MeshoptDecoder)
  const gltf=await new Promise((ok,mal)=>cargador.load('maquina.glb?v=1',ok,e=>avance(e.loaded/3989024),mal))

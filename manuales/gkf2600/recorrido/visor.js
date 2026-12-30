@@ -1520,7 +1520,7 @@ async function createCAD(){
 
  cam.updateProjectionMatrix();drawLater=true}
  function angle(e){return (2-e)*Math.PI/6}
- const EJE_MESA=Vec(75.5,0,11),EJE_Y=Vec(0,1,0),GIRO_MESA=new T.Quaternion().setFromAxisAngle(EJE_Y,Math.PI/6)
+ const CENTRO_TORRETA=Vec(-4,0,45),EJE_Y=Vec(0,1,0),GIRO_MESA=new T.Quaternion().setFromAxisAngle(EJE_Y,5*Math.PI/12)
  function radial(e,r,h){return Vec(-Math.sin(angle(e))*r,h,-Math.cos(angle(e))*r)}
  function reset(isolated=''){
  id=zone;isolatedRef=isolated
@@ -1588,8 +1588,8 @@ async function createCAD(){
   if(m=='screw')girar5(o,clock*2*Math.PI,-26.3)
   if(/^(disk|gate)/.test(m))girar5(o,Math.max(0,(clock-.76)/.24)*Math.PI/3)
   if(m=='drive'){let a=clock*2*Math.PI;o.rotation.x=a;o.position.y+=70*(Math.cos(a)-1);o.position.z+=70*Math.sin(a)}
-  // La lámina 8-104-308-377 dibuja la torreta descentrada y girada 30° en la mesa. Falta confirmar hacia qué lado.
-  if(id==0&&e>0){o.position.sub(EJE_MESA).applyAxisAngle(EJE_Y,Math.PI/6);o.quaternion.premultiply(GIRO_MESA)}
+  // La mesa va a 45° de los ejes de la cabina. Dosificación atrás y salida de cápsulas al frente (plano 8-104-324-207 y C94).
+  if(id==0&&e>0){o.position.applyAxisAngle(EJE_Y,5*Math.PI/12).add(CENTRO_TORRETA);o.quaternion.premultiply(GIRO_MESA)}
  }
  ren.setRenderTarget(rt);ren.render(scene,cam);ren.setRenderTarget(null);ren.render(screen,qc)
  if(chosen){

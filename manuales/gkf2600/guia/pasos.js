@@ -26,7 +26,7 @@ export const funciona=[
 ]
 
 const seguro={t:'Primero, tus manos',d:'Para la máquina. Desconéctala y asegúrala para que nadie la encienda. Avisa al operador y pon el rótulo en el interruptor.',
- seguro:1,cam:[0,0,120,420,7.1,.35],vista:'entera',pag:297,boton:'Ya está asegurada'}
+ seguro:1,cam:[0,0,120,420,8.6,.35,0],vista:'entera',pag:297,boton:'Ya está asegurada'}
 const probar=(est,cam,extra={})=>({t:'Prueba despacio',conecta:1,d:'Quita herramientas, da RESET y revisa las protecciones. Mueve la máquina en marcha paso a paso y mira que nada se toque.',
  cam,est,pag:297,pag2:102,...extra})
 
@@ -38,7 +38,7 @@ export const casos=[
  {t:'Y así se pierden',d:'El disco llega corrido. El pistón ya no encuentra el hueco y golpea. Mueve el control y míralo.',
   cam:[5,150,58,62,3.4,.5],vista:'dosis',desfase:1,luz:/Disco dosificador$/,nombre:'Disco corrido',nota:'Desfase exagerado para que se vea.',
   planta:['H20260825-0571','24 ago 2026. El disco chocaba con los pines y la alarma no se dejaba restablecer.']},
- {t:'¿Qué número sale en la pantalla?',d:'Ese número dice por dónde empezar.',cam:[0,215,330,300,6.75,.22,-105],vista:'panel',luz:/Panel de operador/,
+ {t:'¿Qué número sale en la pantalla?',d:'Ese número dice por dónde empezar.',cam:[0,215,330,300,8.25,.22,-105],vista:'panel',luz:/Panel de operador/,
   opciones:[['43','Algo está trabado','trabado'],['47','Los motores no coinciden','referencia'],['91','No encuentra su punto','referencia'],['90 o 57','Un motor quedó corrido','quien'],['87, 88 u 89','Falla del motor de polvo','servo'],['Ninguno','Solo se oye o se ve','seguro']]},
 
  {id:'trabado',t:'43: algo está trabado',d:'El motor principal no puede girar. Busca en todo lo que él mueve: una pieza suelta, una herramienta, polvo apretado. Quita lo que encuentres.',
@@ -68,11 +68,11 @@ export const casos=[
   nota:'El manual que tenemos no trae la marca mecánica entre el disco y la torreta. Esa referencia la da quien ya la ha puesto en planta.',
   planta:['H20261208-2897','8 dic 2026. Se aflojó la correa de transmisión, se ubicó el tiempo de giro, luego el de las correderas y el de entrega.'],boton:'Soy técnico'},
  {t:'Cero 1 · Suelta el freno',conecta:1,d:'Cierra todas las puertas y saca las manos. En Modo de servicio pulsa «Abrir freno retención», luego Ok, y elige el accionamiento principal.',
-  cam:[0,215,330,300,6.75,.22,-105],vista:'panel',luz:/Panel de operador/,nombre:'Pantalla',pag:267,pag2:268},
+  cam:[0,215,330,300,8.25,.22,-105],vista:'panel',luz:/Panel de operador/,nombre:'Pantalla',pag:267,pag2:268},
  {t:'Cero 2 · Lleva el eje a 0°',conecta:1,hoja:260,corte:100,d:'Gira el accionamiento principal hasta que el indicador marque 0° en su borde superior. Después vuelve a poner el freno.',
   cam:[0,0,-40,180,5.6,.25],vista:'motor',luz:/^13\|drive/,nombre:'Eje principal',pag:260},
  {t:'Cero 3 · Guarda el cero',conecta:1,d:'Pulsa «Accionamientos cero» y Ok. Elige «Accionamiento GKF accionamiento principal» y Ok. Presiona ARRANQUE y espera.',
-  cam:[0,215,330,300,6.75,.22,-105],vista:'panel',luz:/Panel de operador/,nombre:'Pantalla',pag:261},
+  cam:[0,215,330,300,8.25,.22,-105],vista:'panel',luz:/Panel de operador/,nombre:'Pantalla',pag:261},
  {id:'probar',...probar(5,[5,150,58,62,3.4,.5],{vista:'dosis',luz:/Compresión \d$|^5\|press\|Traspaso/})},
  {fin:'caso'}
  ]},
@@ -172,13 +172,13 @@ export const casos=[
 
 {id:'arranque',est:0,t:'No arranca o la pantalla falla',s:'Puertas, paro de emergencia, pantalla',alarmas:[1,2,3,48,49,51,52,53,54,62,63,78,358,368,...[389,390,391,392,393,394,395],274],
  pasos:[
- {t:'¿Qué ves?',d:'Empieza por lo más sencillo.',cam:[0,0,120,430,6.8,.3],vista:'entera',luz:/Panel de operador/,nombre:'Pantalla',opciones:[['Puerta','358, 368 o de 389 a 395','puertas'],['Paro de emergencia','53 o 63','paro'],['Falta aire','274','aire'],['Falla de un motor','1, 2, 3 o 48','motor'],['Error del programa','49, 51, 52, 54, 62 o 78','reinicio'],['Pantalla en blanco','No se ve nada','blanco']]},
- {id:'puertas',t:'Cierra bien las puertas',d:'La alarma dice cuál: arriba o abajo, delante o detrás. Ábrela y ciérrala hasta sentir el tope.',cam:[0,0,170,380,7.1,.25],vista:'entera',luz:/Marcos y tiradores/,nombre:'Puertas de protección',pag:338,pag2:339,ir:'fin'},
- {id:'paro',t:'Pregunta por qué lo pulsaron',d:'Suelta el botón solo cuando sepas la causa y no haya peligro para nadie. Después da RESET.',cam:[0,215,330,300,6.75,.22,-105],vista:'panel',luz:/Panel de operador/,nombre:'Pantalla y mando',pag:306,seguro:1,ir:'fin'},
- {id:'aire',t:'Abre el aire',d:'Mira la llave principal y el manómetro: debe marcar cerca de 6 bar. Escucha si alguna manguera pierde.',cam:[0,0,20,420,7.1,.2],vista:'entera',pag:328,planta:['H20261212-3011','12 dic 2026. El manómetro digital estaba apagado por un conector suelto.'],ir:'fin'},
+ {t:'¿Qué ves?',d:'Empieza por lo más sencillo.',cam:[0,0,120,430,8.3,.3,0],vista:'entera',luz:/Panel de operador/,nombre:'Pantalla',opciones:[['Puerta','358, 368 o de 389 a 395','puertas'],['Paro de emergencia','53 o 63','paro'],['Falta aire','274','aire'],['Falla de un motor','1, 2, 3 o 48','motor'],['Error del programa','49, 51, 52, 54, 62 o 78','reinicio'],['Pantalla en blanco','No se ve nada','blanco']]},
+ {id:'puertas',t:'Cierra bien las puertas',d:'La alarma dice cuál: arriba o abajo, delante o detrás. Ábrela y ciérrala hasta sentir el tope.',cam:[0,0,170,380,8.6,.25,0],vista:'entera',luz:/Marcos y tiradores/,nombre:'Puertas de protección',pag:338,pag2:339,ir:'fin'},
+ {id:'paro',t:'Pregunta por qué lo pulsaron',d:'Suelta el botón solo cuando sepas la causa y no haya peligro para nadie. Después da RESET.',cam:[0,215,330,300,8.25,.22,-105],vista:'panel',luz:/Panel de operador/,nombre:'Pantalla y mando',pag:306,seguro:1,ir:'fin'},
+ {id:'aire',t:'Abre el aire',d:'Mira la llave principal y el manómetro: debe marcar cerca de 6 bar. Escucha si alguna manguera pierde.',cam:[0,0,20,420,8.6,.2,0],vista:'entera',pag:328,planta:['H20261212-3011','12 dic 2026. El manómetro digital estaba apagado por un conector suelto.'],ir:'fin'},
  {id:'motor',t:'Da RESET una vez',d:'Si vuelve a salir, anota el código entre corchetes. Negativo es del propio motor. Positivo es del control. Con ese número sigue el técnico eléctrico.',cam:[0,0,-20,230,5.6,.3],vista:'motor',luz:/^13\|/,nombre:'Accionamiento principal',pag:303,pag2:304,ir:'fin'},
- {id:'blanco',t:'La máquina puede estar bien',d:'En diciembre la pantalla se fue a blanco y el computador seguía vivo: con un monitor conectado apareció el programa. Avisa al técnico eléctrico y prueba el reinicio.',cam:[0,215,330,300,6.75,.22,-105],vista:'panel',luz:/Panel de operador/,nombre:'Pantalla',planta:['insp-20261229-17333005-pantalla-hmi','29 dic 2026. La falla estaba en la pantalla o en su cable.']},
- {id:'reinicio',t:'Apaga completo y espera',d:'Apaga el interruptor principal. Espera a que el computador se apague del todo. Vuelve a encender.',cam:[0,-300,120,260,6.6,.3],vista:'entera',luz:/Armario/,nombre:'Armario eléctrico',pag:301,nota:'Al apagar pueden perderse contadores que no se habían guardado (alarma 78, pág. 307). Si no arranca, llama a Bosch.'},
+ {id:'blanco',t:'La máquina puede estar bien',d:'En diciembre la pantalla se fue a blanco y el computador seguía vivo: con un monitor conectado apareció el programa. Avisa al técnico eléctrico y prueba el reinicio.',cam:[0,215,330,300,8.25,.22,-105],vista:'panel',luz:/Panel de operador/,nombre:'Pantalla',planta:['insp-20261229-17333005-pantalla-hmi','29 dic 2026. La falla estaba en la pantalla o en su cable.']},
+ {id:'reinicio',t:'Apaga completo y espera',d:'Apaga el interruptor principal. Espera a que el computador se apague del todo. Vuelve a encender.',cam:[0,-403,120,260,8.1,.3,0],vista:'entera',luz:/Armario/,nombre:'Armario eléctrico',pag:301,nota:'Al apagar pueden perderse contadores que no se habían guardado (alarma 78, pág. 307). Si no arranca, llama a Bosch.'},
  {id:'fin',fin:'caso'}
  ]}
 ]

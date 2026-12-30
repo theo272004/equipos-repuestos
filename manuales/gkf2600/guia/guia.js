@@ -1,6 +1,6 @@
-import {crearMaquina} from './maquina.js?v=5'
-import {funciona,casos} from './pasos.js?v=5'
-import {fotos,paradas,fotoDe} from './fotos.js?v=5'
+import {crearMaquina} from './maquina.js?v=6'
+import {funciona,casos} from './pasos.js?v=6'
+import {fotos,paradas,fotoDe} from './fotos.js?v=6'
 const $=i=>document.getElementById(i),B=document.body
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
 const libro='<svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg>'
@@ -14,7 +14,7 @@ try{
 }catch(e){console.error(e);$('carga').innerHTML='<p>Este equipo no puede mostrar el 3D.<br>La guía sigue funcionando con texto.</p>'
  maq={mostrar(){},tocar(){},empujar(){},margenes(){},situar(){},fase(){},n:0,sinVista:true};await new Promise(r=>setTimeout(r,1500))}
 
-const vistaInicio={cam:[0,0,70,430,7.15,.36],vista:'inicio',ronda:1}
+const vistaInicio={cam:[0,0,70,470,9.7,.36,0],vista:'inicio',ronda:1}
 function ajustar(){
  const f=B.dataset.modo==='inicio'?$('inicio'):$('ficha')
  if(f.hidden)return
@@ -162,7 +162,7 @@ function encaminar(){
  ruta=null;camino=[]
  if(a==='casos'){marcar('casos');$('donde').textContent='Inicio';intro=false;return}
  marcar('inicio');ajustar();$('voz').hidden=true
- if(intro){intro=false;maq.fase(.2);maq.mostrar({cam:[0,0,30,78,7.15,1.05],vista:'torreta'},0);setTimeout(()=>{if(B.dataset.modo==='inicio')maq.mostrar(vistaInicio,3400)},1300);$('inicio').classList.add('llega')}else maq.mostrar(vistaInicio,1600)
+ if(intro){intro=false;maq.fase(.2);maq.mostrar({cam:[0,0,30,78,9.7,1.05],vista:'torreta'},0);setTimeout(()=>{if(B.dataset.modo==='inicio')maq.mostrar(vistaInicio,3400)},1300);$('inicio').classList.add('llega')}else maq.mostrar(vistaInicio,1600)
 }
 addEventListener('hashchange',encaminar);addEventListener('resize',()=>{ajustar()})
 encaminar();window.guia={maq,funciona,casos}
