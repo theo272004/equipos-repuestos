@@ -15,6 +15,7 @@ Entrada sencilla a la máquina, pensada para el celular. Tiene dos caminos: **C�
 - El manual no trae la marca mecánica entre el disco dosificador y la torreta. La guía lo dice y remite al técnico que ya la ha puesto en planta. Falta fotografiarla.
 - La falla 47 y la 91 piden un «desplazamiento de referencia» y remiten al capítulo 5. Ese capítulo no tiene un procedimiento con ese nombre; el más cercano es la puesta a cero (páginas 260 y 261).
 - El reparto del tiempo dentro de cada paso es ilustrativo. El desfase del disco se exagera. El modelo tiene geometría estimada. Las cabezas, los sellos, la tapa central, la caja de exploración y el collar de la tolva se agregaron mirando las fotos de planta, sin medirlos.
+- En el cierre, el cuerpo sube solo cuando el empujador lo toca y el tope queda a 0,5 mm de la cápsula cerrada (página 499). El control de altura exagera el recorrido y la deformación. En el modelo la cápsula asoma unos 2,6 mm del segmento y el manual pide 1 a 1,5: es error de la geometría estimada.
 - El rechazo de la 7 y la salida de la 10 y 11 usan el movimiento calculado del recorrido, con sus mismas hipótesis.
 - Falta probarla en celulares reales y que un técnico de planta revise los textos.
 

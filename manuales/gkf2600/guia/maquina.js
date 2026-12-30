@@ -13,6 +13,9 @@ const R5=182.51,DES5=2.62,PASO=5.5
 const mod12=n=>((n-1)%12+12)%12+1
 const desInf=n=>{const i=mod12(n);return i===4?7.48:i>=5&&i<=8?20.16:0}
 const desSup=n=>({4:4.2,5:-.64,6:4.42,7:6.69})[mod12(n)]||0
+// Cierre: el empujador reposa en 23,2 y sube 12,59; el cuerpo solo se mueve cuando lo toca.
+// El cabezal del modelo venía en el punto alto de su reglaje: aquí baja hasta dejar 0,5 mm sobre la cápsula cerrada (manual, pág. 499).
+const PUNTA9=23.2,SUBE9=12.59,FONDO=6.81,JUEGO9=.18,BAJA9=-5.88,CABEZAL9=/Contrasoporte|Tapa del cabezal|Placa guía de palp|Palpadores|Sensores de cierre|reglaje del cabezal|Mando de apriete del cabezal|Manguera de cables/
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches
 
 // Luz de estudio pintada en una esfera: se ve a metal pulido y no le cuesta nada al celular.
@@ -110,7 +113,7 @@ export async function crearMaquina(lienzo,avance){
  const M=new T.Matrix4(),Q=new T.Quaternion(),E=V(1,1,1),CERO=new T.Matrix4().makeScale(0,0,0)
  const poner=(m,i,p,q,s=E)=>m.setMatrixAt(i,p?M.compose(p,q||Q.identity(),s):CERO)
 
- let n=0,vel=1,marcha=true,paso={},vuelo=null,ancho=1,alto=1,margen={abajo:0,izq:0},desfase=0,choca=false,arrastre=0,anclas=null,reposo=0,tiempo=0
+ let n=0,vel=1,marcha=true,paso={},vuelo=null,ancho=1,alto=1,margen={abajo:0,izq:0},desfase=0,ajuste=0,aplasta=0,choca=false,arrastre=0,anclas=null,reposo=0,tiempo=0
  const periodo=4.2
 
  function girar5(g,a,z=0){g.rotation.y=a;g.position.x+=R5-R5*Math.cos(a)-z*Math.sin(a);g.position.z+=z+R5*Math.sin(a)-z*Math.cos(a)}
@@ -131,7 +134,9 @@ export async function crearMaquina(lienzo,avance){
   const corrido=desfase*PI/180
   // El punzón baja 8,9 unidades antes de tocar la cara del disco. Si el hueco no está, ahí se queda.
   const fuera=Math.abs(desfase)>.6,baja5=fuera?Math.min(13*f,8.9):13*f
-  const golpe=fuera&&13*f>8.7;choca=golpe
+  const golpe=fuera&&13*f>8.7;
+  // Pasado el juego de 0,5 mm, lo que siga subiendo el empujador lo paga la cápsula.
+  aplasta=Math.max(0,ajuste-JUEGO9);const apriete=aplasta>.2&&modo==='ciclo'&&p>.262&&p<.36;choca=golpe||apriete
   for(const g of piezas){
    if(!g.visible&&g.meta<.01)continue
    const {est,mov}=g.u;g.position.set(0,0,0);g.rotation.set(0,0,0)
@@ -140,7 +145,7 @@ export async function crearMaquina(lienzo,avance){
     g.rotation.y=-(at+r)*PI/6
     if(mov==='upper')g.position.y=(1-r)*desSup(est+at)+r*desSup(est+at+1)-desSup(est)
     if(mov==='lower')g.position.copy(punto(est+at+r,(1-r)*desInf(est+at)+r*desInf(est+at+1)-desInf(est),0))
-   }else if(mov==='lift'||mov==='opcional')g.position.y=est===7?(modo==='rechazo'?sube7:12.5*f):est===9?12.59*f:est===12?19*f:modo==='salida'?sube10:32*f
+   }else if(mov==='lift'||mov==='opcional')g.position.y=est===7?(modo==='rechazo'?sube7:12.5*f):est===9?SUBE9*f+ajuste:est===12?19*f:modo==='salida'?sube10:32*f
    else if(mov==='sense')g.position.y=est===9?0:-6*f
    else if(mov==='mag')g.position.y=-3*pulso(p,.04,.16,.4,.58)
    else if(mov==='vac')g.position.y=1.4*pulso(p,.25,.32,.5,.6)
@@ -148,6 +153,7 @@ export async function crearMaquina(lienzo,avance){
    else if(mov==='press')g.position.y=-baja5+(golpe?Math.sin(tiempo*70)*.25:0)
    else if(mov==='screw')girar5(g,n*2*PI,-26.3)
    else if(mov==='drive'){const a=n*2*PI/3;g.rotation.x=a;g.position.y=70*(Math.cos(a)-1);g.position.z=70*Math.sin(a)}
+   if(est===9&&CABEZAL9.test(g.u.label))g.position.y=BAJA9+(/Palpadores/.test(g.u.label)?1.4:0)
    if(mov==='gate0')g.position.copy(punto(5,DES5*pulso(p,0,.07,.55,.61),0))
    if(/^(disk|gate)/.test(mov))girar5(g,r*PI/3+corrido)
   }
@@ -163,8 +169,9 @@ export async function crearMaquina(lienzo,avance){
     if(S===L){yT=60-17.4*tramo(p,.02,.24);yC=yT-3.6*tramo(p,.34,.52);if(p<.02)vT=vC=false}
     if(S<L)vT=vC=false
     if(entera){yC=yT;rC=R}
-    if(S===9)yC=39+3.6*tramo(p,.12,.27)
-    if(S>9)yC=yT
+    let forma=null
+    if(S===9){yC=Math.max(39,PUNTA9+ajuste+SUBE9*tramo(p,.08,.27)+FONDO);const sobra=Math.max(0,yC-yS),alza=Math.min(JUEGO9,sobra),mella=sobra-alza;yT+=alza;yC=Math.min(yC,yT);if(mella>0)forma=V(1+.13*mella,1-mella/FONDO,1+.13*mella)}
+    if(S>9)yC=yT+Math.min(0,ajuste)
     if(S===7&&paso.modo==='rechazo'&&filaR)vT=vC=false
     if(entera&&falla&&S>=7){if(S===7&&p<.62){const v=tramo(p,.2,.5);yT=yC=yS+26*v;extra=2*v}else vT=vC=false}
     if(S===9+L&&vT){
@@ -173,7 +180,7 @@ export async function crearMaquina(lienzo,avance){
     }
     const o=extra||0
     if(vT)guia?poner(guias,b++,punto(st,R+o,yT,dx),q):poner(tapas,a++,punto(st,R+o,yT,dx),q)
-    if(vC)poner(cuerpos,c++,punto(st,rC+o,yC,dx),q)
+    if(vC)poner(cuerpos,c++,punto(st,rC+o,yC,dx),q,forma||E)
     if(vC&&!entera&&!fuera&&S>=5&&S<9){const m=S===5?tramo(p,.12,.27):1;if(m>0)poner(dosis,d++,punto(st,rC,50.9-14.4*m,dx))}
    }
   }
@@ -205,6 +212,7 @@ export async function crearMaquina(lienzo,avance){
   }
   for(const [m,k] of [[tapas,a],[guias,b],[cuerpos,c],[dosis,d],[pastas,z]]){m.count=k;m.instanceMatrix.needsUpdate=true}
   // Todo lo que choca se pone rojo en el instante del golpe.
+  if(apriete!==mover.apriete){mover.apriete=apriete;for(const g of piezas)if(/Empujadores/.test(g.clave)){g.tono=apriete?'choque':paso.luz?.test(g.clave)?'ambar':'';vestir(g)}}
   if(paso.desfase||golpe!==mover.antes){
    mover.antes=golpe
    for(const g of piezas)if(/Compresión \d$|^5\|press\|Traspaso/.test(g.clave)){const t=golpe?'choque':paso.luz?.test(g.clave)?'ambar':'';if(t!==g.tono){g.tono=t;vestir(g)}}
@@ -272,12 +280,12 @@ export async function crearMaquina(lienzo,avance){
   if(!paso.nombre||!paso.luz)return
   // Ancla el nombre a la pieza iluminada más cercana al centro de la vista.
   const c=encuadre(paso.cam).centro;let mejor=null,dm=1e9
-  for(const g of piezas)if(g.meta>.5&&paso.luz.test(g.clave)){const q=g.caja.getCenter(V()),d=q.distanceTo(c);if(d<dm){dm=d;mejor=g}}
+  for(const g of piezas)if(g.meta>.5&&(paso.ancla||paso.luz).test(g.clave)){const q=g.caja.getCenter(V()),d=q.distanceTo(c);if(d<dm){dm=d;mejor=g}}
   if(mejor){const q=mejor.caja.getCenter(V());q.y=mejor.caja.max.y;anclas={g:mejor,q,y:mejor.caja.max.y}}
  }
  async function mostrar(p,ms){
   if(p.modo==='rechazo'||p.modo==='salida')await cargar(p.modo).catch(()=>{})
-  paso=p;desfase=0
+  paso=p;desfase=0;ajuste=0
   for(const g of piezas){g.meta=metaDe(g);g.tono=p.luz?.test(g.clave)?'ambar':'';if(ms===0)g.alfa=g.meta;else if(g.meta>.01&&g.alfa<.02)g.alfa=.02;vestir(g)}
   if(p.modo)n=Math.floor(n)
   if(p.fijo!=null){n=Math.floor(n)+p.fijo;marcha=false}else marcha=true
@@ -321,7 +329,7 @@ export async function crearMaquina(lienzo,avance){
  return {mostrar,tocar,volar,piezas,
   empujar(d){arrastre+=d},pausa(x){marcha=x??!marcha;return marcha},
   fase(x){n=x},get n(){return n},
-  set desfase(x){desfase=x},get choca(){return choca},
+  set desfase(x){desfase=x},set ajuste(x){ajuste=x},get choca(){return choca},
   set alMover(f){alMover=f},
   margenes(m){margen=m;medir()},
   situar(c){volar(c,0)}}

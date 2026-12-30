@@ -65,6 +65,12 @@ Medidas ya tomadas, para no repetirlas (1 u ≈ 2,727 mm, estimado):
 3. **Resto del ciclo**. Repetir la superposición en alimentación, vacío y transmisión.
 4. **Detalles menores**. Chavetero del eje, anillos bajo el plato, tuercas de la caja y herrajes del exterior.
 
+## Cierre · 9, en la guía viva
+
+- **Hecho.** El cuerpo sube por contacto con el empujador y el cabezal baja 5,9 u hasta dejar 0,5 mm sobre la cápsula cerrada (manual, 499). Se puede variar la altura del empujador y ver la cápsula larga o aplastada.
+- **Falta.** La fuerza de cierre no se calcula: no hay datos de rozamiento ni de rigidez de la cápsula. En el visor técnico el cabezal sigue en el punto alto de su reglaje.
+- **Para medir.** Lectura de las dos escalas de la estación con el formato instalado.
+
 ## Visto en las fotos de planta (29/12/2026)
 
 - **Coincide.** Orden de las doce posiciones, segmentos de 2 × 9 huecos, 4, 6 y 8 sin equipo de llenado, tapa ranurada en la salida y cabezal de la 9 con manguera lateral.
