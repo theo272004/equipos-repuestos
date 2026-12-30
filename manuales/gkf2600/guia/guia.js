@@ -1,0 +1,148 @@
+import {crearMaquina} from './maquina.js?v=1'
+import {funciona,casos} from './pasos.js?v=1'
+const $=i=>document.getElementById(i),B=document.body
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+const libro='<svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg>'
+const marcar=(modo)=>{$('lamina').hidden=true;B.dataset.modo=modo;for(const k of ['inicio','casos','ficha','carga'])$(k).hidden=k!==modo;$('atras').hidden=modo==='inicio'||modo==='carga'}
+const ancha=()=>matchMedia('(min-width:900px) and (orientation:landscape),(orientation:landscape) and (max-height:520px)').matches
+
+let maq
+try{
+ maq=await crearMaquina($('escena'),p=>{$('carga').querySelector('i').style.transform='scaleX('+Math.min(1,p)+')'})
+}catch(e){console.error(e);$('carga').innerHTML='<p>Este equipo no puede mostrar el 3D.<br>La guía sigue funcionando con texto.</p>'
+ maq={mostrar(){},tocar(){},empujar(){},margenes(){},situar(){},fase(){},n:0,sinVista:true};await new Promise(r=>setTimeout(r,1500))}
+
+const vistaInicio={cam:[0,0,70,430,7.15,.36],vista:'inicio',ronda:1}
+function ajustar(){
+ const f=B.dataset.modo==='inicio'?$('inicio'):$('ficha')
+ if(f.hidden)return
+ const r=f.getBoundingClientRect()
+ maq.margenes(ancha()?{abajo:0,izq:r.right}:{abajo:innerHeight-r.top-(B.dataset.modo==='ficha'?26:0),izq:0})
+}
+
+// ---- Voz: lee exactamente lo que dice la pantalla, sin archivos ni internet.
+let hablar=false;const puede='speechSynthesis' in window
+function decir(t){if(!puede)return;speechSynthesis.cancel();if(!hablar||!t)return
+ const u=new SpeechSynthesisUtterance(t.replace(/−/g,'menos ').replace(/±/g,'más o menos'));u.lang='es-CO';u.rate=.97
+ const v=speechSynthesis.getVoices();u.voice=v.find(x=>/es[-_](CO|MX|US|419)/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null;speechSynthesis.speak(u)}
+$('voz').onclick=()=>{hablar=!hablar;$('voz').setAttribute('aria-pressed',hablar);$('voz').querySelector('span').textContent=hablar?'Hablando':'Escuchar';hablar?decir(texto):speechSynthesis?.cancel()}
+
+// ---- Manual
+function abrirHoja(p){const h=$('hoja');h.querySelector('b').textContent='Manual Bosch · página '+p;const im=h.querySelector('img');im.src='paginas/'+p+'.webp';im.alt='Página '+p+' del manual de instrucciones GKF 2600';h.showModal();h.lastElementChild.scrollTop=0}
+$('hoja').querySelector('button').onclick=()=>$('hoja').close();$('hoja').onclick=e=>{if(e.target===$('hoja'))$('hoja').close()}
+const botonPag=p=>'<button data-pag="'+p+'">'+libro+'Manual, pág. '+p+'</button>'
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pag]');if(b)abrirHoja(b.dataset.pag)})
+
+// ---- Pasos
+let ruta=null,camino=[],texto='',intro=true
+function lista(id){return id==='funciona'?funciona:casos.find(c=>c.id===id)?.pasos}
+function irA(h){if(location.hash==='#'+h)encaminar();else location.hash=h}
+function pinta(id,i){
+ const pasos=lista(id),caso=casos.find(c=>c.id===id)
+ let p=pasos[i];if(!p)return irA('')
+ const mismo=ruta===id;ruta=id;if(!mismo)camino=[]
+ const j=camino.indexOf(i);if(j>=0)camino.length=j+1;else camino.push(i)
+ if(p.fin==='caso')p={...p,t:'¿Se resolvió?',d:'Si sí, déjalo anotado para el turno que sigue. Si no, no insistas: avisa a mantenimiento y diles en qué paso quedaste.',
+  cam:vistaInicio.cam,vista:'inicio',opciones:[['Sí, anotarlo','Reporte de turno','@reporte'],['No, ver otra causa','Volver a las fallas','@casos'],['Ver cómo funciona','La máquina completa','@funciona']]}
+ marcar('ficha');$('donde').textContent=caso?caso.t:'Cómo funciona'
+ $('ficha').classList.toggle('seguro',!!p.seguro)
+ const cu=$('cuerpo');cu.style.animation='none';cu.offsetWidth;cu.style.animation=''
+ cu.querySelector('h2').textContent=p.t;$('dice').textContent=p.d
+ let x=''
+ if(p.conecta)x+='<p class="ojo">Con la máquina conectada. Manos fuera mientras se mueve.</p>'
+ if(p.nota)x+='<p>'+esc(p.nota)+'</p>'
+ if(p.planta)x+='<p class="planta"><b>Ya pasó aquí.</b> '+esc(p.planta[1])+'</p>'
+ if(p.pag)x+='<div class="paginas">'+botonPag(p.pag)+(p.pag2?'<button data-pag="'+p.pag2+'">Pág. '+p.pag2+'</button>':'')+'</div>'
+ $('extra').innerHTML=x
+ const op=$('opciones');op.hidden=!p.opciones;op.className=p.opciones?.length>3?'muchas':''
+ op.innerHTML=(p.opciones||[]).map(o=>'<button data-ir="'+o[2]+'"><b>'+esc(o[0])+'</b><span>'+esc(o[1])+'</span></button>').join('')
+ $('sigue').hidden=!!p.opciones
+ $('sigue').textContent=p.fin==='funciona'?'Me pasó algo':p.boton||'Siguiente'
+ $('previo').disabled=camino.length<2
+ // El hilo muestra lo andado y lo que falta por la ruta más corta.
+ const faltan=[];if(!p.opciones||id==='funciona'){let k=i,v=0;while(v++<30){const q=pasos[k];const s=q.opciones?null:q.ir?pasos.findIndex(z=>z.id===q.ir):k+1;if(s==null||s>=pasos.length||s<0)break;faltan.push(k=s)}}
+ $('hilo').innerHTML=camino.map(()=>'<i class="ya"></i>').join('')+faltan.map(()=>'<i></i>').join('')
+ $('corrido').hidden=!p.desfase;$('rueda').hidden=!!p.fin&&p.fin!=='funciona'||['entera','panel'].includes(p.vista)
+ $('marca').hidden=true;$('marca').querySelector('b').textContent=p.nombre||''
+ $('ficha').scrollTop=0
+ ajustar();maq.mostrar(p,1500)
+ const L=$('lamina');L.hidden=!p.hoja;if(p.hoja){L.dataset.pag=p.hoja;L.style.backgroundImage='url(paginas/'+p.hoja+'.webp)';L.style.backgroundPosition='50% '+(p.corte??17)+'%';L.style.height=ancha()?'':$('ficha').getBoundingClientRect().top-86+'px'}
+ if(p.desfase){const r=$('corrido').querySelector('input');r.value=0;const ini=performance.now()
+  // Lo muestra una vez y luego suelta el control.
+  const demo=t=>{if(ruta!==id||$('corrido').hidden||demo.fin)return;const k=Math.min(1,Math.max(0,(t-ini-1700)/1500));r.value=6*k*k*(3-2*k);maq.desfase=+r.value;if(k<1)requestAnimationFrame(demo)}
+  r.oninput=()=>{demo.fin=1;maq.desfase=Math.abs(r.value)<.7?0:+r.value};requestAnimationFrame(demo)}
+ texto=p.t+'. '+p.d+(p.conecta?' Con la máquina conectada. Manos fuera mientras se mueve.':'')+(p.nota?' '+p.nota:'')+(p.opciones?' '+p.opciones.map(o=>o[0]+': '+o[1]).join('. '):'');decir(texto)
+}
+function siguiente(){
+ const pasos=lista(ruta),i=camino.at(-1),p=pasos[i]
+ if(p.fin==='funciona')return irA('casos');if(p.opciones||p.fin)return
+ const k=p.ir?pasos.findIndex(z=>z.id===p.ir):i+1;irA(ruta+'/'+(k+1))
+}
+const anterior=()=>{if(camino.length>1)irA(ruta+'/'+(camino.at(-2)+1))}
+$('sigue').onclick=siguiente;$('previo').onclick=anterior
+$('opciones').onclick=e=>{const d=e.target.closest('button')?.dataset.ir;if(!d)return
+ if(d==='@reporte')location.href='../../../reporte.html';else if(d[0]==='@')irA(d==='@funciona'?'funciona/1':'casos')
+ else irA(ruta+'/'+(lista(ruta).findIndex(z=>z.id===d)+1))}
+$('atras').onclick=()=>irA(ruta&&ruta!=='funciona'&&B.dataset.modo==='ficha'?'casos':'')
+$('irFunciona').onclick=()=>irA('funciona/1');$('irCasos').onclick=()=>irA('casos')
+
+// ---- Buscador por número de alarma y lista de fallas
+$('lista').innerHTML=casos.map(c=>'<li><button data-caso="'+c.id+'"><b>'+esc(c.t)+'</b><span>'+esc(c.s)+'</span></button></li>').join('')
+$('casos').onclick=e=>{const c=e.target.closest('[data-caso]');if(c)irA(c.dataset.caso+'/'+(c.dataset.paso||1))}
+let alarmas=null
+// Alarmas que entran directo al paso que las resuelve.
+const directo={43:'trabado',47:'referencia',91:'referencia',57:'quien',90:'quien',87:'servo',88:'servo',89:'servo',290:'frenada',291:'falta',460:'falta',294:'sensor',53:'paro',63:'paro',274:'aire',1:'motor',2:'motor',3:'motor',48:'motor',49:'reinicio',51:'reinicio',52:'reinicio',54:'reinicio',62:'reinicio',78:'reinicio',358:'puertas',368:'puertas'}
+for(let k=389;k<396;k++)directo[k]='puertas'
+$('alarma').oninput=async e=>{
+ const v=e.target.value=e.target.value.replace(/\D/g,''),h=$('hallazgo')
+ alarmas||=await fetch('alarmas.json?v=1').then(r=>r.json()).catch(()=>null)
+ if(v!==$('alarma').value)return
+ if(!v||!alarmas){h.innerHTML=v?'<div><p>No pude abrir la lista de alarmas. Revisa la conexión.</p></div>':'';return}
+ const r=alarmas.filter(a=>a[0]===+v)
+ h.innerHTML=r.length?r.map(([n,t,p,k])=>{
+  const c=k==='f'&&casos.find(c=>c.alarmas.includes(n)),i=c&&directo[n]?c.pasos.findIndex(z=>z.id===directo[n])+1:1
+  return '<div><small>'+(k==='f'?'Falla ':'Mensaje ')+n+'</small><p>'+esc(t)+'</p><div class="fila">'+(c?'<button class="accion" data-caso="'+c.id+'" data-paso="'+i+'">Guíame</button>':'')+'<button class="accion clara" data-pag="'+p+'">Ver la página</button></div></div>'}).join('')
+  :v.length>1?'<div><p>El manual no trae el número '+v+'.</p><small>Revisa que lo hayas copiado bien.</small></div>':''
+}
+
+// ---- Rueda: mover la máquina con el dedo
+const rueda=$('rueda');let xr=null,imp=0
+rueda.onpointerdown=e=>{xr=e.clientX;imp=0;rueda.setPointerCapture(e.pointerId);rueda.classList.add('usada')}
+rueda.onpointermove=e=>{if(xr===null)return;const d=e.clientX-xr;xr=e.clientX;imp=d;maq.empujar(-d/260)}
+rueda.onpointerup=rueda.onpointercancel=()=>{xr=null;let v=imp;const f=()=>{if(xr!==null||Math.abs(v)<.4)return;v*=.93;maq.empujar(-v/260);requestAnimationFrame(f)};f()}
+rueda.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.stopPropagation();e.preventDefault();maq.empujar(d*.05)}}
+
+// ---- Tocar una pieza y deslizar la ficha
+let dn=null
+$('escena').addEventListener('pointerdown',e=>{dn=[e.clientX,e.clientY,e.timeStamp]})
+$('escena').addEventListener('pointerup',e=>{
+ if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>8||e.timeStamp-dn[2]>450)return
+ const r=maq.tocar(e.clientX,e.clientY);if(!r)return
+ const k=funciona.findIndex(p=>p.est===r.est||r.est===2&&p.est===1||r.est===11&&p.est===10)
+ avisar(esc(r.label)+(r.ref?' · '+esc(r.ref):''),B.dataset.modo==='inicio'&&r.est>0&&k>0?['Ver',()=>irA('funciona/'+(k+1))]:null)
+})
+let tA;function avisar(t,b){const a=$('aviso');a.innerHTML=t;if(b){const x=document.createElement('button');x.textContent=b[0];x.onclick=()=>{a.classList.remove('ver');b[1]()};a.append(x)}a.classList.add('ver');clearTimeout(tA);tA=setTimeout(()=>a.classList.remove('ver'),b?4500:2600)}
+let sx=null;$('cuerpo').addEventListener('touchstart',e=>{sx=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true})
+$('cuerpo').addEventListener('touchend',e=>{if(!sx)return;const dx=e.changedTouches[0].clientX-sx[0],dy=e.changedTouches[0].clientY-sx[1];sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))dx<0?siguiente():anterior()},{passive:true})
+addEventListener('keydown',e=>{if(e.target.closest('input,dialog')||B.dataset.modo!=='ficha')return;if(e.key==='ArrowRight')siguiente();if(e.key==='ArrowLeft')anterior()})
+
+const marca=$('marca')
+maq.alMover=({n,choca,etiqueta,volando})=>{
+ rueda.firstElementChild.style.transform='translateX('+(-(n*260)%12)+'px)';rueda.setAttribute('aria-valuenow',Math.round((n%1)*100))
+ const ver=etiqueta&&$('lamina').hidden&&B.dataset.modo==='ficha'&&!volando&&marca.lastElementChild.textContent
+ if(ver){marca.hidden=false;const w=marca.lastElementChild.offsetWidth/2+10,x=Math.min(innerWidth-w,Math.max(w,etiqueta[0]));marca.style.transform='translate('+x+'px,'+Math.max(118,etiqueta[1])+'px)'}else marca.hidden=true
+ marca.classList.toggle('choca',choca)
+}
+
+function encaminar(){
+ const [a,b]=location.hash.slice(1).split('/')
+ speechSynthesis?.cancel?.();$('aviso').classList.remove('ver')
+ $('voz').hidden=!puede||!lista(a)
+ if(lista(a)){const i=Math.max(0,(+b||1)-1);intro=false;return pinta(a,i)}
+ ruta=null;camino=[]
+ if(a==='casos'){marcar('casos');$('donde').textContent='Inicio';intro=false;return}
+ marcar('inicio');ajustar();$('voz').hidden=true
+ if(intro){intro=false;maq.fase(.2);maq.mostrar({cam:[0,0,30,78,7.15,1.05],vista:'torreta'},0);setTimeout(()=>{if(B.dataset.modo==='inicio')maq.mostrar(vistaInicio,3400)},1300);$('inicio').classList.add('llega')}else maq.mostrar(vistaInicio,1600)
+}
+addEventListener('hashchange',encaminar);addEventListener('resize',()=>{ajustar()})
+encaminar();window.guia={maq,funciona,casos}

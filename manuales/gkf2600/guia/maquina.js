@@ -1,0 +1,306 @@
+// Escena 3D de la guía. Una sola máquina, una sola cinemática y una cámara que vuela.
+// Las posiciones salen del modelo GLB del recorrido; el reparto del tiempo dentro de cada paso es ilustrativo.
+import * as T from 'three'
+import {OrbitControls} from 'orbit'
+import {GLTFLoader} from 'loader'
+import {MeshoptDecoder} from './lib/meshopt.js'
+
+const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),PI=Math.PI,ARRIBA=V(0,1,0)
+const lim=x=>Math.min(1,Math.max(0,x)),suave=x=>(x=lim(x),x*x*(3-2*x)),tramo=(t,a,b)=>suave((t-a)/(b-a)),pulso=(t,a,b,c,d)=>tramo(t,a,b)-tramo(t,c,d)
+const punto=(n,r,h,dx=0)=>{const a=(2-n)*PI/6;return V(-Math.sin(a)*r+dx*Math.cos(a),h,-Math.cos(a)*r-dx*Math.sin(a))}
+const R5=182.51,DES5=2.62,PASO=5.5
+const mod12=n=>((n-1)%12+12)%12+1
+const desInf=n=>{const i=mod12(n);return i===4?7.48:i>=5&&i<=8?20.16:0}
+const desSup=n=>({4:4.2,5:-.64,6:4.42,7:6.69})[mod12(n)]||0
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches
+
+// Luz de estudio pintada en una esfera: se ve a metal pulido y no le cuesta nada al celular.
+function superficie(rgb,metal){
+ const c=document.createElement('canvas');c.width=c.height=192
+ const g=c.getContext('2d'),im=g.createImageData(192,192)
+ for(let y=0;y<192;y++)for(let x=0;x<192;x++){
+  const u=(x-95.5)/96,v=(95.5-y)/96,z=Math.sqrt(Math.max(0,1-u*u-v*v)),rx=2*u*z,ry=2*v*z,rz=2*z*z-1
+  const luz=(a,b,w,h)=>Math.exp(-(((rx-a)/w)**6+((ry-b)/h)**6))*Math.max(0,rz+.45)
+  const br=.6*luz(-.46,.52,.32,.085)+.56*luz(.64,.21,.074,.52)+.31*luz(-.81,.15,.048,.52)
+  const k=metal?.83+.14*ry+.12*Math.sin(5*rx+rz*3)+.1*v:.71+.22*z+.15*v-.08*u,i=(192*y+x)*4
+  for(let j=0;j<3;j++)im.data[i+j]=rgb[j]*k+255*(br*(metal?.77:.57)+.13*(1-z)**3)
+  im.data[i+3]=255
+ }
+ g.putImageData(im,0,0)
+ const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t
+}
+const mapas={inox:superficie([132,141,144],1),satin:superficie([172,177,177],1),oscuro:superficie([72,80,84],1),negro:superficie([44,49,51],1),
+ bronce:superficie([176,128,80],1),mecanismo:superficie([98,108,112],1),polvo:superficie([232,214,184]),blanco:superficie([214,216,212]),
+ crema:superficie([250,244,228]),tapa:superficie([63,70,70]),ambar:superficie([251,143,32]),choque:superficie([214,52,38]),vidrio:superficie([206,216,218])}
+mapas.rechazo=mapas.choque;mapas.capsula=mapas.crema
+
+function mitad(r,h,s){
+ const p=[];for(let j=0;j<=12;j++){const a=(1-j/12)*PI/2;p.push(new T.Vector2(r*Math.cos(a),s*(h+r*Math.sin(a))))}
+ p.push(new T.Vector2(r,-s*.27),new T.Vector2(r-.08,-s*.33),new T.Vector2(r-.26,-s*.33),new T.Vector2(r-.26,s*h))
+ return new T.LatheGeometry(s===1?p.reverse():p,26)
+}
+const script=src=>new Promise((ok,mal)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=mal;document.head.append(s)})
+const datos={}
+const cargar=k=>datos[k]||=script(k==='rechazo'?'../recorrido/dinamica7.js?v=1':'../recorrido/dinamica.js?v=1')
+
+export async function crearMaquina(lienzo,avance){
+ const ren=new T.WebGLRenderer({canvas:lienzo,antialias:true,alpha:true,powerPreference:'high-performance'})
+ const escena=new T.Scene(),cam=new T.PerspectiveCamera(24,1,4,6000),mesa=new T.Group()
+ // La torreta va descentrada y girada 30° en la mesa (lámina 8-104-308-377).
+ const giro=new T.Quaternion().setFromAxisAngle(ARRIBA,PI/6)
+ mesa.quaternion.copy(giro);mesa.position.copy(V(75.5,0,11).applyQuaternion(giro).negate());escena.add(mesa);mesa.updateMatrixWorld()
+ const orb=new OrbitControls(cam,lienzo);orb.enableDamping=true;orb.dampingFactor=.09;orb.rotateSpeed=.75;orb.enablePan=false;orb.minPolarAngle=.12;orb.maxPolarAngle=1.95
+ const cargador=new GLTFLoader();cargador.setMeshoptDecoder(MeshoptDecoder)
+ const gltf=await new Promise((ok,mal)=>cargador.load('maquina.glb?v=1',ok,e=>avance(e.loaded/3989024),mal))
+ const piezas=[]
+ for(const o of [...gltf.scene.children]){
+  const u=o.userData;if(!('est' in u))continue
+  // La cuantización deja escala y posición en la malla: se mueve un grupo que la envuelve.
+  const g=new T.Group();g.add(o)
+  const mallas=[];o.traverse(m=>{if(m.isMesh){mallas.push(m);m.userData.pieza=g}})
+  const vidrio=/vidrio/.test(mallas[0].material.name)
+  Object.assign(g,{u,clave:u.est+'|'+(u.mov||'')+'|'+u.label,mallas,alfa:1,meta:1,tono:'',vidrio})
+  for(const m of mallas){m.base=m.material.name.split('.')[0];m.capa={}}
+  ;(u.est===0?escena:mesa).add(g);piezas.push(g)
+ }
+ escena.updateMatrixWorld(true)
+ for(const g of piezas)g.caja=new T.Box3().setFromObject(g)
+ // Materiales: uno compartido por acabado y otro propio cuando la pieza es translúcida.
+ const solidos={}
+ const solido=k=>solidos[k]||=new T.MeshMatcapMaterial({matcap:mapas[k]||mapas.inox,side:T.DoubleSide})
+ function vestir(g){
+  const tope=g.vidrio?.13:1,a=g.alfa*tope
+  g.visible=a>.012
+  if(!g.visible)return
+  for(const m of g.mallas){
+   const k=g.tono||m.base
+   if(a>.985){m.material=solido(k);m.renderOrder=0}
+   else{
+    const t=m.capa[k]||=new T.MeshMatcapMaterial({matcap:mapas[k]||mapas.inox,side:T.DoubleSide,transparent:true,depthWrite:false})
+    t.opacity=a;m.material=t;m.renderOrder=2
+   }
+  }
+ }
+ // Cápsulas: 12 segmentos x 18 huecos. La del centro va en ámbar para poder seguirla.
+ const gT=mitad(1.78,2.56,1),gC=mitad(1.56,5.25,-1),N=216
+ const lote=(geo,k,n)=>{const m=new T.InstancedMesh(geo,solido(k),n);m.frustumCulled=false;m.instanceMatrix.setUsage(T.DynamicDrawUsage);mesa.add(m);return m}
+ const tapas=lote(gT,'tapa',N),guias=lote(gT,'ambar',30),cuerpos=lote(gC,'crema',N),dosis=lote(new T.CylinderGeometry(1.23,1.23,4.8,16),'polvo',N),pastas=lote(new T.CylinderGeometry(1.32,1.32,1,16),'polvo',108)
+ const M=new T.Matrix4(),Q=new T.Quaternion(),E=V(1,1,1),CERO=new T.Matrix4().makeScale(0,0,0)
+ const poner=(m,i,p,q,s=E)=>m.setMatrixAt(i,p?M.compose(p,q||Q.identity(),s):CERO)
+
+ let n=0,vel=1,marcha=true,paso={},vuelo=null,ancho=1,alto=1,margen={abajo:0,izq:0},desfase=0,choca=false,arrastre=0,anclas=null,reposo=0,tiempo=0
+ const periodo=4.2
+
+ function girar5(g,a,z=0){g.rotation.y=a;g.position.x+=R5-R5*Math.cos(a)-z*Math.sin(a);g.position.z+=z+R5*Math.sin(a)-z*Math.cos(a)}
+ function mover(){
+  const modo=paso.modo||'ciclo',at=Math.floor(n);let p=n-at
+  const r=modo==='ciclo'?suave((p-.62)/.38):0,f=modo==='ciclo'?pulso(p,.08,.27,.34,.54):0
+  let sube7=0,sube10=0,filaR=null,filaS=null,e=0
+  if(modo==='rechazo'&&typeof rechazo3D!=='undefined'){
+   const D=rechazo3D,m=[[0,0],[.2,20],[.55,175],[.88,D.fin],[1,D.ms[D.frames]]],j=Math.max(1,m.findIndex(x=>p<=x[0])),a=m[j-1],b=m[j]
+   const ms=a[1]+(b[1]-a[1])*(p-a[0])/(b[0]-a[0]);let k=D.ms.findIndex(x=>x>ms);k=k<1?D.frames-1:k-1
+   e=lim((ms-D.ms[k])/(D.ms[k+1]-D.ms[k]));filaR=[D.datos.subarray(22*k,22*k+22),D.datos.subarray(22*k+22,22*k+44)]
+   sube7=filaR[0][0]+(filaR[1][0]-filaR[0][0])*e
+  }
+  if(modo==='salida'&&typeof descarga!=='undefined'){
+   const x=p*descarga.frames,k=Math.min(descarga.frames-1,Math.floor(x));e=x-k
+   filaS=[descarga.datos.subarray(127*k,127*k+127),descarga.datos.subarray(127*k+127,127*k+254)];sube10=filaS[0][0]+(filaS[1][0]-filaS[0][0])*e
+  }
+  const corrido=desfase*PI/180
+  // El punzón baja 8,9 unidades antes de tocar la cara del disco. Si el hueco no está, ahí se queda.
+  const fuera=Math.abs(desfase)>.6,baja5=fuera?Math.min(13*f,8.9):13*f
+  const golpe=fuera&&13*f>8.7;choca=golpe
+  for(const g of piezas){
+   if(!g.visible&&g.meta<.01)continue
+   const {est,mov}=g.u;g.position.set(0,0,0);g.rotation.set(0,0,0)
+   if(est===0)continue
+   if(mov==='upper'||mov==='lower'||mov==='torre'){
+    g.rotation.y=-(at+r)*PI/6
+    if(mov==='upper')g.position.y=(1-r)*desSup(est+at)+r*desSup(est+at+1)-desSup(est)
+    if(mov==='lower')g.position.copy(punto(est+at+r,(1-r)*desInf(est+at)+r*desInf(est+at+1)-desInf(est),0))
+   }else if(mov==='lift'||mov==='opcional')g.position.y=est===7?(modo==='rechazo'?sube7:12.5*f):est===9?12.59*f:est===12?19*f:modo==='salida'?sube10:32*f
+   else if(mov==='sense')g.position.y=est===9?0:-6*f
+   else if(mov==='mag')g.position.y=-3*pulso(p,.04,.16,.4,.58)
+   else if(mov==='vac')g.position.y=1.4*pulso(p,.25,.32,.5,.6)
+   else if(mov==='slide')g.position.copy(punto(est,-7*pulso(p,.02,.16,.3,.5),0))
+   else if(mov==='press')g.position.y=-baja5+(golpe?Math.sin(tiempo*70)*.25:0)
+   else if(mov==='screw')girar5(g,n*2*PI,-26.3)
+   else if(mov==='drive'){const a=n*2*PI/3;g.rotation.x=a;g.position.y=70*(Math.cos(a)-1);g.position.z=70*Math.sin(a)}
+   if(mov==='gate0')g.position.copy(punto(5,DES5*pulso(p,0,.07,.55,.61),0))
+   if(/^(disk|gate)/.test(mov))girar5(g,r*PI/3+corrido)
+  }
+  // Cápsulas en la torreta
+  let a=0,b=0,c=0,d=0
+  const falla=paso.falla,hayTorreta=!['estribo','zapata','motor','motor5'].includes(paso.vista),haySalida=[0,10,10.5].includes(paso.cam?.[0])
+  if(hayTorreta)for(let s=1;s<=12;s++){
+   const S=mod12(s+at),st=S+r,rI=(1-r)*desInf(S)+r*desInf(S+1),yS=42.6+(1-r)*desSup(S)+r*desSup(S+1)
+   for(let i=0;i<18;i++){
+    const L=i<9?1:2,R=L===1?102.75:97.25,dx=(i%9-4)*PASO,guia=i===4,entera=(falla==='entera'&&guia)||(paso.modo==='rechazo'&&S===7)
+    let yT=yS,yC=39,rC=R+rI,vT=S>=L&&S<=9+L,vC=vT,q=null,extra=null
+    if(falla==='vacia'&&guia)vT=vC=false
+    if(S===L){yT=60-17.4*tramo(p,.02,.24);yC=yT-3.6*tramo(p,.34,.52);if(p<.02)vT=vC=false}
+    if(S<L)vT=vC=false
+    if(entera){yC=yT;rC=R}
+    if(S===9)yC=39+3.6*tramo(p,.12,.27)
+    if(S>9)yC=yT
+    if(S===7&&paso.modo==='rechazo'&&filaR)vT=vC=false
+    if(entera&&falla&&S>=7){if(S===7&&p<.62){const v=tramo(p,.2,.5);yT=yC=yS+26*v;extra=2*v}else vT=vC=false}
+    if(S===9+L&&vT){
+     if(paso.modo==='salida'||!haySalida)vT=vC=false
+     else{const u=tramo(p,.1,.3),w=lim((p-.27)/.33);yT=yC=42.6+16*u-30*w*w;extra=62*w;if(w>0)q=new T.Quaternion().setFromAxisAngle(punto(S+3,1,0),PI/2*suave(w*2));if(p>.6)vT=vC=false}
+    }
+    const o=extra||0
+    if(vT)guia?poner(guias,b++,punto(st,R+o,yT,dx),q):poner(tapas,a++,punto(st,R+o,yT,dx),q)
+    if(vC)poner(cuerpos,c++,punto(st,rC+o,yC,dx),q)
+    if(vC&&!entera&&!fuera&&S>=5&&S<9){const m=S===5?tramo(p,.12,.27):1;if(m>0)poner(dosis,d++,punto(st,rC,50.9-14.4*m,dx))}
+   }
+  }
+  // Con los datos calculados, las cápsulas de la estación 7 y de la salida siguen la física del recorrido.
+  if(filaR)for(let i=0,j=0;i<18;i++){
+   const [P,U]=filaR,eje=-5*PI/6,base=new T.Quaternion().setFromAxisAngle(ARRIBA,eje),k=[4,11,15].indexOf(i)
+   if(k<0){const L=i<9?102.75:97.25;poner(i===4?guias:tapas,i===4?b++:a++,punto(7,L,49.29,(i%9-4)*PASO));continue}
+   const x=1+7*k,v=q=>P[x+q]+(U[x+q]-P[x+q])*e
+   const pos=V(v(0),v(1),v(2)).applyAxisAngle(ARRIBA,eje)
+   const q=base.clone().multiply(new T.Quaternion(...P.subarray(x+3,x+7)).slerp(new T.Quaternion(...U.subarray(x+3,x+7)),e))
+   if(v(1)<-2.8)continue
+   poner(k===0?guias:tapas,k===0?b++:a++,pos,q);poner(cuerpos,c++,pos,q)
+  }
+  if(filaS)for(let i=0;i<18;i++){
+   const [P,U]=filaS,eje=(2-10.5)*PI/6,x=1+7*i,v=q=>P[x+q]+(U[x+q]-P[x+q])*e
+   const q=new T.Quaternion().setFromAxisAngle(ARRIBA,eje).multiply(new T.Quaternion(...P.subarray(x+3,x+7)).slerp(new T.Quaternion(...U.subarray(x+3,x+7)),e))
+   const pos=V(v(0),v(1),v(2)).applyAxisAngle(ARRIBA,eje).add(V(0,1.235,0).applyQuaternion(q))
+   if(v(2)<-206)continue
+   poner(i===4||i===13?guias:tapas,i===4||i===13?b++:a++,pos,q);poner(cuerpos,c++,pos,q)
+  }
+  // Pastillas de polvo que se van formando en los huecos del disco
+  let z=0
+  if(paso.vista==='dosis')for(let j=0;j<5;j++){
+   const th=(j+1+r)*PI/3+corrido,h=[2.2,3,3.7,4.3,4.8][j]
+   for(let i=0;i<18;i++){
+    const vx=(i<9?122.91:117.41)-R5,vz=(i%9-4)*PASO,co=Math.cos(th),si=Math.sin(th),hh=j&&!fuera?h-(h-[2.2,3,3.7,4.3,4.8][j-1])*(1-f)*(p<.4?1:0):h
+    poner(pastas,z++,V(R5+vx*co+vz*si,45.95+hh/2,-vx*si+vz*co),null,V(1,hh,1))
+   }
+  }
+  for(const [m,k] of [[tapas,a],[guias,b],[cuerpos,c],[dosis,d],[pastas,z]]){m.count=k;m.instanceMatrix.needsUpdate=true}
+  // Todo lo que choca se pone rojo en el instante del golpe.
+  if(paso.desfase||golpe!==mover.antes){
+   mover.antes=golpe
+   for(const g of piezas)if(/Compresión \d$|^5\|press\|Traspaso/.test(g.clave)){const t=golpe?'choque':paso.luz?.test(g.clave)?'ambar':'';if(t!==g.tono){g.tono=t;vestir(g)}}
+  }
+ }
+
+ // Qué se ve en cada paso
+ function metaDe(g){
+  const {est,mov,label}=g.u,k=g.clave,v=paso.vista,turno=['upper','lower','torre'].includes(mov)
+  if(label==='Vástago sin identificar')return 0
+  if(mov==='opcional')return v==='cilindros'&&est===10?1:0
+  if(paso.sin?.test(k))return 0
+  const luz=paso.luz?.test(k)
+  if(paso.rayos&&(mov==='upper'||mov==='lower'))return luz?1:.2
+  if(paso.solo&&est===5)return luz?1:/^(press|disk)/.test(mov)?.1:.16
+  if(v==='entera')return est===0&&/Protecciones/.test(label)?1:1
+  if(v==='inicio')return est===0?(/Bastidor|Mesa/.test(label)?1:/Protecciones|Panel|Armario/.test(label)?1:.5):1
+  if(v==='panel')return est===0?(/Protecciones/.test(label)?1:/Panel|Bastidor|Mesa|Armario|Marcos|Montantes|Cubierta/.test(label)?1:0):1
+  if(v==='motor')return est===13?1:est===0?(/Bastidor/.test(label)?.13:/Mesa/.test(label)?.16:0):est===14?(mov==='torre'?.3:.5):turno?.16:est===5?.08:0
+  if(v==='motor5')return est===5?(/Accionamiento/.test(label)?1:/^(press|disk)/.test(mov)?.4:.13):0
+  if(v==='torreta')return est===0?0:turno||est===14?1:est===13?0:/Depósito|Tubo|Conducto|Accionamiento|Manguera/.test(label)?.12:1
+  if(v==='dosis')return est===5?(luz?1:/Disco dosificador$|Anillo de (cubierta|junta)|Brida/.test(label)?.2:/^gate/.test(mov)?.75:mov==='press'&&/Compresión|Traspaso/.test(label)?1:/Guía de punzones|Portapunzones/.test(label)?.14:label==='Anillo base'?.5:0):turno?1:est===14?1:0
+  if(v==='estacion5')return est===5?(/Accionamiento/.test(label)?.1:/Cubierta del disco|Anillo de polvo|Chapas/.test(label)?.3:/Depósito|Tubo/.test(label)?(luz?1:.35):1):turno||est===14?1:0
+  if(v==='estribo'||v==='zapata')return luz?1:0
+  if(v==='segmentos')return turno||est===14?1:0
+  if(turno||est===14&&mov==='torre')return luz||est!==14?1:1
+  const propias=paso.est===10.5||paso.cam?.[0]===10.5?[10,11]:paso.cam?.[0]===1?[1,2]:[paso.cam?.[0]]
+  if(mov==='salidaComun')return propias.includes(10)?(paso.velo?.test(k)?.14:1):0
+  if(!propias.includes(est))return 0
+  return luz?1:paso.velo?.test(k)?.14:1
+ }
+
+ function encuadre(c){
+  const [e,r,h,R,az,el,z]=c,centro=e?punto(e,r,h):V(r,h,z||0),dir=punto(e&&az<4&&az>-4?e+az:az,1,el).normalize()
+  if(z===undefined)mesa.localToWorld(centro);dir.applyQuaternion(giro)
+  // El tamaño útil descuenta la ficha de texto.
+  const uh=Math.max(.3,1-margen.abajo/alto),uw=Math.max(.3,1-margen.izq/ancho),t=Math.tan(cam.fov*PI/360)
+  return {centro,dir,dist:R/t/Math.min(uh,uw*ancho/alto)*1.12}
+ }
+ function volar(c,ms=1500){
+  const f=encuadre(c),ini={centro:orb.target.clone(),dir:cam.position.clone().sub(orb.target),dist:0};ini.dist=ini.dir.length();ini.dir.normalize()
+  if(quieto||ms===0){orb.target.copy(f.centro);cam.position.copy(f.centro).addScaledVector(f.dir,f.dist);orb.update();vuelo=null;return}
+  vuelo={ini,fin:f,t:0,ms};orb.enabled=false
+ }
+ const esf=new T.Spherical(),a1=new T.Spherical()
+ function tick(dt){
+  if(!vuelo)return
+  vuelo.t+=dt*1000;const k=lim(vuelo.t/vuelo.ms),s=k<.5?4*k*k*k:1-(-2*k+2)**3/2,{ini,fin}=vuelo
+  esf.setFromVector3(ini.dir);a1.setFromVector3(fin.dir)
+  let da=a1.theta-esf.theta;da-=2*PI*Math.round(da/2/PI)
+  const alza=Math.sin(PI*s)*Math.min(.35,ini.centro.distanceTo(fin.centro)/500)
+  const dir=V().setFromSphericalCoords(1,esf.phi+(a1.phi-esf.phi)*s-alza*.4,esf.theta+da*s)
+  orb.target.lerpVectors(ini.centro,fin.centro,s)
+  cam.position.copy(orb.target).addScaledVector(dir,Math.exp(Math.log(ini.dist)*(1-s)+Math.log(fin.dist)*s)*(1+alza))
+  cam.lookAt(orb.target)
+  if(k===1){vuelo=null;orb.enabled=true}
+ }
+ function medir(){
+  ancho=lienzo.clientWidth||innerWidth;alto=lienzo.clientHeight||innerHeight
+  ren.setPixelRatio(Math.min(2,devicePixelRatio||1));ren.setSize(ancho,alto,false)
+  cam.aspect=ancho/alto;cam.setViewOffset(ancho,alto,-margen.izq/2,margen.abajo/2,ancho,alto);cam.updateProjectionMatrix()
+ }
+ function anclar(){
+  anclas=null
+  if(!paso.nombre||!paso.luz)return
+  // Ancla el nombre a la pieza iluminada más cercana al centro de la vista.
+  const c=encuadre(paso.cam).centro;let mejor=null,dm=1e9
+  for(const g of piezas)if(g.meta>.5&&paso.luz.test(g.clave)){const q=g.caja.getCenter(V()),d=q.distanceTo(c);if(d<dm){dm=d;mejor=g}}
+  if(mejor){const q=mejor.caja.getCenter(V());q.y=mejor.caja.max.y;anclas={g:mejor,q,y:mejor.caja.max.y}}
+ }
+ async function mostrar(p,ms){
+  if(p.modo==='rechazo'||p.modo==='salida')await cargar(p.modo).catch(()=>{})
+  paso=p;desfase=0
+  for(const g of piezas){g.meta=metaDe(g);g.tono=p.luz?.test(g.clave)?'ambar':'';if(ms===0)g.alfa=g.meta;else if(g.meta>.01&&g.alfa<.02)g.alfa=.02;vestir(g)}
+  if(p.modo)n=Math.floor(n)
+  if(p.fijo!=null){n=Math.floor(n)+p.fijo;marcha=false}else marcha=true
+  volar(p.cam,ms);anclar()
+ }
+ let antes=performance.now(),alMover=()=>{},perdidos=0
+ function cuadro(t){
+  requestAnimationFrame(cuadro)
+  const real=(t-antes)/1000,dt=Math.min(.05,real);antes=t;if(document.hidden)return
+  tiempo+=dt
+  const lento=paso.modo==='rechazo'?1.45:paso.modo==='salida'?2.4:paso.vista==='entera'||paso.vista==='inicio'?.62:1
+  if(arrastre){n+=arrastre;arrastre=0;reposo=1.6}
+  else if(reposo>0)reposo-=dt
+  else if(marcha&&!quieto)n+=dt*vel/(periodo*lento)
+  if(n<0)n+=120
+  for(const g of piezas)if(Math.abs(g.meta-g.alfa)>.002){g.alfa+=(g.meta-g.alfa)*Math.min(1,dt*7);if(Math.abs(g.meta-g.alfa)<.01)g.alfa=g.meta;vestir(g)}
+  mover();tick(dt)
+  if(!vuelo){orb.autoRotate=!!paso.ronda&&!quieto;orb.autoRotateSpeed=.55;orb.update()}
+  ren.render(escena,cam)
+  let etiqueta=null
+  if(anclas){const q=anclas.q.clone();q.y=anclas.y;q.add(anclas.g.position.clone().applyQuaternion(giro)).project(cam);if(q.z<1)etiqueta=[(q.x+1)*ancho/2,(1-q.y)*alto/2]}
+  alMover({n,choca,etiqueta,volando:!!vuelo})
+  // Si el celular va corto, se baja la resolución antes que la fluidez.
+  if(real>.045&&!document.hidden)perdidos++;else perdidos=Math.max(0,perdidos-.5)
+  if(perdidos>40&&ren.getPixelRatio()>1){ren.setPixelRatio(Math.max(1,ren.getPixelRatio()-.5));ren.setSize(ancho,alto,false);perdidos=0}
+ }
+ const rayo=new T.Raycaster()
+ function tocar(x,y){
+  rayo.setFromCamera({x:x/ancho*2-1,y:1-y/alto*2},cam)
+  const m=piezas.filter(g=>g.visible&&g.alfa>.3&&!g.vidrio).flatMap(g=>g.mallas)
+  // El rayo usa la cámara con desplazamiento de vista, igual que la imagen.
+  const h=rayo.intersectObjects(m,false)[0];if(!h)return null
+  const g=h.object.userData.pieza,{est,mov,label,ref}=g.u
+  const S=['upper','lower'].includes(mov)?mod12(est+Math.floor(n)):est
+  const tono=g.tono;g.tono='ambar';vestir(g);setTimeout(()=>{g.tono=tono===g.tono?tono:tono;vestir(g)},1400)
+  return {est:S,label,ref}
+ }
+ medir();new ResizeObserver(()=>{medir();if(paso.cam&&!vuelo)volar(paso.cam,0)}).observe(lienzo)
+ for(const g of piezas)vestir(g)
+ requestAnimationFrame(cuadro)
+ return {mostrar,tocar,volar,piezas,
+  empujar(d){arrastre+=d},pausa(x){marcha=x??!marcha;return marcha},
+  fase(x){n=x},get n(){return n},
+  set desfase(x){desfase=x},get choca(){return choca},
+  set alMover(f){alMover=f},
+  margenes(m){margen=m;medir()},
+  situar(c){volar(c,0)}}
+}

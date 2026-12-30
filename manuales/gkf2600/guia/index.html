@@ -1,0 +1,32 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GKF 2600 · Guía viva</title><meta name="description" content="La encapsuladora Bosch GKF 2600 explicada paso a paso en 3D: cómo funciona y qué hacer cuando algo pasa en turno.">
+<meta name="theme-color" content="#e3e4e1"><link rel="icon" href="../../../favicon.ico"><link rel="stylesheet" href="guia.css?v=1">
+<script type="importmap">{"imports":{"three":"../recorrido/lib/three.js","orbit":"../recorrido/lib/orbit.js","loader":"../recorrido/lib/loader.js","utils":"../recorrido/lib/utils.js"}}</script></head>
+<body data-modo="carga">
+<canvas id="escena" aria-label="Modelo 3D de la encapsuladora. Arrastra para girarla."></canvas>
+<div id="marca" hidden><i></i><b></b></div>
+<header><button id="atras" aria-label="Volver al inicio" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span id="donde"></span></button>
+<button id="voz" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500zM15.500 9a4 4 0 010 6M18 6.500a8 8 0 010 11"/></svg><span>Escuchar</span></button></header>
+
+<section id="carga" role="status"><p>Encendiendo la máquina</p><div><i></i></div></section>
+
+<main id="inicio" hidden><div class="titulo"><h1>¿Qué quieres saber?</h1><p>Encapsuladora Bosch GKF 2600</p></div>
+<button class="puerta" id="irFunciona"><b>Cómo funciona</b><span>Sigue una cápsula en 9 pasos</span></button>
+<button class="puerta" id="irCasos"><b>Me pasó algo</b><span>Te digo qué hacer, paso a paso</span></button>
+<a class="sutil" href="../recorrido/index.html">Planos, piezas y video</a></main>
+
+<main id="casos" hidden><div class="alto"><h1>¿Qué pasó?</h1>
+<label class="numero"><span>¿Sale un número en la pantalla?</span><input id="alarma" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="47" aria-describedby="hallazgo"></label>
+<div id="hallazgo" aria-live="polite"></div></div><ul id="lista"></ul></main>
+
+<button id="lamina" hidden aria-label="Ver el dibujo del manual completo"></button>
+<section id="ficha" hidden aria-live="polite">
+<div id="rueda" role="slider" tabindex="0" aria-label="Mover la máquina" aria-valuemin="0" aria-valuemax="100"><i></i><span>Desliza para mover la máquina</span></div>
+<label id="corrido" hidden><span>A tiempo</span><input type="range" min="0" max="10" step=".25" value="0" aria-label="Correr el disco"><span>Corrido</span></label>
+<div id="cuerpo"><h2></h2><p id="dice"></p><div id="extra"></div></div>
+<div id="opciones" hidden></div>
+<nav><button id="previo" aria-label="Paso anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div id="hilo" aria-hidden="true"></div><button id="sigue">Siguiente</button></nav></section>
+
+<div id="aviso" role="status"></div>
+<dialog id="hoja"><header><b></b><button aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div><img alt=""></div></dialog>
+<script type="module" src="guia.js?v=1"></script></body></html>
