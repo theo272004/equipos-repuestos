@@ -100,7 +100,9 @@ Mantener la etiqueta «geometría pendiente de verificar» hasta contar con cota
 ## Cuadre del disco dosificador · para confirmar en planta
 
 - Al montar después de cambiar rodamientos, los pasadores no caían. La [guía](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/guia/#cuadrar/8) explica el cuadre de la página 420. Falta saber qué lo resolvió.
-- Preguntas abiertas: si el disco de planta es fijo o ajustable, si los seis tornillos alcanzan a compensar el giro o hay que mover la correa.
+- Preguntas abiertas: si los seis tornillos alcanzan a compensar el giro o hay que mover la correa.
 - Falta la foto de los pasadores puestos y la del separador de producto.
 - Las piezas montadas el 31/12/2026 dicen «2» y las correderas 8-104-307-912. El catálogo da para el tamaño 2 los pasadores 8-104-233-815 y tornillos M8×26 (pág. 183).
 - El visor técnico conserva las columnas y la base anteriores, sin camisa ni anillo de apoyo.
+- El disco de planta es **ajustable** (dicho en planta, sin certeza total). Lo respalda el catálogo: 1.3.5 a 1.3.8 solo traen discos ajustables, tamaños 0 a 3, con regulación eléctrica (1.2.5 y 1.2.6). El pistón 1.3.9 sirve también para un disco fijo de tamaño 1: falta saber si lo tienen.
+- Falta leer las medidas grabadas en los discos y comparar con la página 445 (tamaño 2: 11,7 mm abajo, 4 mm arriba, altura de 15,7 a 19,3 mm).

@@ -55,7 +55,7 @@ const cargar=k=>datos[k]||=script(k==='rechazo'?'../recorrido/dinamica7.js?v=1':
 
 // Lo que se ve en las fotos de planta y no traen las láminas. El tamaño sale de comparar con las piezas vecinas: es aproximado.
 function comoEnPlanta(){
- const r=[],pon=(est,mov,label,base,geos)=>{const m=new T.Mesh(geos.length>1?mergeGeometries(geos):geos[0],new T.MeshBasicMaterial({name:base}));m.userData={est,mov,label:label+(['sep','pasador','tornillo','flecha'].includes(mov)?'':' (según foto)')};r.push(m)}
+ const r=[],pon=(est,mov,label,base,geos)=>{const m=new T.Mesh(geos.length>1?mergeGeometries(geos):geos[0],new T.MeshBasicMaterial({name:base}));m.userData={est,mov,label:label+(['sep','pasador','tornillo','flecha'].includes(mov)||/^(Ranura|Roscas)/.test(label)?'':' (según foto)')};r.push(m)}
  const en=(g,p,y=0)=>g.rotateY(y).translate(p.x,p.y,p.z),torno=(p,n=32)=>new T.LatheGeometry(p.map(q=>new T.Vector2(...q)),n)
  const cabeza=()=>torno([[4.35,0],[4.35,1.5],[4,3],[3.1,4.4],[1.7,5.2],[0,5.4]],24)
  const sello=()=>torno([[0,.9],[3.3,.9],[4.3,0]],24),sellos=[]
@@ -83,7 +83,9 @@ function comoEnPlanta(){
  pon(5,'','Cubo del dosificador','satin',[en(torno([[0,54],[24.6,54],[24.6,57.6],[10.9,57.6],[10.6,58.6],[10.6,81.6],[10.9,82],[10.7,83],[5.4,85.6],[0,85.6]],64),E5),en(torno([[0,84],[3.7,84],[3.7,113.6],[2.6,115.3],[0,115.3]],32),E5)])
  pon(5,'','Sello del eje','rechazo',[en(torno([[3.7,87.4],[5.2,85.4],[3.7,85.4]],32),E5)])
  // Seis tornillos del disco: radio medido en la foto (38,5). El número es el orden de apriete, cruzado.
- ;[0,3,1,4,2,5].forEach((h,i)=>{const a=(16+60*h)*PI/180;pon(5,'tornillo','Tornillo del disco '+(i+1),'satin',[en(new T.CylinderGeometry(2.7,2.7,3,6),V(R5+38.5*Math.cos(a),57.6,38.5*Math.sin(a))),en(new T.CylinderGeometry(1.45,1.45,14,16),V(R5+38.5*Math.cos(a),49,38.5*Math.sin(a)))])})
+ ;[0,3,1,4,2,5].forEach((h,i)=>{const a=(16+60*h)*PI/180;pon(5,'tornillo','Tornillo del disco '+(i+1),'satin',[en(new T.CylinderGeometry(2.7,2.7,3,6),V(R5+38.5*Math.cos(a),54.4,38.5*Math.sin(a))),en(new T.CylinderGeometry(1.45,1.45,14,16),V(R5+38.5*Math.cos(a),46,38.5*Math.sin(a)))])})
+ // Manual, 421: la ranura de la parte de abajo va a 90° de las dos roscas del cubo.
+ {const q=(a,r,y)=>V(R5+r*Math.cos(a*PI/180),y,r*Math.sin(a*PI/180));pon(5,'disk','Ranura del disco','negro',[en(new T.BoxGeometry(9,.3,2.6),q(46,36,52.95),-46*PI/180)]);pon(5,'','Roscas del cubo','negro',[136,-44].map(a=>en(new T.CylinderGeometry(1.5,1.5,.3,18),q(a,18,57.7))))}
  // Flechas de ayuda, siempre del lado de la cámara (22° en la mesa).
  {const g=PI/180,R=86,p=(a,r,y)=>V(R5+r*Math.cos(a*g),y,r*Math.sin(a*g)),punta=(a,s)=>{const c=new T.ConeGeometry(4.6,11,20).rotateX(s*PI/2);return c.rotateY(-a*g).translate(R5+R*Math.cos(a*g),52,R*Math.sin(a*g))}
   pon(5,'flecha','Flecha giro','ambar',[new T.TorusGeometry(R,1.5,10,48,64*g).rotateX(PI/2).rotateY(10*g).translate(R5,52,0),punta(-13,-1),punta(57,1)])
@@ -121,6 +123,12 @@ export async function crearMaquina(lienzo,avance){
  const cargador=new GLTFLoader();cargador.setMeshoptDecoder(MeshoptDecoder)
  const gltf=await new Promise((ok,mal)=>cargador.load('maquina.glb?v=1',ok,e=>avance(e.loaded/3989024),mal))
  for(const m of comoEnPlanta())gltf.scene.add(m)
+ // El disco de planta es ajustable (catálogo, 1.3.5 a 1.3.8): dos partes. La de arriba se sujeta al cubo con dos tornillos y su altura da la dosis.
+ {const d=gltf.scene.children.find(o=>o.userData.label==='Disco dosificador'),parte=(o,k,y,label)=>{const w=new T.Group(),f=new T.Group();w.add(o);w.scale.y=k;w.position.y=y;f.add(w);f.userData={...d.userData,label};return f}
+  const alta=parte(d.clone(),.16,46.956,'Disco dosificador, arriba');gltf.scene.add(alta)
+  let mat;d.traverse(m=>mat||=m.material)
+  const placa=mergeGeometries([new T.LatheGeometry([[11.5,57.7],[30,57.7],[30,54.3],[31,54.3],[31,59.2],[11.5,59.2],[11.5,57.7]].map(q=>new T.Vector2(...q)),64),...[136,-44].map(a=>new T.CylinderGeometry(2.6,2.6,2.8,6).translate(18*Math.cos(a*PI/180),60.6,18*Math.sin(a*PI/180)))]).translate(R5,0,0)
+  alta.add(new T.Mesh(placa,mat));gltf.scene.add(parte(d,.7,13.77,'Disco dosificador'))}
  const piezas=[]
  for(const o of [...gltf.scene.children]){
   const u=o.userData;if(!('est' in u)||u.label==='Depósito de polvo'||u.label==='Columnas')continue
@@ -157,7 +165,7 @@ export async function crearMaquina(lienzo,avance){
  const M=new T.Matrix4(),Q=new T.Quaternion(),E=V(1,1,1),CERO=new T.Matrix4().makeScale(0,0,0)
  const poner=(m,i,p,q,s=E)=>m.setMatrixAt(i,p?M.compose(p,q||Q.identity(),s):CERO)
 
- let n=0,vel=1,marcha=true,paso={},vuelo=null,ancho=1,alto=1,margen={abajo:0,izq:0},desfase=0,ajuste=0,vacio=0,aplasta=0,choca=false,arrastre=0,anclas=null,fase=-1,abre=1,reposo=0,tiempo=0,inicio=0,caida=[CAE,CAE]
+ let n=0,vel=1,marcha=true,paso={},vuelo=null,ancho=1,alto=1,margen={abajo:0,izq:0},desfase=0,ajuste=0,vacio=0,aplasta=0,choca=false,arrastre=0,anclas=null,fase=-1,abre=1,alza=0,reposo=0,tiempo=0,inicio=0,caida=[CAE,CAE]
  const periodo=4.2
 
  function girar5(g,a,z=0){g.rotation.y=a;g.position.x+=R5-R5*Math.cos(a)-z*Math.sin(a);g.position.z+=z+R5*Math.sin(a)-z*Math.cos(a)}
@@ -201,6 +209,7 @@ export async function crearMaquina(lienzo,avance){
    if(est===9&&CABEZAL9.test(g.u.label))g.position.y=BAJA9+(/Palpadores/.test(g.u.label)?1.4:0)
    if(mov==='gate0')g.position.copy(punto(5,DES5*pulso(p,0,.07,.55,.61),0))
    if(mov==='pasador')g.position.y=caida[g.u.label.at(-1)-1]+(paso.tornillos==='aprietan'&&fase===2?5-5*Math.cos(tiempo*4):0)
+   if(g.u.label==='Disco dosificador, arriba')g.position.y+=alza-(paso.ranura?1.4*(1-suave(lim((((tiempo-inicio)%((paso.sync||[9]).reduce((a,b)=>a+b)+1.4))-paso.sync[0]-.3)/1.6))):0)
    if(mov==='flecha'){if(/giro/.test(g.u.label))girar5(g,.13*Math.sin(tiempo*2.4));else g.position.y=6*Math.cos(tiempo*3.2)}
    if(mov==='tornillo'){const i=g.u.label.at(-1)-1,x=paso.tornillos;girar5(g,r*PI/3+corrido);g.position.y+=x==='entran'?1.6+42*(1-g.baja):x==='flojos'?1.6:x==='aprietan'?1.6*(1-g.baja):0}
    if(paso.capas){const i=paso.capas.findIndex(([x])=>x.test(g.clave));if(i>0)g.position.y+=paso.capas[i][1]*(1-suave(lim(abre*(paso.capas.length-1)*1.04-i+1)))}
@@ -291,7 +300,7 @@ export async function crearMaquina(lienzo,avance){
   if(v==='motor')return est===13?1:est===0?(/Bastidor/.test(label)?.13:/Mesa/.test(label)?.16:0):est===14?(mov==='torre'?.3:.5):turno?.16:est===5?.08:0
   if(v==='motor5')return est===5?(/Accionamiento/.test(label)?1:/^(press|disk)/.test(mov)?.4:.13):0
   if(v==='torreta')return est===0?0:turno||est===14?1:est===13?0:/Depósito|Tubo|Conducto|Accionamiento|Manguera/.test(label)?.12:1
-  if(v==='dosis')return est===5?(luz?1:/Disco dosificador$|Anillo de (cubierta|junta)|Brida/.test(label)?.2:/^gate/.test(mov)?.75:mov==='press'&&/Compresión|Traspaso/.test(label)?1:/Guía de punzones|Portapunzones/.test(label)?.14:label==='Anillo base'?.5:0):turno?1:est===14?1:0
+  if(v==='dosis')return est===5?(luz?1:/Disco dosificador|Anillo de (cubierta|junta)|Brida/.test(label)?.2:/^gate/.test(mov)?.75:mov==='press'&&/Compresión|Traspaso/.test(label)?1:/Guía de punzones|Portapunzones/.test(label)?.14:label==='Anillo base'?.5:0):turno?1:est===14?1:0
   if(v==='estacion5')return est===5?(/Accionamiento/.test(label)?.1:/(Camisa|Aro|Sello) de columna/.test(label)?.14:/Anillo de apoyo/.test(label)?.3:/Cubierta del disco|Anillo de polvo|Chapas/.test(label)?.3:/Depósito|Tubo/.test(label)?(luz?1:.35):1):turno||est===14?1:0
   if(v==='montaje')return est===5?(/Accionamiento/.test(label)?.1:1):turno||est===14?1:0
   if(v==='estribo'||v==='zapata')return luz?1:0
@@ -345,7 +354,7 @@ export async function crearMaquina(lienzo,avance){
   if(p.modo==='rechazo'||p.modo==='salida')await cargar(p.modo).catch(()=>{})
   const mv=p.saca||p.mete
   if(mv&&!p.luz)p={...p,luz:new RegExp(mv.map(x=>x.source).join('|'))}
-  paso=p;fase=-1;abre=p.capas?0:1;desfase=0;ajuste=0;vacio=0;inicio=tiempo+(ms?ms/1000-.3:0);caida=p.pasadores==='puestos'?[0,0]:[CAE,CAE]
+  paso=p;fase=-1;abre=p.capas?0:1;alza=0;desfase=0;ajuste=0;vacio=0;inicio=tiempo+(ms?ms/1000-.3:0);caida=p.pasadores==='puestos'?[0,0]:[CAE,CAE]
   for(const g of piezas)g.viaje=mv?1+mv.findIndex(x=>x.test(g.clave)):0
   for(const g of piezas){g.meta=metaDe(g);g.tono=p.luz?.test(g.clave)?'ambar':'';if(ms===0)g.alfa=g.meta;else if(g.meta>.01&&g.alfa<.02)g.alfa=.02;vestir(g)}
   if(p.modo)n=Math.floor(n)
@@ -417,7 +426,7 @@ export async function crearMaquina(lienzo,avance){
  return {mostrar,tocar,volar,piezas,
   empujar(d){arrastre+=d},pausa(x){marcha=x??!marcha;return marcha},
   fase(x){n=x},get n(){return n},
-  set desfase(x){desfase=x},set abre(x){abre=x},set ajuste(x){ajuste=x},set vacio(x){vacio=x},get choca(){return choca},
+  set desfase(x){desfase=x},set abre(x){abre=x},set alza(x){alza=x},set ajuste(x){ajuste=x},set vacio(x){vacio=x},get choca(){return choca},
   set alMover(f){alMover=f},
   margenes(m){margen=m;medir()},
   situar(c){volar(c,0)},

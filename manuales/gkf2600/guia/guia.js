@@ -1,6 +1,6 @@
-import {crearMaquina} from './maquina.js?v=11'
-import {funciona,casos,montajes} from './pasos.js?v=11'
-import {fotos,paradas,fotoDe} from './fotos.js?v=11'
+import {crearMaquina} from './maquina.js?v=12'
+import {funciona,casos,montajes} from './pasos.js?v=12'
+import {fotos,paradas,fotoDe} from './fotos.js?v=12'
 const $=i=>document.getElementById(i),B=document.body
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
 const libro='<svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg>'
@@ -48,6 +48,7 @@ const CORTE='<svg id="corteP" viewBox="0 0 120 150" role="img" aria-label="Corte
 const guias=[...casos,...montajes]
 // Controles que se mueven con el dedo: del centro hacia los lados todo empeora.
 const controles={
+ altura:{a:'Menos',b:'Más',dice:'Altura del disco',libre:1,pon(v){maq.alza=v*.24;return v>.7?'Más alto: más polvo':v<-.7?'Más bajo: menos polvo':'Altura del disco'}},
  capas:{a:'Separado',b:'Armado',dice:'Armar y separar las capas',libre:1,demo:u=>u<=0?0:10*Math.min(1,u*1.05),dura:9500,pon(v){maq.abre=(v+5)/10;return ''}},
  disco:{a:'Atrás',b:'Adelante',dice:'Girar el disco con la mano',demo:u=>u<=0?9:u<.35?9-6.5*u/.35:u<.5?2.5:u<.75?2.5+2.5*(u-.5)/.25:5,pon(v){maq.desfase=v*.8;return v?'No caen':'Cayeron solos'}},
  cierre:{a:'Baja',b:'Alta',dice:'Altura de los empujadores',pon(v){maq.ajuste=v<0?.6*v:.5*v;return v<0?'Queda larga':v>0?'La aplasta':'Bien cerrada'}},

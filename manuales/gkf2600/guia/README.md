@@ -57,3 +57,4 @@ Para probar: `python3 -m http.server` en la raíz del repositorio y abrir `/manu
 - `capas` separa el dosificador en orden de montaje; `numeros` pone el número sobre cada pieza.
 - `tornillos` (`entran`, `flojos`, `aprietan`, `puestos`) mueve los seis tornillos del disco. Su radio se midió en la foto; el tamaño de la cabeza es estimado. El orden cruzado es consejo de la guía, no del manual.
 - `corteP` dibuja el corte del pasador con el hueco del disco. Es un esquema, no está a escala.
+- El disco ajustable se muestra en dos partes. Se hizo partiendo el disco del modelo, así que la parte de abajo es más gruesa que la real y la separación es esquemática. Las medidas verdaderas están en la página 445.
