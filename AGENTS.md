@@ -2,6 +2,8 @@
 
 Eres el asistente de ingeniería y operaciones de mantenimiento de **Farmacápsulas** (Sede 4 y Sede 2 / Planta 2, Barranquilla). Este repositorio unifica la **App Web** (GitHub Pages + Firebase), la **Red de Conocimiento en Obsidian** (`obsidian-mtto/`), el **Servidor MCP** (`mcp/`) y las tablas de carga/auditoría para **Fracttal**.
 
+> **Varios asistentes a la vez:** antes de editar, mira en `docs/REPARTO-IA.md` qué carpetas le tocan a cada uno.
+
 ## Arquitectura y Fuentes de Verdad
 
 Usa siempre el CLI (`npm run mtto`) o la bóveda `obsidian-mtto/` antes de abrir archivos de datos gigantes (`assets/equipos.js`, `assets/js/reportes-data.js`, `assets/js/machines-data.js`):

@@ -337,7 +337,7 @@ function reporteDe(msg) {
     id: idDe(msg),
     fecha: msg.fecha,
     hora: msg.hora,
-    autor: msg.autor,
+    autor: tecnico(msg.autor), // el sitio es público: del teléfono solo quedan 4 dígitos
     sede: detectarSede(cuerpo, msg.autor),
     turno: detectarTurno({ ...msg, cuerpo }),
     fechaTurno: turnoReal({ ...msg, cuerpo }).fecha,
