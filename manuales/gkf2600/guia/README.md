@@ -50,3 +50,10 @@ Entrada sencilla a la máquina, pensada para el celular. Tiene tres caminos: **C
 | `preparar.py` | Alarmas y páginas del manual |
 
 Para probar: `python3 -m http.server` en la raíz del repositorio y abrir `/manuales/gkf2600/guia/`.
+
+## Cómo se explica el montaje
+
+- `haz` reemplaza el párrafo por acciones cortas. Con `sync` (segundos por acción) se encienden junto con la pieza (`luces`) y el nombre (`nombres`).
+- `capas` separa el dosificador en orden de montaje; `numeros` pone el número sobre cada pieza.
+- `tornillos` (`entran`, `flojos`, `aprietan`, `puestos`) mueve los seis tornillos del disco. Su radio se midió en la foto; el tamaño de la cabeza es estimado. El orden cruzado es consejo de la guía, no del manual.
+- `corteP` dibuja el corte del pasador con el hueco del disco. Es un esquema, no está a escala.

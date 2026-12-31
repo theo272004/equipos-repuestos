@@ -55,7 +55,7 @@ const cargar=k=>datos[k]||=script(k==='rechazo'?'../recorrido/dinamica7.js?v=1':
 
 // Lo que se ve en las fotos de planta y no traen las láminas. El tamaño sale de comparar con las piezas vecinas: es aproximado.
 function comoEnPlanta(){
- const r=[],pon=(est,mov,label,base,geos)=>{const m=new T.Mesh(geos.length>1?mergeGeometries(geos):geos[0],new T.MeshBasicMaterial({name:base}));m.userData={est,mov,label:label+(mov==='sep'||mov==='pasador'?'':' (según foto)')};r.push(m)}
+ const r=[],pon=(est,mov,label,base,geos)=>{const m=new T.Mesh(geos.length>1?mergeGeometries(geos):geos[0],new T.MeshBasicMaterial({name:base}));m.userData={est,mov,label:label+(['sep','pasador','tornillo','flecha'].includes(mov)?'':' (según foto)')};r.push(m)}
  const en=(g,p,y=0)=>g.rotateY(y).translate(p.x,p.y,p.z),torno=(p,n=32)=>new T.LatheGeometry(p.map(q=>new T.Vector2(...q)),n)
  const cabeza=()=>torno([[4.35,0],[4.35,1.5],[4,3],[3.1,4.4],[1.7,5.2],[0,5.4]],24)
  const sello=()=>torno([[0,.9],[3.3,.9],[4.3,0]],24),sellos=[]
@@ -82,6 +82,12 @@ function comoEnPlanta(){
  const E5=V(R5,0,0),arco=(p,a,b)=>en(new T.LatheGeometry(p.map(q=>new T.Vector2(...q)),72,a,b),E5)
  pon(5,'','Cubo del dosificador','satin',[en(torno([[0,54],[24.6,54],[24.6,57.6],[10.9,57.6],[10.6,58.6],[10.6,81.6],[10.9,82],[10.7,83],[5.4,85.6],[0,85.6]],64),E5),en(torno([[0,84],[3.7,84],[3.7,113.6],[2.6,115.3],[0,115.3]],32),E5)])
  pon(5,'','Sello del eje','rechazo',[en(torno([[3.7,87.4],[5.2,85.4],[3.7,85.4]],32),E5)])
+ // Seis tornillos del disco: radio medido en la foto (38,5). El número es el orden de apriete, cruzado.
+ ;[0,3,1,4,2,5].forEach((h,i)=>{const a=(16+60*h)*PI/180;pon(5,'tornillo','Tornillo del disco '+(i+1),'satin',[en(new T.CylinderGeometry(2.7,2.7,3,6),V(R5+38.5*Math.cos(a),57.6,38.5*Math.sin(a))),en(new T.CylinderGeometry(1.45,1.45,14,16),V(R5+38.5*Math.cos(a),49,38.5*Math.sin(a)))])})
+ // Flechas de ayuda, siempre del lado de la cámara (22° en la mesa).
+ {const g=PI/180,R=86,p=(a,r,y)=>V(R5+r*Math.cos(a*g),y,r*Math.sin(a*g)),punta=(a,s)=>{const c=new T.ConeGeometry(4.6,11,20).rotateX(s*PI/2);return c.rotateY(-a*g).translate(R5+R*Math.cos(a*g),52,R*Math.sin(a*g))}
+  pon(5,'flecha','Flecha giro','ambar',[new T.TorusGeometry(R,1.5,10,48,64*g).rotateX(PI/2).rotateY(10*g).translate(R5,52,0),punta(-13,-1),punta(57,1)])
+  pon(5,'flecha','Flecha baja','negro',[en(new T.CylinderGeometry(3.4,3.4,26,20),p(22,88,134)),en(new T.ConeGeometry(9,17,28).rotateX(PI),p(22,88,113))])}
  // Columnas: suben con los pistones; la camisa se queda quieta.
  const cols=[-113.7,113.7].map(z=>V(181.9,0,z))
  pon(5,'press','Columnas','satin',cols.map(c=>en(torno([[0,-138],[9.6,-138],[9.6,108],[9.2,108.4],[9.2,109.2],[9.6,109.6],[9.6,128.2],[11.1,128.4],[11.1,133.6],[10.6,134.4],[0,138]],48),c)))
@@ -151,7 +157,7 @@ export async function crearMaquina(lienzo,avance){
  const M=new T.Matrix4(),Q=new T.Quaternion(),E=V(1,1,1),CERO=new T.Matrix4().makeScale(0,0,0)
  const poner=(m,i,p,q,s=E)=>m.setMatrixAt(i,p?M.compose(p,q||Q.identity(),s):CERO)
 
- let n=0,vel=1,marcha=true,paso={},vuelo=null,ancho=1,alto=1,margen={abajo:0,izq:0},desfase=0,ajuste=0,vacio=0,aplasta=0,choca=false,arrastre=0,anclas=null,reposo=0,tiempo=0,inicio=0,caida=[CAE,CAE]
+ let n=0,vel=1,marcha=true,paso={},vuelo=null,ancho=1,alto=1,margen={abajo:0,izq:0},desfase=0,ajuste=0,vacio=0,aplasta=0,choca=false,arrastre=0,anclas=null,fase=-1,abre=1,reposo=0,tiempo=0,inicio=0,caida=[CAE,CAE]
  const periodo=4.2
 
  function girar5(g,a,z=0){g.rotation.y=a;g.position.x+=R5-R5*Math.cos(a)-z*Math.sin(a);g.position.z+=z+R5*Math.sin(a)-z*Math.cos(a)}
@@ -194,7 +200,10 @@ export async function crearMaquina(lienzo,avance){
    else if(mov==='drive'){const a=n*2*PI/3;g.rotation.x=a;g.position.y=70*(Math.cos(a)-1);g.position.z=70*Math.sin(a)}
    if(est===9&&CABEZAL9.test(g.u.label))g.position.y=BAJA9+(/Palpadores/.test(g.u.label)?1.4:0)
    if(mov==='gate0')g.position.copy(punto(5,DES5*pulso(p,0,.07,.55,.61),0))
-   if(mov==='pasador')g.position.y=caida[g.u.label.at(-1)-1]
+   if(mov==='pasador')g.position.y=caida[g.u.label.at(-1)-1]+(paso.tornillos==='aprietan'&&fase===2?5-5*Math.cos(tiempo*4):0)
+   if(mov==='flecha'){if(/giro/.test(g.u.label))girar5(g,.13*Math.sin(tiempo*2.4));else g.position.y=6*Math.cos(tiempo*3.2)}
+   if(mov==='tornillo'){const i=g.u.label.at(-1)-1,x=paso.tornillos;girar5(g,r*PI/3+corrido);g.position.y+=x==='entran'?1.6+42*(1-g.baja):x==='flojos'?1.6:x==='aprietan'?1.6*(1-g.baja):0}
+   if(paso.capas){const i=paso.capas.findIndex(([x])=>x.test(g.clave));if(i>0)g.position.y+=paso.capas[i][1]*(1-suave(lim(abre*(paso.capas.length-1)*1.04-i+1)))}
    // Al cuadrar, los seis tornillos están flojos: gira el disco y lo de abajo se queda quieto.
    if(/^(disk|gate)/.test(mov))girar5(g,r*PI/3+(paso.pasadores&&!/Disco dosificador|Anillo de/.test(g.u.label)?0:corrido))
    if(g.viaje){const k=g.lejos||0;mov==='lower'?g.position.add(punto(est+at+r,46*k,0)):g.position.y+=(mov==='upper'?46:92)*k}
@@ -267,6 +276,8 @@ export async function crearMaquina(lienzo,avance){
   const {est,mov,label}=g.u,k=g.clave,v=paso.vista,turno=['upper','lower','torre'].includes(mov)
   if(label==='Vástago sin identificar')return 0
   if(mov==='pasador')return paso.pasadores?1:0
+  if(mov==='flecha')return paso.flecha&&label.includes(paso.flecha)?1:0
+  if(mov==='tornillo')return v==='montaje'&&paso.tornillos?1:0
   if(v==='montaje'&&paso.velo?.test(k))return .3
   if(paso.fuera?.some(x=>x.test(k)))return 0
   if(mov==='opcional')return v==='cilindros'&&est===10?1:0
@@ -334,7 +345,7 @@ export async function crearMaquina(lienzo,avance){
   if(p.modo==='rechazo'||p.modo==='salida')await cargar(p.modo).catch(()=>{})
   const mv=p.saca||p.mete
   if(mv&&!p.luz)p={...p,luz:new RegExp(mv.map(x=>x.source).join('|'))}
-  paso=p;desfase=0;ajuste=0;vacio=0;inicio=tiempo+(ms?ms/1000-.3:0);caida=p.pasadores==='puestos'?[0,0]:[CAE,CAE]
+  paso=p;fase=-1;abre=p.capas?0:1;desfase=0;ajuste=0;vacio=0;inicio=tiempo+(ms?ms/1000-.3:0);caida=p.pasadores==='puestos'?[0,0]:[CAE,CAE]
   for(const g of piezas)g.viaje=mv?1+mv.findIndex(x=>x.test(g.clave)):0
   for(const g of piezas){g.meta=metaDe(g);g.tono=p.luz?.test(g.clave)?'ambar':'';if(ms===0)g.alfa=g.meta;else if(g.meta>.01&&g.alfa<.02)g.alfa=.02;vestir(g)}
   if(p.modo)n=Math.floor(n)
@@ -354,23 +365,37 @@ export async function crearMaquina(lienzo,avance){
   if(n<0)n+=120
   if(paso.pasadores)for(const i of [0,1]){const v=paso.pasadores,meta=v==='arriba'||v==='uno'&&i?CAE:v==='puestos'||Math.abs(desfase)<.3?0:CAE;caida[i]=meta?Math.min(CAE,caida[i]+dt*40):Math.max(0,caida[i]-dt*(26-7*i))}
   // Piezas que salen o entran, una detrás de otra, y se repite con calma.
-  const mv=paso.saca||paso.mete
+  const mv=paso.saca||paso.mete,ritmo=paso.sync,vuelta=ritmo?ritmo.reduce((a,b)=>a+b)+(paso.hasta==null?1.4:0):0
+  {
+   const c=Math.max(0,tiempo-inicio)%(vuelta||1);let f=-1
+   if(paso.capas)f=abre>.985?-1:Math.min(paso.capas.length-1,1+Math.floor(abre*(paso.capas.length-1)*1.04))
+   else if(ritmo){f=0;let s=ritmo[0];while(f<ritmo.length-1&&(quieto||c>=s))s+=ritmo[++f]}
+   if(f!==fase){fase=f;const re=paso.capas?paso.capas[f]?.[0]:paso.luces?.[f];if(paso.capas||paso.luces)for(const g of piezas){g.tono=re?.test(g.clave)?'ambar':'';vestir(g)}}
+   if(ritmo&&paso.tornillos)for(const g of piezas)if(g.u.mov==='tornillo'){
+    const i=g.u.label.at(-1)-1,k=quieto?1:lim(paso.tornillos==='entran'?(c-ritmo[0]-.2-.25*i)/.9:(c-ritmo[0]-.6*i)/.55);g.baja=suave(k)
+    if(paso.tornillos==='entran'){const a=quieto?1:lim(k*4)*(1-lim((c-vuelta+.5)/.4));if(Math.abs(a-g.alfa)>.004){g.alfa=a;vestir(g)}}
+   }
+  }
   if(mv){
-   const cada=mv.length>6?.22:.5,total=.5+cada*(mv.length-1)+1.5,c=Math.max(0,tiempo-inicio)%(total+3.2)
+   const cada=mv.length>6?.22:.5,total=.5+cada*(mv.length-1)+1.5,fin=vuelta||total+3.2,c=Math.max(0,tiempo-inicio)%fin
    for(const g of piezas)if(g.viaje){
-    const x=quieto?(paso.saca?.45:1):suave(lim((c-.5-cada*(g.viaje-1))/1.5)),vuelve=quieto?0:lim((c-total-2.7)/.5)
+    const x=quieto?(paso.saca?.45:1):suave(lim((c-.5-cada*(g.viaje-1))/1.5)),vuelve=quieto?0:lim((c-fin+.5)/.5)
     g.lejos=paso.saca?(vuelve?0:x):(vuelve?0:1-x)
     const a=paso.saca?(vuelve||1-lim((x-.55)/.4)):(vuelve?1-vuelve:lim(x/.35)),v=g.vidrio?a*g.meta:a
     if(Math.abs(v-g.alfa)>.004){g.alfa=v;vestir(g)}
    }
   }
-  for(const g of piezas)if(!g.viaje&&Math.abs(g.meta-g.alfa)>.002){g.alfa+=(g.meta-g.alfa)*Math.min(1,dt*7);if(Math.abs(g.meta-g.alfa)<.01)g.alfa=g.meta;vestir(g)}
+  for(const g of piezas)if(!g.viaje&&!(paso.tornillos==='entran'&&g.u.mov==='tornillo')&&Math.abs(g.meta-g.alfa)>.002){g.alfa+=(g.meta-g.alfa)*Math.min(1,dt*7);if(Math.abs(g.meta-g.alfa)<.01)g.alfa=g.meta;vestir(g)}
   mover();tick(dt)
   if(!vuelo){orb.autoRotate=!!paso.ronda&&!quieto;orb.autoRotateSpeed=.55;orb.update()}
   ren.render(escena,cam)
   let etiqueta=null
   if(anclas&&anclas.g.alfa>.25){const q=anclas.q.clone();q.y=anclas.y;q.add(anclas.g.position.clone().applyQuaternion(giro)).project(cam);if(q.z<1)etiqueta=[(q.x+1)*ancho/2,(1-q.y)*alto/2]}
-  alMover({n,choca,etiqueta,volando:!!vuelo})
+  let numeros=null
+  if(paso.numeros){const lado=V().setFromMatrixColumn(cam.matrixWorld,0);numeros=paso.numeros.map(([x,,borde])=>{
+   const g=piezas.find(g=>x.test(g.clave)),q=g.caja.getCenter(V());if(borde)mesa.localToWorld(q.set(R5,(g.caja.min.y+g.caja.max.y)/2,0));else q.y=g.caja.max.y
+   q.addScaledVector(lado,borde||0).add(g.position.clone().applyQuaternion(giro)).project(cam);return [(q.x+1)*ancho/2,(1-q.y)*alto/2,g.alfa,paso.tornillos==='aprietan'&&fase>0&&g.baja>.05]})}
+  alMover({n,choca,etiqueta,volando:!!vuelo,fase,numeros,caida,desfase})
   // Si el celular va corto, se baja la resolución antes que la fluidez.
   if(real>.045&&!document.hidden)perdidos++;else perdidos=Math.max(0,perdidos-.5)
   if(perdidos>40&&ren.getPixelRatio()>1){ren.setPixelRatio(Math.max(1,ren.getPixelRatio()-.5));ren.setSize(ancho,alto,false);perdidos=0}
@@ -378,7 +403,7 @@ export async function crearMaquina(lienzo,avance){
  const rayo=new T.Raycaster()
  function tocar(x,y){
   rayo.setFromCamera({x:x/ancho*2-1,y:1-y/alto*2},cam)
-  const m=piezas.filter(g=>g.visible&&g.alfa>.3&&!g.vidrio).flatMap(g=>g.mallas)
+  const m=piezas.filter(g=>g.visible&&g.alfa>.3&&!g.vidrio&&g.u.mov!=='flecha').flatMap(g=>g.mallas)
   // El rayo usa la cámara con desplazamiento de vista, igual que la imagen.
   const h=rayo.intersectObjects(m,false)[0];if(!h)return null
   const g=h.object.userData.pieza,{est,mov,label,ref}=g.u
@@ -392,7 +417,7 @@ export async function crearMaquina(lienzo,avance){
  return {mostrar,tocar,volar,piezas,
   empujar(d){arrastre+=d},pausa(x){marcha=x??!marcha;return marcha},
   fase(x){n=x},get n(){return n},
-  set desfase(x){desfase=x},set ajuste(x){ajuste=x},set vacio(x){vacio=x},get choca(){return choca},
+  set desfase(x){desfase=x},set abre(x){abre=x},set ajuste(x){ajuste=x},set vacio(x){vacio=x},get choca(){return choca},
   set alMover(f){alMover=f},
   margenes(m){margen=m;medir()},
   situar(c){volar(c,0)},
