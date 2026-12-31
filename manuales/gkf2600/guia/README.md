@@ -2,13 +2,21 @@
 
 [Abrir la guía](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/guia/)
 
-Entrada sencilla a la máquina, pensada para el celular. Tiene dos caminos: **Cómo funciona** (9 pasos) y **Me pasó algo** (9 fallas de turno). El [recorrido técnico](../recorrido/README.md), con planos y piezas, sigue en su sitio.
+Entrada sencilla a la máquina, pensada para el celular. Tiene tres caminos: **Cómo funciona** (9 pasos), **Me pasó algo** (fallas de turno) y **Montar y desmontar** (dosificador, disco y segmentos). El [recorrido técnico](../recorrido/README.md), con planos y piezas, sigue en su sitio.
 
 ## De dónde sale cada paso
 
 - `pag` en `pasos.js` es la página del PDF `GKF2600-manual-instrucciones-es.pdf` que lo respalda. La guía abre esa página.
 - «Ya pasó aquí» resume un reporte de la bitácora. El código está junto al texto.
 - `alarmas.json` trae 211 fallas y mensajes de las páginas 303 a 362, sacados del PDF por `preparar.py`.
+
+## Montar y desmontar
+
+- `armar()` en `pasos.js` lleva la cuenta de lo que ya salió. En cada paso basta decir qué pieza `saca` o `mete`.
+- El orden sigue las páginas 373 a 379. El cuadre sigue la 420: tornillos flojos, anillo guía en su punto más bajo, dos pasadores que caen por su peso, apretar y sacarlos.
+- Son consejos de la guía y no del manual: numerar los bloques, apretar cruzado y, si los tornillos llegan al tope sin que cuadre, revisar el accionamiento. La pantalla lo dice en los tres casos.
+- El largo y el lugar de los dos pasadores son ilustrativos, leídos en el dibujo de la 420. El giro del disco se exagera.
+- El separador de producto y el anillo de apoyo de 20 kg no están en el modelo. Esos pasos muestran la lámina del manual.
 
 ## Lo que no se sabe
 

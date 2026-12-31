@@ -55,7 +55,7 @@ const cargar=k=>datos[k]||=script(k==='rechazo'?'../recorrido/dinamica7.js?v=1':
 
 // Lo que se ve en las fotos de planta y no traen las láminas. El tamaño sale de comparar con las piezas vecinas: es aproximado.
 function comoEnPlanta(){
- const r=[],pon=(est,mov,label,base,geos)=>{const m=new T.Mesh(geos.length>1?mergeGeometries(geos):geos[0],new T.MeshBasicMaterial({name:base}));m.userData={est,mov,label:label+(mov==='sep'?'':' (según foto)')};r.push(m)}
+ const r=[],pon=(est,mov,label,base,geos)=>{const m=new T.Mesh(geos.length>1?mergeGeometries(geos):geos[0],new T.MeshBasicMaterial({name:base}));m.userData={est,mov,label:label+(mov==='sep'||mov==='pasador'?'':' (según foto)')};r.push(m)}
  const en=(g,p,y=0)=>g.rotateY(y).translate(p.x,p.y,p.z),torno=(p,n=32)=>new T.LatheGeometry(p.map(q=>new T.Vector2(...q)),n)
  const cabeza=()=>torno([[4.35,0],[4.35,1.5],[4,3],[3.1,4.4],[1.7,5.2],[0,5.4]],24)
  const sello=()=>torno([[0,.9],[3.3,.9],[4.3,0]],24),sellos=[]
@@ -73,8 +73,14 @@ function comoEnPlanta(){
  pon(5,'','Collar de la tolva','rechazo',[en(torno([[11,0],[17,0],[17,11],[14,16],[11,16]],40),V(183,184,-32))])
  // Tolva: cono grande con tapa, proporción leída en la foto del 30/12/2026. Da los 17 litros del plano (manual, pág. 51).
  pon(5,'','Depósito de polvo','inox',[en(torno([[9.6,0],[11,0],[11,11],[72,141],[74,141],[74,144],[72,144],[72,146.5],[0,148]],72),V(183,205,-32))])
+ // Pasadores de extracción (manual, pág. 420): dos, en huecos extremos y opuestos. Largo ilustrativo.
+ for(const [i,k] of [[1,1],[2,4]]){
+  const a=k*PI/3,x=122.91-R5,z=4*PASO*(i===1?1:-1)
+  pon(5,'pasador','Pasador de extracción '+i,'perla',[en(torno([[0,0],[1,0],[1.3,.6],[1.3,71],[.9,72],[0,72]],16),V(R5+x*Math.cos(a)+z*Math.sin(a),46.5,-x*Math.sin(a)+z*Math.cos(a)))])
+ }
  return r
 }
+const CAE=9.6 // lo que baja el pasador al entrar en el disco
 
 export async function crearMaquina(lienzo,avance){
  const ren=new T.WebGLRenderer({canvas:lienzo,antialias:true,alpha:true,powerPreference:'high-performance'})
@@ -122,7 +128,7 @@ export async function crearMaquina(lienzo,avance){
  const M=new T.Matrix4(),Q=new T.Quaternion(),E=V(1,1,1),CERO=new T.Matrix4().makeScale(0,0,0)
  const poner=(m,i,p,q,s=E)=>m.setMatrixAt(i,p?M.compose(p,q||Q.identity(),s):CERO)
 
- let n=0,vel=1,marcha=true,paso={},vuelo=null,ancho=1,alto=1,margen={abajo:0,izq:0},desfase=0,ajuste=0,vacio=0,aplasta=0,choca=false,arrastre=0,anclas=null,reposo=0,tiempo=0
+ let n=0,vel=1,marcha=true,paso={},vuelo=null,ancho=1,alto=1,margen={abajo:0,izq:0},desfase=0,ajuste=0,vacio=0,aplasta=0,choca=false,arrastre=0,anclas=null,reposo=0,tiempo=0,inicio=0,caida=[CAE,CAE]
  const periodo=4.2
 
  function girar5(g,a,z=0){g.rotation.y=a;g.position.x+=R5-R5*Math.cos(a)-z*Math.sin(a);g.position.z+=z+R5*Math.sin(a)-z*Math.cos(a)}
@@ -142,7 +148,7 @@ export async function crearMaquina(lienzo,avance){
   }
   const corrido=desfase*PI/180
   // El punzón baja 8,9 unidades antes de tocar la cara del disco. Si el hueco no está, ahí se queda.
-  const fuera=Math.abs(desfase)>.6,baja5=fuera?Math.min(13*f,8.9):13*f
+  const fuera=!paso.pasadores&&Math.abs(desfase)>.6,baja5=fuera?Math.min(13*f,8.9):13*f
   const golpe=fuera&&13*f>8.7;
   // Pasado el juego de 0,5 mm, lo que siga subiendo el empujador lo paga la cápsula.
   aplasta=Math.max(0,ajuste-JUEGO9);const apriete=aplasta>.2&&modo==='ciclo'&&p>.262&&p<.36;choca=golpe||apriete
@@ -165,11 +171,14 @@ export async function crearMaquina(lienzo,avance){
    else if(mov==='drive'){const a=n*2*PI/3;g.rotation.x=a;g.position.y=70*(Math.cos(a)-1);g.position.z=70*Math.sin(a)}
    if(est===9&&CABEZAL9.test(g.u.label))g.position.y=BAJA9+(/Palpadores/.test(g.u.label)?1.4:0)
    if(mov==='gate0')g.position.copy(punto(5,DES5*pulso(p,0,.07,.55,.61),0))
-   if(/^(disk|gate)/.test(mov))girar5(g,r*PI/3+corrido)
+   if(mov==='pasador')g.position.y=caida[g.u.label.at(-1)-1]
+   // Al cuadrar, los seis tornillos están flojos: gira el disco y lo de abajo se queda quieto.
+   if(/^(disk|gate)/.test(mov))girar5(g,r*PI/3+(paso.pasadores&&!/Disco dosificador|Anillo de/.test(g.u.label)?0:corrido))
+   if(g.viaje){const k=g.lejos||0;mov==='lower'?g.position.add(punto(est+at+r,46*k,0)):g.position.y+=(mov==='upper'?46:92)*k}
   }
   // Cápsulas en la torreta
   let a=0,b=0,c=0,d=0
-  const falla=paso.falla,hayTorreta=!['estribo','zapata','motor','motor5'].includes(paso.vista),haySalida=[0,10,10.5].includes(paso.cam?.[0])
+  const falla=paso.falla,hayTorreta=!paso.fuera&&!['estribo','zapata','motor','motor5'].includes(paso.vista),haySalida=[0,10,10.5].includes(paso.cam?.[0])
   if(hayTorreta)for(let s=1;s<=12;s++){
    const S=mod12(s+at),st=S+r,rI=(1-r)*desInf(S)+r*desInf(S+1),yS=42.6+(1-r)*desSup(S)+r*desSup(S+1)
    for(let i=0;i<18;i++){
@@ -234,6 +243,9 @@ export async function crearMaquina(lienzo,avance){
  function metaDe(g){
   const {est,mov,label}=g.u,k=g.clave,v=paso.vista,turno=['upper','lower','torre'].includes(mov)
   if(label==='Vástago sin identificar')return 0
+  if(mov==='pasador')return paso.pasadores?1:0
+  if(v==='montaje'&&paso.velo?.test(k))return .3
+  if(paso.fuera?.some(x=>x.test(k)))return 0
   if(mov==='opcional')return v==='cilindros'&&est===10?1:0
   if(paso.sin?.test(k))return 0
   const luz=paso.luz?.test(k)
@@ -247,6 +259,7 @@ export async function crearMaquina(lienzo,avance){
   if(v==='torreta')return est===0?0:turno||est===14?1:est===13?0:/Depósito|Tubo|Conducto|Accionamiento|Manguera/.test(label)?.12:1
   if(v==='dosis')return est===5?(luz?1:/Disco dosificador$|Anillo de (cubierta|junta)|Brida/.test(label)?.2:/^gate/.test(mov)?.75:mov==='press'&&/Compresión|Traspaso/.test(label)?1:/Guía de punzones|Portapunzones/.test(label)?.14:label==='Anillo base'?.5:0):turno?1:est===14?1:0
   if(v==='estacion5')return est===5?(/Accionamiento/.test(label)?.1:/Cubierta del disco|Anillo de polvo|Chapas/.test(label)?.3:/Depósito|Tubo/.test(label)?(luz?1:.35):1):turno||est===14?1:0
+  if(v==='montaje')return est===5?(/Accionamiento/.test(label)?.1:1):turno||est===14?1:0
   if(v==='estribo'||v==='zapata')return luz?1:0
   if(v==='segmentos')return turno||est===14?1:0
   if(turno||est===14&&mov==='torre')return luz||est!==14?1:1
@@ -296,10 +309,13 @@ export async function crearMaquina(lienzo,avance){
  }
  async function mostrar(p,ms){
   if(p.modo==='rechazo'||p.modo==='salida')await cargar(p.modo).catch(()=>{})
-  paso=p;desfase=0;ajuste=0;vacio=0
+  const mv=p.saca||p.mete
+  if(mv&&!p.luz)p={...p,luz:new RegExp(mv.map(x=>x.source).join('|'))}
+  paso=p;desfase=0;ajuste=0;vacio=0;inicio=tiempo+(ms?ms/1000-.3:0);caida=p.pasadores==='puestos'?[0,0]:[CAE,CAE]
+  for(const g of piezas)g.viaje=mv?1+mv.findIndex(x=>x.test(g.clave)):0
   for(const g of piezas){g.meta=metaDe(g);g.tono=p.luz?.test(g.clave)?'ambar':'';if(ms===0)g.alfa=g.meta;else if(g.meta>.01&&g.alfa<.02)g.alfa=.02;vestir(g)}
   if(p.modo)n=Math.floor(n)
-  if(p.fijo!=null){n=Math.floor(n)+p.fijo;marcha=false}else marcha=true
+  if(p.hasta!=null){n=Math.floor(n);marcha=false}else if(p.fijo!=null){n=Math.floor(n)+p.fijo;marcha=false}else marcha=true
   volar(p.cam,ms);anclar()
  }
  let antes=performance.now(),alMover=()=>{},perdidos=0
@@ -311,13 +327,26 @@ export async function crearMaquina(lienzo,avance){
   if(arrastre){n+=arrastre;arrastre=0;reposo=1.6}
   else if(reposo>0)reposo-=dt
   else if(marcha&&!quieto)n+=dt*vel/(periodo*lento)
+  else if(paso.hasta!=null){const c=Math.max(0,tiempo-inicio)%6.5;n=Math.floor(n)+paso.hasta*(quieto?1:suave(lim((c-.5)/2.6)))}
   if(n<0)n+=120
-  for(const g of piezas)if(Math.abs(g.meta-g.alfa)>.002){g.alfa+=(g.meta-g.alfa)*Math.min(1,dt*7);if(Math.abs(g.meta-g.alfa)<.01)g.alfa=g.meta;vestir(g)}
+  if(paso.pasadores)for(const i of [0,1]){const v=paso.pasadores,meta=v==='arriba'||v==='uno'&&i?CAE:v==='puestos'||Math.abs(desfase)<.3?0:CAE;caida[i]=meta?Math.min(CAE,caida[i]+dt*40):Math.max(0,caida[i]-dt*(26-7*i))}
+  // Piezas que salen o entran, una detrás de otra, y se repite con calma.
+  const mv=paso.saca||paso.mete
+  if(mv){
+   const cada=mv.length>6?.22:.5,total=.5+cada*(mv.length-1)+1.5,c=Math.max(0,tiempo-inicio)%(total+3.2)
+   for(const g of piezas)if(g.viaje){
+    const x=quieto?(paso.saca?.45:1):suave(lim((c-.5-cada*(g.viaje-1))/1.5)),vuelve=quieto?0:lim((c-total-2.7)/.5)
+    g.lejos=paso.saca?(vuelve?0:x):(vuelve?0:1-x)
+    const a=paso.saca?(vuelve||1-lim((x-.55)/.4)):(vuelve?1-vuelve:lim(x/.35)),v=g.vidrio?a*g.meta:a
+    if(Math.abs(v-g.alfa)>.004){g.alfa=v;vestir(g)}
+   }
+  }
+  for(const g of piezas)if(!g.viaje&&Math.abs(g.meta-g.alfa)>.002){g.alfa+=(g.meta-g.alfa)*Math.min(1,dt*7);if(Math.abs(g.meta-g.alfa)<.01)g.alfa=g.meta;vestir(g)}
   mover();tick(dt)
   if(!vuelo){orb.autoRotate=!!paso.ronda&&!quieto;orb.autoRotateSpeed=.55;orb.update()}
   ren.render(escena,cam)
   let etiqueta=null
-  if(anclas){const q=anclas.q.clone();q.y=anclas.y;q.add(anclas.g.position.clone().applyQuaternion(giro)).project(cam);if(q.z<1)etiqueta=[(q.x+1)*ancho/2,(1-q.y)*alto/2]}
+  if(anclas&&anclas.g.alfa>.25){const q=anclas.q.clone();q.y=anclas.y;q.add(anclas.g.position.clone().applyQuaternion(giro)).project(cam);if(q.z<1)etiqueta=[(q.x+1)*ancho/2,(1-q.y)*alto/2]}
   alMover({n,choca,etiqueta,volando:!!vuelo})
   // Si el celular va corto, se baja la resolución antes que la fluidez.
   if(real>.045&&!document.hidden)perdidos++;else perdidos=Math.max(0,perdidos-.5)
@@ -343,5 +372,6 @@ export async function crearMaquina(lienzo,avance){
   set desfase(x){desfase=x},set ajuste(x){ajuste=x},set vacio(x){vacio=x},get choca(){return choca},
   set alMover(f){alMover=f},
   margenes(m){margen=m;medir()},
-  situar(c){volar(c,0)}}
+  situar(c){volar(c,0)},
+  adelanta(s){for(const g of piezas)if(!g.viaje){g.alfa=g.meta;vestir(g)}tiempo+=s;if(desfase===0)caida=paso.pasadores==='arriba'?[CAE,CAE]:[0,paso.pasadores==='uno'?CAE:0]}}
 }

@@ -96,3 +96,9 @@ Medidas ya tomadas, para no repetirlas (1 u ≈ 2,727 mm, estimado):
 ## Criterio de aceptación
 
 Mantener la etiqueta «geometría pendiente de verificar» hasta contar con cotas o CAD OEM y comprobar vistas independientes. La coincidencia en una proyección usada para ajustar el modelo no valida dimensiones, profundidades ocultas, tolerancias ni movimientos. Actualizar el modelo fuente, el GLB, las comparaciones y las tomas del video juntos.
+
+## Cuadre del disco dosificador · para confirmar en planta
+
+- Al montar después de cambiar rodamientos, los pasadores no caían. La [guía](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/guia/#cuadrar/8) explica el cuadre de la página 420. Falta saber qué lo resolvió.
+- Preguntas abiertas: si el disco de planta es fijo o ajustable, qué tamaño de cápsula se usa y si los seis tornillos alcanzan a compensar el giro o hay que mover la correa.
+- Falta la foto de los pasadores puestos y la del separador de producto.
