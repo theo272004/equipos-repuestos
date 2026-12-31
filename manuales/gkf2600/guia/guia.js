@@ -1,6 +1,6 @@
-import {crearMaquina} from './maquina.js?v=9'
-import {funciona,casos,montajes} from './pasos.js?v=9'
-import {fotos,paradas,fotoDe} from './fotos.js?v=9'
+import {crearMaquina} from './maquina.js?v=10'
+import {funciona,casos,montajes} from './pasos.js?v=10'
+import {fotos,paradas,fotoDe} from './fotos.js?v=10'
 const $=i=>document.getElementById(i),B=document.body
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
 const libro='<svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg>'

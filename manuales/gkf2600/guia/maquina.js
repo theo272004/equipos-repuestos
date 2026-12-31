@@ -78,6 +78,29 @@ function comoEnPlanta(){
   const a=k*PI/3,x=122.91-R5,z=4*PASO*(i===1?1:-1)
   pon(5,'pasador','Pasador de extracción '+i,'perla',[en(torno([[0,0],[1,0],[1.3,.6],[1.3,71],[.9,72],[0,72]],16),V(R5+x*Math.cos(a)+z*Math.sin(a),46.5,-x*Math.sin(a)+z*Math.cos(a)))])
  }
+ // Medido en las fotos del 31/12/2026 sin el disco: dos cámaras recuperadas con las correderas; difieren cerca de 1 unidad.
+ const E5=V(R5,0,0),arco=(p,a,b)=>en(new T.LatheGeometry(p.map(q=>new T.Vector2(...q)),72,a,b),E5)
+ pon(5,'','Cubo del dosificador','satin',[en(torno([[0,54],[24.6,54],[24.6,57.6],[10.9,57.6],[10.6,58.6],[10.6,81.6],[10.9,82],[10.7,83],[5.4,85.6],[0,85.6]],64),E5),en(torno([[0,84],[3.7,84],[3.7,113.6],[2.6,115.3],[0,115.3]],32),E5)])
+ pon(5,'','Sello del eje','rechazo',[en(torno([[3.7,87.4],[5.2,85.4],[3.7,85.4]],32),E5)])
+ // Columnas: suben con los pistones; la camisa se queda quieta.
+ const cols=[-113.7,113.7].map(z=>V(181.9,0,z))
+ pon(5,'press','Columnas','satin',cols.map(c=>en(torno([[0,-138],[9.6,-138],[9.6,108],[9.2,108.4],[9.2,109.2],[9.6,109.6],[9.6,128.2],[11.1,128.4],[11.1,133.6],[10.6,134.4],[0,138]],48),c)))
+ cols.forEach((c,i)=>{
+  pon(5,'','Camisa de columna '+(i+1),'mecanismo',[en(torno([[29,-6],[29,22],[25.7,31],[25.7,84.4],[25,85.2],[16,85.2]],64),c)])
+  pon(5,'','Aro de columna '+(i+1),'satin',[en(torno([[19,85],[19,86],[14.6,86.6],[14.6,89],[12.4,90],[9.8,90]],48),c)])
+  pon(5,'','Sello de columna '+(i+1),'rechazo',[en(torno([[12.4,90],[12,91.4],[9.8,91.8]],48),c)])
+ })
+ // Anillo de apoyo (manual, págs. 412 y 417): cerrado abajo, recortado del lado de la torreta.
+ const plano=(y0,y1,rad,int,abierto)=>{
+  const f=new T.Shape(),a=abierto?.62:.61
+  f.absarc(0,0,rad,-PI+a,PI-a,false)
+  if(abierto){f.lineTo(-int*Math.cos(a),int*Math.sin(a));f.absarc(0,0,int,PI-a,-PI+a,true);f.closePath()}
+  else{f.closePath();const h=new T.Path();h.absarc(0,0,int,0,2*PI,true);f.holes.push(h)}
+  return new T.ExtrudeGeometry(f,{depth:y1-y0,bevelEnabled:false,curveSegments:64}).rotateX(-PI/2).translate(R5,y0,0)
+ }
+ pon(5,'','Anillo de apoyo · cuerpo','mecanismo',[plano(14.6,22,72.3,56,false),plano(22,33,72.3,56,true)])
+ pon(5,'','Anillo de apoyo · bronce','bronce',[plano(33,41.6,72.3,56,true),plano(41.6,44.6,70.6,57,true)])
+ pon(5,'','Anillo de apoyo · patas','satin',[0,57,90,121,-57,-90,-121].map(g=>en(torno([[0,14.6],[3,14.6],[3,10.5],[1.8,10.2],[1.8,6],[4.6,1.2],[4.6,.4],[0,.4]],20),V(R5+67*Math.cos(g*PI/180),0,67*Math.sin(g*PI/180)))))
  return r
 }
 const CAE=9.6 // lo que baja el pasador al entrar en el disco
@@ -94,7 +117,7 @@ export async function crearMaquina(lienzo,avance){
  for(const m of comoEnPlanta())gltf.scene.add(m)
  const piezas=[]
  for(const o of [...gltf.scene.children]){
-  const u=o.userData;if(!('est' in u)||u.label==='Depósito de polvo')continue
+  const u=o.userData;if(!('est' in u)||u.label==='Depósito de polvo'||u.label==='Columnas')continue
   // La cuantización deja escala y posición en la malla: se mueve un grupo que la envuelve.
   const g=new T.Group();g.add(o)
   const mallas=[];o.traverse(m=>{if(m.isMesh){mallas.push(m);m.userData.pieza=g}})
@@ -258,7 +281,7 @@ export async function crearMaquina(lienzo,avance){
   if(v==='motor5')return est===5?(/Accionamiento/.test(label)?1:/^(press|disk)/.test(mov)?.4:.13):0
   if(v==='torreta')return est===0?0:turno||est===14?1:est===13?0:/Depósito|Tubo|Conducto|Accionamiento|Manguera/.test(label)?.12:1
   if(v==='dosis')return est===5?(luz?1:/Disco dosificador$|Anillo de (cubierta|junta)|Brida/.test(label)?.2:/^gate/.test(mov)?.75:mov==='press'&&/Compresión|Traspaso/.test(label)?1:/Guía de punzones|Portapunzones/.test(label)?.14:label==='Anillo base'?.5:0):turno?1:est===14?1:0
-  if(v==='estacion5')return est===5?(/Accionamiento/.test(label)?.1:/Cubierta del disco|Anillo de polvo|Chapas/.test(label)?.3:/Depósito|Tubo/.test(label)?(luz?1:.35):1):turno||est===14?1:0
+  if(v==='estacion5')return est===5?(/Accionamiento/.test(label)?.1:/(Camisa|Aro|Sello) de columna/.test(label)?.14:/Anillo de apoyo/.test(label)?.3:/Cubierta del disco|Anillo de polvo|Chapas/.test(label)?.3:/Depósito|Tubo/.test(label)?(luz?1:.35):1):turno||est===14?1:0
   if(v==='montaje')return est===5?(/Accionamiento/.test(label)?.1:1):turno||est===14?1:0
   if(v==='estribo'||v==='zapata')return luz?1:0
   if(v==='segmentos')return turno||est===14?1:0

@@ -16,7 +16,16 @@ Entrada sencilla a la máquina, pensada para el celular. Tiene tres caminos: **C
 - El orden sigue las páginas 373 a 379. El cuadre sigue la 420: tornillos flojos, anillo guía en su punto más bajo, dos pasadores que caen por su peso, apretar y sacarlos.
 - Son consejos de la guía y no del manual: numerar los bloques, apretar cruzado y, si los tornillos llegan al tope sin que cuadre, revisar el accionamiento. La pantalla lo dice en los tres casos.
 - El largo y el lugar de los dos pasadores son ilustrativos, leídos en el dibujo de la 420. El giro del disco se exagera.
-- El separador de producto y el anillo de apoyo de 20 kg no están en el modelo. Esos pasos muestran la lámina del manual.
+- El separador de producto no está en el modelo. Ese paso muestra la lámina del manual.
+- El anillo de apoyo, el cubo con su eje y las dos columnas se midieron en fotos de planta del 31/12/2026 (no publicadas). Se recuperó la cámara de dos fotos con las correderas como regla; error medio de 8 píxeles sobre 2212. Las dos fotos difieren cerca de 1 unidad (1 u ≈ 2,7 mm, estimado).
+
+| Pieza | Medida en el modelo (u) |
+|---|---|
+| Anillo de apoyo | radio 72,3; cuerpo de 14,6 a 33; bronce hasta 44,6. El borde interior y la mitad de las patas son estimados |
+| Cubo del dosificador | brida de radio 24,6; tubo de radio 10,6 hasta 85,6 |
+| Eje | radio 3,7; punta a 115,3 |
+| Columnas | vástago de radio 9,6; cabeza de radio 11,1; a 113,7 del centro |
+| Camisas | radio 25,7 arriba y 29 abajo; techo a 85,2. La altura del cambio es estimada |
 
 ## Lo que no se sabe
 

@@ -191,13 +191,14 @@ const PARTES={pasador:/Pasador de extracción/,mandos:/Perno de bloqueo/,
  traspaso:/^5\|press\|(Traspaso|Campana de traspaso|Placa de apoyo|Peine de alojamiento 0)/,
  tubo:/^5\|\|(Tubo de caída|Sensor de nivel)/,eje:/Tornillo de transporte/,tolva:/^5\|\|(Depósito de polvo|Collar)/,
  guia:/Guía de punzones|Tapas de columna/,cubierta:/Cubierta del disco/,anillo:/Anillo de polvo|Producto en anillo/,
- junta:/Anillo de junta/,chapas:/Chapas de protección/,disco:/Disco dosificador$|Anillo de cubierta/,correderas:/\|gates?0?\|/,
+ junta:/Anillo de junta/,chapas:/Chapas de protección/,disco:/Disco dosificador$|Anillo de cubierta/,correderas:/\|gates?0?\|/,apoyo:/Anillo de apoyo/,
  ...Object.fromEntries([...Array(12)].flatMap((_,i)=>[['i'+(i+1),new RegExp('^'+(i+1)+'\\|lower\\|')],['s'+(i+1),new RegExp('^'+(i+1)+'\\|upper\\|')]]))}
 const bloques=['b1','b2','b3','b4','b5'],DOSIFICADOR=['mandos',...bloques,'traspaso','tubo','eje','tolva','guia','cubierta','anillo','junta','chapas','disco','correderas']
 const SEGMENTOS=[...Array(12)].flatMap((_,i)=>['i'+(i+1),'s'+(i+1)])
 function armar(pasos,sueltas=[]){
  const f=new Set(sueltas),re=a=>a.map(k=>PARTES[k])
  return pasos.map(p=>{
+  for(const k of p.ya||[])f.add(k)
   for(const k of p.mete||[])f.delete(k)
   const q={vista:'montaje',fijo:0,...p,fuera:re([...f])}
   if(p.hasta!=null||p.conecta&&!p.mete)delete q.fijo
@@ -206,27 +207,27 @@ function armar(pasos,sueltas=[]){
   return q
  })
 }
-const cerca=[5,182,95,118,3.3,.55],arriba=[5,182,120,140,3.3,.6],disco=[5,182,62,98,3.3,.75]
+const arriba=[5,182,118,140,.75,.55],disco=[5,182,58,104,.75,.62]
 const quieta={...seguro,t:'Máquina quieta y asegurada',d:'Vas a meter las manos. Párala, desconéctala y asegúrala para que nadie la mueva.'}
 
 export const montajes=[
 {id:'desmontar',t:'Desmontar el dosificador',s:'De la tolva a las correderas, pieza por pieza',
  pasos:armar([
- {t:'Vacía la tolva',conecta:1,d:'Pon un recipiente debajo. Mantén pulsado «Aliment. prod. manual» hasta que no salga polvo. Luego apaga «Depósito producto 1».',cam:[5,184,235,155,3.3,.2],luz:/^5\|\|Depósito|Tornillo de transporte/,nombre:'Tolva de polvo',pag:404},
+ {t:'Vacía la tolva',conecta:1,d:'Pon un recipiente debajo. Mantén pulsado «Aliment. prod. manual» hasta que no salga polvo. Luego apaga «Depósito producto 1».',cam:[5,184,235,155,.75,.2],luz:/^5\|\|Depósito|Tornillo de transporte/,nombre:'Tolva de polvo',pag:404},
  seguro,
  {t:'Marca antes de soltar',d:'Con marcador, numera los bloques del 1 al 5. Toma una foto de cómo está todo. Al montar te ahorra adivinar.',cam:arriba,luz:/Portapunzones|Mirilla/,nombre:'Bloques 1 a 5',nota:'Consejo de esta guía. El manual no lo pide.',pag:374},
  {t:'Quita los seis mandos',d:'Son los que se aprietan con la mano. Cada uno lleva su arandela: guárdala.',saca:['mandos'],cam:arriba,nombre:'6 mandos con arandela',pag:397},
  {t:'Saca los cinco bloques',d:'Aquí salen los pines: cada bloque trae sus pistones. Jálalo derecho hacia arriba, sin ladearlo.',saca:bloques,cam:arriba,nombre:'5 bloques de pistones',nota:'Si los bloques 3 y 4 tienen manguera de aire, desconéctala primero. No los metas en líquido.',pag:397,pag2:374},
  {t:'Saca el bloque de traspaso',d:'Es el sexto, el que pasa el polvo a la cápsula. Sale hacia arriba. Después saca su base.',saca:['traspaso'],cam:arriba,nombre:'Bloque de traspaso',pag:401},
  {t:'Saca el tubo y el sensor',d:'Quita el tubo por donde baja el polvo y el sensor que mide el nivel.',saca:['tubo'],cam:arriba,nombre:'Tubo y sensor',pag:403},
- {t:'Baja la tolva',d:'Suelta el eje de transporte de su seguro. Afloja las dos empuñaduras, gira la tolva y retírala junto con el eje.',saca:['tolva','eje'],cam:[5,184,235,165,3.3,.2],luz:/^5\|\|Depósito|Tornillo de transporte/,nombre:'Tolva y eje',nota:'Antes, desenchufa sus sensores y quita la ventanilla: son 3 empuñaduras.',pag:405,pag2:404},
+ {t:'Baja la tolva',d:'Suelta el eje de transporte de su seguro. Afloja las dos empuñaduras, gira la tolva y retírala junto con el eje.',saca:['tolva','eje'],cam:[5,184,235,165,.75,.2],luz:/^5\|\|Depósito|Tornillo de transporte/,nombre:'Tolva y eje',nota:'Antes, desenchufa sus sensores y quita la ventanilla: son 3 empuñaduras.',pag:405,pag2:404},
  {t:'Levanta el anillo guía',d:'Quita dos tornillos y las dos placas de presión. El anillo guía sale hacia arriba. Tiene los bujes por donde pasan los pistones.',saca:['guia'],cam:arriba,nombre:'Anillo guía',nota:'Mira los bujes ahora que está afuera. Si alguno está golpeado o gastado, se cambia.',pag:406,pag2:562},
  {t:'Quita la cubierta y el anillo',d:'La cubierta tiene dos tuercas. Aspira el polvo que quedó y saca el anillo de producto.',saca:['cubierta','anillo'],cam:arriba,nombre:'Cubierta y anillo',pag:406},
  {t:'Quita el separador',d:'Es el brazo que barre el polvo sobre el disco. Afloja su tornillo con tuerca y sácalo del eje.',hoja:407,corte:22,cam:disco,pag:407},
  {t:'Quita la junta y las chapas',d:'Primero la junta redonda del disco. Después salen las dos chapas hacia arriba.',saca:['junta','chapas'],cam:disco,nombre:'Junta y chapas',pag:408},
  {t:'Saca el disco',d:'Quita los seis tornillos. Enrosca las dos empuñaduras de estrella y levántalo parejo.',saca:['disco'],cam:disco,nombre:'Disco dosificador',nota:'Si es ajustable, sale en dos partes: primero la de arriba, con 2 tornillos.',pag:410,pag2:409},
  {t:'Saca las seis correderas',d:'Cada una tiene dos tornillos, y son diferentes entre sí. No los mezcles.',saca:['correderas'],cam:disco,nombre:'6 correderas',pag:411,pag2:418},
- {t:'El anillo de apoyo: entre dos',seguro:1,d:'Pesa cerca de 20 kg y puede caerse. Sácalo solo si hace falta, siempre entre dos personas y con los segmentos ya desmontados.',hoja:412,corte:42,cam:disco,pag:412},
+ {t:'El anillo de apoyo: entre dos',seguro:1,d:'Pesa cerca de 20 kg y puede caerse. Sácalo solo si hace falta, siempre entre dos personas y con los segmentos ya desmontados.',ya:SEGMENTOS,saca:['apoyo'],cam:[5,182,62,120,.75,.6],nombre:'Anillo de apoyo · 20 kg',pag:412},
  {t:'Ya está desmontado',d:'Lava, seca y revisa las piezas. Cuando vayas a montar, te llevo al paso donde todo tiene que coincidir.',cam:disco,luz:/Brida/,opciones:[['Montar y cuadrar el disco','Los pasadores que deben caer','@cuadrar/1'],['Montar los segmentos','Las 12 estaciones','@torreta/1'],['Terminar por ahora','Volver al inicio','@']]}
  ])},
 
@@ -235,26 +236,26 @@ export const montajes=[
  {id:'inicio',t:'¿Qué se desmontó?',d:'De eso depende por dónde empezar.',cam:disco,luz:/Brida/,opciones:[['Solo el dosificador','Se lavó o se cambió de formato','correderas'],['Rodamientos o correa','También se abrió el accionamiento','correa']]},
  {id:'correa',t:'Primero, la correa',d:'Si se soltó la correa o se cambiaron rodamientos, el giro del disco pudo correrse. Revisa la tensión antes de cuadrar arriba.',cam:[5,232,-60,105,3.6,.2],vista:'motor5',luz:/correa dentada|polea tensora/,nombre:'Correa del disco',tabla:['Tensión de las dos correas',[['Pág. 558','90 ± 5 Hz'],['Pág. 559','154 ± 5 Hz']]],planta:['H20261208-2897','8 dic 2026. Destensaron la correa para volver a ubicar los tiempos.'],pag:558,pag2:559},
  {id:'cero',t:'El cero no es para probar',seguro:1,d:'Después de cambiar correas o de una reparación grande puede hacer falta poner a cero el motor. Lo hace solo personal formado: si queda mal, las piezas chocan.',cam:[0,215,330,300,8.25,.22,-105],vista:'panel',luz:/Panel de operador/,nombre:'Pantalla y mando',pag:260,pag2:261},
- {id:'apoyo',t:'El anillo de apoyo a su altura',seguro:1,d:'Si salió, vuelve a entrar entre dos: pesa cerca de 20 kg. Entre el disco y el anillo debe quedar el grueso de la corredera más 0,05 mm.',hoja:417,corte:36,cam:disco,nota:'Mide en varios puntos, da un ciclo lento y repite. El manual pide hacerlo 5 veces.',pag:417,pag2:415},
+ {id:'apoyo',t:'El anillo de apoyo a su altura',seguro:1,d:'Si salió, vuelve a entrar entre dos: pesa cerca de 20 kg. Entre el disco y el anillo debe quedar el grueso de la corredera más 0,05 mm.',mete:['apoyo'],cam:[5,182,62,120,.75,.6],nombre:'Anillo de apoyo · 20 kg',nota:'Mide en varios puntos, da un ciclo lento y repite. El manual pide hacerlo 5 veces.',pag:417,pag2:415},
  {id:'correderas',t:'Pon las seis correderas',d:'Cada una lleva dos tornillos diferentes. Si no entra, no la fuerces: está en otro lugar o al revés.',mete:['correderas'],cam:disco,nombre:'6 correderas',nota:'Si también salieron los segmentos, móntalos ahora, antes del disco.',pag:418,pag2:379},
  {t:'El disco, con tornillos flojos',d:'Ponlo bien plano. Coloca los seis tornillos, pero no los aprietes. Si los aprietas ahora, los pasadores no van a caer.',mete:['disco'],cam:disco,nombre:'Disco: 6 tornillos flojos',nota:'Si es ajustable, aquí va solo la parte de abajo.',pag:419,pag2:421},
  {t:'Pon el anillo guía',d:'Los pasadores del anillo miran hacia arriba. Mete las dos placas de presión y aprieta sus dos tornillos.',mete:['guia'],cam:arriba,nombre:'Anillo guía',pag:420},
  {id:'baja',t:'Busca la posición: abajo del todo',conecta:1,hasta:.3,d:'Avanza en marcha paso a paso y mira el anillo guía. Cuando llegue a su punto más bajo, para. Esa es la posición.',cam:arriba,luz:/Guía de punzones/,nombre:'Anillo guía',nota:'La señal es este anillo, no el expulsor de la salida. Los pasadores todavía no van puestos.',pag:420},
  {...quieta,fijo:.3},
- {id:'pasadores',t:'Gira solo el disco',d:'Mete los dos pasadores. Mueve el disco con la mano, muy poco, a un lado y al otro. Cuando cuadra, los dos caen por su propio peso.',pasadores:1,ajuste:'disco',fijo:.3,cam:[5,182,72,88,3.35,.62],luz:/Pasador de extracción/,velo:/Guía de punzones/,nombre:'Pasadores',nota:'No muevas la máquina para buscarlos y no les des golpes.',pag:420},
- {id:'caen',t:'¿Cayeron los dos?',d:'Tienen que entrar solos hasta el fondo, sin empujarlos.',velo:/Guía de punzones/,pasadores:1,fijo:.3,cam:[5,182,72,88,3.35,.62],luz:/Pasador de extracción/,opciones:[['Sí, los dos solos','Seguir y apretar','aprieta'],['No caen','Buscar la causa','nocaen']]},
- {id:'nocaen',t:'¿Qué pasa?',d:'No lo fuerces. Mira cuál se parece.',velo:/Guía de punzones/,pasadores:'arriba',fijo:.3,cam:[5,182,72,88,3.35,.62],luz:/Pasador de extracción/,opciones:[['El disco no gira','Está duro con la mano','duro'],['Cae uno solo','El otro queda arriba','uno'],['El anillo no está abajo','O la máquina se movió','bajar'],['El disco llega al tope','Gira, pero le falta','tope']]},
+ {id:'pasadores',t:'Gira solo el disco',d:'Mete los dos pasadores. Mueve el disco con la mano, muy poco, a un lado y al otro. Cuando cuadra, los dos caen por su propio peso.',pasadores:1,ajuste:'disco',fijo:.3,cam:[5,182,72,88,.75,.62],luz:/Pasador de extracción/,velo:/Guía de punzones/,nombre:'Pasadores',nota:'No muevas la máquina para buscarlos y no les des golpes.',pag:420},
+ {id:'caen',t:'¿Cayeron los dos?',d:'Tienen que entrar solos hasta el fondo, sin empujarlos.',velo:/Guía de punzones/,pasadores:1,fijo:.3,cam:[5,182,72,88,.75,.62],luz:/Pasador de extracción/,opciones:[['Sí, los dos solos','Seguir y apretar','aprieta'],['No caen','Buscar la causa','nocaen']]},
+ {id:'nocaen',t:'¿Qué pasa?',d:'No lo fuerces. Mira cuál se parece.',velo:/Guía de punzones/,pasadores:'arriba',fijo:.3,cam:[5,182,72,88,.75,.62],luz:/Pasador de extracción/,opciones:[['El disco no gira','Está duro con la mano','duro'],['Cae uno solo','El otro queda arriba','uno'],['El anillo no está abajo','O la máquina se movió','bajar'],['El disco llega al tope','Gira, pero le falta','tope']]},
  {id:'duro',t:'Afloja los seis tornillos',d:'Si uno solo está apretado, el disco no se acomoda. Déjalos sueltos, pero puestos. Limpia el polvo debajo del disco.',fijo:.3,cam:disco,luz:/Disco dosificador$/,nombre:'Disco dosificador',pag:419,ir:'pasadores'},
- {id:'uno',t:'Que sean los del tamaño correcto',d:'Hay un juego de dos pasadores para cada tamaño de cápsula. Revisa también que el disco esté plano y que los huecos y los bujes estén limpios.',fijo:.3,velo:/Guía de punzones/,pasadores:'uno',cam:[5,182,72,88,3.35,.62],luz:/Pasador de extracción/,ancla:/extracción 2/,nombre:'Este no baja',nota:'Tamaño 0: 8-104-233-813. Tamaño 1: 8-104-233-814 (catálogo de repuestos, págs. 181 y 182).',pag:562,ir:'pasadores'},
+ {id:'uno',t:'Que sean los del tamaño correcto',d:'Hay un juego de dos pasadores para cada tamaño de cápsula. Revisa también que el disco esté plano y que los huecos y los bujes estén limpios.',fijo:.3,velo:/Guía de punzones/,pasadores:'uno',cam:[5,182,72,88,.75,.62],luz:/Pasador de extracción/,ancla:/extracción 2/,nombre:'Este no baja',nota:'En planta estaba montado el tamaño 2 (31 dic 2026): pasadores 8-104-233-815. El catálogo trae otro juego para cada tamaño.',pag:562,ir:'pasadores'},
  {id:'bajar',t:'Saca los pasadores y vuelve a bajar',seguro:1,d:'Nunca muevas la máquina con los pasadores puestos: se doblan o dañan los bujes. Sácalos, quita tus manos y busca otra vez el punto más bajo.',fijo:.3,cam:arriba,luz:/Guía de punzones/,nombre:'Anillo guía',pag:420,ir:'baja'},
  {id:'tope',t:'El problema está abajo',d:'Si los tornillos llegan al final y aún falta, el disco está bien: lo que quedó corrido es su accionamiento. Detente y revísalo con el técnico antes de seguir.',vista:'motor5',cam:[5,232,-60,105,3.6,.2],luz:/correa dentada|polea tensora/,nombre:'Correa del disco',nota:'Es una deducción, el manual no lo dice. Encaja con lo del 8 de diciembre: destensaron la correa para ubicar los tiempos.',pag:558,ir:'correa'},
- {id:'aprieta',t:'Aprieta sin que se mueva',d:'Con los dos pasadores adentro, aprieta los seis tornillos. Hazlo cruzado y de a poco. Los pasadores deben seguir moviéndose libres.',pasadores:'puestos',fijo:.3,cam:[5,182,72,88,3.35,.62],luz:/Pasador de extracción|Disco dosificador$/,velo:/Guía de punzones/,nombre:'6 tornillos',nota:'Apretar cruzado es consejo de esta guía. Si un pasador se atranca, afloja y repite.',pag:420},
- {t:'Saca los dos pasadores',seguro:1,d:'Cuéntalos: dos. Si dejas uno adentro y la máquina se mueve, daña los bujes, los pistones y el disco.',saca:['pasador'],pasadores:'puestos',fijo:.3,cam:[5,182,80,98,3.35,.55],nombre:'Fuera los 2',pag:420},
+ {id:'aprieta',t:'Aprieta sin que se mueva',d:'Con los dos pasadores adentro, aprieta los seis tornillos. Hazlo cruzado y de a poco. Los pasadores deben seguir moviéndose libres.',pasadores:'puestos',fijo:.3,cam:[5,182,72,88,.75,.62],luz:/Pasador de extracción|Disco dosificador$/,velo:/Guía de punzones/,nombre:'6 tornillos',nota:'Apretar cruzado es consejo de esta guía. Si un pasador se atranca, afloja y repite.',pag:420},
+ {t:'Saca los dos pasadores',seguro:1,d:'Cuéntalos: dos. Si dejas uno adentro y la máquina se mueve, daña los bujes, los pistones y el disco.',saca:['pasador'],pasadores:'puestos',fijo:.3,cam:[5,182,80,98,.75,.55],nombre:'Fuera los 2',pag:420},
  {t:'Quita otra vez el anillo guía',d:'Ya cumplió. Quita sus dos tornillos, las placas y el anillo. Hay que ponerle encima lo demás.',saca:['guia'],cam:arriba,nombre:'Anillo guía',nota:'Si el disco es ajustable, pon la parte de arriba y deja una ranura que se vea antes de apretar.',pag:420,pag2:423},
  {t:'Chapas y junta',d:'Las dos chapas entran empujando hacia abajo. Después va la junta redonda en su ranura. Si está mordida, cámbiala.',mete:['chapas','junta'],cam:disco,nombre:'Chapas y junta',pag:424},
  {t:'Separador a 0,05 mm',d:'Mételo en el eje hasta el tope. Pasa la galga de 0,05 mm en varios puntos y aprieta. Nunca menos: rozaría el disco.',hoja:426,corte:22,cam:disco,pag:426,pag2:425},
  {t:'Anillo, cubierta y guía',d:'Van en ese orden. La cubierta lleva dos tuercas. El anillo guía, sus dos placas y sus dos tornillos.',mete:['anillo','cubierta','guia'],cam:arriba,nombre:'Se cierra',pag:427},
- {t:'Tubo, sensor y tolva',d:'El eje de transporte entra en la tolva y se engancha en su seguro. Aprieta las dos empuñaduras.',mete:['tubo','tolva','eje'],cam:[5,184,215,185,3.3,.25],nombre:'Tolva',pag:428},
+ {t:'Tubo, sensor y tolva',d:'El eje de transporte entra en la tolva y se engancha en su seguro. Aprieta las dos empuñaduras.',mete:['tubo','tolva','eje'],cam:[5,184,215,185,.75,.25],nombre:'Tolva',pag:428},
  {t:'El bloque de traspaso',d:'Primero la base en sus guías. Después el bloque.',mete:['traspaso'],cam:arriba,nombre:'Bloque de traspaso',pag:432},
  {t:'Los cinco bloques de pistones',d:'Cada uno en su número. Deben entrar derechos. Luego van los seis mandos. Si 3 y 4 llevan aire, conéctalo.',mete:[...bloques,'mandos'],cam:arriba,nombre:'5 bloques y 6 mandos',pag:435},
  {...probar(5,[5,182,80,122,3.4,.5]),t:'Un ciclo muy despacio',pag:435,pag2:102},
@@ -265,7 +266,7 @@ export const montajes=[
 {id:'torreta',t:'Montar los segmentos',s:'La torreta: 12 abajo y 12 arriba',
  pasos:armar([
  seguro,
- {t:'¿Ya están las correderas?',d:'El anillo de apoyo y las correderas del dosificador van antes que los segmentos. Con ellos puestos, el anillo no entra.',cam:[0,0,30,190,7.4,.95],luz:/^5\|\|Anillo base|Brida|\|gates?/,nombre:'Dosificador',pag:377,pag2:415},
+ {t:'¿Ya están las correderas?',d:'El anillo de apoyo y las correderas del dosificador van antes que los segmentos. Con ellos puestos, el anillo no entra.',cam:[0,0,30,190,7.4,.95],luz:/Anillo de apoyo|\|gates?/,nombre:'Dosificador',pag:377,pag2:415},
  {t:'La parte de abajo',d:'Elige una estación libre. Limpia el asiento, mete la pieza hacia el centro y aprieta su tornillo.',mete:['i9'],cam:[9,95,40,48,.6,.75],nombre:'Segmento inferior',nota:'Lleva un solo tornillo, que no se sale de la pieza.',pag:381},
  {t:'Encima, la de arriba',d:'Bájala derecha sobre la otra y aprieta su tornillo. Las dos deben ser del mismo tamaño de cápsula.',mete:['s9'],cam:[9,95,40,48,.6,.75],nombre:'Segmento superior',pag:381},
  {t:'Repite hasta completar 12',conecta:1,d:'Avanza en marcha paso a paso hasta tener libre la siguiente estación. Para, asegura y monta el otro par.',mete:SEGMENTOS.filter(k=>!/^[is]9$/.test(k)),cam:[0,0,30,150,7.4,.95],nombre:'12 pares',pag:381},
