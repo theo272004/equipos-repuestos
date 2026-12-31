@@ -2160,3 +2160,20 @@ body.app .mx-sheet__head { border-bottom: 1px solid var(--line); }
   body.app .tn-del { width: 40px; height: 40px; }
   body.app .alm-up-menu { width: auto; }
 }
+
+/* Auditoría del 31/12/2026: en el celular la ficha y el seguimiento se salían de la pantalla. */
+body.app .sg-lista, body.app .sg-card { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 760px) {
+  body.app .fa-card .ux-card__acts { flex-wrap: wrap; }
+  body.app .fa-card .ux-card__acts > * { flex: 1 1 auto; }
+  body.app .fa-trabajo { flex-wrap: wrap; gap: 6px 10px; }
+  body.app .fa-trabajo > span:nth-child(2) { flex: 1 1 100%; }
+  body.app .sg-bloques { grid-template-columns: minmax(0, 1fr); }
+  body.app .sg-card__head { flex-wrap: wrap; gap: 8px; }
+  body.app .sg-card__head .sg-eq { text-align: left; }
+  body.app .sg-pie__acc { flex-wrap: wrap; margin-left: 0; }
+  body.app .sg-pasos li { flex-direction: column; gap: 4px; padding-right: 4px; }
+  body.app .sg-pasos li::after { left: 26px; right: 4px; }
+  body.app .sg-pasos b, body.app .sg-pasos small { font-size: 11px; letter-spacing: -0.02em; }
+  body.app .sg-pasos span { min-width: 0; padding-right: 0; }
+}

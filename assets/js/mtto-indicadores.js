@@ -727,7 +727,7 @@
         <div class="mx-head__acc">
           <div class="mx-seg" role="group" aria-label="Sede">${["", ...C.sedes].map((s) => `<button type="button" data-ki="sede" data-v="${esc(s)}" class="${s === (vista.f.sede || "") ? "is-on" : ""}">${s || "Todas"}</button>`).join("")}</div>
           <div class="mx-pop">
-            <button type="button" class="mx-btn mx-btn--ghost ${vista.filtros ? "is-on" : ""}" data-ki="filtros" aria-expanded="${vista.filtros}">${ic("filtro")}<span>Filtros</span>${nFil ? `<span class="mx-count">${nFil}</span>` : ""}</button>
+            <button type="button" class="mx-btn mx-btn--ghost ${vista.filtros ? "is-on" : ""}" data-ki="filtros" aria-label="Filtros" aria-expanded="${vista.filtros}">${ic("filtro")}<span>Filtros</span>${nFil ? `<span class="mx-count">${nFil}</span>` : ""}</button>
             ${vista.filtros ? `<div class="mx-pop__panel" role="dialog" aria-label="Filtros">
               <header><h4>Filtros</h4><button type="button" class="mx-iconbtn mx-iconbtn--sm" data-ki="filtros" aria-label="Cerrar">${ic("x")}</button></header>
               <section><h5>Periodo</h5><div class="mx-chips">${periodos.map(([k, l]) => `<button type="button" class="mx-chipbtn ${vista.periodo === k ? "is-on" : ""}" data-ki="periodo" data-v="${k}">${l}</button>`).join("")}</div>
@@ -738,7 +738,7 @@
               <footer><button type="button" class="mx-btn mx-btn--ghost mx-btn--sm" data-ki="limpiar">Quitar todos</button><button type="button" class="mx-btn mx-btn--primary mx-btn--sm" data-ki="filtros">Ver ${t.n} novedades</button></footer>
             </div>` : ""}
           </div>
-          <button class="mx-btn mx-btn--ghost" type="button" data-ki="exportar">${ic("descargar")}<span>Exportar</span></button>
+          <button class="mx-btn mx-btn--ghost" type="button" data-ki="exportar" aria-label="Exportar">${ic("descargar")}<span>Exportar</span></button>
           <button class="mx-btn mx-btn--primary" type="button" data-ki="registro">${ic("editar")}<span>Registro diario</span></button>
         </div>
       </header>
