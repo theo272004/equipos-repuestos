@@ -1,0 +1,173 @@
+{
+  "id": "fx30",
+  "nombre": "FX30 PRO STEP · Tecnomaco",
+  "ref": "19021",
+  "pdf": "manuales/fx30/FX30PROSTEP-19021-planos-electricos.pdf",
+  "ancho": 1191,
+  "alto": 842,
+  "hojas": [
+    {
+      "p": 1,
+      "n": "1",
+      "t": "Portada",
+      "k": "otro",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 2,
+      "n": "2",
+      "t": "Datos de la máquina",
+      "k": "otro",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 3,
+      "n": "3",
+      "t": "Índice de hojas",
+      "k": "lista",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 4,
+      "n": "4",
+      "t": "Motor de la máquina",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 5,
+      "n": "5",
+      "t": "Motor del bobinador",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 6,
+      "n": "6",
+      "t": "Motor del rodillo de impresión",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 7,
+      "n": "7",
+      "t": "Alimentaciones",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 8,
+      "n": "8",
+      "t": "Circuito de emergencia",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 9,
+      "n": "9",
+      "t": "Configuración del PLC",
+      "k": "plc",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 10,
+      "n": "10",
+      "t": "Entradas PLC X0 a X7",
+      "k": "plc",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 11,
+      "n": "11",
+      "t": "Entradas PLC X8 a XF",
+      "k": "plc",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 12,
+      "n": "12",
+      "t": "Salidas PLC Y0 a Y5",
+      "k": "plc",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 13,
+      "n": "13",
+      "t": "Salidas PLC Y6 a YB",
+      "k": "plc",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 14,
+      "n": "14",
+      "t": "Salidas analógicas del PLC",
+      "k": "plc",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 15,
+      "n": "15",
+      "t": "Reserva",
+      "k": "otro",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 16,
+      "n": "16",
+      "t": "Panel de mando",
+      "k": "mando",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 17,
+      "n": "17",
+      "t": "Lista de entradas y salidas PLC",
+      "k": "plc",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 18,
+      "n": "18",
+      "t": "Lista de entradas y salidas PLC",
+      "k": "plc",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 19,
+      "n": "19",
+      "t": "Lista de materiales",
+      "k": "lista",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 20,
+      "n": "20",
+      "t": "Lista de materiales",
+      "k": "lista",
+      "w": [],
+      "r": []
+    }
+  ],
+  "comps": {},
+  "plc": [],
+  "hilos": {}
+}
