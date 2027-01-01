@@ -1,0 +1,1961 @@
+{
+  "id": "fx30",
+  "nombre": "FX30 PRO STEP · Tecnomaco",
+  "ref": "19021",
+  "pdf": "manuales/fx30/FX30PROSTEP-19021-planos-electricos.pdf",
+  "ancho": 1144.8,
+  "alto": 772.7,
+  "hojas": [
+    {
+      "p": 1,
+      "n": "1",
+      "t": "Portada",
+      "k": "otro",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 2,
+      "n": "2",
+      "t": "Datos de la máquina",
+      "k": "otro",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 3,
+      "n": "3",
+      "t": "Índice de hojas",
+      "k": "lista",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 4,
+      "n": "4",
+      "t": "Motor de la máquina",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 5,
+      "n": "5",
+      "t": "Motor del bobinador",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 6,
+      "n": "6",
+      "t": "Motor del rodillo de impresión",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 7,
+      "n": "7",
+      "t": "Alimentaciones",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 8,
+      "n": "8",
+      "t": "Circuito de emergencia",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 9,
+      "n": "9",
+      "t": "Configuración del PLC",
+      "k": "plc",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 10,
+      "n": "10",
+      "t": "Entradas PLC X0 a X7",
+      "k": "plc",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 11,
+      "n": "11",
+      "t": "Entradas PLC X8 a XF",
+      "k": "plc",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 12,
+      "n": "12",
+      "t": "Salidas PLC Y0 a Y5",
+      "k": "plc",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 13,
+      "n": "13",
+      "t": "Salidas PLC Y6 a YB",
+      "k": "plc",
+      "w": [],
+      "r": [],
+      "duda": "El conector pequeño indica Y0-5. Los canales, el cajetín y la lista indican Y6 a YB."
+    },
+    {
+      "p": 14,
+      "n": "14",
+      "t": "Salidas analógicas del PLC",
+      "k": "plc",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 15,
+      "n": "15",
+      "t": "Reserva",
+      "k": "otro",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 16,
+      "n": "16",
+      "t": "Panel de mando",
+      "k": "mando",
+      "w": [],
+      "r": [],
+      "duda": "Vista exterior. HMI504 coincide con D3 de la hoja 9. EMERGENCY, RESET y la maneta no llevan sigla. No hay plano de implantación interior."
+    },
+    {
+      "p": 17,
+      "n": "17",
+      "t": "Lista de entradas y salidas PLC",
+      "k": "plc",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 18,
+      "n": "18",
+      "t": "Lista de entradas y salidas PLC",
+      "k": "plc",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 19,
+      "n": "19",
+      "t": "Lista de materiales",
+      "k": "lista",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 20,
+      "n": "20",
+      "t": "Lista de materiales",
+      "k": "lista",
+      "w": [],
+      "r": []
+    }
+  ],
+  "comps": {
+    "D0": {
+      "p": [
+        [
+          8,
+          306.1,
+          79.4,
+          18,
+          14
+        ],
+        [
+          18,
+          31.7,
+          51.7,
+          15,
+          11
+        ]
+      ],
+      "m": "Panasonic",
+      "t": "FPG-PN2AN",
+      "d": "Expansión FP-SIGMA de dos ejes RETX",
+      "c": ""
+    },
+    "D1": {
+      "p": [
+        [
+          8,
+          394.1,
+          79.4,
+          18,
+          14
+        ],
+        [
+          18,
+          31.7,
+          66.0,
+          15,
+          11
+        ]
+      ],
+      "m": "Panasonic",
+      "t": "FPG-C28P2H",
+      "d": "PLC SIGMA 16 entradas y 12 salidas PNP",
+      "c": ""
+    },
+    "D2": {
+      "p": [
+        [
+          8,
+          480.7,
+          79.4,
+          18,
+          14
+        ],
+        [
+          18,
+          31.7,
+          80.3,
+          15,
+          11
+        ]
+      ],
+      "m": "Panasonic",
+      "t": "AFP0RDA4",
+      "d": "Expansión de cuatro salidas analógicas ±10 V",
+      "c": ""
+    },
+    "D3": {
+      "p": [
+        [
+          8,
+          836.5,
+          98.8,
+          18,
+          14
+        ],
+        [
+          15,
+          450.7,
+          80.7,
+          246,
+          198
+        ],
+        [
+          18,
+          31.7,
+          94.6,
+          15,
+          11
+        ]
+      ],
+      "m": "Panasonic",
+      "t": "HM504",
+      "d": "Panel de 4,3″",
+      "c": "AIHM504"
+    },
+    "ENC1": {
+      "p": [
+        [
+          8,
+          65.7,
+          594.7,
+          47,
+          24
+        ],
+        [
+          18,
+          31.7,
+          108.8,
+          27,
+          11
+        ]
+      ],
+      "m": "Selet",
+      "t": "SI040BS-2500CL-7CR-6",
+      "d": "Encoder incremental A+B, 2500 impulsos/vuelta, 24 VDC, eje de 6 mm",
+      "c": ""
+    },
+    "FAN": {
+      "p": [
+        [
+          6,
+          513.1,
+          579.9,
+          24,
+          14
+        ],
+        [
+          18,
+          31.7,
+          123.1,
+          21,
+          11
+        ]
+      ],
+      "m": "A.ELECTRIC",
+      "t": "1600AP",
+      "d": "Ventilador externo 130 × 130, 230 V",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "1000AP",
+          "d": "Filtro externo 130 × 130",
+          "m": "A.ELECTRIC",
+          "c": ""
+        }
+      ]
+    },
+    "GD1": {
+      "p": [
+        [
+          6,
+          804.1,
+          304.4,
+          24,
+          14
+        ],
+        [
+          18,
+          31.7,
+          151.7,
+          21,
+          11
+        ]
+      ],
+      "m": "Omron",
+      "t": "S8VK-C06024",
+      "d": "Fuente de alimentación 24 VDC, 2,5 A, 60 W",
+      "c": ""
+    },
+    "KA1": {
+      "p": [
+        [
+          3,
+          845.5,
+          393.5,
+          24,
+          14
+        ],
+        [
+          11,
+          631.7,
+          483.7,
+          22,
+          14
+        ],
+        [
+          18,
+          31.7,
+          166.0,
+          21,
+          11
+        ]
+      ],
+      "m": "Omron",
+      "t": "G2RV-SR700-24VDC",
+      "d": "Relé industrial de potencia, 6 mm, con zócalo DIN",
+      "c": ""
+    },
+    "KA2": {
+      "p": [
+        [
+          4,
+          831.8,
+          393.5,
+          24,
+          14
+        ],
+        [
+          12,
+          371.6,
+          483.7,
+          22,
+          14
+        ],
+        [
+          18,
+          31.7,
+          180.3,
+          21,
+          11
+        ]
+      ],
+      "m": "Omron",
+      "t": "G2RV-SR700-24VDC",
+      "d": "Relé industrial de potencia, 6 mm, con zócalo DIN",
+      "c": ""
+    },
+    "KA5": {
+      "p": [
+        [
+          12,
+          629.1,
+          483.7,
+          22,
+          14
+        ],
+        [
+          18,
+          31.7,
+          251.7,
+          21,
+          11
+        ]
+      ],
+      "m": "Omron",
+      "t": "G2RV-SR700-24VDC",
+      "d": "Relé industrial de potencia, 6 mm, con zócalo DIN",
+      "c": ""
+    },
+    "KA6": {
+      "p": [
+        [
+          5,
+          197.9,
+          160.6,
+          24,
+          14
+        ],
+        [
+          12,
+          715.0,
+          483.7,
+          22,
+          14
+        ],
+        [
+          18,
+          31.7,
+          266.0,
+          21,
+          11
+        ]
+      ],
+      "m": "Omron",
+      "t": "G2RV-SR700-24VDC",
+      "d": "Relé industrial de potencia, 6 mm, con zócalo DIN",
+      "c": ""
+    },
+    "KS1": {
+      "p": [
+        [
+          3,
+          989.6,
+          185.6,
+          24,
+          14
+        ],
+        [
+          9,
+          628.7,
+          139.7,
+          22,
+          14
+        ],
+        [
+          18,
+          31.7,
+          308.8,
+          21,
+          11
+        ]
+      ],
+      "m": "Omron",
+      "t": "G2RV-SR700-24VDC",
+      "d": "Relé industrial de potencia, 6 mm, con zócalo DIN",
+      "c": ""
+    },
+    "KS2": {
+      "p": [
+        [
+          4,
+          975.8,
+          185.6,
+          24,
+          14
+        ],
+        [
+          9,
+          711.7,
+          142.7,
+          22,
+          14
+        ],
+        [
+          18,
+          31.7,
+          323.1,
+          21,
+          11
+        ]
+      ],
+      "m": "Omron",
+      "t": "G2RV-SR700-24VDC",
+      "d": "Relé industrial de potencia, 6 mm, con zócalo DIN",
+      "c": ""
+    },
+    "KA3": {
+      "p": [
+        [
+          3,
+          889.4,
+          338.4,
+          24,
+          14
+        ],
+        [
+          4,
+          876.8,
+          338.4,
+          24,
+          14
+        ],
+        [
+          12,
+          457.4,
+          483.7,
+          22,
+          14
+        ],
+        [
+          18,
+          31.7,
+          194.5,
+          21,
+          11
+        ]
+      ],
+      "m": "Omron",
+      "t": "G2R2SNI24DCS",
+      "d": "Relé · Dos contactos conmutados 5 A / 250 VAC",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "P2RF-08E",
+          "d": "Zócalo",
+          "m": "Omron",
+          "c": ""
+        }
+      ]
+    },
+    "KA4": {
+      "p": [
+        [
+          6,
+          166.4,
+          304.4,
+          24,
+          14
+        ],
+        [
+          12,
+          543.2,
+          483.7,
+          22,
+          14
+        ],
+        [
+          18,
+          31.7,
+          223.1,
+          21,
+          11
+        ]
+      ],
+      "m": "Omron",
+      "t": "LY2-0 24VDC",
+      "d": "Relé · Dos contactos 10 A / 220 V",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "PTF08A-E",
+          "d": "Zócalo",
+          "m": "Omron",
+          "c": ""
+        }
+      ]
+    },
+    "KE": {
+      "p": [
+        [
+          3,
+          850.5,
+          338.4,
+          18,
+          14
+        ],
+        [
+          4,
+          838.0,
+          338.4,
+          18,
+          14
+        ],
+        [
+          7,
+          188.4,
+          573.5,
+          18,
+          14
+        ],
+        [
+          7,
+          295.8,
+          418.3,
+          18,
+          14
+        ],
+        [
+          18,
+          31.7,
+          280.3,
+          15,
+          11
+        ]
+      ],
+      "m": "Omron",
+      "t": "MY4IN24DC(S)",
+      "d": "Relé · Cuatro contactos conmutados 5 A / 250 VAC",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "PYF14A",
+          "d": "Zócalo",
+          "m": "Omron",
+          "c": ""
+        }
+      ]
+    },
+    "M1": {
+      "p": [
+        [
+          3,
+          166.6,
+          567.7,
+          18,
+          14
+        ],
+        [
+          18,
+          31.7,
+          337.4,
+          15,
+          11
+        ]
+      ],
+      "m": "Panasonic",
+      "t": "MSME082G1U",
+      "d": "Motor A5 750 W, 2,4 Nm, encoder incremental de 20 bits",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "MFECA0020WJD",
+          "d": "Cable de encoder 2 m",
+          "m": "Panasonic",
+          "c": ""
+        },
+        {
+          "t": "MFMCA0020WJD",
+          "d": "Cable de motor 2 m",
+          "m": "Panasonic",
+          "c": ""
+        }
+      ]
+    },
+    "M2": {
+      "p": [
+        [
+          4,
+          127.8,
+          567.7,
+          18,
+          14
+        ],
+        [
+          18,
+          31.7,
+          380.3,
+          15,
+          11
+        ]
+      ],
+      "m": "Panasonic",
+      "t": "MSME042G1U",
+      "d": "Motor A5 400 W, 1,3 Nm, encoder incremental de 20 bits",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "MFECA0020WJD",
+          "d": "Cable de encoder 2 m",
+          "m": "Panasonic",
+          "c": ""
+        },
+        {
+          "t": "MFMCA0020WJD",
+          "d": "Cable de motor 2 m",
+          "m": "Panasonic",
+          "c": ""
+        }
+      ]
+    },
+    "M3": {
+      "p": [
+        [
+          5,
+          127.8,
+          567.7,
+          18,
+          14
+        ],
+        [
+          18,
+          31.7,
+          423.1,
+          15,
+          11
+        ]
+      ],
+      "m": "Panasonic",
+      "t": "MSME022G1U",
+      "d": "Motor A5 200 W, 0,64 Nm, encoder incremental de 20 bits",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "MFMCA0020WJD",
+          "d": "Cable de motor 2 m",
+          "m": "Panasonic",
+          "c": ""
+        },
+        {
+          "t": "MFECA0020WJD",
+          "d": "Cable de encoder 2 m",
+          "m": "Panasonic",
+          "c": ""
+        }
+      ]
+    },
+    "QS1": {
+      "p": [
+        [
+          3,
+          116.5,
+          85.4,
+          24,
+          14
+        ],
+        [
+          18,
+          31.7,
+          466.0,
+          21,
+          11
+        ]
+      ],
+      "m": "Eaton",
+      "t": "P1-32/EA/SVB",
+      "d": "Seccionador tripolar",
+      "c": "81438"
+    },
+    "QU1": {
+      "p": [
+        [
+          3,
+          150.3,
+          119.2,
+          24,
+          14
+        ],
+        [
+          18,
+          31.7,
+          480.2,
+          21,
+          11
+        ]
+      ],
+      "m": "Eaton",
+      "t": "Z-SH/2",
+      "d": "Portafusible 10,3 × 38, 2P",
+      "c": "263878"
+    },
+    "QU2": {
+      "p": [
+        [
+          4,
+          112.7,
+          119.2,
+          24,
+          14
+        ],
+        [
+          18,
+          31.7,
+          494.5,
+          21,
+          11
+        ]
+      ],
+      "m": "Eaton",
+      "t": "Z-SH/2",
+      "d": "Portafusible 10,3 × 38, 2P",
+      "c": "263878"
+    },
+    "QU3": {
+      "p": [
+        [
+          5,
+          112.7,
+          119.2,
+          24,
+          14
+        ],
+        [
+          18,
+          31.7,
+          508.8,
+          21,
+          11
+        ]
+      ],
+      "m": "Eaton",
+      "t": "Z-SH/2",
+      "d": "Portafusible 10,3 × 38, 2P",
+      "c": "263878"
+    },
+    "QU4": {
+      "p": [
+        [
+          6,
+          160.0,
+          93.6,
+          24,
+          14
+        ],
+        [
+          18,
+          31.7,
+          523.1,
+          21,
+          11
+        ]
+      ],
+      "m": "Eaton",
+      "t": "Z-SH/2",
+      "d": "Portafusible 10,3 × 38, 2P",
+      "c": "263878"
+    },
+    "QU5": {
+      "p": [
+        [
+          6,
+          802.8,
+          93.6,
+          24,
+          14
+        ],
+        [
+          18,
+          31.7,
+          537.4,
+          21,
+          11
+        ]
+      ],
+      "m": "Eaton",
+      "t": "Z-SH/2",
+      "d": "Portafusible 10,3 × 38, 2P",
+      "c": "263878"
+    },
+    "QU5.1": {
+      "p": [
+        [
+          6,
+          996.8,
+          269.5,
+          36,
+          14
+        ],
+        [
+          18,
+          31.7,
+          551.7,
+          33,
+          11
+        ]
+      ],
+      "m": "Eaton",
+      "t": "Z-SH/1",
+      "d": "Portafusible 10,3 × 38, 1P",
+      "c": "263876"
+    },
+    "SB0": {
+      "p": [
+        [
+          7,
+          183.2,
+          300.5,
+          24,
+          14
+        ],
+        [
+          9,
+          455.7,
+          141.7,
+          22,
+          14
+        ],
+        [
+          18,
+          31.7,
+          566.0,
+          21,
+          11
+        ]
+      ],
+      "m": "Eaton",
+      "t": "M22-PVT",
+      "d": "Pulsador de emergencia con desbloqueo por giro",
+      "c": "263467",
+      "accesorios": [
+        {
+          "t": "M22-A",
+          "d": "Adaptador de fijación frontal",
+          "m": "Eaton",
+          "c": "216374"
+        },
+        {
+          "t": "M22-XBK1",
+          "d": "Etiqueta de emergencia",
+          "m": "Eaton",
+          "c": "216483"
+        },
+        {
+          "t": "M22-K01",
+          "d": "Contacto NC",
+          "m": "Eaton",
+          "c": "216378"
+        }
+      ]
+    },
+    "SERV1": {
+      "p": [
+        [
+          3,
+          124.0,
+          293.3,
+          36,
+          14
+        ],
+        [
+          18,
+          31.7,
+          623.1,
+          33,
+          11
+        ]
+      ],
+      "m": "Panasonic",
+      "t": "MCDHT3520",
+      "d": "Accionamiento A5 750 W monofásico 200 V",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "DV0P4350",
+          "d": "Kit de conectores de señal",
+          "m": "Panasonic",
+          "c": ""
+        }
+      ]
+    },
+    "SERV2": {
+      "p": [
+        [
+          4,
+          85.2,
+          293.3,
+          36,
+          14
+        ],
+        [
+          18,
+          31.7,
+          651.7,
+          33,
+          11
+        ]
+      ],
+      "m": "Panasonic",
+      "t": "MBDHT2510",
+      "d": "Accionamiento A5 400 W monofásico 200 V",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "DV0P4350",
+          "d": "Kit de conectores de señal",
+          "m": "Panasonic",
+          "c": ""
+        }
+      ]
+    },
+    "SERV3": {
+      "p": [
+        [
+          5,
+          85.2,
+          293.3,
+          36,
+          14
+        ],
+        [
+          18,
+          31.7,
+          680.2,
+          33,
+          11
+        ]
+      ],
+      "m": "Panasonic",
+      "t": "MADHT1507NA1",
+      "d": "Accionamiento A5N 200 W RETX monofásico 200 V",
+      "c": ""
+    },
+    "SH1": {
+      "p": [
+        [
+          7,
+          191.0,
+          428.6,
+          24,
+          14
+        ],
+        [
+          9,
+          794.7,
+          135.7,
+          22,
+          14
+        ],
+        [
+          12,
+          297.7,
+          483.7,
+          22,
+          14
+        ],
+        [
+          19,
+          31.7,
+          51.7,
+          21,
+          11
+        ],
+        [
+          19,
+          31.7,
+          94.7,
+          21,
+          11
+        ]
+      ],
+      "m": "Eaton",
+      "t": "M22-DL-B",
+      "d": "Pulsador luminoso azul",
+      "c": "216931",
+      "accesorios": [
+        {
+          "t": "M22-A",
+          "d": "Adaptador de fijación frontal",
+          "m": "Eaton",
+          "c": "216374"
+        },
+        {
+          "t": "M22-K10",
+          "d": "Contacto NA",
+          "m": "Eaton",
+          "c": "216376"
+        },
+        {
+          "t": "M22-LED-B",
+          "d": "LED azul 18–30 V AC/DC",
+          "m": "Eaton",
+          "c": "218057"
+        }
+      ]
+    },
+    "SQ1": {
+      "p": [
+        [
+          7,
+          184.5,
+          67.7,
+          24,
+          14
+        ],
+        [
+          19,
+          31.7,
+          108.8,
+          21,
+          11
+        ]
+      ],
+      "m": "Pizzato",
+      "t": "SR AL40ALK",
+      "d": "Detector magnético de proximidad NA izquierdo",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "SM A01N",
+          "d": "Imán de contacto",
+          "m": "Pizzato",
+          "c": ""
+        },
+        {
+          "t": "7000-08061-2210750",
+          "d": "Cable PUR M8 recto 7,5 m",
+          "m": "Murr",
+          "c": ""
+        }
+      ]
+    },
+    "SQ2": {
+      "p": [
+        [
+          7,
+          183.2,
+          124.6,
+          24,
+          14
+        ],
+        [
+          19,
+          31.7,
+          151.7,
+          21,
+          11
+        ]
+      ],
+      "m": "Pizzato",
+      "t": "SR AD40ALK",
+      "d": "Detector magnético de proximidad NA derecho",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "SM A01N",
+          "d": "Imán de contacto",
+          "m": "Pizzato",
+          "c": ""
+        },
+        {
+          "t": "7000-08061-2210750",
+          "d": "Cable PUR M8 recto 7,5 m",
+          "m": "Murr",
+          "c": ""
+        }
+      ]
+    },
+    "SQ3": {
+      "p": [
+        [
+          7,
+          183.2,
+          181.5,
+          24,
+          14
+        ],
+        [
+          19,
+          31.7,
+          194.5,
+          21,
+          11
+        ]
+      ],
+      "m": "Pizzato",
+      "t": "SR AD40ALK",
+      "d": "Detector magnético de proximidad NA derecho",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "SM A01N",
+          "d": "Imán de contacto",
+          "m": "Pizzato",
+          "c": ""
+        },
+        {
+          "t": "7000-08061-2210750",
+          "d": "Cable PUR M8 recto 7,5 m",
+          "m": "Murr",
+          "c": ""
+        }
+      ]
+    },
+    "X0": {
+      "p": [
+        [
+          9,
+          185.7,
+          157.7,
+          22,
+          14
+        ],
+        [
+          19,
+          31.7,
+          237.4,
+          15,
+          11
+        ]
+      ],
+      "m": "IFM",
+      "t": "IE5338",
+      "d": "Sensor inductivo M8 × 1, 3 mm, PNP, NA",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "7000-08081-2200750",
+          "d": "Cable PUR M8 a 90°, 7,5 m",
+          "m": "Murr",
+          "c": ""
+        }
+      ]
+    },
+    "X1": {
+      "p": [
+        [
+          3,
+          30.1,
+          556.4,
+          18,
+          14
+        ],
+        [
+          3,
+          65.1,
+          556.4,
+          18,
+          14
+        ],
+        [
+          3,
+          94.0,
+          556.4,
+          18,
+          14
+        ],
+        [
+          6,
+          260.9,
+          555.4,
+          18,
+          14
+        ],
+        [
+          6,
+          601.0,
+          555.4,
+          18,
+          14
+        ],
+        [
+          7,
+          223.3,
+          48.3,
+          18,
+          14
+        ],
+        [
+          7,
+          223.3,
+          244.9,
+          18,
+          14
+        ],
+        [
+          7,
+          223.3,
+          477.8,
+          18,
+          14
+        ],
+        [
+          7,
+          276.4,
+          391.1,
+          18,
+          14
+        ]
+      ],
+      "duda": "Bornera indicada en los circuitos. Sin ficha individual en la lista de materiales."
+    },
+    "X2": {
+      "p": [
+        [
+          6,
+          544.1,
+          555.4,
+          18,
+          14
+        ],
+        [
+          6,
+          575.2,
+          555.4,
+          18,
+          14
+        ],
+        [
+          6,
+          845.5,
+          555.4,
+          18,
+          14
+        ],
+        [
+          6,
+          1044.7,
+          555.4,
+          18,
+          14
+        ],
+        [
+          9,
+          213.7,
+          68.7,
+          22,
+          14
+        ],
+        [
+          9,
+          232.7,
+          419.7,
+          22,
+          14
+        ],
+        [
+          9,
+          242.7,
+          68.7,
+          22,
+          14
+        ],
+        [
+          9,
+          318.6,
+          419.7,
+          22,
+          14
+        ],
+        [
+          9,
+          404.4,
+          419.7,
+          22,
+          14
+        ],
+        [
+          9,
+          486.7,
+          68.7,
+          22,
+          14
+        ],
+        [
+          9,
+          490.2,
+          419.7,
+          22,
+          14
+        ],
+        [
+          9,
+          576.1,
+          419.7,
+          22,
+          14
+        ],
+        [
+          9,
+          657.7,
+          68.7,
+          22,
+          14
+        ],
+        [
+          9,
+          662.0,
+          419.7,
+          22,
+          14
+        ],
+        [
+          9,
+          747.8,
+          419.7,
+          22,
+          14
+        ],
+        [
+          9,
+          828.7,
+          74.7,
+          22,
+          14
+        ],
+        [
+          9,
+          833.6,
+          419.7,
+          22,
+          14
+        ],
+        [
+          10,
+          232.7,
+          419.7,
+          22,
+          14
+        ],
+        [
+          10,
+          318.6,
+          419.7,
+          22,
+          14
+        ],
+        [
+          10,
+          404.4,
+          419.7,
+          22,
+          14
+        ],
+        [
+          10,
+          490.2,
+          419.7,
+          22,
+          14
+        ],
+        [
+          10,
+          576.1,
+          419.7,
+          22,
+          14
+        ],
+        [
+          10,
+          662.0,
+          419.7,
+          22,
+          14
+        ],
+        [
+          10,
+          747.8,
+          419.7,
+          22,
+          14
+        ],
+        [
+          10,
+          833.6,
+          419.7,
+          22,
+          14
+        ],
+        [
+          11,
+          317.7,
+          428.7,
+          22,
+          14
+        ],
+        [
+          11,
+          403.6,
+          428.7,
+          22,
+          14
+        ],
+        [
+          11,
+          489.4,
+          428.7,
+          22,
+          14
+        ],
+        [
+          11,
+          575.2,
+          428.7,
+          22,
+          14
+        ],
+        [
+          11,
+          747.0,
+          428.7,
+          22,
+          14
+        ],
+        [
+          12,
+          317.7,
+          469.7,
+          22,
+          14
+        ],
+        [
+          12,
+          317.7,
+          537.7,
+          22,
+          14
+        ],
+        [
+          12,
+          747.0,
+          428.7,
+          22,
+          14
+        ]
+      ],
+      "duda": "Bornera indicada en los circuitos. Sin ficha individual en la lista de materiales."
+    }
+  },
+  "plc": [
+    {
+      "c": "X0",
+      "mod": "D1",
+      "pin": "X0",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "X0",
+      "d": "Contador de vueltas del bobinador",
+      "io": "E",
+      "h": 9,
+      "direccion": "X0"
+    },
+    {
+      "c": "",
+      "mod": "D1",
+      "pin": "X1",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "X1",
+      "d": "Reserva",
+      "io": "E",
+      "h": 9,
+      "direccion": "X1"
+    },
+    {
+      "c": "",
+      "mod": "D1",
+      "pin": "X2",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "X2",
+      "d": "Reserva",
+      "io": "E",
+      "h": 9,
+      "direccion": "X2"
+    },
+    {
+      "c": "SB0",
+      "mod": "D1",
+      "pin": "X3",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "X3",
+      "d": "Emergencia activada",
+      "io": "E",
+      "h": 9,
+      "direccion": "X3"
+    },
+    {
+      "c": "",
+      "mod": "D1",
+      "pin": "X4",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "E1",
+      "d": "Protección abierta",
+      "io": "E",
+      "h": 9,
+      "direccion": "X4",
+      "duda": "La señal E1 viene del circuito de protección de la hoja 8. Sin sigla individual en la entrada."
+    },
+    {
+      "c": "KS1",
+      "mod": "D1",
+      "pin": "X5",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "X5",
+      "d": "Alarma del motor de máquina",
+      "io": "E",
+      "h": 9,
+      "direccion": "X5"
+    },
+    {
+      "c": "KS2",
+      "mod": "D1",
+      "pin": "X6",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "X6",
+      "d": "Alarma de servomotores",
+      "io": "E",
+      "h": 9,
+      "direccion": "X6"
+    },
+    {
+      "c": "SH1",
+      "mod": "D1",
+      "pin": "X7",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "X7",
+      "d": "Pulsador de rearme",
+      "io": "E",
+      "h": 9,
+      "direccion": "X7"
+    },
+    {
+      "c": "",
+      "mod": "D1",
+      "pin": "X8",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "X8",
+      "d": "Reserva",
+      "io": "E",
+      "h": 10,
+      "direccion": "X8"
+    },
+    {
+      "c": "",
+      "mod": "D1",
+      "pin": "X9",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "X9",
+      "d": "Reserva",
+      "io": "E",
+      "h": 10,
+      "direccion": "X9"
+    },
+    {
+      "c": "",
+      "mod": "D1",
+      "pin": "XA",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "XA",
+      "d": "Reserva",
+      "io": "E",
+      "h": 10,
+      "direccion": "XA"
+    },
+    {
+      "c": "",
+      "mod": "D1",
+      "pin": "XB",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "XB",
+      "d": "Reserva",
+      "io": "E",
+      "h": 10,
+      "direccion": "XB"
+    },
+    {
+      "c": "",
+      "mod": "D1",
+      "pin": "XC",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "XC",
+      "d": "Reserva",
+      "io": "E",
+      "h": 10,
+      "direccion": "XC"
+    },
+    {
+      "c": "",
+      "mod": "D1",
+      "pin": "XD",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "XD",
+      "d": "Reserva",
+      "io": "E",
+      "h": 10,
+      "direccion": "XD"
+    },
+    {
+      "c": "",
+      "mod": "D1",
+      "pin": "XE",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "XE",
+      "d": "Reserva",
+      "io": "E",
+      "h": 10,
+      "direccion": "XE"
+    },
+    {
+      "c": "",
+      "mod": "D1",
+      "pin": "XF",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "XF",
+      "d": "Reserva",
+      "io": "E",
+      "h": 10,
+      "direccion": "XF"
+    },
+    {
+      "c": "",
+      "mod": "D1",
+      "pin": "Y0",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "Y0",
+      "d": "Reserva",
+      "io": "S",
+      "h": 11,
+      "direccion": "Y0"
+    },
+    {
+      "c": "",
+      "mod": "D1",
+      "pin": "Y1",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "Y1",
+      "d": "Reserva",
+      "io": "S",
+      "h": 11,
+      "direccion": "Y1"
+    },
+    {
+      "c": "",
+      "mod": "D1",
+      "pin": "Y2",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "Y2",
+      "d": "Reserva",
+      "io": "S",
+      "h": 11,
+      "direccion": "Y2"
+    },
+    {
+      "c": "",
+      "mod": "D1",
+      "pin": "Y3",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "Y3",
+      "d": "Reserva",
+      "io": "S",
+      "h": 11,
+      "direccion": "Y3"
+    },
+    {
+      "c": "KA1",
+      "mod": "D1",
+      "pin": "Y4",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "Y4",
+      "d": "Habilitación del motor de máquina",
+      "io": "S",
+      "h": 11,
+      "direccion": "Y4"
+    },
+    {
+      "c": "",
+      "mod": "D1",
+      "pin": "Y5",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "Y5",
+      "d": "Reserva",
+      "io": "S",
+      "h": 11,
+      "direccion": "Y5"
+    },
+    {
+      "c": "SH1",
+      "mod": "D1",
+      "pin": "Y6",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "Y6",
+      "d": "Señal de rearme",
+      "io": "S",
+      "h": 12,
+      "direccion": "Y6"
+    },
+    {
+      "c": "KA2",
+      "mod": "D1",
+      "pin": "Y7",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "Y7",
+      "d": "Habilitación del servomotor del bobinador",
+      "io": "S",
+      "h": 12,
+      "direccion": "Y7"
+    },
+    {
+      "c": "KA3",
+      "mod": "D1",
+      "pin": "Y8",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "Y8",
+      "d": "Rearme de alarma de servomotores",
+      "io": "S",
+      "h": 12,
+      "direccion": "Y8"
+    },
+    {
+      "c": "KA4",
+      "mod": "D1",
+      "pin": "Y9",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "Y9",
+      "d": "Mando de calentamiento",
+      "io": "S",
+      "h": 12,
+      "direccion": "Y9"
+    },
+    {
+      "c": "KA5",
+      "mod": "D1",
+      "pin": "YA",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "YA",
+      "d": "Reserva",
+      "io": "S",
+      "h": 12,
+      "direccion": "YA",
+      "duda": "YA figura como reserva en la lista, pero su línea llega a KA5 en la hoja 13."
+    },
+    {
+      "c": "KA6",
+      "mod": "D1",
+      "pin": "YB",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "YB",
+      "d": "Habilitación del servomotor del rodillo de impresión",
+      "io": "S",
+      "h": 12,
+      "direccion": "YB"
+    },
+    {
+      "c": "SERV2",
+      "mod": "D2",
+      "pin": "V0",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "WY2A+",
+      "d": "Velocidad del bobinador",
+      "io": "S",
+      "h": 13,
+      "direccion": "WY2A"
+    },
+    {
+      "c": "SERV2",
+      "mod": "D2",
+      "pin": "V1",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "WY2B+",
+      "d": "Par del bobinador",
+      "io": "S",
+      "h": 13,
+      "direccion": "WY2B"
+    },
+    {
+      "c": "SERV1",
+      "mod": "D2",
+      "pin": "V2",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "WY3A+",
+      "d": "Velocidad del motor de máquina",
+      "io": "S",
+      "h": 13,
+      "direccion": "WY3A"
+    },
+    {
+      "c": "SERV1",
+      "mod": "D2",
+      "pin": "V3",
+      "led": "",
+      "byte": "",
+      "bit": "",
+      "w": "WY3B+",
+      "d": "Par del motor de máquina",
+      "io": "S",
+      "h": 13,
+      "direccion": "WY3B"
+    }
+  ],
+  "hilos": {}
+}
