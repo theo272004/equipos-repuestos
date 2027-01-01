@@ -5,11 +5,11 @@
 // velo (pieza translúcida), sin (pieza oculta), modo (ciclo | rechazo | salida | quieto).
 
 export const funciona=[
-{est:0,t:'Una fábrica en una vuelta',d:'La torreta gira y se detiene doce veces. En cada parada le hacen algo a la cápsula. Sigue la naranja.',
+{est:0,t:'Una fábrica en una vuelta',d:'La torreta gira y se detiene doce veces. En cada parada le hacen algo a la cápsula. Sigue la cápsula naranja.',
  cam:[0,0,30,165,7.4,.95],vista:'torreta',pag:67},
 {est:1,t:'Entra y se abre',d:'La cápsula cae derecha en su hueco. Abajo hay vacío: el cuerpo baja, apoyado en un pasador, y la tapa se queda arriba.',
  cam:[1,100,46,34,1.9,.42],rayos:1,luz:/^[12]\|vac/,velo:/Bloque orientador|Depósito|Almacén|Corredera/,sin:/Guías de clas/,nombre:'Zapata de vacío',pag:73},
-{est:3,t:'Le preguntan: ¿estás?',d:'Unos pasadores bajan y tocan cada hueco. Si no hay tapa, la máquina anota cuál falta.',
+{est:3,t:'¿Está la tapa?',d:'Unos pasadores bajan y tocan cada hueco. Si no hay tapa, la máquina anota cuál falta.',
  cam:[3,100,56,38,2.1,.55],luz:/Pasadores de exp/,velo:/Caja de exp/,nombre:'Pasadores que tocan',pag:74},
 {est:5,t:'Se llena de polvo',d:'El polvo cae en un disco con huecos. Cinco pistones lo aprietan, uno tras otro, y el sexto lo empuja dentro del cuerpo.',
  cam:[5,172,62,96,3.6,.75],vista:'dosis',rayos:1,luz:/Compresión \d$|^5\|press\|Traspaso/,nombre:'Pistones',pag:76},
@@ -54,7 +54,7 @@ export const casos=[
  {t:'¿El disco está limpio y libre?',d:'El polvo apretado en el disco frena los pistones y corre el tiempo. Desmonta, limpia el disco y las seis correderas.',
   cam:[5,182,50,72,3.4,.8],vista:'dosis',luz:/Disco dosificador|Correderas$/,nombre:'Disco y correderas',pag:331,
   planta:['H20260824-0554','24 ago 2026. Disco con producto pegado.']},
- {t:'Mira las correas',d:'Una correa floja corre el tiempo. Si está dañada, se cambia. Si está floja, se tensa sin pasarse: 154 Hz la del motor y 90 Hz la de la dosificadora, ± 5.',
+ {t:'Mira las correas',d:'Una correa floja puede correr el tiempo. Si está dañada, se cambia. Si está floja, se tensa sin pasarse: 154 Hz la del motor y 90 Hz la de la dosificadora, ± 5.',
   cam:[5,232,-60,105,3.6,.2],vista:'motor5',luz:/correa dentada|polea tensora/,nombre:'Correa y tensor',pag:558,pag2:559,
   nota:'La correa del motor principal también va a 154 Hz (pág. 548) y la de la torreta a 90 Hz (pág. 549).',
   planta:['H20260825-0575','25 ago 2026. La correa principal estaba floja y el tiempo mecánico perdido.']},
@@ -98,7 +98,7 @@ export const casos=[
 
 {id:'entrada',est:1,t:'No entran cápsulas',s:'Huecos vacíos o una pista tapada',alarmas:[280,281,300,301,302,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,...Array.from({length:18},(_,i)=>731+i),759,...Array.from({length:18},(_,i)=>761+i),789],
  pasos:[
- {t:'Un hueco siempre vacío',d:'Si el mismo hueco falla vuelta tras vuelta, su pista está tapada. La alarma te dice cuál: 1/4 es fila 1, hueco 4.',cam:[1,95,85,75,2.2,.45],falla:'vacia',luz:/Almacén/,nombre:'Pistas de cápsulas',pag:332},
+ {t:'Un hueco siempre vacío',d:'Si el mismo hueco falla vuelta tras vuelta, mira si su pista está tapada. La alarma te dice cuál: 1/4 es fila 1, hueco 4.',cam:[1,95,85,75,2.2,.45],falla:'vacia',luz:/Almacén/,nombre:'Pistas de cápsulas',pag:332},
  {t:'¿Hay cápsulas arriba?',d:'Mira el depósito y el tubo que lo llena. Si usas transportador, revisa que su tapa esté cerrada y que tenga aire.',cam:[1,70,150,85,2,.5],luz:/^[12]\|\|Depósito/,nombre:'Depósito de cápsulas',pag:329,
   planta:['H20261123-2540','23 nov 2026. La tubería de la tolva estaba tapada. Se limpió y volvió a entrar.']},
  seguro,
@@ -114,11 +114,11 @@ export const casos=[
  {t:'¿Qué está pasando?',d:'Son dos problemas distintos.',cam:[5,182,95,125,3.3,.45],vista:'estacion5',luz:/Tornillo de transporte|Depósito de polvo/,nombre:'Tornillo que baja el polvo',
   opciones:[['Falta producto','Alarma 291, 294 o 460','falta'],['Está frenada','Alarma 290, no gira','frenada']]},
  {id:'falta',t:'Mira el nivel',d:'¿Hay polvo en el depósito? Si hay y no baja, puede ir lento el tornillo que lo empuja.',cam:[5,184,235,155,3.3,.2],vista:'estacion5',ancla:/Depósito de polvo/,luz:/Depósito de polvo|Tornillo de transporte/,nombre:'Depósito de polvo',pag:331},
- {id:'sensor',t:'Limpia el sensor',d:'Asegura la máquina y mira que el sensor esté enchufado. Si tiene polvo pegado, cree que está lleno: límpialo. Revisa también el cable.',seguro:1,cam:[5,205,82,62,.7,.45],vista:'estacion5',solo:1,luz:/Sensor de nivel/,nombre:'Sensor de nivel',pag:331,
+ {id:'sensor',t:'Limpia el sensor',d:'Asegura la máquina y mira que el sensor esté enchufado. Si tiene polvo pegado, puede creer que está lleno: límpialo. Revisa también el cable.',seguro:1,cam:[5,205,82,62,.7,.45],vista:'estacion5',solo:1,luz:/Sensor de nivel/,nombre:'Sensor de nivel',pag:331,
   planta:['H20261016-1783','16 oct 2026. El microgránulo se pegaba al sensor. Se limpió y volvió a bajar.'],ir:'probar'},
  {id:'frenada',...seguro},
  {t:'Límpiala por completo',d:'Desmonta la estación. Limpia el disco y todas las correderas. Si el acople del engranaje se soltó, vuelve a acoplarlo.',cam:[5,182,50,72,3.4,.8],vista:'dosis',luz:/Disco dosificador|Correderas$/,nombre:'Disco y correderas',pag:331},
- {t:'Dale aire al disco',d:'Entre el disco y su anillo va el grueso de una corredera más 0,05 mm. Si el polvo es pegajoso, dale 0,1. Mide en varios puntos y repite cinco veces.',cam:[5,182,48,72,3.4,.45],vista:'dosis',luz:/^5\|gates\|Correderas|Anillo base/,nombre:'Correderas y anillo',pag:417},
+ {t:'Dale holgura al disco',d:'Entre el disco y su anillo va el grueso de una corredera más 0,05 mm. Si el polvo es pegajoso, dale 0,1. Mide en varios puntos y repite cinco veces.',cam:[5,182,48,72,3.4,.45],vista:'dosis',luz:/^5\|gates\|Correderas|Anillo base/,nombre:'Correderas y anillo',pag:417},
  {id:'probar',...probar(5,[5,172,62,96,3.6,.75],{vista:'dosis'})},{fin:'caso'}
  ]},
 
@@ -151,13 +151,13 @@ export const casos=[
 
 {id:'expulsor',est:10,t:'Un expulsor se trabó',s:'Alarma 195, 196 o de la 100 a la 144',alarmas:Array.from({length:45},(_,i)=>100+i).concat(195,196),
  pasos:[
- {t:'¿Cuál es?',d:'195 es la parada 10. 196 es la parada 11. De la 100 a la 144 la alarma trae fila y hueco: 2/7 es fila 2, hueco 7.',cam:[10.5,105,30,75,2.6,.5],luz:/^1[01]\|lift\|(Árboles|Bloque)/,velo:/Desvío|Canaleta|Tapa ranurada/,nombre:'Expulsores',pag:324,
+ {t:'¿De qué parada es la alarma?',d:'195 es la parada 10. 196 es la parada 11. De la 100 a la 144 la alarma trae fila y hueco: 2/7 es fila 2, hueco 7.',cam:[10.5,105,30,75,2.6,.5],luz:/^1[01]\|lift\|(Árboles|Bloque)/,velo:/Desvío|Canaleta|Tapa ranurada/,nombre:'Expulsores',pag:324,
   opciones:[['195 o 196','Se trabó y protegió','seguro'],['De 100 a 144','Un cilindro no llegó','cilindro']]},
  {id:'cilindro',...seguro},
  {t:'Mueve el cilindro a mano',d:'Sin aire, debe correr suave. Si está duro o partido, se cambia. Mira que su manguera esté puesta y sin fuga.',cam:[10,105,5,55,2.6,.3],vista:'cilindros',luz:/Regleta de cilindros/,nombre:'Cilindros',pag:324,planta:['H20261124-2553','24 nov 2026. El expulsor 2/7 tenía partido el pin del cilindro. Se cambió.'],ir:'sensor'},
  {id:'seguro',...seguro},
  {t:'Limpia los pasadores',d:'Mira cuál está pegado, límpialo y comprueba que suba y baje libre.',cam:[10.5,105,25,60,2.6,.45],luz:/^1[01]\|lift\|(Árboles|Bloque)/,velo:/Desvío|Canaleta|Tapa ranurada/,nombre:'Pasadores expulsores',pag:324,pag2:325,planta:['H20261212-2993','12 dic 2026. Se lubricó, se restableció y quedó trabajando.']},
- {id:'sensor',t:'Si se mueve bien, es el sensor',d:'Mira que esté enchufado, bien puesto y con el cable sano. Si falla, se cambia.',cam:[10,105,5,55,2.6,.3],vista:'cilindros',luz:/Sensores inductivos/,nombre:'Sensores',pag:324},
+ {id:'sensor',t:'Si se mueve bien, revisa el sensor',d:'Mira que esté enchufado, bien puesto y con el cable sano. Si falla, se cambia.',cam:[10,105,5,55,2.6,.3],vista:'cilindros',luz:/Sensores inductivos/,nombre:'Sensores',pag:324},
  probar(10,[10.5,120,40,75,2.7,.8],{velo:/Desvío|Tapa ranurada/}),{fin:'caso'}
  ]},
 
@@ -282,7 +282,7 @@ export const montajes=[
  seguro,
  {t:'¿Ya están las correderas?',d:'El anillo de apoyo y las correderas del dosificador van antes que los segmentos. Con ellos puestos, el anillo no entra.',cam:[0,0,30,190,7.4,.95],luz:/Anillo de apoyo|\|gates?/,nombre:'Dosificador',pag:377,pag2:415},
  {t:'La parte de abajo',haz:['Elige una estación libre y limpia el asiento','Mete la pieza hacia el centro','Aprieta su tornillo'],d:'Elige una estación libre. Limpia el asiento, mete la pieza hacia el centro y aprieta su tornillo.',mete:['i9'],cam:[9,95,40,48,.6,.75],nombre:'Segmento inferior',nota:'Lleva un solo tornillo, que no se sale de la pieza.',pag:381},
- {t:'Encima, la de arriba',haz:['Bájala derecha sobre la otra','Aprieta su tornillo','Revisa: las dos del mismo tamaño de cápsula'],d:'Bájala derecha sobre la otra y aprieta su tornillo. Las dos deben ser del mismo tamaño de cápsula.',mete:['s9'],cam:[9,95,40,48,.6,.75],nombre:'Segmento superior',pag:381},
+ {t:'Ahora, la parte de arriba',haz:['Bájala derecha sobre la otra','Aprieta su tornillo','Revisa: las dos del mismo tamaño de cápsula'],d:'Bájala derecha sobre la otra y aprieta su tornillo. Las dos deben ser del mismo tamaño de cápsula.',mete:['s9'],cam:[9,95,40,48,.6,.75],nombre:'Segmento superior',pag:381},
  {t:'Repite hasta completar 12',haz:['Avanza paso a paso hasta otra estación libre','Para y asegura','Monta el otro par'],conecta:1,d:'Avanza en marcha paso a paso hasta tener libre la siguiente estación. Para, asegura y monta el otro par.',mete:SEGMENTOS.filter(k=>!/^[is]9$/.test(k)),cam:[0,0,30,150,7.4,.95],nombre:'12 pares',pag:381},
  {t:'Mira que los huecos coincidan',d:'Arriba y abajo deben quedar en línea. Si la parte de arriba está corrida, las cápsulas salen deformadas.',cam:[9,100,42,34,.4,1],luz:/^9\|(upper|lower)\|Seg/,nombre:'Huecos en línea',pag:298},
  {...probar(9,[0,0,30,165,7.4,.95]),t:'Una vuelta completa, despacio'},

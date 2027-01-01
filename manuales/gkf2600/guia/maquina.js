@@ -321,7 +321,8 @@ export async function crearMaquina(lienzo,avance){
  }
  function volar(c,ms=1500){
   const f=encuadre(c),ini={centro:orb.target.clone(),dir:cam.position.clone().sub(orb.target),dist:0};ini.dist=ini.dir.length();ini.dir.normalize()
-  if(quieto||ms===0){orb.target.copy(f.centro);cam.position.copy(f.centro).addScaledVector(f.dir,f.dist);orb.update();vuelo=null;return}
+  // Al entrar directo a un paso la cámara aún no tiene sitio: se coloca sin vuelo.
+  if(quieto||ms===0||!(ini.dist>.01)){orb.target.copy(f.centro);cam.position.copy(f.centro).addScaledVector(f.dir,f.dist);orb.update();vuelo=null;return}
   vuelo={ini,fin:f,t:0,ms};orb.enabled=false
  }
  const esf=new T.Spherical(),a1=new T.Spherical()

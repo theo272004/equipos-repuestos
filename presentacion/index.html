@@ -53,6 +53,11 @@ dt small{display:block;font-size:.76em;font-weight:400;margin-top:.36em;letter-s
 #guia strong{color:var(--orange);white-space:nowrap}
 #guia figure{align-self:stretch;display:flex;align-items:center}
 #guia img{transform:scale(1.44) translate(8%,6%)}
+#guia.en-vivo .layout{grid-template-columns:.8fr 1.2fr}
+#guia.en-vivo figure:before,#guia.en-vivo figure:after,#guia.en-vivo img{display:none}
+#vivo iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:14px;opacity:0;pointer-events:none}
+#guia.en-vivo #vivo{min-height:72vh}
+#guia.en-vivo iframe{opacity:1;pointer-events:auto;transition:opacity .5s}
 #guia figure:before{background:radial-gradient(ellipse,#385450,transparent 70%);inset:-30%}
 #decision .layout{grid-template-columns:1.06fr 1fr;gap:7vw}
 .proposal{padding-left:3vw;border-left:2px solid var(--line)}
@@ -177,7 +182,7 @@ nav a[aria-current]:before,nav a:hover:before{background:var(--orange)}
         <h2 id="bosch">BOSCH<br>GKF 2600</h2>
         <p>La guía de la encapsuladora reúne <strong>149 pasos</strong>. Elijamos uno y ubiquemos en el modelo la pieza que describe.</p>
       </div>
-      <figure aria-hidden="true"><img src="portada.webp" alt=""></figure>
+      <figure id="vivo"><img src="portada.webp" alt=""></figure>
     </div>
   </section>
   <section id="decision" aria-labelledby="paso" data-time="2:25 – 3:00">
@@ -220,6 +225,7 @@ function sync(){
   const i=slides.findIndex(slide=>slide.getBoundingClientRect().bottom>middle)
   if(i<0||active===i)return
   active=i
+  if(i===1||i===2)vivo()
   steps.forEach((a,k)=>k===i?a.setAttribute('aria-current','step'):a.removeAttribute('aria-current'))
   document.querySelector('.counter').textContent='0'+(i+1)+' / 04'
   document.querySelector('.duration').textContent=slides[i].dataset.time
@@ -229,6 +235,34 @@ function sync(){
   else prev.removeAttribute('href')
   next.href=steps[(i+1)%steps.length].hash
   next.firstElementChild.textContent=i===steps.length-1?'Reiniciar':'Siguiente'
+}
+// La máquina en vivo: solo en pantalla grande. Si no carga, se queda la imagen.
+let marco=null
+function vivo(){
+  if(marco||!matchMedia('(min-width:1100px) and (min-height:600px)').matches||navigator.connection?.saveData)return
+  marco=document.createElement('iframe')
+  marco.title='Guía 3D en vivo de la BOSCH GKF 2600'
+  marco.src='../manuales/gkf2600/guia/#funciona/4'
+  document.querySelector('#vivo').append(marco)
+  const espera=setInterval(()=>{
+    const d=marco.contentDocument
+    if(!d?.body?.dataset.modo||d.body.dataset.modo==='carga')return
+    clearInterval(espera)
+    // En la presentación solo queda la máquina, el título del paso y los botones.
+    const estilo=d.createElement('style')
+    estilo.textContent='body>header,#dice,#extra{display:none!important}'
+    d.head.append(estilo)
+    document.querySelector('#guia').classList.add('en-vivo')
+    marco.contentWindow.dispatchEvent(new Event('resize'))
+    // El control de presentaciones sigue pasando láminas aunque se haya tocado la máquina.
+    marco.contentWindow.addEventListener('keydown',e=>{
+      const paso={PageUp:-1,PageDown:1}[e.key]
+      if(!paso)return
+      e.preventDefault();window.focus()
+      slides[active+paso]?.scrollIntoView({block:'start'})
+    })
+  },300)
+  setTimeout(()=>clearInterval(espera),60000)
 }
 main.addEventListener('scroll',sync,{passive:true})
 window.addEventListener('resize',sync)

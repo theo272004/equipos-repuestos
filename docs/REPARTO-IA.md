@@ -5,23 +5,38 @@ Antes de empezar, leer también `AGENTS.md`.
 
 ## Claude
 
-Carpetas y archivos: `assets/`, `index.html`, `reporte.html`, `scripts/`, `mcp/`, `manuales/gkf2600/`, `obsidian-mtto/`, `export-fracttal/`.
+Carpetas y archivos: todo menos lo que se lista en la sección de ChatGPT.
 
 - [x] Ficha de equipos y Seguimiento caben en el celular.
 - [x] Teléfonos ocultos en los reportes de turno (solo quedan los 4 últimos dígitos).
 - [x] Los datos grandes no se bajan otra vez si no cambiaron.
+- [x] Revisar y publicar la primera entrega de ChatGPT (tareas 1 a 4).
+- [x] Máquina 3D en vivo dentro de la presentación (lámina 3, pantallas grandes).
+- [x] Guía 3D: abrir o refrescar un paso directo ya no deja la pantalla vacía.
 - [ ] Cargar el reporte del día cuando llegue.
+- [ ] Que la app abra más rápido la primera vez: separar los reportes viejos.
 - [ ] Guía 3D de la BOSCH GKF 2600: pendientes en `manuales/gkf2600/recorrido/PENDIENTES.md`.
-- [ ] Revisar y publicar lo que entregue ChatGPT.
+- [ ] Revisar y publicar la segunda entrega de ChatGPT (tareas 5 a 9).
 
 ## ChatGPT
 
-Rama: `chatgpt/presentacion`. Carpetas: `presentacion/` y `docs/ingles/`. Nada fuera de ahí.
+Rama nueva para la segunda entrega: `chatgpt/segunda-entrega`, creada desde `master` actualizado.
+Solo estos archivos nuevos. `presentacion/index.html` ya lo mantiene Claude: no editarlo.
 
-- [ ] **1. Página de presentación** (`presentacion/index.html`): una sola página para mostrar el proyecto a la gerencia en 3 minutos.
-- [ ] **2. Imagen de portada** (`presentacion/portada.webp`, menos de 300 KB).
-- [ ] **3. Glosario de inglés de mantenimiento** (`docs/ingles/glosario.md`): 60 palabras con ejemplo.
-- [ ] **4. Revisión de textos de la guía 3D** (`docs/ingles/revision-guia.md`): solo una lista de frases confusas y su propuesta. No editar la guía.
+Primera entrega, publicada:
+
+- [x] **1.** Página de presentación. Claude le agregó la máquina en vivo.
+- [x] **2.** Imagen de portada.
+- [x] **3.** Glosario de inglés.
+- [x] **4.** Revisión de textos de la guía. Se aplicaron 9 de 38: las que quitaban una duda real o una afirmación demasiado segura. El resto se dejó porque la guía habla sencillo a propósito.
+
+Segunda entrega:
+
+- [ ] **5. Guion para presentar** (`presentacion/guion.md`): qué decir en cada una de las 4 láminas, 3 minutos en total. Español y debajo inglés sencillo (nivel A2 a B1). Al final, 6 preguntas que puede hacer la gerencia, con respuesta corta. Lo que no se sepa, "por confirmar".
+- [ ] **6. Afiche para la máquina** (`presentacion/afiche.html`): una hoja carta para imprimir, con un código QR grande a la guía 3D y tres líneas de uso. El QR va como SVG dentro del archivo y hay que leerlo con un lector antes de entregar.
+- [ ] **7. Frases de entrega de turno en inglés** (`docs/ingles/entrega-turno.md`): 30 frases y 3 diálogos cortos, con traducción. Inventados y marcados como ejercicio.
+- [ ] **8. Hoja de prueba para el técnico** (`presentacion/prueba-tecnico.html`): una hoja carta para probar la guía 3D junto a la máquina. Por paso: ¿se entiende?, ¿coincide con la máquina?, ¿qué falta? Con espacio para firma y fecha.
+- [ ] **9. Revisión de un video de la máquina** (`docs/revision-video.md`): solo si el dueño del repositorio le pasa el video. Tabla con tiempo, estación, qué se mueve, qué espera y si hay roce. Separar lo que se ve de lo que se supone. El video no se sube.
 
 ## Reglas para los dos
 
@@ -30,12 +45,13 @@ Rama: `chatgpt/presentacion`. Carpetas: `presentacion/` y `docs/ingles/`. Nada f
 3. El repositorio es público: sin teléfonos, nombres de trabajadores, fotos de planta, precios ni claves.
 4. No inventar datos, ahorros ni porcentajes. Lo que no se sepa se marca "por confirmar".
 5. No borrar historial ni reescribir ramas con `--force`.
-6. Al terminar una tarea, decir en el mensaje del commit cuál es (1 a 4). Claude marca la casilla aquí.
+6. Al terminar una tarea, decir en el mensaje del commit el número. Claude marca la casilla aquí.
 
-## Datos que se pueden usar en la presentación
+## Datos que se pueden usar
 
 - 349 fichas de equipo en la aplicación.
 - 493 reportes de turno organizados, desde el 1 de agosto de 2026.
 - 30 intervenciones detalladas en la bitácora.
 - Guía 3D de la encapsuladora BOSCH GKF 2600, con 149 pasos: https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/guia/
 - Aplicación: https://theo272004.github.io/equipos-repuestos/
+- Presentación: https://theo272004.github.io/equipos-repuestos/presentacion/
