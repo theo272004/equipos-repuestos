@@ -57,3 +57,9 @@ Se ordenaron las 317 siglas con posición en circuito, PLC o tablero y se tomaro
 | +002-F3 | 18 | +002/1 | 483.2 | 108.2 | +002-F3 |
 
 Resultado final: 30 coincidencias de sigla y página en la muestra. Esta comprobación no certifica el cableado ni la instalación física.
+
+## Aclaraciones por símbolo
+
+Claude completó con la imagen de cada hoja lo que no tiene ficha pero sí símbolo claro: 29 electroválvulas con su segunda sigla (`ubic`), 7 resistencias con su potencia, 4 termostatos, el interruptor principal, los contactores sin descripción, supresores, diodos y pulsadores. Se agregaron `+100-E1` y `+100-E2`, que estaban dibujadas en la hoja +100/1.
+
+En la hoja +330/1 el plano se contradice con `+330-M12`: junto al PLC dice cilindro izquierdo y junto a la válvula dice cilindro derecho. Queda por confirmar en la máquina.

@@ -3658,6 +3658,7 @@ const initialMachines = [
         },
         {
           id: "blister3",
+          electrico: "blister3",
           equipoCod: "17332003",
           causaCod: "X8",
           causaDesc: "BLISTEADO 3 ULHMAN B1240 (Mantenimiento Medicamentos)",
@@ -5728,6 +5729,7 @@ const initialMachines = [
         },
         {
           "id": "eq-16336008",
+          "electrico": "fx30",
           "equipoCod": "16336008",
           "name": "Impresora Flexográfica Tecnomaco FX30 PRO STEP",
           "model": "Tecnomaco FX30 PRO STEP",
@@ -5958,6 +5960,7 @@ const initialMachines = [
         },
         {
           "id": "eq-16336009",
+          "electrico": "fx30",
           "equipoCod": "16336009",
           "name": "Impresora Flexográfica Tecnomaco FX30 PRO STEP #2",
           "model": "Tecnomaco FX30 PRO STEP #2",

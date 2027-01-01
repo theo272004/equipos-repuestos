@@ -6,7 +6,7 @@
 <title>Plano vivo · Buscador eléctrico</title>
 <meta name="description" content="Busca un componente, un cable o una falla y míralo marcado en el tablero, en la máquina y en el plano eléctrico.">
 <meta name="theme-color" content="#e6e9e5">
-<link rel="stylesheet" href="electrico.css?v=1">
+<link rel="stylesheet" href="electrico.css?v=2">
 </head>
 <body>
 <main>
@@ -18,13 +18,13 @@
   <section id="lado">
     <header>
       <a id="volver" href="../../index.html">‹ <span>Ficha</span></a>
-      <div id="maquinas" role="group" aria-label="Máquina"></div>
+      <select id="maquina" aria-label="Máquina"></select>
     </header>
     <form id="buscar" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Sigla, cable o lo que falla" aria-label="Busca una sigla, un cable o lo que falla"></form>
     <div id="panel" aria-live="polite"></div>
   </section>
 </main>
-<script type="module" src="electrico.js?v=1"></script>
+<script type="module" src="electrico.js?v=2"></script>
 <noscript>Esta herramienta necesita JavaScript.</noscript>
 </body>
 </html>

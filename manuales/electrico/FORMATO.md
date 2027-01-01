@@ -27,6 +27,24 @@ Las medidas son puntos del PDF contados desde la esquina superior izquierda del 
 - `plc`: `io` es `E` (entrada) o `S` (salida).
 - Lo que no se lea bien no se adivina: se agrega `"duda": "qué no se lee"` y no se llena el dato.
 
+## Planos transcritos a mano (Blister 3 y FX30)
+
+La fuente es `docs/transcripcion/<id>.json`. Nunca se edita `datos/blister3.json` ni `datos/fx30.json`: se corrige la fuente y se corre
+
+```bash
+python3 scripts/hojas-electrico.py blister3
+```
+
+Con `--imagenes` también saca las hojas del PDF. Además de lo anterior, estos archivos usan:
+
+- `cl`: qué es el aparato (`sensor`, `valvula`, `motor`, `variador`, `rele`, `proteccion`, `fusible`, `resistencia`, `temperatura`, `seguridad`, `boton` u `otro`). Lo pone el script y decide qué revisión se ofrece.
+- `simbolo`: nombre de la señal en el programa (DO06277). Sirve para buscar.
+- `ubic`: segunda sigla del mismo aparato en el plano (+2003-K1.18).
+- `ayuda`: hoja con la tabla de luces o de errores.
+- `duda`: se muestra como «Por confirmar».
+- `k: "ayuda"`: hojas de diagnóstico del fabricante.
+- Sin número de LED se habla de la entrada o la salida; sin número de cable, de la línea en su hoja.
+
 ## Enlaces directos
 
-Sirven para un QR pegado en el tablero: `index.html#ms235/KM44.4` (aparato), `#ms235/hilo/4407` (cable), `#ms235/hoja/44` (hoja), `#ms235/hoja/B00` (tablero), `#ms235/falla/calor` (falla).
+Sirven para un QR pegado en el tablero: `index.html#ms235/KM44.4` (aparato), `#ms235/hilo/4407` (cable), `#ms235/hoja/44` (hoja), `#ms235/hoja/B00` (tablero), `#ms235/falla/calor` (falla). Si la sigla o la hoja llevan `+` o `/`, se escriben `%2B` y `%2F`: `#blister3/%2B062-Q11`.

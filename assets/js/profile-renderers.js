@@ -64,7 +64,7 @@ function dt(machine, campo) {
           const plano = document.createElement("a");
           plano.id = "planoVivoLink";
           plano.className = "ux-btn ux-btn--sm ux-btn--primary";
-          plano.href = `manuales/electrico/index.html#${machine.electrico}`;
+          plano.href = `manuales/electrico/index.html?equipo=${encodeURIComponent(machine.id)}#${machine.electrico}`;
           plano.textContent = "Buscador eléctrico";
           document.getElementById("editMachineBtn")?.before(plano);
         }

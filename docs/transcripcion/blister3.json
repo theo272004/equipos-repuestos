@@ -811,20 +811,20 @@
     {
       "p": 100,
       "n": "+998/3",
-      "t": "",
+      "t": "Armario: parte de abajo",
       "k": "tablero",
       "w": [],
       "r": [],
-      "duda": "Cajetín sin título. Las leyendas pequeñas de los bornes inferiores no permiten identificar cada conexión."
+      "duda": "Cajetín sin título. Nombre puesto por lo que se ve. Las leyendas pequeñas de los bornes inferiores no permiten identificar cada conexión."
     },
     {
       "p": 101,
       "n": "+998/4",
-      "t": "",
+      "t": "Armario: parte de arriba",
       "k": "tablero",
       "w": [],
       "r": [],
-      "duda": "Cajetín sin título. Algunos identificadores de protección se repiten en elementos contiguos. Se conservaron las posiciones por separado."
+      "duda": "Cajetín sin título. Nombre puesto por lo que se ve. Algunos identificadores de protección se repiten en elementos contiguos. Se conservaron las posiciones por separado."
     }
   ],
   "comps": {
@@ -935,11 +935,11 @@
           25.0
         ]
       ],
-      "d": "",
+      "d": "Contactor de protecciones",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "fuente": 37
     },
     "X1.3": {
       "p": [
@@ -1051,13 +1051,20 @@
           347.0,
           8.8,
           5.8
+        ],
+        [
+          98,
+          589.6,
+          182.9,
+          20,
+          23
         ]
       ],
-      "d": "",
+      "d": "Interruptor principal",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "fuente": 15
     },
     "+001-V1": {
       "p": [
@@ -3415,11 +3422,11 @@
           5.8
         ]
       ],
-      "d": "",
+      "d": "Teclado de servicio",
       "m": "",
       "t": "",
-      "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "c": "925077",
+      "fuente": 29
     },
     "+008-K1-X1": {
       "p": [
@@ -3928,11 +3935,11 @@
           5.8
         ]
       ],
-      "d": "",
+      "d": "Resistencia de fin de bus PLUTO",
       "m": "",
       "t": "",
-      "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "c": "941223",
+      "fuente": 33
     },
     "+160-X1.c": {
       "p": [
@@ -4032,11 +4039,11 @@
           47.0
         ]
       ],
-      "d": "",
+      "d": "Relé de parada de emergencia",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "fuente": 34
     },
     "+020-C1": {
       "p": [
@@ -4108,11 +4115,11 @@
           47.0
         ]
       ],
-      "d": "",
+      "d": "Resistencia de fin de bus PLUTO",
       "m": "",
       "t": "",
-      "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "c": "941223",
+      "fuente": 34
     },
     "+020-X1": {
       "p": [
@@ -4606,11 +4613,11 @@
           25.0
         ]
       ],
-      "d": "",
+      "d": "Contactor de protecciones",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "fuente": 37
     },
     "+021-R12": {
       "p": [
@@ -4636,11 +4643,11 @@
           7.5
         ]
       ],
-      "d": "",
+      "d": "Diodo de la bobina",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "fuente": 37
     },
     "+021-B1": {
       "p": [
@@ -6956,11 +6963,11 @@
           37.0
         ]
       ],
-      "d": "",
+      "d": "Supresor del motor",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "fuente": 45
     },
     "+053-M1": {
       "p": [
@@ -7212,11 +7219,12 @@
           6.2
         ]
       ],
-      "d": "",
+      "d": "Termostato · placa superior, circuito 1",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "La temperatura está indicada con signos de interrogación en el plano."
+      "duda": "La temperatura está indicada con signos de interrogación en el plano.",
+      "fuente": 47
     },
     "+062-A1-F2": {
       "p": [
@@ -7228,11 +7236,12 @@
           6.2
         ]
       ],
-      "d": "",
+      "d": "Termostato · placa superior, circuito 2",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "La temperatura está indicada con signos de interrogación en el plano."
+      "duda": "La temperatura está indicada con signos de interrogación en el plano.",
+      "fuente": 47
     },
     "+062-A2-F1": {
       "p": [
@@ -7244,11 +7253,12 @@
           6.2
         ]
       ],
-      "d": "",
+      "d": "Termostato · placa inferior, circuito 1",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "La temperatura está indicada con signos de interrogación en el plano."
+      "duda": "La temperatura está indicada con signos de interrogación en el plano.",
+      "fuente": 47
     },
     "+062-A2-F2": {
       "p": [
@@ -7260,11 +7270,12 @@
           6.0
         ]
       ],
-      "d": "",
+      "d": "Termostato · placa inferior, circuito 2",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "La temperatura está indicada con signos de interrogación en el plano."
+      "duda": "La temperatura está indicada con signos de interrogación en el plano.",
+      "fuente": 47
     },
     "+062-A1": {
       "p": [
@@ -7283,11 +7294,11 @@
           5.8
         ]
       ],
-      "d": "",
+      "d": "Placa de calentamiento superior",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "fuente": 47
     },
     "+062-A2": {
       "p": [
@@ -7306,14 +7317,21 @@
           5.8
         ]
       ],
-      "d": "",
+      "d": "Placa de calentamiento inferior",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "fuente": 47
     },
     "+062-A1-E2": {
       "p": [
+        [
+          46,
+          291.9,
+          368,
+          8,
+          20
+        ],
         [
           46,
           314.8,
@@ -7322,14 +7340,21 @@
           6.8
         ]
       ],
-      "d": "",
+      "d": "Resistencia · placa superior, circuito 2",
       "m": "",
-      "t": "",
+      "t": "230 V · 625 W",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "fuente": 47
     },
     "+062-A1-E1": {
       "p": [
+        [
+          46,
+          183.5,
+          368,
+          8,
+          20
+        ],
         [
           46,
           356.5,
@@ -7338,11 +7363,11 @@
           6.8
         ]
       ],
-      "d": "",
+      "d": "Resistencia · placa superior, circuito 1",
       "m": "",
-      "t": "",
+      "t": "230 V · 1250 W",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "fuente": 47
     },
     "+062-X.1": {
       "p": [
@@ -7364,20 +7389,34 @@
       "p": [
         [
           46,
+          594.1,
+          368,
+          8,
+          20
+        ],
+        [
+          46,
           317.2,
           524.0,
           21.8,
           6.8
         ]
       ],
-      "d": "",
+      "d": "Resistencia · placa inferior, circuito 2",
       "m": "",
-      "t": "",
+      "t": "230 V · 625 W",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "fuente": 47
     },
     "+062-A2-E1": {
       "p": [
+        [
+          46,
+          485.7,
+          368,
+          8,
+          20
+        ],
         [
           46,
           356.2,
@@ -7386,11 +7425,11 @@
           6.5
         ]
       ],
-      "d": "",
+      "d": "Resistencia · placa inferior, circuito 1",
       "m": "",
-      "t": "",
+      "t": "230 V · 1250 W",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "fuente": 47
     },
     "+062-X.2": {
       "p": [
@@ -7448,11 +7487,12 @@
           5.8
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-K1.18",
+      "fuente": 49
     },
     "+065-M12.12": {
       "p": [
@@ -7464,11 +7504,12 @@
           5.8
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-K1.18",
+      "fuente": 49
     },
     "+065-M11": {
       "p": [
@@ -7480,11 +7521,12 @@
           5.8
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-K1.4",
+      "fuente": 49
     },
     "+2003-K1.18": {
       "p": [
@@ -7535,11 +7577,12 @@
           5.5
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-V42",
+      "fuente": 50
     },
     "+2003-V42": {
       "p": [
@@ -7567,11 +7610,12 @@
           5.8
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-K1.5",
+      "fuente": 50
     },
     "+070-M13.14": {
       "p": [
@@ -7583,11 +7627,12 @@
           5.8
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-K1.5",
+      "fuente": 50
     },
     "+070-M16": {
       "p": [
@@ -7599,11 +7644,12 @@
           5.8
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-K1.12.2",
+      "fuente": 50
     },
     "+2003-K1.5": {
       "p": [
@@ -7661,11 +7707,12 @@
           5.8
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-K1.11.1",
+      "fuente": 51
     },
     "+070-M12.12": {
       "p": [
@@ -7677,11 +7724,12 @@
           5.5
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-K1.11.1",
+      "fuente": 51
     },
     "+2003-K1.11": {
       "p": [
@@ -7744,11 +7792,11 @@
           25.0
         ]
       ],
-      "d": "",
+      "d": "Contactor",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "fuente": 52
     },
     "+071-V1": {
       "p": [
@@ -7774,11 +7822,11 @@
           37.0
         ]
       ],
-      "d": "",
+      "d": "Supresor del motor",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "fuente": 52
     },
     "+071-R11": {
       "p": [
@@ -7804,11 +7852,11 @@
           37.0
         ]
       ],
-      "d": "",
+      "d": "Diodo de la bobina",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "fuente": 52
     },
     "+071-M1": {
       "p": [
@@ -7860,11 +7908,11 @@
           5.5
         ]
       ],
-      "d": "",
+      "d": "Pulsador luminoso amarillo",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "fuente": 54
     },
     "+080-M11": {
       "p": [
@@ -7876,11 +7924,12 @@
           5.5
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-K1.3",
+      "fuente": 54
     },
     "+080-M12": {
       "p": [
@@ -7892,11 +7941,12 @@
           5.5
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-K1.3",
+      "fuente": 54
     },
     "+080-P1": {
       "p": [
@@ -7908,11 +7958,11 @@
           5.8
         ]
       ],
-      "d": "",
+      "d": "Luz amarilla del pulsador +080-S1",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "fuente": 54
     },
     "+2003-K1.3": {
       "p": [
@@ -7970,11 +8020,11 @@
           5.8
         ]
       ],
-      "d": "",
+      "d": "Pulsador",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "fuente": 56
     },
     "+082-M11": {
       "p": [
@@ -7986,11 +8036,12 @@
           5.5
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-K1.2",
+      "fuente": 56
     },
     "+082-M12": {
       "p": [
@@ -8002,11 +8053,12 @@
           5.5
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-K1.2",
+      "fuente": 56
     },
     "+2003-K1.2": {
       "p": [
@@ -8379,11 +8431,11 @@
           4.8
         ]
       ],
-      "d": "",
+      "d": "Resistencia de sellado",
       "m": "",
-      "t": "",
+      "t": "800 W",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "fuente": 59
     },
     "+110-M11": {
       "p": [
@@ -8395,11 +8447,12 @@
           5.5
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-K1.1.2",
+      "fuente": 60
     },
     "+140-M12.14": {
       "p": [
@@ -8411,11 +8464,12 @@
           5.8
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+3017-V45",
+      "fuente": 62
     },
     "+140-M12.12": {
       "p": [
@@ -8427,11 +8481,12 @@
           5.8
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+3017-V45",
+      "fuente": 62
     },
     "+3017-V45": {
       "p": [
@@ -8466,11 +8521,12 @@
           5.8
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-K1.17",
+      "fuente": 62
     },
     "+140-M11.14": {
       "p": [
@@ -8482,11 +8538,12 @@
           5.8
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-K1.17",
+      "fuente": 62
     },
     "+2003-K1.17": {
       "p": [
@@ -8521,11 +8578,12 @@
           5.8
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-K2.6",
+      "fuente": 63
     },
     "+150-M12": {
       "p": [
@@ -8537,11 +8595,12 @@
           5.5
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-K2.7",
+      "fuente": 63
     },
     "+150-M13": {
       "p": [
@@ -8553,11 +8612,12 @@
           5.8
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-K2.8",
+      "fuente": 63
     },
     "+150-M14": {
       "p": [
@@ -8569,11 +8629,12 @@
           5.5
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-K2.9",
+      "fuente": 63
     },
     "+150-M15": {
       "p": [
@@ -8585,11 +8646,12 @@
           5.5
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-K2.10",
+      "fuente": 63
     },
     "+150-M16": {
       "p": [
@@ -8601,11 +8663,12 @@
           5.5
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-K1.13",
+      "fuente": 63
     },
     "+150-M17": {
       "p": [
@@ -8617,11 +8680,12 @@
           5.5
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-K1.10",
+      "fuente": 63
     },
     "+2003-K2.6": {
       "p": [
@@ -8835,11 +8899,12 @@
           5.8
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2073-V8",
+      "fuente": 65
     },
     "+2073-V8": {
       "p": [
@@ -9031,11 +9096,11 @@
           37.0
         ]
       ],
-      "d": "",
+      "d": "Supresor del motor",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "fuente": 67
     },
     "+170-Q11": {
       "p": [
@@ -9482,11 +9547,12 @@
           5.8
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-K1.15.1",
+      "fuente": 73
     },
     "+330-M12": {
       "p": [
@@ -9498,11 +9564,12 @@
           5.8
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-K1.16.1",
+      "fuente": 73
     },
     "+330-M15": {
       "p": [
@@ -9514,11 +9581,12 @@
           6.0
         ]
       ],
-      "d": "",
+      "d": "Electroválvula",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "ubic": "+2003-K1.14.2",
+      "fuente": 73
     },
     "+2003-K1.16.1": {
       "p": [
@@ -9583,11 +9651,11 @@
           8.8
         ]
       ],
-      "d": "",
+      "d": "Selector de alimentación (1-0-2)",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "fuente": 75
     },
     "+520-F1": {
       "p": [
@@ -9710,11 +9778,11 @@
           5.8
         ]
       ],
-      "d": "",
+      "d": "Bobina del canal vibrador",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "fuente": 76
     },
     "+530-X1": {
       "p": [
@@ -10227,11 +10295,11 @@
           25.15
         ]
       ],
-      "d": "",
+      "d": "Supresor del motor",
       "m": "",
       "t": "",
       "c": "",
-      "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+      "fuente": 80
     },
     "+590-X1": {
       "p": [
@@ -11169,6 +11237,38 @@
       "t": "",
       "c": "",
       "duda": "Sin ficha de materiales en el PDF. Identificación por sigla y ubicación."
+    },
+    "+100-E1": {
+      "p": [
+        [
+          58,
+          185.8,
+          426.7,
+          7.2,
+          4.8
+        ]
+      ],
+      "d": "Resistencia de sellado",
+      "m": "",
+      "t": "800 W",
+      "c": "",
+      "fuente": 59
+    },
+    "+100-E2": {
+      "p": [
+        [
+          58,
+          317.1,
+          426.7,
+          7.2,
+          4.8
+        ]
+      ],
+      "d": "Resistencia de sellado",
+      "m": "",
+      "t": "800 W",
+      "c": "",
+      "fuente": 59
     }
   },
   "plc": [
@@ -12904,7 +13004,8 @@
       "io": "S",
       "h": 72,
       "simbolo": "DO33086",
-      "direccion": "DO01"
+      "direccion": "DO01",
+      "duda": "El plano se contradice: junto al PLC dice cilindro izquierdo y junto a la válvula dice cilindro derecho."
     },
     {
       "c": "+330-M15",
