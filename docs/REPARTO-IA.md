@@ -15,7 +15,9 @@ Carpetas y archivos: todo menos lo que se lista en la sección de ChatGPT.
 - [x] Guía 3D: abrir o refrescar un paso directo ya no deja la pantalla vacía.
 - [ ] Cargar el reporte del día cuando llegue.
 - [x] Que la app abra más rápido: el detalle de los reportes llega después y la app queda guardada en el celular (`sw.js`).
-- [ ] Propuesta por confirmar: guía de formado para las blisteras, empezando por la Blister 3, que tiene manual.
+- [x] Guía de formado de la Blister 3: `manuales/blister3/guia/` (manual + reportes, sin fotos de planta).
+- [ ] Confirmar en planta para esa guía: qué sensor y qué reflectivo son los del paso, dónde está la espiga de elevación, referencia del rodamiento lineal, y que un técnico revise los textos.
+- [ ] Guía de formado de GB100, Blister 5, 8 y 9: esperar manuales o fotos. No copiar los valores de la Blister 3.
 - [ ] Guía 3D de la BOSCH GKF 2600: pendientes en `manuales/gkf2600/recorrido/PENDIENTES.md`.
 - [x] Revisar y publicar la segunda entrega de ChatGPT (tareas 5 a 8).
 - [x] La guía 3D muestra el número del paso, para poder llenar la hoja de prueba.

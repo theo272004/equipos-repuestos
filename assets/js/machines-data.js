@@ -3671,6 +3671,8 @@ const initialMachines = [
           maintenance: "Plan Uhlmann por horas de servicio (10 · 40 · 50 · 100 · 200 · 500 · 1000 · 2000 h)",
           completion: 78,
           image: "assets/blister3/vista-general.jpg",
+          gemelo: "manuales/blister3/guia/index.html",
+          gemeloLabel: "Guía de formado",
           notes: "",
           searchAliases: ["17332003","blister","blister 3","blister3","blistera","blisteadora","blisteadora 3","b1240","b 1240","uhlmann","ulhman","0591812","termoformado","pvc","aluminio","alu","sellado","moldeo","perforacion","perforación","troquelado","punzonado","easyflex","hapa","microchrom","touchcontrol","pelicula","película","pelicula de moldeo","pelicula de cubierta","planta 2","X8","causa X8","724001008","741901090","741901004","724001053","724001225","741203124","724001253","741203123","724001254","724001258","741908010","741901003","724001037","MNP050023","MNP055074","724001058","MNP050040","724001249","741301356","724001207","724001067","MNP240058"],
           description: "Blisteadora Uhlmann B 1240 (máquina n.º 0591812, año 2014, Farmacápsulas S.A.) trasladada de Planta 2 a Sede 4 el 31/08/2026. Termoforma la película de moldeo de PVC, la llena con el producto por alimentación de cepillado, la sella con película de cubierta de aluminio duro impresa en el sistema easyFLEX, perfora, troquela y evacúa los blísteres hacia la cinta de transferencia. Ficha construida sobre las instrucciones de manejo V01 ES (356 págs.) y el esquema eléctrico escaneado (101 hojas): incluye el proceso completo, los 37 componentes de la máquina, el plan Uhlmann por horas de servicio, la lubricación autorizada y las tablas de fallos del capítulo 8.",
@@ -4450,6 +4452,7 @@ const initialMachines = [
             ]
           },
           documents: [
+            { name: "Guía de formado: qué hacer si forma mal, se estira o suena", status: "Para celular · 7 fallas y 4 trabajos paso a paso, con manual e historial", file: "manuales/blister3/guia/index.html", format: "Guía" },
             { name: "Instrucciones de manejo B 1240/0591812 — Versión 01 ES (356 págs.)", status: "Disponible", file: "manuales/blister3/B1240-manual-de-manejo-ES-V01.pdf" },
             { name: "Esquema eléctrico 0591812 (101 hojas, escaneado)", status: "Disponible", file: "manuales/blister3/B1240-esquema-electrico-0591812.pdf" },
             { name: "Códigos de causa y centros de costo (3 págs.)", status: "Disponible", file: "manuales/_codigos-causa/LISTADO-CODIGOS-CAUSA-CENTROS-COSTO.pdf" },

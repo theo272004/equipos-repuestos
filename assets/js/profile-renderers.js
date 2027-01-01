@@ -51,7 +51,7 @@ function dt(machine, campo) {
 
         detailTitle.textContent = machine.model;
         document.getElementById("capsuleTourLink")?.remove();
-        if (machine.id === "gkf2600" && machine.gemelo) {
+        if (["gkf2600", "blister3"].includes(machine.id) && machine.gemelo) {
           const tour = document.createElement("a");
           tour.id = "capsuleTourLink";
           tour.className = "ux-btn ux-btn--sm ux-btn--primary";
@@ -70,7 +70,7 @@ function dt(machine, campo) {
             <div class="summary-hero">
               <div class="summary-left-col">
                 <div class="summary-hero__image${(machine.gemelo || hayGemelo3D) ? " summary-hero__image--gemelo" : ""}">
-                  ${machine.gemelo ? `<a href="${machine.gemelo}" class="gemelo-cta" title="Ver la máquina pieza por pieza: girarla, desarmarla y ver láminas, sensores, repuestos e historial de cada conjunto">` : ""}
+                  ${machine.gemelo ? `<a href="${machine.gemelo}" class="gemelo-cta" title="${machine.gemeloLabel || "Ver la máquina pieza por pieza: girarla, desarmarla y ver láminas, sensores, repuestos e historial de cada conjunto"}">` : ""}
                   ${machine.image ? `<img src="${machine.image}" alt="${machine.name}" />` : ""}
                   ${machine.gemelo ? `<span class="gemelo-cta__boton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 16 9 5 9-5M3 12l9 5 9-5"/></svg>${machine.gemeloLabel || "Abrir gemelo 3D"}</span></a>` : ""}
                   ${(!machine.gemelo && hayGemelo3D) ? `
