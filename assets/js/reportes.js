@@ -18,6 +18,29 @@
   }
 
 
+  // La app abre con los reportes sin mensaje ni novedades. Los completos se
+  // piden al entrar aquí o, si no, solos cuando la app ya abrió.
+  let completos = "no"; // no | cargando | si | error
+  function cargarCompletos() {
+    const ref = document.getElementById("reportesCompletos");
+    if (!ref || completos === "cargando" || completos === "si") return;
+    completos = "cargando";
+    const s = document.createElement("script");
+    s.src = ref.href;
+    s.onload = () => {
+      completos = "si";
+      if (window.reportesFusionarExtras) window.reportesFusionarExtras(); // vuelve a pintar si está abierto
+      else window.reportesRenderSiVisible();
+    };
+    s.onerror = () => { s.remove(); completos = "error"; if (esVisible()) render(); };
+    document.head.appendChild(s);
+  }
+  window.addEventListener("load", () => setTimeout(cargarCompletos, 2500));
+  const falta = (r) => r.texto === undefined && completos !== "si";
+  const avisoFalta = () => completos === "error"
+    ? `<p class="pl-soft">No se pudo cargar el detalle. Revisa la señal. <button type="button" class="button button--light" data-rp="reintentar">Reintentar</button></p>`
+    : `<p class="pl-soft" role="status">Cargando el detalle…</p>`;
+
   // Cortes cotejados del 27/12. Los reportes que carga la app
   // se ordenan con ellos por hora de publicación.
   const cortesRevisados = [
@@ -100,7 +123,7 @@
 
   function resumenFila(r) {
     const eq = (r.equipos || []).length;
-    const nov = (r.novedades || []).length;
+    const nov = r.novedades ? r.novedades.length : r.nNov || 0;
     const partes = [];
     if (eq) partes.push(`${eq} ${eq === 1 ? "equipo" : "equipos"}`);
     if (nov) partes.push(`${nov} ${nov === 1 ? "novedad" : "novedades"}`);
@@ -121,7 +144,7 @@
           <tbody>${r.equipos.map((e) => `<tr><td><strong>${esc(e.equipo)}</strong></td><td>${esc(e.producto || "—")}</td></tr>`).join("")}</tbody>
         </table>`
       : `<p class="pl-soft">Este reporte no trae lista de equipos operando; va centrado en las novedades.</p>`;
-    const novs = (r.novedades || []).length
+    const novs = falta(r) ? avisoFalta() : (r.novedades || []).length
       ? `<ul class="rp-nov">${r.novedades.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`
       : `<p class="pl-soft">Sin novedades registradas en el mensaje.</p>`;
     return `
@@ -138,18 +161,19 @@
         ${eqs}
       </section>
       <section class="rp-block">
-        <h4>Novedades <span class="rp-count">${(r.novedades || []).length}</span></h4>
+        <h4>Novedades <span class="rp-count">${r.novedades ? r.novedades.length : r.nNov || 0}</span></h4>
         ${novs}
       </section>
       <section class="rp-block">
         <h4>Mensaje original</h4>
-        <pre class="rp-original">${esc(r.texto)}</pre>
+        ${falta(r) ? "" : `<pre class="rp-original">${esc(r.texto)}</pre>`}
       </section>`;
   }
 
   function render() {
     const raiz = document.getElementById("reportesRoot");
     if (!raiz) return;
+    if (completos === "no") cargarCompletos();
     if (!vista.mes) {
       const ms = mesesDisponibles();
       vista.mes = ms[0] || "";
@@ -232,6 +256,9 @@
       } else if (b.dataset.rp === "cerrar") {
         vista.abierto = "";
         render();
+      } else if (b.dataset.rp === "reintentar") {
+        cargarCompletos();
+        render();
       } else if (b.dataset.rp === "subir-chat") {
         window.CHAT_IMPORTER?.abrir();
       }
@@ -282,7 +309,16 @@
       detalle: resumenFila(r),
     }));
   };
-  window.reportesRenderSiVisible = () => { if (esVisible()) render(); };
+  window.reportesRenderSiVisible = () => {
+    if (!esVisible()) return;
+    // Si alguien está escribiendo en el buscador, no se le quita el cursor.
+    const antes = document.activeElement?.dataset?.rpCampo === "q" ? document.activeElement : null;
+    if (antes) vista.q = antes.value;
+    const pos = antes ? antes.selectionStart : 0;
+    render();
+    const ahora = antes && document.querySelector('#reportesRoot [data-rp-campo="q"]');
+    if (ahora) { ahora.focus(); ahora.setSelectionRange(pos, pos); }
+  };
 
   views.reportes = document.getElementById("reportesView");
   document.querySelector('[data-nav-view="reportes"]')?.addEventListener("click", () => goReportes());

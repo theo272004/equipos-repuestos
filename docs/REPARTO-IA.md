@@ -14,7 +14,8 @@ Carpetas y archivos: todo menos lo que se lista en la sección de ChatGPT.
 - [x] Máquina 3D en vivo dentro de la presentación (lámina 3, pantallas grandes).
 - [x] Guía 3D: abrir o refrescar un paso directo ya no deja la pantalla vacía.
 - [ ] Cargar el reporte del día cuando llegue.
-- [ ] Que la app abra más rápido la primera vez: separar los reportes viejos.
+- [x] Que la app abra más rápido: el detalle de los reportes llega después y la app queda guardada en el celular (`sw.js`).
+- [ ] Propuesta por confirmar: guía de formado para las blisteras, empezando por la Blister 3, que tiene manual.
 - [ ] Guía 3D de la BOSCH GKF 2600: pendientes en `manuales/gkf2600/recorrido/PENDIENTES.md`.
 - [x] Revisar y publicar la segunda entrega de ChatGPT (tareas 5 a 8).
 - [x] La guía 3D muestra el número del paso, para poder llenar la hoja de prueba.

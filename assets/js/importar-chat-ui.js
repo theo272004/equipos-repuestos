@@ -44,6 +44,8 @@
   }
 
   fusionarReportes(extras);
+  // Lo llama reportes.js cuando llegan los reportes completos.
+  window.reportesFusionarExtras = () => fusionarReportes(extras);
 
   function guardarExtras(nuevos) {
     const map = new Map();

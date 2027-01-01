@@ -17,6 +17,7 @@
 // Uso:  node scripts/bump-assets.mjs        (antes de confirmar cambios en assets/)
 
 import { readFileSync, writeFileSync } from "node:fs";
+import vm from "node:vm";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -27,6 +28,14 @@ const archivos = ["index.html", "reporte.html"].map((f) => join(raiz, f));
 const ahora = new Date();
 const p = (n, d = 2) => String(n).padStart(d, "0");
 const version = `${ahora.getUTCFullYear()}${p(ahora.getUTCMonth() + 1)}${p(ahora.getUTCDate())}${p(ahora.getUTCHours())}${p(ahora.getUTCMinutes())}`;
+
+// La app abre con los reportes sin el mensaje ni las novedades (pesan seis veces
+// más que el resto); reportes-data.js sigue siendo la fuente y se carga después.
+const ctx = { window: {} };
+vm.runInNewContext(readFileSync(join(raiz, "assets/js/reportes-data.js"), "utf8"), ctx);
+const ligeros = ctx.window.REPORTES_TURNO.map(({ texto, novedades, ...r }) => ({ ...r, nNov: (novedades || []).length }));
+writeFileSync(join(raiz, "assets/js/reportes-ligero-data.js"),
+  `// Generado por scripts/bump-assets.mjs desde reportes-data.js: no editar a mano.\nwindow.REPORTES_TURNO = ${JSON.stringify(ligeros)};\n`, "utf8");
 
 const esDatos = (ruta) => /^assets\/(js\/[\w-]+-data|equipos)\.js$/.test(ruta);
 const marca = (ruta) => esDatos(ruta)

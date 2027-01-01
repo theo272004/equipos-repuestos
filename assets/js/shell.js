@@ -428,7 +428,7 @@
     if (Array.isArray(window.REPORTES_TURNO) && t.length >= 3) {
       const rep = window.REPORTES_TURNO.filter((r) => pasa(`${r.fecha} ${r.autor} ${r.sede} ${(r.novedades || []).join(" ")}`))
         .sort((a, b) => (b.fecha + b.hora).localeCompare(a.fecha + a.hora)).slice(0, 4)
-        .map((r) => ({ ico: "reportes", t: `Reporte ${N.fmt.corta(r.fecha)} · ${r.sede}`, s: `${N.nombreCorto(r.autor)} · ${(r.novedades || []).length} novedades`, k: "Reporte", fn: () => window.goReportes?.(r.id) }));
+        .map((r) => ({ ico: "reportes", t: `Reporte ${N.fmt.corta(r.fecha)} · ${r.sede}`, s: `${N.nombreCorto(r.autor)} · ${r.novedades ? r.novedades.length : r.nNov || 0} novedades`, k: "Reporte", fn: () => window.goReportes?.(r.id) }));
       if (rep.length) grupos.push({ g: "Reportes de turno", items: rep });
     }
     if (acciones.length) grupos.push({ g: "Crear", items: acciones });
