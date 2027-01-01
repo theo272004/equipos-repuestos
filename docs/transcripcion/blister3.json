@@ -1,0 +1,824 @@
+{
+  "id": "blister3",
+  "nombre": "Blister 3 · Uhlmann B1240",
+  "ref": "0591812",
+  "pdf": "manuales/blister3/B1240-esquema-electrico-0591812.pdf",
+  "ancho": 792,
+  "alto": 612,
+  "hojas": [
+    {
+      "p": 1,
+      "n": "",
+      "t": "",
+      "k": "otro",
+      "w": [],
+      "r": [],
+      "duda": "Escaneo en blanco. El índice menciona +000/1, pero no se ve el cajetín de esta página."
+    },
+    {
+      "p": 2,
+      "n": "+000/2",
+      "t": "Conexión eléctrica a la red",
+      "k": "otro",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 3,
+      "n": "+000/3",
+      "t": "Código de color",
+      "k": "otro",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 4,
+      "n": "+000/4",
+      "t": "Explicación del plano de circuitos eléctricos",
+      "k": "otro",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 5,
+      "n": "+000/I_1",
+      "t": "Índice",
+      "k": "lista",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 6,
+      "n": "+000/I_2",
+      "t": "Índice",
+      "k": "lista",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 7,
+      "n": "+000/I_3",
+      "t": "Índice",
+      "k": "lista",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 8,
+      "n": "+000/I_4",
+      "t": "Índice",
+      "k": "lista",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 9,
+      "n": "+000/I_5",
+      "t": "Índice",
+      "k": "lista",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 10,
+      "n": "+000/I_6",
+      "t": "Índice",
+      "k": "lista",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 11,
+      "n": "+000/I_7",
+      "t": "Índice",
+      "k": "lista",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 12,
+      "n": "+000/I_8",
+      "t": "Índice",
+      "k": "lista",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 13,
+      "n": "+000/I_9",
+      "t": "Índice",
+      "k": "lista",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 14,
+      "n": "+000/I_10",
+      "t": "Índice",
+      "k": "lista",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 15,
+      "n": "+001/1",
+      "t": "Suministro de tensión AC",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 16,
+      "n": "+001/2",
+      "t": "Ventilador",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 17,
+      "n": "+001/3",
+      "t": "Caja de enchufe 230 V AC",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 18,
+      "n": "+002/1",
+      "t": "Suministro de tensión 24 V DC",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 19,
+      "n": "+002/2",
+      "t": "Suministro de tensión 24 V DC",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 20,
+      "n": "+003/1",
+      "t": "Concepto de control",
+      "k": "plc",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 21,
+      "n": "+003/2",
+      "t": "Regulador multieje C-400",
+      "k": "plc",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 22,
+      "n": "+003/3",
+      "t": "Bus CAN",
+      "k": "plc",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 23,
+      "n": "+004/1",
+      "t": "Acoplador de bus de campo, vista sinóptica",
+      "k": "plc",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 24,
+      "n": "+004/2",
+      "t": "Acoplador de bus de campo, abastecimiento",
+      "k": "plc",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 25,
+      "n": "+004/3",
+      "t": "Acoplador de bus de campo, ajuste",
+      "k": "plc",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 26,
+      "n": "+004/4",
+      "t": "Acoplador de bus de campo, ajuste",
+      "k": "plc",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 27,
+      "n": "+006/1",
+      "t": "USV, suministro de tensión",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 28,
+      "n": "+006/2",
+      "t": "Pantalla táctil e IPC, suministro de tensión",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 29,
+      "n": "+006/3",
+      "t": "Interfaz del plano de conexión Touch Control",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 30,
+      "n": "+008/1",
+      "t": "Conmutador, suministro de tensión",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 31,
+      "n": "+011/1",
+      "t": "MC4, suministro de tensión",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 32,
+      "n": "+012/1",
+      "t": "C400 / MC4, habilitación del inversor",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 33,
+      "n": "+019/1",
+      "t": "Interconexión del sistema de seguridad",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 34,
+      "n": "+020/1",
+      "t": "Dispositivo de parada de emergencia",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 35,
+      "n": "+020/2",
+      "t": "Dispositivo de parada de emergencia",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 36,
+      "n": "+020/3",
+      "t": "Pulsador de parada de emergencia",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 37,
+      "n": "+021/1",
+      "t": "Dispositivo de protección",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 38,
+      "n": "+021/2",
+      "t": "Dispositivos de protección",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 39,
+      "n": "+022/1",
+      "t": "Manejo de la máquina base",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 40,
+      "n": "+023/1",
+      "t": "Motor principal, servoaccionamiento",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 41,
+      "n": "+024/1",
+      "t": "Controlador de medio",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 42,
+      "n": "+025/1",
+      "t": "Dispositivo de notificación general",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 43,
+      "n": "+025/2",
+      "t": "Dispositivo de notificación general",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 44,
+      "n": "+030/1",
+      "t": "Unidad de mando por levas electrónica",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 45,
+      "n": "+053/1",
+      "t": "Desbobinadora de la película de moldeo",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 46,
+      "n": "+053/2",
+      "t": "Junta de la película de moldeo",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 47,
+      "n": "+062/1",
+      "t": "Calentamiento de la película de moldeado",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 48,
+      "n": "+062/2",
+      "t": "Calentamiento de la película de moldeado, Pt100",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 49,
+      "n": "+065/1",
+      "t": "Apertura de la estación de calentamiento",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 50,
+      "n": "+070/1",
+      "t": "Estación de moldeo",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 51,
+      "n": "+070/2",
+      "t": "Estación de moldeo",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 52,
+      "n": "+071/1",
+      "t": "ALU, estación de moldeo",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 53,
+      "n": "+080/1",
+      "t": "Avance después del moldeo, servoaccionamiento",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 54,
+      "n": "+080/2",
+      "t": "Avance después del moldeo, I/O",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 55,
+      "n": "+082/1",
+      "t": "Avance posterior al sellado, servoaccionamiento",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 56,
+      "n": "+082/2",
+      "t": "Avance posterior al sellado",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 57,
+      "n": "+090/1",
+      "t": "Desbobinado de película de cubierta",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 58,
+      "n": "+095/1",
+      "t": "HAPA, mecanismo de impresión Easy-Flex",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 59,
+      "n": "+100/1",
+      "t": "Dispositivo de calentamiento de sellado",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 60,
+      "n": "+110/1",
+      "t": "Estación de refrigeración",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 61,
+      "n": "+119/1",
+      "t": "Péndulo de compensación",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 62,
+      "n": "+140/1",
+      "t": "Estación de corte",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 63,
+      "n": "+150/1",
+      "t": "Expulsión de blísteres defectuosos",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 64,
+      "n": "+150/2",
+      "t": "Control de expulsión",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 65,
+      "n": "+160/1",
+      "t": "Pala mecánica para blíster válido",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 66,
+      "n": "+160/2",
+      "t": "Interconexión",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 67,
+      "n": "+170/1",
+      "t": "Bobinadora de residuos",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 68,
+      "n": "+302/1",
+      "t": "Control de llenado",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 69,
+      "n": "+302/2",
+      "t": "Control de llenado VisioChrom Mirco",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 70,
+      "n": "+302/3",
+      "t": "Luz transmitida",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 71,
+      "n": "+321/1",
+      "t": "Detección de fisuras en la película de moldeo",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 72,
+      "n": "+322/1",
+      "t": "Tapa de seguridad",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 73,
+      "n": "+330/1",
+      "t": "Control de imágenes de impresión",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 74,
+      "n": "+334/1",
+      "t": "Control de presencia de impresión",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 75,
+      "n": "+500/1",
+      "t": "Alimentación",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 76,
+      "n": "+520/1",
+      "t": "Canal vibrador 1",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 77,
+      "n": "+530/1",
+      "t": "Alimentación por cepillado",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 78,
+      "n": "+530/2",
+      "t": "Alimentación por cepillado",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 79,
+      "n": "+531/1",
+      "t": "Alimentación por cepillado",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 80,
+      "n": "+590/1",
+      "t": "Cepillo inclinado",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 81,
+      "n": "+800/1",
+      "t": "Aspiración de polvo",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 82,
+      "n": "+810/1",
+      "t": "Conexión del aparato de refrigeración",
+      "k": "circuito",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 83,
+      "n": "+900/1",
+      "t": "Ubicación de tomas de corriente en la vía de llenado",
+      "k": "maquina",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 84,
+      "n": "+900/2",
+      "t": "Asignación y codificación de tomas · estación de calentamiento",
+      "k": "bornes",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 85,
+      "n": "+900/3",
+      "t": "Asignación y codificación de tomas · calentamiento de sellado",
+      "k": "bornes",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 86,
+      "n": "+900/4",
+      "t": "Asignación y codificación de tomas · interconexión",
+      "k": "bornes",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 87,
+      "n": "+900/5",
+      "t": "Asignación y codificación de tomas · cámara",
+      "k": "bornes",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 88,
+      "n": "+900/6",
+      "t": "Asignación y codificación de tomas · detección de fisuras",
+      "k": "bornes",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 89,
+      "n": "+900/7",
+      "t": "Asignación y codificación de tomas · tapa de seguridad",
+      "k": "bornes",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 90,
+      "n": "+900/8",
+      "t": "Asignación y codificación de tomas · canal vibrador",
+      "k": "bornes",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 91,
+      "n": "+900/9",
+      "t": "Asignación y codificación de tomas · alimentación",
+      "k": "bornes",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 92,
+      "n": "+900/10",
+      "t": "Asignación y codificación de tomas · cepillo inclinado",
+      "k": "bornes",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 93,
+      "n": "+900/11",
+      "t": "Asignación y codificación de tomas",
+      "k": "bornes",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 94,
+      "n": "+990/1",
+      "t": "Localización de bornes",
+      "k": "bornes",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 95,
+      "n": "+991/1",
+      "t": "Ajuste de dirección",
+      "k": "plc",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 96,
+      "n": "+994/1",
+      "t": "Función de diagnóstico del interruptor de seguridad",
+      "k": "otro",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 97,
+      "n": "+994/2",
+      "t": "Código de error PLUTO",
+      "k": "otro",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 98,
+      "n": "+998/1",
+      "t": "Estructura del panel",
+      "k": "mando",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 99,
+      "n": "+998/2",
+      "t": "Estructura del armario de distribución",
+      "k": "tablero",
+      "w": [],
+      "r": []
+    },
+    {
+      "p": 100,
+      "n": "+998/3",
+      "t": "",
+      "k": "tablero",
+      "w": [],
+      "r": [],
+      "duda": "Cajetín sin título. Se ve un detalle del armario de distribución."
+    },
+    {
+      "p": 101,
+      "n": "+998/4",
+      "t": "",
+      "k": "tablero",
+      "w": [],
+      "r": [],
+      "duda": "Cajetín sin título. Se ve un detalle del armario de distribución."
+    }
+  ],
+  "comps": {},
+  "plc": [],
+  "hilos": {}
+}
