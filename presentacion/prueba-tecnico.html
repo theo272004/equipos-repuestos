@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba de la guía 3D · BOSCH GKF 2600</title>
+<style>
+@page { size: letter portrait; margin: 0 }
+* { box-sizing: border-box }
+:root { --ink: #122d2a; --accent: #ad4012; --rule: #9aa9a7 }
+body { margin: 0; background: #e6eae8; color: var(--ink); font: 11pt/1.32 Arial, sans-serif }
+main { background: white; width: 8.5in; min-height: 10.95in; padding: .48in .55in;
+  display: flex; flex-direction: column; gap: .15in; justify-content: space-between; margin: auto }
+header, .brand, .title, footer, .fields { display: flex; align-items: center; justify-content: space-between }
+header { border-bottom: 1.6pt solid var(--ink); padding-bottom: .11in }
+.brand { gap: .55em; font-size: 14pt; letter-spacing: -.04em; font-weight: bold }
+.brand svg { width: 1.65em; flex: none }
+.tag { color: var(--accent); font: bold 11pt monospace; letter-spacing: .065em; text-transform: uppercase }
+h1, p { margin: 0 }
+h1 { font-size: 24pt; letter-spacing: -.045em; line-height: 1.12 }
+.title b { font-size: 15pt; letter-spacing: -.03em }
+.instructions p + p { margin-top: .06in }
+.fields { gap: .28in }
+.fields div { display: flex; flex: 1; gap: .08in; white-space: nowrap; align-items: baseline }
+.fields div::after { content: ""; flex: 1; border-bottom: 1px solid var(--ink) }
+.fields .page { flex: 0 0 1.23in }
+table { width: 100%; border-collapse: collapse; table-layout: fixed }
+col:first-child { width: 11% }
+col:nth-child(2) { width: 18% }
+col:nth-child(3) { width: 21% }
+th { padding: .08in .05in; line-height: 1.15; background: #edf0ed; font-size: 11pt }
+th, td { border: 1px solid var(--rule); text-align: center }
+thead { border-top: 1.5pt solid var(--ink); border-bottom: 1.1pt solid var(--ink) }
+tbody { border-bottom: 1.5pt solid var(--ink) }
+th:last-child { text-align: left; padding-left: .12in }
+th small { display: block; margin-top: .035in; font-size: 9.5pt; font-weight: normal }
+td { height: .74in; padding: 0; font-size: 10.5pt }
+td span { display: inline-block; margin: 0 .075in }
+td span::before { content: ""; display: block; width: .16in; height: .16in;
+  border: 1.1pt solid var(--ink); margin: auto auto .035in }
+.notes::after { display: block; content: ""; border-top: .7pt dotted var(--rule); margin-inline: .1in }
+.step::after { content: ""; display: block; width: .48in; height: .18in; border-bottom: .8pt solid var(--rule); margin: auto }
+.sign { margin-top: .2in }
+.sign div:first-child { flex: 1.6 }
+footer { font-size: 10pt }
+a { color: inherit; text-underline-offset: .12em }
+@media screen and (max-width: 815px) {
+  main { width: 100%; padding: 5vw; gap: 1.2rem }
+  header, .title, .fields, footer { flex-wrap: wrap; gap: .8em }
+  .brand { font-size: 1.1rem }
+  .tag { font-size: .88rem }
+  .title { align-items: baseline }
+  .fields div { flex-basis: 100%; min-width: 0; white-space: normal }
+  thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+  table, tbody { display: block }
+  tbody tr { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--ink) }
+  td { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; height: auto;
+    min-height: 6rem; padding: .5rem .15rem; border: none; border-top: 1px solid var(--rule) }
+  td::before { display: block; text-align: center; width: 100%; font-weight: bold; margin-bottom: .6rem }
+  td:nth-child(2)::before { content: "¿Se entiende el paso?" }
+  td:nth-child(3)::before { content: "¿Coincide con la máquina?" }
+  td:nth-child(2) { border-right: 1px solid var(--rule) }
+  .step, .notes { grid-column: 1/-1; justify-content: flex-start; padding: .7rem }
+  .step { min-height: auto; background: #edf0ed; align-items: baseline }
+  .step::before { content: "Paso n.º"; width: auto; margin: 0 }
+  .step::after { margin: 0 .8rem }
+  .notes::before { content: "¿Qué falta?"; text-align: left }
+  .notes::after { width: 100%; margin: 1.4rem 0 0 }
+  .sign div:first-child { flex-basis: 100% }
+}
+@media print {
+  body { background: white }
+  main { width: 100%; print-color-adjust: exact; -webkit-print-color-adjust: exact }
+  a { text-decoration: none }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
+        <path d="M18 1 35 10 18 19 1 10Z"/>
+        <path fill="#c74c17" d="m1 18 5-2.7L18 22l12-6.7 5 2.7-17 9Z"/>
+        <path d="m1 26 5-2.7L18 30l12-6.7 5 2.7-17 9Z"/>
+      </svg>
+      Equipos y repuestos
+    </div>
+    <span class="tag">Prueba en máquina</span>
+  </header>
+  <div class="title">
+    <h1>Prueba de la guía 3D</h1>
+    <b>BOSCH GKF 2600</b>
+  </div>
+  <div class="instructions" id="instrucciones">
+    <p>Elige un paso de la guía. Compara el modelo con lo que ves desde una posición segura, sin retirar protecciones. Anota el número del paso y marca una opción por pregunta.</p>
+    <p><strong>PC significa «por confirmar».</strong> Si no puedes verificar algo, marca PC. Para más pasos, imprime otra hoja.</p>
+  </div>
+  <div class="fields">
+    <div>Parte de la guía o zona de la máquina</div>
+    <div class="page">Hoja n.º</div>
+  </div>
+  <table aria-label="Comprobación por paso" aria-describedby="instrucciones">
+    <colgroup><col><col><col><col></colgroup>
+    <thead>
+      <tr>
+        <th scope="col">Paso n.º</th>
+        <th scope="col">¿Se entiende<br>el paso?</th>
+        <th scope="col">¿Coincide con<br>la máquina?</th>
+        <th scope="col">¿Qué falta?<small>Indica la pieza, la diferencia o la duda.</small></th>
+      </tr>
+    </thead>
+    <tbody>
+        <tr>
+          <td class="step"></td>
+          <td><span>Sí</span><span>No</span><span>PC</span></td>
+          <td><span>Sí</span><span>No</span><span>PC</span></td>
+          <td class="notes"></td>
+        </tr>
+        <tr>
+          <td class="step"></td>
+          <td><span>Sí</span><span>No</span><span>PC</span></td>
+          <td><span>Sí</span><span>No</span><span>PC</span></td>
+          <td class="notes"></td>
+        </tr>
+        <tr>
+          <td class="step"></td>
+          <td><span>Sí</span><span>No</span><span>PC</span></td>
+          <td><span>Sí</span><span>No</span><span>PC</span></td>
+          <td class="notes"></td>
+        </tr>
+        <tr>
+          <td class="step"></td>
+          <td><span>Sí</span><span>No</span><span>PC</span></td>
+          <td><span>Sí</span><span>No</span><span>PC</span></td>
+          <td class="notes"></td>
+        </tr>
+        <tr>
+          <td class="step"></td>
+          <td><span>Sí</span><span>No</span><span>PC</span></td>
+          <td><span>Sí</span><span>No</span><span>PC</span></td>
+          <td class="notes"></td>
+        </tr>
+        <tr>
+          <td class="step"></td>
+          <td><span>Sí</span><span>No</span><span>PC</span></td>
+          <td><span>Sí</span><span>No</span><span>PC</span></td>
+          <td class="notes"></td>
+        </tr>
+        <tr>
+          <td class="step"></td>
+          <td><span>Sí</span><span>No</span><span>PC</span></td>
+          <td><span>Sí</span><span>No</span><span>PC</span></td>
+          <td class="notes"></td>
+        </tr>
+        <tr>
+          <td class="step"></td>
+          <td><span>Sí</span><span>No</span><span>PC</span></td>
+          <td><span>Sí</span><span>No</span><span>PC</span></td>
+          <td class="notes"></td>
+        </tr>
+    </tbody>
+  </table>
+  <div class="fields sign">
+    <div>Firma del técnico</div>
+    <div>Fecha (día / mes / año)</div>
+  </div>
+  <footer>
+    <a href="https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/guia/">Guía 3D · BOSCH GKF 2600</a>
+    <span>Una fila por paso</span>
+  </footer>
+</main>
+</body>
+</html>
