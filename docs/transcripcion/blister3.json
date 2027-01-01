@@ -77,7 +77,8 @@
       "t": "Índice",
       "k": "lista",
       "w": [],
-      "r": []
+      "r": [],
+      "duda": "El índice remite a las hojas de asignación +1000/1 a +1000/9. No se incluyen en el escaneo."
     },
     {
       "p": 10,
@@ -85,7 +86,8 @@
       "t": "Índice",
       "k": "lista",
       "w": [],
-      "r": []
+      "r": [],
+      "duda": "El índice menciona listas de materiales S_1 o S_2 que no se incluyen en las 101 páginas. Las fichas se limitan a datos visibles en circuitos y vistas."
     },
     {
       "p": 11,
@@ -93,7 +95,8 @@
       "t": "Índice",
       "k": "lista",
       "w": [],
-      "r": []
+      "r": [],
+      "duda": "El índice menciona listas de materiales S_1 o S_2 que no se incluyen en las 101 páginas. Las fichas se limitan a datos visibles en circuitos y vistas."
     },
     {
       "p": 12,
@@ -101,7 +104,8 @@
       "t": "Índice",
       "k": "lista",
       "w": [],
-      "r": []
+      "r": [],
+      "duda": "El índice menciona listas de materiales S_1 o S_2 que no se incluyen en las 101 páginas. Las fichas se limitan a datos visibles en circuitos y vistas."
     },
     {
       "p": 13,
@@ -309,7 +313,8 @@
       "t": "Dispositivos de protección",
       "k": "circuito",
       "w": [],
-      "r": []
+      "r": [],
+      "duda": "La conexión de B3 se muestra como preparación eléctrica para ALU. No se confirma su instalación."
     },
     {
       "p": 39,
@@ -509,7 +514,8 @@
       "t": "Expulsión de blísteres defectuosos",
       "k": "circuito",
       "w": [],
-      "r": []
+      "r": [],
+      "duda": "La cantidad de vías depende del formato. El esquema representa cinco."
     },
     {
       "p": 64,
@@ -517,7 +523,8 @@
       "t": "Control de expulsión",
       "k": "circuito",
       "w": [],
-      "r": []
+      "r": [],
+      "duda": "La cantidad de vías depende del formato. El esquema representa cinco."
     },
     {
       "p": 65,
@@ -818,7 +825,1161 @@
       "duda": "Cajetín sin título. Se ve un detalle del armario de distribución."
     }
   ],
-  "comps": {},
+  "comps": {
+    "+001-T1": {
+      "p": [],
+      "d": "Transformador",
+      "m": "",
+      "t": "220/400 V · 20 kVA",
+      "c": "",
+      "fuente": 15
+    },
+    "+001-F1": {
+      "p": [],
+      "d": "Protección de alimentación",
+      "m": "",
+      "t": "K16A",
+      "c": "",
+      "fuente": 15
+    },
+    "+001-V1": {
+      "p": [],
+      "d": "Filtro de línea",
+      "m": "",
+      "t": "FN256-36/47",
+      "c": "922903",
+      "fuente": 15
+    },
+    "+001-F22": {
+      "p": [],
+      "d": "Protección de ventiladores",
+      "m": "",
+      "t": "K6A",
+      "c": "925620",
+      "fuente": 16
+    },
+    "+001-M1": {
+      "p": [],
+      "d": "Motor de ventilador",
+      "m": "",
+      "t": "1~",
+      "c": "913405",
+      "fuente": 16
+    },
+    "+001-M2": {
+      "p": [],
+      "d": "Motor de ventilador",
+      "m": "",
+      "t": "1~",
+      "c": "913405",
+      "fuente": 16
+    },
+    "+001-F21": {
+      "p": [],
+      "d": "Protección de tomas",
+      "m": "",
+      "t": "B16A/30mA",
+      "c": "943382",
+      "fuente": 17
+    },
+    "+001-X1": {
+      "p": [],
+      "d": "Toma de corriente del armario",
+      "m": "",
+      "t": "230 V AC",
+      "c": "906986",
+      "fuente": 17
+    },
+    "+001-X11": {
+      "p": [],
+      "d": "Toma de corriente del equipo",
+      "m": "",
+      "t": "230 V AC",
+      "c": "903813",
+      "fuente": 17
+    },
+    "+001-X12": {
+      "p": [],
+      "d": "Toma de corriente del equipo",
+      "m": "",
+      "t": "230 V AC",
+      "c": "903813",
+      "fuente": 17
+    },
+    "+002-F1": {
+      "p": [],
+      "d": "Protección de alimentación",
+      "m": "",
+      "t": "1,1–1,6 A",
+      "c": "941418",
+      "fuente": 18
+    },
+    "+002-F2": {
+      "p": [],
+      "d": "Distribución de 24 V DC",
+      "m": "",
+      "t": "MICO 4.6",
+      "c": "927023",
+      "fuente": 18
+    },
+    "+002-F3": {
+      "p": [],
+      "d": "Distribución de 24 V DC",
+      "m": "",
+      "t": "MICO 4.6",
+      "c": "927023",
+      "fuente": 18
+    },
+    "+002-T1": {
+      "p": [],
+      "d": "Fuente de alimentación",
+      "m": "",
+      "t": "20 A DC",
+      "c": "923884",
+      "fuente": 18
+    },
+    "+002-F10": {
+      "p": [],
+      "d": "Protección de 24 V DC",
+      "m": "",
+      "t": "B6A",
+      "c": "925720",
+      "fuente": 19
+    },
+    "+002-F11": {
+      "p": [],
+      "d": "Protección de 24 V DC",
+      "m": "",
+      "t": "B6A",
+      "c": "925720",
+      "fuente": 19
+    },
+    "+002-F12": {
+      "p": [],
+      "d": "Protección de 24 V DC",
+      "m": "",
+      "t": "B6A",
+      "c": "925720",
+      "fuente": 19
+    },
+    "+002-F14": {
+      "p": [],
+      "d": "Protección de 24 V DC",
+      "m": "",
+      "t": "Z4A",
+      "c": "925642",
+      "fuente": 19
+    },
+    "+003-K1": {
+      "p": [],
+      "d": "Regulador multieje",
+      "m": "Schneider El.",
+      "t": "C400",
+      "c": "931750",
+      "fuente": 21
+    },
+    "+004-K10": {
+      "p": [],
+      "d": "Acoplador digital de bus de campo",
+      "m": "WAGO",
+      "t": "750-338",
+      "c": "927688",
+      "fuente": 24
+    },
+    "+004-K10.V1": {
+      "p": [],
+      "d": "Alimentación de bus",
+      "m": "WAGO",
+      "t": "750-602",
+      "c": "922725",
+      "fuente": 24
+    },
+    "+004-K10.V2": {
+      "p": [],
+      "d": "Alimentación de bus",
+      "m": "WAGO",
+      "t": "750-602",
+      "c": "922725",
+      "fuente": 24
+    },
+    "+004-K10.DI01": {
+      "p": [],
+      "d": "8 entradas digitales",
+      "m": "",
+      "t": "750-431",
+      "c": "",
+      "fuente": 23
+    },
+    "+004-K10.DI02": {
+      "p": [],
+      "d": "8 entradas digitales",
+      "m": "",
+      "t": "750-431",
+      "c": "",
+      "fuente": 23
+    },
+    "+004-K10.DI03": {
+      "p": [],
+      "d": "8 entradas digitales",
+      "m": "",
+      "t": "750-431",
+      "c": "",
+      "fuente": 23
+    },
+    "+004-K10.DI04": {
+      "p": [],
+      "d": "8 entradas digitales",
+      "m": "",
+      "t": "750-431",
+      "c": "",
+      "fuente": 23
+    },
+    "+004-K10.DI05": {
+      "p": [],
+      "d": "8 entradas digitales",
+      "m": "",
+      "t": "750-431",
+      "c": "",
+      "fuente": 23
+    },
+    "+004-K10.DI06": {
+      "p": [],
+      "d": "8 entradas digitales",
+      "m": "",
+      "t": "750-431",
+      "c": "",
+      "fuente": 23
+    },
+    "+004-K10.DI07": {
+      "p": [],
+      "d": "8 entradas digitales",
+      "m": "",
+      "t": "750-431",
+      "c": "",
+      "fuente": 23
+    },
+    "+004-K10.DI08": {
+      "p": [],
+      "d": "8 entradas digitales",
+      "m": "",
+      "t": "750-431",
+      "c": "",
+      "fuente": 23
+    },
+    "+004-K10.DO01": {
+      "p": [],
+      "d": "8 salidas digitales",
+      "m": "",
+      "t": "750-530",
+      "c": "",
+      "fuente": 23
+    },
+    "+004-K10.DO02": {
+      "p": [],
+      "d": "8 salidas digitales",
+      "m": "",
+      "t": "750-530",
+      "c": "",
+      "fuente": 23
+    },
+    "+004-K10.DO03": {
+      "p": [],
+      "d": "8 salidas digitales",
+      "m": "",
+      "t": "750-530",
+      "c": "",
+      "fuente": 23
+    },
+    "+004-K10.DO04": {
+      "p": [],
+      "d": "8 salidas digitales",
+      "m": "",
+      "t": "750-530",
+      "c": "",
+      "fuente": 23
+    },
+    "+004-K10.DO05": {
+      "p": [],
+      "d": "8 salidas digitales",
+      "m": "",
+      "t": "750-530",
+      "c": "",
+      "fuente": 23
+    },
+    "+004-K10.DO06": {
+      "p": [],
+      "d": "8 salidas digitales",
+      "m": "",
+      "t": "750-530",
+      "c": "",
+      "fuente": 23
+    },
+    "+004-K10.DO07": {
+      "p": [],
+      "d": "8 salidas digitales",
+      "m": "",
+      "t": "750-530",
+      "c": "",
+      "fuente": 23
+    },
+    "+004-K10.DO08": {
+      "p": [],
+      "d": "8 salidas digitales",
+      "m": "",
+      "t": "750-530",
+      "c": "",
+      "fuente": 23
+    },
+    "+004-K10.DO09": {
+      "p": [],
+      "d": "8 salidas digitales",
+      "m": "",
+      "t": "750-530",
+      "c": "",
+      "fuente": 23
+    },
+    "+004-K10.AI01": {
+      "p": [],
+      "d": "Entradas Pt100",
+      "m": "",
+      "t": "750-461",
+      "c": "",
+      "fuente": 23
+    },
+    "+004-K10.AI02": {
+      "p": [],
+      "d": "Entradas Pt100",
+      "m": "",
+      "t": "750-461",
+      "c": "",
+      "fuente": 23
+    },
+    "+004-K10.AI03": {
+      "p": [],
+      "d": "Entradas Pt100",
+      "m": "",
+      "t": "750-461",
+      "c": "",
+      "fuente": 23
+    },
+    "+004-K10.EK": {
+      "p": [],
+      "d": "Módulo final",
+      "m": "",
+      "t": "750-600",
+      "c": "",
+      "fuente": 23
+    },
+    "+008-K1": {
+      "p": [],
+      "d": "Conmutador",
+      "m": "Wago",
+      "t": "852-112",
+      "c": "940276",
+      "fuente": 30
+    },
+    "+011-F1": {
+      "p": [],
+      "d": "Protección MC4",
+      "m": "",
+      "t": "K10A",
+      "c": "925633",
+      "fuente": 31
+    },
+    "+012-Q11": {
+      "p": [],
+      "d": "Contactor de red MC4",
+      "m": "",
+      "t": "3RT2018-2FB42",
+      "c": "941474",
+      "fuente": 32
+    },
+    "+006-T1": {
+      "p": [],
+      "d": "DC-USV",
+      "m": "Siemens",
+      "t": "6EP1931-2EC31",
+      "c": "924964",
+      "fuente": 27
+    },
+    "+006-C1": {
+      "p": [],
+      "d": "Batería USV",
+      "m": "",
+      "t": "15 A",
+      "c": "924965",
+      "fuente": 27
+    },
+    "+006-F1": {
+      "p": [],
+      "d": "Protección USV",
+      "m": "",
+      "t": "Z6A",
+      "c": "925618",
+      "fuente": 27
+    },
+    "+006-A1": {
+      "p": [],
+      "d": "Pantalla táctil",
+      "m": "B&R",
+      "t": "AP 920",
+      "c": "940491",
+      "fuente": 28
+    },
+    "+006-K1": {
+      "p": [],
+      "d": "IPC",
+      "m": "B&R",
+      "t": "APC 810",
+      "c": "940476",
+      "fuente": 28
+    },
+    "+020-K1": {
+      "p": [],
+      "d": "Dispositivo de parada de emergencia",
+      "m": "",
+      "t": "PLUTO B20",
+      "c": "940170",
+      "fuente": 34
+    },
+    "+020-C1": {
+      "p": [],
+      "d": "IDFIX PROG",
+      "m": "",
+      "t": "",
+      "c": "940172",
+      "fuente": 34
+    },
+    "+020-S1": {
+      "p": [],
+      "d": "Pulsador de parada de emergencia · consola",
+      "m": "",
+      "t": "",
+      "c": "937164",
+      "fuente": 36
+    },
+    "+020-S2": {
+      "p": [],
+      "d": "Pulsador de parada de emergencia · puerta del armario",
+      "m": "",
+      "t": "",
+      "c": "937164",
+      "fuente": 36
+    },
+    "+021-B1": {
+      "p": [],
+      "d": "Dispositivo de protección",
+      "m": "",
+      "t": "MZM100",
+      "c": "936961",
+      "fuente": 38
+    },
+    "+021-B2": {
+      "p": [],
+      "d": "Dispositivo de protección",
+      "m": "",
+      "t": "MZM100",
+      "c": "936961",
+      "fuente": 38
+    },
+    "+021-B4": {
+      "p": [],
+      "d": "Dispositivo de protección",
+      "m": "",
+      "t": "MZM100",
+      "c": "936961",
+      "fuente": 38
+    },
+    "+022-S1": {
+      "p": [],
+      "d": "Parada",
+      "m": "",
+      "t": "",
+      "c": "",
+      "fuente": 39
+    },
+    "+022-S2": {
+      "p": [],
+      "d": "Arranque",
+      "m": "",
+      "t": "",
+      "c": "",
+      "fuente": 39
+    },
+    "+022-S3": {
+      "p": [],
+      "d": "Rearme",
+      "m": "",
+      "t": "",
+      "c": "",
+      "fuente": 39
+    },
+    "+022-S4": {
+      "p": [],
+      "d": "Avance paso a paso",
+      "m": "",
+      "t": "",
+      "c": "906708",
+      "fuente": 39
+    },
+    "+150-B1": {
+      "p": [],
+      "d": "Control de expulsión · vía 1",
+      "m": "",
+      "t": "",
+      "c": "909952",
+      "fuente": 64
+    },
+    "+150-B2": {
+      "p": [],
+      "d": "Control de expulsión · vía 2",
+      "m": "",
+      "t": "",
+      "c": "909952",
+      "fuente": 64
+    },
+    "+150-B3": {
+      "p": [],
+      "d": "Control de expulsión · vía 3",
+      "m": "",
+      "t": "",
+      "c": "909952",
+      "fuente": 64
+    },
+    "+150-B4": {
+      "p": [],
+      "d": "Control de expulsión · vía 4",
+      "m": "",
+      "t": "",
+      "c": "909952",
+      "fuente": 64
+    },
+    "+150-B5": {
+      "p": [],
+      "d": "Control de expulsión · vía 5",
+      "m": "",
+      "t": "",
+      "c": "909952",
+      "fuente": 64
+    },
+    "+021-K1": {
+      "p": [],
+      "d": "Relé de protección",
+      "m": "",
+      "t": "",
+      "c": "922720",
+      "fuente": 37
+    },
+    "+021-K2": {
+      "p": [],
+      "d": "Relé de protección",
+      "m": "",
+      "t": "",
+      "c": "922720",
+      "fuente": 37
+    },
+    "+021-K3": {
+      "p": [],
+      "d": "Relé de protección",
+      "m": "",
+      "t": "",
+      "c": "920777",
+      "fuente": 37
+    },
+    "+023-Q1": {
+      "p": [],
+      "d": "Controlador de motor",
+      "m": "Schneider El.",
+      "t": "MC-4 10A",
+      "c": "918481",
+      "fuente": 40
+    },
+    "+023-M1": {
+      "p": [],
+      "d": "Motor principal, servoaccionamiento",
+      "m": "",
+      "t": "",
+      "c": "944797",
+      "fuente": 40
+    },
+    "+080-Q1": {
+      "p": [],
+      "d": "Controlador de motor",
+      "m": "Schneider El.",
+      "t": "MC-4 3A",
+      "c": "918480",
+      "fuente": 53
+    },
+    "+080-M1": {
+      "p": [],
+      "d": "Avance después del moldeo, servoaccionamiento",
+      "m": "",
+      "t": "",
+      "c": "929005",
+      "fuente": 53
+    },
+    "+082-Q1": {
+      "p": [],
+      "d": "Controlador de motor",
+      "m": "Schneider El.",
+      "t": "MC-4 3A",
+      "c": "918480",
+      "fuente": 55
+    },
+    "+082-M1": {
+      "p": [],
+      "d": "Avance posterior al sellado, servoaccionamiento",
+      "m": "",
+      "t": "",
+      "c": "929005",
+      "fuente": 55
+    },
+    "+024-B1": {
+      "p": [],
+      "d": "Control del aire comprimido",
+      "m": "",
+      "t": "",
+      "c": "927708",
+      "fuente": 41
+    },
+    "+025-B1": {
+      "p": [],
+      "d": "Control de temperatura del armario",
+      "m": "",
+      "t": "40 °C",
+      "c": "912670",
+      "fuente": 42
+    },
+    "+025-P1": {
+      "p": [],
+      "d": "Contador horario",
+      "m": "",
+      "t": "",
+      "c": "",
+      "fuente": 42
+    },
+    "+025-P2": {
+      "p": [],
+      "d": "Zumbador",
+      "m": "",
+      "t": "",
+      "c": "",
+      "fuente": 42
+    },
+    "+025-P3": {
+      "p": [],
+      "d": "Lámpara indicadora azul",
+      "m": "",
+      "t": "",
+      "c": "",
+      "fuente": 43
+    },
+    "+025-P4": {
+      "p": [],
+      "d": "Lámpara indicadora verde",
+      "m": "",
+      "t": "",
+      "c": "",
+      "fuente": 43
+    },
+    "+025-P5": {
+      "p": [],
+      "d": "Lámpara indicadora naranja",
+      "m": "",
+      "t": "",
+      "c": "",
+      "fuente": 43
+    },
+    "+025-P6": {
+      "p": [],
+      "d": "Lámpara indicadora roja",
+      "m": "",
+      "t": "",
+      "c": "",
+      "fuente": 43
+    },
+    "+053-B1": {
+      "p": [],
+      "d": "Desbobinado de la película de moldeo",
+      "m": "",
+      "t": "",
+      "c": "906288",
+      "fuente": 45
+    },
+    "+053-B2": {
+      "p": [],
+      "d": "Control de película de moldeo mínima",
+      "m": "",
+      "t": "",
+      "c": "906288",
+      "fuente": 45
+    },
+    "+053-B3": {
+      "p": [],
+      "d": "Junta de película de moldeo",
+      "m": "",
+      "t": "",
+      "c": "913500",
+      "fuente": 46
+    },
+    "+082-B2": {
+      "p": [],
+      "d": "Detección láser de cavidades",
+      "m": "",
+      "t": "",
+      "c": "926787",
+      "fuente": 56
+    },
+    "+090-B1": {
+      "p": [],
+      "d": "Control de película de cubierta",
+      "m": "",
+      "t": "",
+      "c": "906288",
+      "fuente": 57
+    },
+    "+119-B1.1": {
+      "p": [],
+      "d": "Control de desviación de película",
+      "m": "",
+      "t": "",
+      "c": "906288",
+      "fuente": 61
+    },
+    "+160-B1": {
+      "p": [],
+      "d": "Pala para blíster válido",
+      "m": "",
+      "t": "",
+      "c": "909832",
+      "fuente": 65
+    },
+    "+170-B1": {
+      "p": [],
+      "d": "Arranque de bobinadora de residuos",
+      "m": "",
+      "t": "",
+      "c": "906288",
+      "fuente": 67
+    },
+    "+170-B2": {
+      "p": [],
+      "d": "Parada de bobinadora de residuos",
+      "m": "",
+      "t": "",
+      "c": "906288",
+      "fuente": 67
+    },
+    "+170-B3": {
+      "p": [],
+      "d": "Control de película residual",
+      "m": "",
+      "t": "",
+      "c": "906288",
+      "fuente": 67
+    },
+    "+322-B1": {
+      "p": [],
+      "d": "Tapa de seguridad",
+      "m": "",
+      "t": "",
+      "c": "931505",
+      "fuente": 72
+    },
+    "+330-B1": {
+      "p": [],
+      "d": "Registro de impresión",
+      "m": "",
+      "t": "",
+      "c": "919202",
+      "fuente": 73
+    },
+    "+334-B1": {
+      "p": [],
+      "d": "Presencia de impresión",
+      "m": "",
+      "t": "",
+      "c": "919202",
+      "fuente": 74
+    },
+    "+530-B5": {
+      "p": [],
+      "d": "Alimentación por cepillado",
+      "m": "",
+      "t": "",
+      "c": "923320",
+      "fuente": 77
+    },
+    "+053-F1": {
+      "p": [],
+      "d": "Guardamotor",
+      "m": "",
+      "t": "0,35–0,5 A",
+      "c": "941423",
+      "fuente": 45
+    },
+    "+071-F1": {
+      "p": [],
+      "d": "Guardamotor",
+      "m": "",
+      "t": "1,1–1,6 A",
+      "c": "916803",
+      "fuente": 52
+    },
+    "+170-F1": {
+      "p": [],
+      "d": "Guardamotor",
+      "m": "",
+      "t": "0,35–0,5 A",
+      "c": "941423",
+      "fuente": 67
+    },
+    "+530-F1": {
+      "p": [],
+      "d": "Guardamotor",
+      "m": "",
+      "t": "0,28–0,4 A",
+      "c": "941424",
+      "fuente": 77
+    },
+    "+590-F1": {
+      "p": [],
+      "d": "Guardamotor",
+      "m": "",
+      "t": "0,18–0,25 A",
+      "c": "941426",
+      "fuente": 80
+    },
+    "+053-M1": {
+      "p": [],
+      "d": "Motor · Desbobinadora de la película de moldeo",
+      "m": "",
+      "t": "",
+      "c": "931696",
+      "fuente": 45
+    },
+    "+071-M1": {
+      "p": [],
+      "d": "Motor · ALU, estación de moldeo",
+      "m": "",
+      "t": "0,55 kW",
+      "c": "923407",
+      "fuente": 52
+    },
+    "+170-M1": {
+      "p": [],
+      "d": "Motor · Bobinadora de residuos",
+      "m": "",
+      "t": "0,045 / 0,054 kW",
+      "c": "931696",
+      "fuente": 67
+    },
+    "+530-M1": {
+      "p": [],
+      "d": "Motor · Alimentación por cepillado",
+      "m": "",
+      "t": "0,105 kW",
+      "c": "",
+      "fuente": 77
+    },
+    "+590-M1": {
+      "p": [],
+      "d": "Motor · Cepillo inclinado",
+      "m": "",
+      "t": "44 W",
+      "c": "903090",
+      "fuente": 80
+    },
+    "+053-Q11": {
+      "p": [],
+      "d": "Contactor",
+      "m": "",
+      "t": "3RT2015-2FB41",
+      "c": "941475",
+      "fuente": 45
+    },
+    "+062-Q11": {
+      "p": [],
+      "d": "Contactor",
+      "m": "",
+      "t": "3RT2015-2FB41",
+      "c": "941475",
+      "fuente": 48
+    },
+    "+100-Q11": {
+      "p": [],
+      "d": "Contactor",
+      "m": "",
+      "t": "3RT2015-2FB41",
+      "c": "941475",
+      "fuente": 59
+    },
+    "+170-Q11": {
+      "p": [],
+      "d": "Contactor",
+      "m": "",
+      "t": "3RT2015-2FB41",
+      "c": "941475",
+      "fuente": 67
+    },
+    "+530-Q11": {
+      "p": [],
+      "d": "Contactor",
+      "m": "",
+      "t": "3RT2015-2FB41",
+      "c": "941475",
+      "fuente": 78
+    },
+    "+531-Q11": {
+      "p": [],
+      "d": "Contactor",
+      "m": "",
+      "t": "3RT2015-2FB41",
+      "c": "941475",
+      "fuente": 79
+    },
+    "+590-Q11": {
+      "p": [],
+      "d": "Contactor",
+      "m": "",
+      "t": "3RT2015-2FB41",
+      "c": "941475",
+      "fuente": 80
+    },
+    "+062-Q1": {
+      "p": [],
+      "d": "Conmutación de calentamiento · circuito 1",
+      "m": "",
+      "t": "",
+      "c": "908165",
+      "fuente": 47
+    },
+    "+062-Q2": {
+      "p": [],
+      "d": "Conmutación de calentamiento · circuito 2",
+      "m": "",
+      "t": "",
+      "c": "908165",
+      "fuente": 47
+    },
+    "+062-Q3": {
+      "p": [],
+      "d": "Conmutación de calentamiento · circuito 3",
+      "m": "",
+      "t": "",
+      "c": "908165",
+      "fuente": 47
+    },
+    "+062-Q4": {
+      "p": [],
+      "d": "Conmutación de calentamiento · circuito 4",
+      "m": "",
+      "t": "",
+      "c": "908165",
+      "fuente": 47
+    },
+    "+062-F1": {
+      "p": [],
+      "d": "Protección de calentamiento",
+      "m": "",
+      "t": "Z10A",
+      "c": "",
+      "fuente": 47
+    },
+    "+062-F2": {
+      "p": [],
+      "d": "Protección de calentamiento",
+      "m": "",
+      "t": "Z10A",
+      "c": "",
+      "fuente": 47
+    },
+    "+090-B3": {
+      "p": [],
+      "d": "Sensor de junta de película de cubierta",
+      "m": "",
+      "t": "VDB 12 B",
+      "c": "930774",
+      "fuente": 57
+    },
+    "+095-A3": {
+      "p": [],
+      "d": "Impresora HAPA",
+      "m": "",
+      "t": "Easy-Flex",
+      "c": "",
+      "fuente": 58
+    },
+    "+100-B1": {
+      "p": [],
+      "d": "Sonda de calentamiento de sellado",
+      "m": "",
+      "t": "",
+      "c": "907298",
+      "fuente": 59
+    },
+    "+100-F3": {
+      "p": [],
+      "d": "Protección térmica de sellado",
+      "m": "",
+      "t": "318 °C",
+      "c": "936891",
+      "fuente": 59
+    },
+    "+100-Q1": {
+      "p": [],
+      "d": "Conmutación de calentamiento de sellado",
+      "m": "",
+      "t": "",
+      "c": "908165",
+      "fuente": 59
+    },
+    "+302-F1": {
+      "p": [],
+      "d": "Protección del control de llenado",
+      "m": "",
+      "t": "K6A",
+      "c": "",
+      "fuente": 68
+    },
+    "+302-K11": {
+      "p": [],
+      "d": "Control de llenado",
+      "m": "",
+      "t": "VisioChrom Micro",
+      "c": "944748",
+      "fuente": 69
+    },
+    "+302-K12": {
+      "p": [],
+      "d": "Relé de luz transmitida",
+      "m": "",
+      "t": "",
+      "c": "",
+      "fuente": 70
+    },
+    "+302-E92": {
+      "p": [],
+      "d": "Luz transmitida con dispositivo de preconexión",
+      "m": "",
+      "t": "1 × 36 W",
+      "c": "929339",
+      "fuente": 70
+    },
+    "+520-Q1": {
+      "p": [],
+      "d": "Convertidor de frecuencia",
+      "m": "Lenze",
+      "t": "8400 StateLine · 0,37 kW",
+      "c": "941561",
+      "fuente": 76,
+      "duda": "En la misma hoja también aparece Q1 con el código 937678. Confirmar variante."
+    },
+    "+520-F1": {
+      "p": [],
+      "d": "Protección del canal vibrador",
+      "m": "",
+      "t": "B6A",
+      "c": "925720",
+      "fuente": 76
+    },
+    "+530-B6": {
+      "p": [],
+      "d": "Alimentación por cepillado",
+      "m": "",
+      "t": "CSS 8-180",
+      "c": "937018",
+      "fuente": 78
+    },
+    "+530-K2": {
+      "p": [],
+      "d": "Relé",
+      "m": "Pilz",
+      "t": "PNOZ s3",
+      "c": "937358",
+      "fuente": 78
+    },
+    "+531-M7": {
+      "p": [],
+      "d": "Motor de alimentación por cepillado",
+      "m": "",
+      "t": "230/400 V · 50/60 Hz",
+      "c": "",
+      "fuente": 79
+    },
+    "+531-F1": {
+      "p": [],
+      "d": "Guardamotor",
+      "m": "",
+      "t": "0,22–0,32 A",
+      "c": "941425",
+      "fuente": 79
+    },
+    "+531-M8": {
+      "p": [],
+      "d": "Motor de alimentación por cepillado",
+      "m": "",
+      "t": "230/400 V · 50/60 Hz",
+      "c": "",
+      "fuente": 79
+    },
+    "+531-F2": {
+      "p": [],
+      "d": "Guardamotor",
+      "m": "",
+      "t": "0,22–0,32 A",
+      "c": "941425",
+      "fuente": 79
+    },
+    "+531-M9": {
+      "p": [],
+      "d": "Motor de alimentación por cepillado",
+      "m": "",
+      "t": "230/400 V · 50/60 Hz",
+      "c": "",
+      "fuente": 79
+    },
+    "+531-F3": {
+      "p": [],
+      "d": "Guardamotor",
+      "m": "",
+      "t": "0,22–0,32 A",
+      "c": "941425",
+      "fuente": 79
+    },
+    "+800-F1": {
+      "p": [],
+      "d": "Protección de aspiración de polvo",
+      "m": "",
+      "t": "K10A",
+      "c": "",
+      "fuente": 81
+    },
+    "+810-F1": {
+      "p": [],
+      "d": "Protección del equipo de refrigeración",
+      "m": "",
+      "t": "K16A",
+      "c": "",
+      "fuente": 82
+    },
+    "+100-F1": {
+      "p": [],
+      "d": "Protección de calentamiento",
+      "m": "",
+      "t": "Z10A",
+      "c": "",
+      "fuente": 59
+    },
+    "+810-M1": {
+      "p": [],
+      "d": "Equipo de refrigeración",
+      "m": "",
+      "t": "400 V AC, 50/60 Hz, 2 kW / 3,5 kVA, máx. 5 A",
+      "c": "944743",
+      "fuente": 82
+    }
+  },
   "plc": [],
   "hilos": {}
 }
