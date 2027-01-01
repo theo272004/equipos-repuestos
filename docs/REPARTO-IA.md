@@ -17,6 +17,7 @@ Carpetas y archivos: todo menos lo que se lista en la sección de ChatGPT.
 - [x] Que la app abra más rápido: el detalle de los reportes llega después y la app queda guardada en el celular (`sw.js`).
 - [x] Guía de formado de la Blister 3: `manuales/blister3/guia/` (manual + reportes, sin fotos de planta).
 - [ ] Confirmar en planta para esa guía: qué sensor y qué reflectivo son los del paso, dónde está la espiga de elevación, referencia del rodamiento lineal, y que un técnico revise los textos.
+- [ ] Sellado de la Blister 3, dentro de la misma guía (en curso).
 - [ ] Guía de formado de GB100, Blister 5, 8 y 9: esperar manuales o fotos. No copiar los valores de la Blister 3.
 - [ ] Guía 3D de la BOSCH GKF 2600: pendientes en `manuales/gkf2600/recorrido/PENDIENTES.md`.
 - [x] Revisar y publicar la segunda entrega de ChatGPT (tareas 5 a 8).
@@ -41,6 +42,14 @@ Segunda entrega, publicada menos la 9, que espera un video:
 - [x] **7. Frases de entrega de turno en inglés** (`docs/ingles/entrega-turno.md`): 30 frases y 3 diálogos cortos, con traducción. Inventados y marcados como ejercicio.
 - [x] **8. Hoja de prueba para el técnico** (`presentacion/prueba-tecnico.html`): una hoja carta para probar la guía 3D junto a la máquina. Por paso: ¿se entiende?, ¿coincide con la máquina?, ¿qué falta? Con espacio para firma y fecha.
 - [ ] **9. Revisión de un video de la máquina** (`docs/revision-video.md`): solo si el dueño del repositorio le pasa el video. Tabla con tiempo, estación, qué se mueve, qué espera y si hay roce. Separar lo que se ve de lo que se supone. El video no se sube.
+
+Tercera entrega. Rama nueva: `chatgpt/tercera-entrega`, creada desde `master` actualizado. Solo estos tres archivos nuevos:
+
+- [ ] **10. Hoja de prueba de la Blister 3** (`presentacion/prueba-blister3.html`): una hoja carta para probar la guía de formado junto a la máquina, con el mismo estilo de `presentacion/prueba-tecnico.html`. QR a https://theo272004.github.io/equipos-repuestos/manuales/blister3/guia/index.html (como SVG dentro del archivo y leído con un lector antes de entregar). Casillas por falla: ¿se entiende?, ¿coincide con la máquina?, ¿qué falta? Abajo, los puntos por confirmar: cuál es el sensor del paso y su reflectivo, dónde está la espiga que levanta el PVC, referencia del rodamiento lineal y número del indicador de altura del túnel. Espacio para firma y fecha.
+- [ ] **11. Inglés de la blistera** (`docs/ingles/blister.md`): 40 palabras y 20 frases de formado y sellado, con traducción y pronunciación sencilla, más 2 diálogos cortos. Nivel A2 a B1. Diálogos inventados y marcados como ejercicio.
+- [ ] **12. Dónde conseguir los manuales que faltan** (`docs/manuales-blisteras.md`): para GB100, Blister 5, Blister 8 y Blister 9. Tomar marca y modelo de la ficha de cada una en la aplicación; si la ficha no lo dice, "por confirmar". Tabla con fabricante, página oficial, contacto público de servicio y qué dato de la placa pide el fabricante. Solo enlaces oficiales y comprobados: no subir PDF ni usar páginas de descargas.
+
+Mientras tanto Claude trabaja en el sellado de la Blister 3, dentro de `manuales/blister3/guia/`: no tocar esa carpeta.
 
 ## Reglas para los dos
 
