@@ -26,6 +26,7 @@ Usa siempre el CLI (`npm run mtto`) o la bóveda `obsidian-mtto/` antes de abrir
   - `assets/js/reportes-ligero-data.js` — Copia sin mensajes ni novedades con la que abre la app. La genera `npm run sync` desde `reportes-data.js`: no editarla a mano. `sw.js` guarda la app en el celular (explicación y apagado dentro del archivo).
   - `assets/js/compras-data.js` — Histórico de requisiciones y órdenes de compra (RE355 / MiPortal).
   - `assets/js/zonas-mtto.js` y `assets/js/abastecimiento.js` — Motor de cobertura por zonas, alertas de stock bajo y consumo regular.
+  - `manuales/electrico/` — Plano vivo: buscador eléctrico de MS235, ML642 y Stick Pack (aparatos, cables, tablero, LED del PLC y revisión paso a paso). `datos/` y `hojas/` salen del PDF con `scripts/extraer-electrico.py`: no editarlos a mano. Formato y enlaces directos en `manuales/electrico/FORMATO.md`.
 - **Exportaciones para Fracttal:**
   - `export-fracttal/activos-y-subequipos.csv`
   - `export-fracttal/repuestos-bom.csv`

@@ -1968,6 +1968,7 @@ const initialMachines = [
         },
         {
           id: "ms235",
+          electrico: "ms235",
           equipoCod: "17334017",
           name: "Ensobradora Schmucker MS235",
           model: "Schmucker MS235",
@@ -4468,6 +4469,7 @@ const initialMachines = [
           // Envasadora de Líquidos #3 de Sede 4 (así la llaman los reportes de turno):
           // llenadora-tapadora de frascos Marchesini ML642, código 125334003.
           id: "eq-125334003",
+          electrico: "ml642",
           equipoCod: "125334003",
           name: "Envasadora de Líquidos #3 · Llenadora-tapadora Marchesini ML642",
           model: "ML642",
@@ -6182,6 +6184,7 @@ const initialMachines = [
         },
         {
           "id": "eq-17334008",
+          "electrico": "stickpack",
           "equipoCod": "17334008",
           "name": "Encelofanadora Stick Pack Líquidos Schmucker MT1100",
           "model": "Schmucker MT1100 (S3240005)",

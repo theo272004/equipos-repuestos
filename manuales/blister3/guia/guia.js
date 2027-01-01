@@ -17,7 +17,7 @@ const visto = (x) => { if (x && !revisado.includes(x)) revisado.push(x); };
 function inicio() {
   revisado = []; document.body.dataset.modo = 'inicio'; $('#donde').textContent = 'Ficha de la Blister 3'; $('#elige').hidden = true; dibujo.muestra({ foco: zona ? 'sTodo' : 'todo' });
   const de = (f, z) => Object.entries(CASOS).filter(([, c]) => c.zona === z && f(c)).map(([id, c]) => boton(c.n, c.s, id + '/1')).join('');
-  panel.innerHTML = `<div class="entra"><h1>¿Qué está pasando?</h1><p class="bajo">Blister 3, Uhlmann B 1240</p>
+  panel.innerHTML = `<div class="entra"><h1>¿Qué está pasando?</h1><p class="bajo">Toca lo que está fallando en la Blister 3 y te digo qué revisar, en orden y con el punto marcado.</p>
 <div class="zonas" role="group" aria-label="Estación"><button data-zona="" aria-pressed="${!zona}">Formado</button><button data-zona="s" aria-pressed="${!!zona}">Sellado</button></div>
 <div class="lista">${de((c) => !c.oculto && !c.trabajo && !c.guia, zona)}</div><p class="rotulo">Voy a hacer un trabajo</p><div class="lista">${de((c) => c.trabajo, zona)}</div>
 <p class="rotulo">Quiero entenderla</p><div class="lista">${zona ? boton('Cómo sella', 'Del aluminio al blíster cerrado, en 6 pasos', 'sella/1', 'fuerte') : boton('Cómo forma', 'Del rollo al alvéolo, en 7 pasos', 'funciona/1', 'fuerte')}</div>

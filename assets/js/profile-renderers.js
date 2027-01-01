@@ -59,6 +59,15 @@ function dt(machine, campo) {
           tour.textContent = machine.gemeloLabel;
           document.getElementById("editMachineBtn")?.before(tour);
         }
+        document.getElementById("planoVivoLink")?.remove();
+        if (machine.electrico) {
+          const plano = document.createElement("a");
+          plano.id = "planoVivoLink";
+          plano.className = "ux-btn ux-btn--sm ux-btn--primary";
+          plano.href = `manuales/electrico/index.html#${machine.electrico}`;
+          plano.textContent = "Buscador eléctrico";
+          document.getElementById("editMachineBtn")?.before(plano);
+        }
         const causaTxt = machine.causaCod ? ` · Causa: ${machine.causaCod}${machine.causaDesc ? ` — ${machine.causaDesc}` : ""}` : "";
         detailSubtitle.textContent = `Código: ${codigoEquipo} · ${machine.name} · ${machine.area}${causaTxt}`;
         guideTabs.innerHTML = tabs.map(([id, label], index) =>

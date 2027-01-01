@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Plano vivo · Buscador eléctrico</title>
+<meta name="description" content="Busca un componente, un cable o una falla y míralo marcado en el tablero, en la máquina y en el plano eléctrico.">
+<meta name="theme-color" content="#e6e9e5">
+<link rel="stylesheet" href="electrico.css?v=1">
+</head>
+<body>
+<main>
+  <section id="vista" aria-label="Plano">
+    <div id="lienzo" tabindex="0" aria-label="Hoja del plano. Arrastra para mover y pellizca para acercar."><div id="capa"><img id="hoja" alt=""><svg id="marcas" aria-hidden="true"></svg></div></div>
+    <p id="letrero"></p>
+    <div id="zoom"><button data-z="1.5" aria-label="Acercar">+</button><button data-z=".66" aria-label="Alejar">−</button><button data-z="0" aria-label="Ver la hoja completa">⤢</button></div>
+  </section>
+  <section id="lado">
+    <header>
+      <a id="volver" href="../../index.html">‹ <span>Ficha</span></a>
+      <div id="maquinas" role="group" aria-label="Máquina"></div>
+    </header>
+    <form id="buscar" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Sigla, cable o lo que falla" aria-label="Busca una sigla, un cable o lo que falla"></form>
+    <div id="panel" aria-live="polite"></div>
+  </section>
+</main>
+<script type="module" src="electrico.js?v=1"></script>
+<noscript>Esta herramienta necesita JavaScript.</noscript>
+</body>
+</html>

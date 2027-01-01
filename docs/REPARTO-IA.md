@@ -21,6 +21,10 @@ Carpetas y archivos: todo menos lo que se lista en la sección de ChatGPT.
 - [ ] Confirmar en planta para el sellado: cómo se reconoce la cara buena del PVC que usan, y el punto 10 de la pág. 283 del manual (parece mal traducido).
 - [ ] Guía de formado de GB100, Blister 5, 8 y 9: esperar manuales o fotos. No copiar los valores de la Blister 3.
 - [ ] Guía 3D de la BOSCH GKF 2600: pendientes en `manuales/gkf2600/recorrido/PENDIENTES.md`.
+- [x] Plano vivo, buscador eléctrico de MS235, ML642 y Stick Pack: `manuales/electrico/`.
+- [ ] Que un técnico pruebe el Plano vivo junto al tablero: que las siglas coincidan y que la revisión paso a paso sirva.
+- [ ] Modelo 3D detallado de la Blister 3, al nivel de la guía de la BOSCH.
+- [ ] Sumar al Plano vivo la Blister 3 y la FX30 cuando ChatGPT entregue la transcripción (tareas 13 y 14).
 - [x] Revisar y publicar la segunda entrega de ChatGPT (tareas 5 a 8).
 - [x] La guía 3D muestra el número del paso, para poder llenar la hoja de prueba.
 
@@ -50,7 +54,13 @@ Tercera entrega. Rama nueva: `chatgpt/tercera-entrega`, creada desde `master` ac
 - [x] **11. Inglés de la blistera** (`docs/ingles/blister.md`): 40 palabras y 20 frases de formado y sellado, con traducción y pronunciación sencilla, más 2 diálogos cortos. Nivel A2 a B1. Diálogos inventados y marcados como ejercicio.
 - [x] **12. Dónde conseguir los manuales que faltan** (`docs/manuales-blisteras.md`): para GB100, Blister 5, Blister 8 y Blister 9. Tomar marca y modelo de la ficha de cada una en la aplicación; si la ficha no lo dice, "por confirmar". Tabla con fabricante, página oficial, contacto público de servicio y qué dato de la placa pide el fabricante. Solo enlaces oficiales y comprobados: no subir PDF ni usar páginas de descargas.
 
-`manuales/blister3/guia/` la mantiene Claude: no tocar esa carpeta.
+Cuarta entrega. Rama nueva: `chatgpt/cuarta-entrega`, creada desde `master` actualizado. Leer antes `manuales/electrico/FORMATO.md` y abrir el Plano vivo para ver cómo se usan los datos: https://theo272004.github.io/equipos-repuestos/manuales/electrico/#ms235/KM44.4
+
+- [ ] **13. Plano eléctrico de la Blister 3** (`docs/transcripcion/blister3.json`): está escaneado (`manuales/blister3/B1240-esquema-electrico-0591812.pdf`, 101 páginas) y hay que pasarlo al formato de `FORMATO.md`. Por partes y con un commit por parte: a) `hojas` completas, con título y tipo; b) lista de materiales; c) entradas y salidas del PLC; d) posición de cada sigla en la hoja del tablero; e) posición de las siglas en los circuitos. Los cables (`w`) pueden quedar vacíos. Cada dato se mira en la imagen de la página; lo que no se lea lleva `duda`. Al final, revisar 30 siglas al azar contra el PDF y anotar el resultado en `docs/transcripcion/blister3.md`.
+- [ ] **14. Plano eléctrico de la FX30** (`docs/transcripcion/fx30.json` y `.md`): igual que la 13, con `manuales/fx30/FX30PROSTEP-19021-planos-electricos.pdf` (20 páginas). Empezar por esta si se quiere probar el método: es más corta.
+- [ ] **15. Etiquetas QR para los tableros** (`presentacion/etiquetas-tablero.html`): una hoja carta con 3 etiquetas para recortar, una por máquina (MS235, ML642 y Stick Pack). Cada una con un QR a su tablero, por ejemplo https://theo272004.github.io/equipos-repuestos/manuales/electrico/index.html#ms235/hoja/B00, y la línea "Escanea y busca la sigla". Los QR van como SVG dentro del archivo y leídos con un lector antes de entregar.
+
+`manuales/blister3/guia/` y `manuales/electrico/` las mantiene Claude: no tocar esas carpetas.
 
 ## Reglas para los dos
 
