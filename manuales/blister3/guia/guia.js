@@ -1,6 +1,16 @@
-import { CASOS } from './datos.js?v=2';
-import { crearDibujo } from './dibujo.js?v=2';
-const $ = (q) => document.querySelector(q), panel = $('#panel'), dibujo = crearDibujo($('#dibujo'));
+import { CASOS } from './datos.js?v=3';
+import { crearDibujo } from './dibujo.js?v=3';
+const EQUIV = { maquina: 'todo', vuelta: 'salida', llenado: 'sTodo', impresion: 'sTodo', troquel: 'sAvance', salida2: 'sAvance' }; // el dibujo no tiene esas zonas
+const $ = (q) => document.querySelector(q), panel = $('#panel'), dibujo = vista();
+// La máquina en 3D llega después del texto. Las arandelas siguen en dibujo; sin 3D, también la máquina.
+function vista() {
+  const caja3 = $('#maquina'), plano = $('#dibujo'); let d2, d3, ult = {}, paro = matchMedia('(prefers-reduced-motion:reduce)').matches, sin = false;
+  const pinta = () => { const col = !!ult.arandelas; caja3.hidden = sin || col; plano.hidden = !sin && !col; if (sin || col) { d2 ??= crearDibujo(plano); d2.muestra(EQUIV[ult.foco] ? { ...ult, foco: EQUIV[ult.foco], pieza: '' } : ult); d2.para(paro); } if (!col) { caja3.parentNode.classList.remove('columna'); d3?.muestra(ult); } };
+  const falla = () => { sin = true; d3?.para(true); d3 = null; document.body.classList.remove('carga'); pinta(); };
+  document.body.classList.add('carga'); import('./maquina.js?v=1').then((m) => { d3 = m.crearMaquina(caja3); window.__maq = d3.mira; d3.para(paro); pinta(); document.body.classList.remove('carga'); }).catch((e) => { console.warn(e); falla(); });
+  caja3.addEventListener('sin3d', falla);
+  return { muestra(p) { ult = p; pinta(); }, para(v) { paro = v; d2?.para(v); d3?.para(v); }, parado: () => paro };
+}
 const ic = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const FICHA = '../../../index.html?v=equipo&id=blister3';
@@ -15,13 +25,13 @@ function aviso(t) { const a = $('#aviso'); a.textContent = t; a.classList.add('v
 const visto = (x) => { if (x && !revisado.includes(x)) revisado.push(x); };
 
 function inicio() {
-  revisado = []; document.body.dataset.modo = 'inicio'; $('#donde').textContent = 'Ficha de la Blister 3'; $('#elige').hidden = true; dibujo.muestra({ foco: zona ? 'sTodo' : 'todo' });
+  revisado = []; document.body.dataset.modo = 'inicio'; $('#donde').textContent = 'Ficha de la Blister 3'; $('#elige').hidden = true; dibujo.muestra({ foco: zona ? 'sTodo' : 'todo', inicio: zona || 'f' });
   const de = (f, z) => Object.entries(CASOS).filter(([, c]) => c.zona === z && f(c)).map(([id, c]) => boton(c.n, c.s, id + '/1')).join('');
   panel.innerHTML = `<div class="entra"><h1>¿Qué está pasando?</h1><p class="bajo">Toca lo que está fallando en la Blister 3 y te digo qué revisar, en orden y con el punto marcado.</p>
 <div class="zonas" role="group" aria-label="Estación"><button data-zona="" aria-pressed="${!zona}">Formado</button><button data-zona="s" aria-pressed="${!!zona}">Sellado</button></div>
 <div class="lista">${de((c) => !c.oculto && !c.trabajo && !c.guia, zona)}</div><p class="rotulo">Voy a hacer un trabajo</p><div class="lista">${de((c) => c.trabajo, zona)}</div>
-<p class="rotulo">Quiero entenderla</p><div class="lista">${zona ? boton('Cómo sella', 'Del aluminio al blíster cerrado, en 6 pasos', 'sella/1', 'fuerte') : boton('Cómo forma', 'Del rollo al alvéolo, en 7 pasos', 'funciona/1', 'fuerte')}</div>
-<p class="pie">Sale del manual de la máquina y de los reportes de turno de agosto a diciembre de 2026. El dibujo es un esquema, no está a escala. Solo para la Blister 3.</p></div>`;
+<p class="rotulo">Quiero entenderla</p><div class="lista">${zona ? boton('Cómo sella', 'Del aluminio al blíster cerrado, en 6 pasos', 'sella/1', 'fuerte') : boton('Cómo forma', 'Del rollo al alvéolo, en 7 pasos', 'funciona/1', 'fuerte')}${boton('Recorrer la máquina completa', 'Del rollo al blíster cortado, en 9 paradas', 'recorre/1')}</div>
+<p class="pie">Sale del manual de la máquina y de los reportes de turno de agosto a diciembre de 2026. El 3D sigue las medidas y las figuras del manual; las piezas internas y los movimientos son aproximados. Solo para la Blister 3.</p></div>`;
 }
 
 function paso(id, i) {
@@ -41,7 +51,7 @@ ${p.hist ? `<section class="planta"><b>Ya pasó en esta máquina</b><dl>${p.hist
 }
 
 function final(bien, id, i) {
-  const c = CASOS[id], p = c.pasos[i]; document.body.dataset.modo = 'paso'; $('#donde').textContent = 'Todas las fallas'; $('#elige').hidden = true; dibujo.muestra({ foco: c.zona ? 'sTodo' : 'todo' });
+  const c = CASOS[id], p = c.pasos[i]; document.body.dataset.modo = 'paso'; $('#donde').textContent = 'Todas las fallas'; $('#elige').hidden = true; dibujo.muestra({ foco: c.zona ? 'sTodo' : 'todo', inicio: c.zona || 'f' });
   const antes = revisado.filter((x) => x !== p.hecho), mayus = (s) => s[0].toUpperCase() + s.slice(1);
   const txt = c.trabajo || CASOS[c.padre]?.trabajo ? `Blister 3: ${c.rep}.${p.hecho ? ` Resultado: ${p.hecho}.` : ''} T: ___ min`
     : `Blister 3: llamado por ${c.rep}.${antes.length ? ` Se revisó ${antes.join(', ')}.` : ''} ${bien ? `Se corrigió con: ${p.hecho || '___'}. Valor que quedó: ___. Queda operativa.` : 'No se resolvió. Queda pendiente: ___.'} T: ___ min`;

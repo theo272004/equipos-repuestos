@@ -4453,7 +4453,7 @@ const initialMachines = [
             ]
           },
           documents: [
-            { name: "Guía de formado y sellado: qué hacer si forma mal, filtra, se estira o suena", status: "Para celular · 12 fallas y 9 trabajos paso a paso, con manual e historial", file: "manuales/blister3/guia/index.html", format: "Guía" },
+            { name: "Guía en 3D de formado y sellado: qué hacer si forma mal, filtra, se estira o suena", status: "Para celular · 12 fallas y 9 trabajos paso a paso, con manual e historial", file: "manuales/blister3/guia/index.html", format: "Guía" },
             { name: "Hoja para probar la guía junto a la máquina", status: "Una hoja carta para imprimir, con código QR", file: "presentacion/prueba-blister3.html", format: "Hoja" },
             { name: "Instrucciones de manejo B 1240/0591812 — Versión 01 ES (356 págs.)", status: "Disponible", file: "manuales/blister3/B1240-manual-de-manejo-ES-V01.pdf" },
             { name: "Esquema eléctrico 0591812 (101 hojas, escaneado)", status: "Disponible", file: "manuales/blister3/B1240-esquema-electrico-0591812.pdf" },

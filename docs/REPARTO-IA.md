@@ -23,7 +23,7 @@ Carpetas y archivos: todo menos lo que se lista en la sección de ChatGPT.
 - [ ] Guía 3D de la BOSCH GKF 2600: pendientes en `manuales/gkf2600/recorrido/PENDIENTES.md`.
 - [x] Plano vivo, buscador eléctrico de MS235, ML642 y Stick Pack: `manuales/electrico/`.
 - [ ] Que un técnico pruebe el Plano vivo junto al tablero: que las siglas coincidan y que la revisión paso a paso sirva.
-- [ ] Modelo 3D detallado de la Blister 3, al nivel de la guía de la BOSCH.
+- [x] Modelo 3D detallado de la Blister 3 (`manuales/blister3/guia/maquina.js`, hecho por código, sin archivos de modelo). `dibujo.js` queda para las arandelas y para equipos sin 3D. Falta comparar con la máquina: fondo de la placa, polea y leva, y el camino del aluminio en la impresora.
 - [ ] Sumar al Plano vivo la Blister 3 y la FX30 cuando ChatGPT entregue la transcripción (tareas 13 y 14).
 - [x] Revisar y publicar la segunda entrega de ChatGPT (tareas 5 a 8).
 - [x] La guía 3D muestra el número del paso, para poder llenar la hoja de prueba.

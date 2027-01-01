@@ -227,5 +227,17 @@ export const CASOS = {
     { t: 'Calor arriba, frío abajo', d: 'La plancha de arriba calienta el barniz del aluminio. La de abajo lleva agua para no dañar el alvéolo.', foco: 'sello', pieza: 'sPlanchas', pag: 103 },
     { t: 'Las arandelas aprietan', d: 'Una leva sube la mesa y las arandelas cóncavas dan la presión. Calor, presión y tiempo: si falta uno, filtra.', foco: 'sello', pieza: 'sResortes', pag: 103 },
     { t: 'Se enfría', d: 'Dos placas con agua lo dejan plano y firme. Si la máquina se para, un soplido separa la cinta de la plancha caliente.', foco: 'sFrio', pieza: 'sFrio', pag: 104 },
-    { t: 'Las pinzas lo jalan', d: 'Una agarra y avanza. La otra sostiene mientras la primera se devuelve.', foco: 'sAvance', pieza: 'sAvance', pag: 105, fin: 2 }] }
+    { t: 'Las pinzas lo jalan', d: 'Una agarra y avanza. La otra sostiene mientras la primera se devuelve.', foco: 'sAvance', pieza: 'sAvance', pag: 105, fin: 2 }] },
+
+  // ——— La máquina completa (al final, para no correr los números) ———
+  recorre: { guia: 1, n: 'La máquina completa', pasos: [
+    { t: 'De un rollo a blísteres', d: 'El PVC sale del rollo de la derecha, se forma y va hacia la izquierda. Allá sube, se llena y vuelve por arriba hacia la derecha: se sella y se corta.', foco: 'maquina', pag: 75, pag2: 77 },
+    { t: 'Se forma el alvéolo', d: 'Rollo, túnel caliente y molde. Los alvéolos salen boca abajo de la estación de formado.', foco: 'todo', pag: 77 },
+    { t: 'El PVC da la vuelta', d: 'Al subir quedan boca arriba, listos para llenar. El péndulo blanco mantiene el PVC templado.', foco: 'vuelta', pieza: 'vuelta', pag: 89 },
+    { t: 'Se llenan los alvéolos', d: 'El producto baja de la tolva y vibra hasta la caja. Las paletas y dos cepillos redondos lo van metiendo en los alvéolos.', foco: 'llenado', pieza: 'llenado', pag: 91, pag2: 93 },
+    { t: 'El aluminio se imprime', d: 'La impresora easyFLEX va encima de la máquina. Le pone el texto al aluminio antes del sellado.', nota: 'El manual no muestra el camino del aluminio por dentro de la impresora, por eso aquí no se dibuja.', foco: 'impresion', pieza: 'impresora', pag: 100 },
+    { t: 'Se sella y se enfría', d: 'Plancha caliente arriba, plancha con agua abajo. Después, dos placas lo enfrían y las pinzas lo jalan.', foco: 'sTodo', pieza: 'sPlanchas', pag: 103, pag2: 104 },
+    { t: 'Se perfora', d: 'Aquí se marcan las líneas para partir el blíster con la mano.', foco: 'troquel', pieza: 'perfora', pag: 106 },
+    { t: 'El troquel corta', d: 'Corta los blísteres y los deja en la cinta verde. Lo que sobra sube y se enrolla aparte.', foco: 'troquel', pieza: 'troquel', pag: 108, pag2: 109 },
+    { t: 'Salen los blísteres', d: 'La cinta los lleva a la salida. Una pala saca los malos antes de la siguiente máquina.', foco: 'salida2', pieza: 'salida', pag: 110, pag2: 112, fin: 2 }] }
 };
