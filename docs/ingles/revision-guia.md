@@ -1,0 +1,38 @@
+- **Inicio** · «Me pasó algo» → «Consultar una falla».
+- **Inicio** · «Te digo qué hacer, paso a paso» → «Elige el síntoma y revisa las posibles causas».
+- **Alarmas** · «¿Sale un número en la pantalla?» → «¿Qué código de alarma aparece en la pantalla?».
+- **Control del modelo** · «Desliza para mover la máquina» → «Desliza para avanzar o retroceder en la simulación».
+- **Control del modelo** · «Correr el disco» → «Simular un desfase del disco».
+- **Cómo funciona** · «Una fábrica en una vuelta» → «El recorrido de la cápsula en la torreta».
+- **Cómo funciona** · «Sigue la naranja.» → «Sigue la cápsula de color naranja.»
+- **Alimentación** · «La cápsula cae derecha en su hueco.» → «La cápsula entra en posición vertical en el alojamiento.»
+- **Detección** · «Le preguntan: ¿estás?» → «¿Hay una tapa en el alojamiento?».
+- **Detección** · «Si no hay tapa, la máquina anota cuál falta.» → «El control registra en qué alojamiento falta la tapa.»
+- **Dosificación** · «Se llena de polvo» → «El cuerpo de la cápsula recibe la dosis de polvo».
+- **Rechazo** · «Saca la que quedó mal» → «Expulsión de la cápsula que no se abrió».
+- **Rechazo** · «Las tapas buenas ni se mueven.» → «Las tapas que se separaron del cuerpo permanecen en el segmento superior.»
+- **Cierre** · «Tapa y cuerpo vuelven a quedar en línea.» → «La tapa y el cuerpo vuelven a quedar alineados.»
+- **Salida** · «Sale lista» → «La cápsula cerrada sale por la canaleta».
+- **Salida** · «Cada golpe que ves está calculado con su peso y sus choques.» → «El modelo simula los choques entre las cápsulas y el contacto con la canaleta.»
+- **Limpieza** · «Soplan y aspiran los huecos vacíos.» → «El soplado y la aspiración retiran los restos de los alojamientos vacíos.»
+- **Final del recorrido** · «Eso es todo» → «Fin del ciclo de la cápsula».
+- **Seguridad** · «Primero, tus manos» → «Antes de intervenir, detén y asegura la máquina».
+- **Sincronización** · «Se perdieron los tiempos» → «El disco y los pistones están fuera de sincronía».
+- **Sincronización** · «El disco llega corrido.» → «El orificio del disco queda fuera del eje del pistón.»
+- **Sincronización** · «Una correa floja corre el tiempo.» → «Una correa floja puede alterar la sincronización.»
+- **Alimentación** · «Si el mismo hueco falla vuelta tras vuelta, su pista está tapada.» → «Si el mismo alojamiento queda vacío en cada vuelta, comprueba si su canal de alimentación está obstruido.»
+- **Sensor de nivel** · «Si tiene polvo pegado, cree que está lleno» → «El polvo adherido al sensor puede producir una señal de depósito lleno».
+- **Dosificación** · «Dale aire al disco» → «Comprueba la holgura entre el disco y el anillo».
+- **Rechazo** · «Bota cápsulas buenas» → «La máquina rechaza cápsulas conformes».
+- **Rechazo** · «O se chupa las tapas en la parada 7» → «La aspiración retira tapas que deberían permanecer en el segmento superior».
+- **Cierre** · «La forma de la cápsula ya dice qué ajustar.» → «La forma de la cápsula orienta la revisión del cierre.»
+- **Cierre** · «Todo depende de esta altura» → «Comprueba la altura que alcanza el empujador».
+- **Expulsión** · «¿Cuál es?» → «¿A qué estación corresponde la alarma de expulsión?».
+- **Expulsión** · «Si se mueve bien, es el sensor» → «Si el expulsor se mueve libremente, revisa el sensor y su conexión».
+- **Salida** · «¿Y el sensor?» → «¿Sigue activa la alarma con la canaleta vacía?».
+- **Desmontaje** · «Marca antes de soltar» → «Identifica cada bloque antes de desmontarlo».
+- **Montaje del disco** · «Montar y cuadrar el disco» → «Montar y alinear el disco dosificador».
+- **Montaje del disco** · «¿Cayeron los dos?» → «¿Entraron los dos pasadores hasta el fondo por su propio peso?».
+- **Montaje del disco** · «La altura del disco es la dosis» → «Relación entre la altura del disco y la dosis de polvo».
+- **Montaje de segmentos** · «Encima, la de arriba» → «Coloca el segmento superior sobre el inferior».
+- **Montaje de segmentos** · «Mira que los huecos coincidan» → «Comprueba que los alojamientos de los dos segmentos estén alineados».
