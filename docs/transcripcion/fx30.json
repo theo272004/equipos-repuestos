@@ -167,7 +167,720 @@
       "r": []
     }
   ],
-  "comps": {},
+  "comps": {
+    "D0": {
+      "p": [
+        [
+          18,
+          55,
+          86.0,
+          15,
+          11
+        ]
+      ],
+      "m": "Panasonic",
+      "t": "FPG-PN2AN",
+      "d": "Expansión FP-SIGMA de dos ejes RETX",
+      "c": ""
+    },
+    "D1": {
+      "p": [
+        [
+          18,
+          55,
+          100.3,
+          15,
+          11
+        ]
+      ],
+      "m": "Panasonic",
+      "t": "FPG-C28P2H",
+      "d": "PLC SIGMA 16 entradas y 12 salidas PNP",
+      "c": ""
+    },
+    "D2": {
+      "p": [
+        [
+          18,
+          55,
+          114.6,
+          15,
+          11
+        ]
+      ],
+      "m": "Panasonic",
+      "t": "AFP0RDA4",
+      "d": "Expansión de cuatro salidas analógicas ±10 V",
+      "c": ""
+    },
+    "D3": {
+      "p": [
+        [
+          18,
+          55,
+          128.9,
+          15,
+          11
+        ]
+      ],
+      "m": "Panasonic",
+      "t": "HM504",
+      "d": "Panel de 4,3″",
+      "c": "AIHM504"
+    },
+    "ENC1": {
+      "p": [
+        [
+          18,
+          55,
+          143.1,
+          27,
+          11
+        ]
+      ],
+      "m": "Selet",
+      "t": "SI040BS-2500CL-7CR-6",
+      "d": "Encoder incremental A+B, 2500 impulsos/vuelta, 24 VDC, eje de 6 mm",
+      "c": ""
+    },
+    "FAN": {
+      "p": [
+        [
+          18,
+          55,
+          157.4,
+          21,
+          11
+        ]
+      ],
+      "m": "A.ELECTRIC",
+      "t": "1600AP",
+      "d": "Ventilador externo 130 × 130, 230 V",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "1000AP",
+          "d": "Filtro externo 130 × 130",
+          "m": "A.ELECTRIC",
+          "c": ""
+        }
+      ]
+    },
+    "GD1": {
+      "p": [
+        [
+          18,
+          55,
+          186.0,
+          21,
+          11
+        ]
+      ],
+      "m": "Omron",
+      "t": "S8VK-C06024",
+      "d": "Fuente de alimentación 24 VDC, 2,5 A, 60 W",
+      "c": ""
+    },
+    "KA1": {
+      "p": [
+        [
+          18,
+          55,
+          200.3,
+          21,
+          11
+        ]
+      ],
+      "m": "Omron",
+      "t": "G2RV-SR700-24VDC",
+      "d": "Relé industrial de potencia, 6 mm, con zócalo DIN",
+      "c": ""
+    },
+    "KA2": {
+      "p": [
+        [
+          18,
+          55,
+          214.6,
+          21,
+          11
+        ]
+      ],
+      "m": "Omron",
+      "t": "G2RV-SR700-24VDC",
+      "d": "Relé industrial de potencia, 6 mm, con zócalo DIN",
+      "c": ""
+    },
+    "KA5": {
+      "p": [
+        [
+          18,
+          55,
+          286.0,
+          21,
+          11
+        ]
+      ],
+      "m": "Omron",
+      "t": "G2RV-SR700-24VDC",
+      "d": "Relé industrial de potencia, 6 mm, con zócalo DIN",
+      "c": ""
+    },
+    "KA6": {
+      "p": [
+        [
+          18,
+          55,
+          300.3,
+          21,
+          11
+        ]
+      ],
+      "m": "Omron",
+      "t": "G2RV-SR700-24VDC",
+      "d": "Relé industrial de potencia, 6 mm, con zócalo DIN",
+      "c": ""
+    },
+    "KS1": {
+      "p": [
+        [
+          18,
+          55,
+          343.1,
+          21,
+          11
+        ]
+      ],
+      "m": "Omron",
+      "t": "G2RV-SR700-24VDC",
+      "d": "Relé industrial de potencia, 6 mm, con zócalo DIN",
+      "c": ""
+    },
+    "KS2": {
+      "p": [
+        [
+          18,
+          55,
+          357.4,
+          21,
+          11
+        ]
+      ],
+      "m": "Omron",
+      "t": "G2RV-SR700-24VDC",
+      "d": "Relé industrial de potencia, 6 mm, con zócalo DIN",
+      "c": ""
+    },
+    "KA3": {
+      "p": [
+        [
+          18,
+          55,
+          228.8,
+          21,
+          11
+        ]
+      ],
+      "m": "Omron",
+      "t": "G2R2SNI24DCS",
+      "d": "Relé · Dos contactos conmutados 5 A / 250 VAC",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "P2RF-08E",
+          "d": "Zócalo",
+          "m": "Omron",
+          "c": ""
+        }
+      ]
+    },
+    "KA4": {
+      "p": [
+        [
+          18,
+          55,
+          257.4,
+          21,
+          11
+        ]
+      ],
+      "m": "Omron",
+      "t": "LY2-0 24VDC",
+      "d": "Relé · Dos contactos 10 A / 220 V",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "PTF08A-E",
+          "d": "Zócalo",
+          "m": "Omron",
+          "c": ""
+        }
+      ]
+    },
+    "KE": {
+      "p": [
+        [
+          18,
+          55,
+          314.6,
+          15,
+          11
+        ]
+      ],
+      "m": "Omron",
+      "t": "MY4IN24DC(S)",
+      "d": "Relé · Cuatro contactos conmutados 5 A / 250 VAC",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "PYF14A",
+          "d": "Zócalo",
+          "m": "Omron",
+          "c": ""
+        }
+      ]
+    },
+    "M1": {
+      "p": [
+        [
+          18,
+          55,
+          371.7,
+          15,
+          11
+        ]
+      ],
+      "m": "Panasonic",
+      "t": "MSME082G1U",
+      "d": "Motor A5 750 W, 2,4 Nm, encoder incremental de 20 bits",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "MFECA0020WJD",
+          "d": "Cable de encoder 2 m",
+          "m": "Panasonic",
+          "c": ""
+        },
+        {
+          "t": "MFMCA0020WJD",
+          "d": "Cable de motor 2 m",
+          "m": "Panasonic",
+          "c": ""
+        }
+      ]
+    },
+    "M2": {
+      "p": [
+        [
+          18,
+          55,
+          414.6,
+          15,
+          11
+        ]
+      ],
+      "m": "Panasonic",
+      "t": "MSME042G1U",
+      "d": "Motor A5 400 W, 1,3 Nm, encoder incremental de 20 bits",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "MFECA0020WJD",
+          "d": "Cable de encoder 2 m",
+          "m": "Panasonic",
+          "c": ""
+        },
+        {
+          "t": "MFMCA0020WJD",
+          "d": "Cable de motor 2 m",
+          "m": "Panasonic",
+          "c": ""
+        }
+      ]
+    },
+    "M3": {
+      "p": [
+        [
+          18,
+          55,
+          457.4,
+          15,
+          11
+        ]
+      ],
+      "m": "Panasonic",
+      "t": "MSME022G1U",
+      "d": "Motor A5 200 W, 0,64 Nm, encoder incremental de 20 bits",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "MFMCA0020WJD",
+          "d": "Cable de motor 2 m",
+          "m": "Panasonic",
+          "c": ""
+        },
+        {
+          "t": "MFECA0020WJD",
+          "d": "Cable de encoder 2 m",
+          "m": "Panasonic",
+          "c": ""
+        }
+      ]
+    },
+    "QS1": {
+      "p": [
+        [
+          18,
+          55,
+          500.3,
+          21,
+          11
+        ]
+      ],
+      "m": "Eaton",
+      "t": "P1-32/EA/SVB",
+      "d": "Seccionador tripolar",
+      "c": "81438"
+    },
+    "QU1": {
+      "p": [
+        [
+          18,
+          55,
+          514.5,
+          21,
+          11
+        ]
+      ],
+      "m": "Eaton",
+      "t": "Z-SH/2",
+      "d": "Portafusible 10,3 × 38, 2P",
+      "c": "263878"
+    },
+    "QU2": {
+      "p": [
+        [
+          18,
+          55,
+          528.8,
+          21,
+          11
+        ]
+      ],
+      "m": "Eaton",
+      "t": "Z-SH/2",
+      "d": "Portafusible 10,3 × 38, 2P",
+      "c": "263878"
+    },
+    "QU3": {
+      "p": [
+        [
+          18,
+          55,
+          543.1,
+          21,
+          11
+        ]
+      ],
+      "m": "Eaton",
+      "t": "Z-SH/2",
+      "d": "Portafusible 10,3 × 38, 2P",
+      "c": "263878"
+    },
+    "QU4": {
+      "p": [
+        [
+          18,
+          55,
+          557.4,
+          21,
+          11
+        ]
+      ],
+      "m": "Eaton",
+      "t": "Z-SH/2",
+      "d": "Portafusible 10,3 × 38, 2P",
+      "c": "263878"
+    },
+    "QU5": {
+      "p": [
+        [
+          18,
+          55,
+          571.7,
+          21,
+          11
+        ]
+      ],
+      "m": "Eaton",
+      "t": "Z-SH/2",
+      "d": "Portafusible 10,3 × 38, 2P",
+      "c": "263878"
+    },
+    "QU5.1": {
+      "p": [
+        [
+          18,
+          55,
+          586.0,
+          33,
+          11
+        ]
+      ],
+      "m": "Eaton",
+      "t": "Z-SH/1",
+      "d": "Portafusible 10,3 × 38, 1P",
+      "c": "263876"
+    },
+    "SB0": {
+      "p": [
+        [
+          18,
+          55,
+          600.3,
+          21,
+          11
+        ]
+      ],
+      "m": "Eaton",
+      "t": "M22-PVT",
+      "d": "Pulsador de emergencia con desbloqueo por giro",
+      "c": "263467",
+      "accesorios": [
+        {
+          "t": "M22-A",
+          "d": "Adaptador de fijación frontal",
+          "m": "Eaton",
+          "c": "216374"
+        },
+        {
+          "t": "M22-XBK1",
+          "d": "Etiqueta de emergencia",
+          "m": "Eaton",
+          "c": "216483"
+        },
+        {
+          "t": "M22-K01",
+          "d": "Contacto NC",
+          "m": "Eaton",
+          "c": "216378"
+        }
+      ]
+    },
+    "SERV1": {
+      "p": [
+        [
+          18,
+          55,
+          657.4,
+          33,
+          11
+        ]
+      ],
+      "m": "Panasonic",
+      "t": "MCDHT3520",
+      "d": "Accionamiento A5 750 W monofásico 200 V",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "DV0P4350",
+          "d": "Kit de conectores de señal",
+          "m": "Panasonic",
+          "c": ""
+        }
+      ]
+    },
+    "SERV2": {
+      "p": [
+        [
+          18,
+          55,
+          686.0,
+          33,
+          11
+        ]
+      ],
+      "m": "Panasonic",
+      "t": "MBDHT2510",
+      "d": "Accionamiento A5 400 W monofásico 200 V",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "DV0P4350",
+          "d": "Kit de conectores de señal",
+          "m": "Panasonic",
+          "c": ""
+        }
+      ]
+    },
+    "SERV3": {
+      "p": [
+        [
+          18,
+          55,
+          714.5,
+          33,
+          11
+        ]
+      ],
+      "m": "Panasonic",
+      "t": "MADHT1507NA1",
+      "d": "Accionamiento A5N 200 W RETX monofásico 200 V",
+      "c": ""
+    },
+    "SH1": {
+      "p": [
+        [
+          19,
+          55,
+          86.0,
+          21,
+          11
+        ],
+        [
+          19,
+          55,
+          129,
+          21,
+          11
+        ]
+      ],
+      "m": "Eaton",
+      "t": "M22-DL-B",
+      "d": "Pulsador luminoso azul",
+      "c": "216931",
+      "accesorios": [
+        {
+          "t": "M22-A",
+          "d": "Adaptador de fijación frontal",
+          "m": "Eaton",
+          "c": "216374"
+        },
+        {
+          "t": "M22-K10",
+          "d": "Contacto NA",
+          "m": "Eaton",
+          "c": "216376"
+        },
+        {
+          "t": "M22-LED-B",
+          "d": "LED azul 18–30 V AC/DC",
+          "m": "Eaton",
+          "c": "218057"
+        }
+      ]
+    },
+    "SQ1": {
+      "p": [
+        [
+          19,
+          55,
+          143.1,
+          21,
+          11
+        ]
+      ],
+      "m": "Pizzato",
+      "t": "SR AL40ALK",
+      "d": "Detector magnético de proximidad NA izquierdo",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "SM A01N",
+          "d": "Imán de contacto",
+          "m": "Pizzato",
+          "c": ""
+        },
+        {
+          "t": "7000-08061-2210750",
+          "d": "Cable PUR M8 recto 7,5 m",
+          "m": "Murr",
+          "c": ""
+        }
+      ]
+    },
+    "SQ2": {
+      "p": [
+        [
+          19,
+          55,
+          186.0,
+          21,
+          11
+        ]
+      ],
+      "m": "Pizzato",
+      "t": "SR AD40ALK",
+      "d": "Detector magnético de proximidad NA derecho",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "SM A01N",
+          "d": "Imán de contacto",
+          "m": "Pizzato",
+          "c": ""
+        },
+        {
+          "t": "7000-08061-2210750",
+          "d": "Cable PUR M8 recto 7,5 m",
+          "m": "Murr",
+          "c": ""
+        }
+      ]
+    },
+    "SQ3": {
+      "p": [
+        [
+          19,
+          55,
+          228.8,
+          21,
+          11
+        ]
+      ],
+      "m": "Pizzato",
+      "t": "SR AD40ALK",
+      "d": "Detector magnético de proximidad NA derecho",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "SM A01N",
+          "d": "Imán de contacto",
+          "m": "Pizzato",
+          "c": ""
+        },
+        {
+          "t": "7000-08061-2210750",
+          "d": "Cable PUR M8 recto 7,5 m",
+          "m": "Murr",
+          "c": ""
+        }
+      ]
+    },
+    "X0": {
+      "p": [
+        [
+          19,
+          55,
+          271.7,
+          15,
+          11
+        ]
+      ],
+      "m": "IFM",
+      "t": "IE5338",
+      "d": "Sensor inductivo M8 × 1, 3 mm, PNP, NA",
+      "c": "",
+      "accesorios": [
+        {
+          "t": "7000-08081-2200750",
+          "d": "Cable PUR M8 a 90°, 7,5 m",
+          "m": "Murr",
+          "c": ""
+        }
+      ]
+    }
+  },
   "plc": [],
   "hilos": {}
 }
