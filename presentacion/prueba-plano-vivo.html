@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plano vivo · Prueba junto al tablero</title>
+<style>
+@page { size: letter portrait; margin: 0 }
+* { box-sizing: border-box }
+:root { --ink: #122d2a; --accent: #ad4012; --rule: #9aa9a7 }
+body { margin: 0; background: #e6eae8; color: var(--ink); font: 10.5pt/1.27 Arial, sans-serif }
+main { background: white; width: min(100%, 8.5in); min-height: 10.95in; margin: auto;
+  padding: .43in .53in; display: flex; flex-direction: column; justify-content: space-between; gap: .07in }
+header, .brand, .intro, footer, .line { display: flex; align-items: center; justify-content: space-between }
+header { border-bottom: 1.6pt solid var(--ink); padding-bottom: .08in }
+.brand { gap: .55em; font-size: 14pt; letter-spacing: -.04em; font-weight: bold }
+.brand svg { width: 1.65em; flex: none }
+.tag, h2 { font: bold 10.5pt monospace; letter-spacing: .065em; text-transform: uppercase; color: var(--accent) }
+h1, h2, p { margin: 0 }
+h1 { font-size: 22pt; letter-spacing: -.045em; line-height: 1.1 }
+.intro { gap: .16in }
+.intro p { margin-top: .06in }
+.qr { width: 1.56in; flex: none; color: var(--ink); text-align: center;
+  font-size: 9pt; font-weight: bold; text-decoration: none }
+.qr svg { display: block; width: 100% }
+table { width: 100%; border-collapse: collapse; table-layout: fixed }
+
+.safety { font-size: 11pt; border-left: 3pt solid var(--accent); padding: .04in .09in; background: #f7f1ea }
+.safety strong { display: block }
+.setup, .fields { display: flex; gap: .2in; align-items: center }
+.setup { border-block: 1pt solid var(--ink); padding: .1in 0 }
+.fields { gap: .25in }
+.line { gap: .06in; align-items: baseline; flex: 1 }
+.date { max-width: 2.25in; margin-left: auto }
+input, textarea { font: inherit; color: inherit; background: transparent }
+input[type=text] { min-width: 0; width: 0; flex: 1; border: 0; border-bottom: .8pt solid var(--rule) }
+label { display: inline-flex; gap: .045in; align-items: center; cursor: pointer }
+input[type=radio] { margin: 0; appearance: none; width: .15in; height: .15in; border: 1pt solid currentColor; border-radius: 0; cursor: pointer }
+input[type=radio]:checked { background: var(--ink); box-shadow: inset 0 0 0 2px white }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+col:first-child { width: 37% }
+col:nth-child(2), col:nth-child(3) { width: 15% }
+th, td { border: .7pt solid var(--rule); text-align: center; padding: 0 }
+thead th { padding: .085in .02in; border-block: 1.3pt solid var(--ink); font-size: 10pt; background: #edf0ed }
+thead th:first-child, thead th:last-child, tbody th { text-align: left; padding-left: .09in }
+tbody th { font-size: 10pt; font-weight: 400; line-height: 1.22; padding: .06in .07in; height: 1in }
+tbody th strong { display: block; font-size: 11pt; margin-bottom: .03in }
+.num { color: var(--accent); font: bold 10.5pt monospace; margin-right: .06in }
+.options { display: grid; grid-template-columns: auto auto; justify-content: center; gap: .1in .07in; font-size: 9.5pt }
+.options label:last-child { grid-column: 1/-1; justify-self: center }
+textarea { display: block; width: 100%; height: .93in; border: 0; resize: none; padding: .04in .07in; line-height: 1.35; font-size: 10pt }
+h2 { margin-bottom: .04in }
+footer { border-top: 1pt solid var(--ink); padding-top: .1in; gap: .2in; font-size: 9.5pt }
+footer strong { color: var(--accent); white-space: nowrap }
+@media screen and (max-width: 760px) {
+  main { padding: 5vw; gap: 1rem }
+  header, .intro, .setup, .fields, footer { flex-wrap: wrap; gap: .7rem }
+  .brand { font-size: 1.05rem }
+  h1 { font-size: 1.8rem }
+  .intro p, tbody th, textarea, .options, input { font-size: 1rem }
+  .qr { width: 10rem; margin: auto }
+  .line { flex-basis: 100%; max-width: none }
+  .setup b { width: 100% }
+  input[type=radio] { width: 1.1rem; height: 1.1rem }
+  table, tbody, th { display: block }
+  thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+  tbody tr { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 1rem }
+  tbody th { grid-column: 1/-1; height: auto; padding: .7rem; background: #edf0ed }
+  tbody th strong { font-size: 1.05rem }
+  td { border-top: 0; padding: .55rem .1rem }
+  td::before { display: block; margin-bottom: .35rem; font-weight: bold }
+  td:nth-child(2)::before { content: "¿Coincide?" }
+  td:nth-child(3)::before { content: "¿Se entiende?" }
+  .options { gap: 0 .7rem }
+  label { min-height: 2.5rem }
+  td.note { grid-column: 1/-1; text-align: left; padding: .5rem }
+  td.note::before { content: "¿Qué falta?" }
+}
+@media print {
+  :focus-visible { outline: none }
+  body { background: white }
+  main { width: 100%; print-color-adjust: exact; -webkit-print-color-adjust: exact }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
+        <path d="M18 1 35 10 18 19 1 10Z"/>
+        <path fill="#c74c17" d="m1 18 5-2.7L18 22l12-6.7 5 2.7-17 9Z"/>
+        <path d="m1 26 5-2.7L18 30l12-6.7 5 2.7-17 9Z"/>
+      </svg>
+      Equipos y repuestos
+    </div>
+    <span class="tag">Prueba en tablero</span>
+  </header>
+  <p class="safety"><strong>Con el tablero abierto trabaja solo personal autorizado.</strong>
+    Esta prueba es visual. No manipules cables, bornes ni protecciones.</p>
+  <div class="intro">
+    <div>
+      <h1>Plano vivo · Buscador eléctrico</h1>
+      <p>Escanea el QR, elige el equipo y compara lo que muestra el buscador con lo que ves en el tablero. Usa la misma sigla en las cinco pruebas.</p>
+      <p>Marca una opción por pregunta. <strong>PC significa «por confirmar».</strong> Si falta un dato o no puedes comprobarlo, marca PC y anota el motivo.</p>
+    </div>
+    <a class="qr" href="https://theo272004.github.io/equipos-repuestos/manuales/electrico/index.html" target="_blank" rel="noopener">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 53 53" role="img" aria-label="Código QR del buscador eléctrico Plano vivo" shape-rendering="crispEdges">
+        <rect width="100%" height="100%" fill="white"/>
+        <path fill="black" d="M4 4h7v1h-7zM12 4h1v1h-1zM14 4h2v1h-2zM18 4h1v1h-1zM20 4h3v1h-3zM26 4h1v1h-1zM28 4h2v1h-2zM33 4h2v1h-2zM37 4h1v1h-1zM40 4h1v1h-1zM42 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h2v1h-2zM17 5h4v1h-4zM22 5h1v1h-1zM24 5h2v1h-2zM28 5h3v1h-3zM35 5h1v1h-1zM39 5h1v1h-1zM42 5h1v1h-1zM48 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM14 6h1v1h-1zM17 6h1v1h-1zM20 6h1v1h-1zM24 6h1v1h-1zM26 6h2v1h-2zM29 6h4v1h-4zM37 6h1v1h-1zM39 6h1v1h-1zM42 6h1v1h-1zM44 6h3v1h-3zM48 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM14 7h2v1h-2zM18 7h1v1h-1zM21 7h2v1h-2zM24 7h1v1h-1zM27 7h2v1h-2zM30 7h2v1h-2zM34 7h3v1h-3zM39 7h2v1h-2zM42 7h1v1h-1zM44 7h3v1h-3zM48 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h2v1h-2zM17 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM23 8h8v1h-8zM32 8h3v1h-3zM36 8h1v1h-1zM38 8h3v1h-3zM42 8h1v1h-1zM44 8h3v1h-3zM48 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h3v1h-3zM18 9h7v1h-7zM28 9h1v1h-1zM31 9h1v1h-1zM33 9h1v1h-1zM35 9h3v1h-3zM42 9h1v1h-1zM48 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM36 10h1v1h-1zM38 10h1v1h-1zM40 10h1v1h-1zM42 10h7v1h-7zM14 11h5v1h-5zM20 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM28 11h2v1h-2zM32 11h2v1h-2zM36 11h4v1h-4zM5 12h7v1h-7zM13 12h1v1h-1zM15 12h2v1h-2zM18 12h2v1h-2zM23 12h7v1h-7zM33 12h3v1h-3zM39 12h1v1h-1zM43 12h2v1h-2zM48 12h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM11 13h4v1h-4zM18 13h1v1h-1zM20 13h3v1h-3zM28 13h2v1h-2zM31 13h1v1h-1zM33 13h4v1h-4zM39 13h3v1h-3zM43 13h1v1h-1zM46 13h1v1h-1zM48 13h1v1h-1zM4 14h1v1h-1zM10 14h2v1h-2zM14 14h1v1h-1zM16 14h5v1h-5zM22 14h2v1h-2zM25 14h1v1h-1zM27 14h2v1h-2zM30 14h2v1h-2zM33 14h1v1h-1zM35 14h8v1h-8zM45 14h1v1h-1zM4 15h2v1h-2zM7 15h1v1h-1zM11 15h5v1h-5zM18 15h1v1h-1zM21 15h1v1h-1zM23 15h3v1h-3zM28 15h5v1h-5zM34 15h1v1h-1zM36 15h2v1h-2zM43 15h6v1h-6zM7 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM19 16h1v1h-1zM22 16h2v1h-2zM26 16h5v1h-5zM33 16h3v1h-3zM45 16h1v1h-1zM47 16h2v1h-2zM4 17h2v1h-2zM7 17h1v1h-1zM13 17h5v1h-5zM19 17h1v1h-1zM21 17h2v1h-2zM27 17h1v1h-1zM29 17h1v1h-1zM31 17h5v1h-5zM37 17h1v1h-1zM39 17h2v1h-2zM45 17h1v1h-1zM47 17h2v1h-2zM8 18h1v1h-1zM10 18h2v1h-2zM13 18h2v1h-2zM19 18h1v1h-1zM21 18h2v1h-2zM24 18h2v1h-2zM30 18h1v1h-1zM32 18h1v1h-1zM35 18h1v1h-1zM41 18h2v1h-2zM44 18h1v1h-1zM46 18h1v1h-1zM5 19h1v1h-1zM8 19h1v1h-1zM11 19h2v1h-2zM14 19h3v1h-3zM18 19h2v1h-2zM21 19h1v1h-1zM25 19h1v1h-1zM30 19h1v1h-1zM32 19h1v1h-1zM36 19h4v1h-4zM44 19h5v1h-5zM4 20h3v1h-3zM8 20h1v1h-1zM10 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM17 20h5v1h-5zM23 20h2v1h-2zM26 20h3v1h-3zM31 20h1v1h-1zM33 20h2v1h-2zM37 20h3v1h-3zM41 20h1v1h-1zM47 20h1v1h-1zM4 21h1v1h-1zM8 21h1v1h-1zM12 21h1v1h-1zM14 21h2v1h-2zM19 21h3v1h-3zM25 21h2v1h-2zM32 21h6v1h-6zM40 21h2v1h-2zM44 21h1v1h-1zM48 21h1v1h-1zM5 22h2v1h-2zM8 22h5v1h-5zM15 22h2v1h-2zM18 22h1v1h-1zM21 22h4v1h-4zM30 22h1v1h-1zM32 22h1v1h-1zM37 22h3v1h-3zM41 22h3v1h-3zM46 22h2v1h-2zM4 23h2v1h-2zM7 23h1v1h-1zM14 23h2v1h-2zM17 23h2v1h-2zM20 23h1v1h-1zM25 23h4v1h-4zM34 23h1v1h-1zM36 23h1v1h-1zM40 23h1v1h-1zM44 23h3v1h-3zM6 24h9v1h-9zM17 24h1v1h-1zM19 24h1v1h-1zM23 24h7v1h-7zM31 24h1v1h-1zM33 24h3v1h-3zM38 24h1v1h-1zM40 24h6v1h-6zM47 24h2v1h-2zM6 25h1v1h-1zM8 25h1v1h-1zM12 25h2v1h-2zM17 25h1v1h-1zM20 25h3v1h-3zM24 25h1v1h-1zM28 25h1v1h-1zM34 25h1v1h-1zM40 25h1v1h-1zM44 25h1v1h-1zM48 25h1v1h-1zM4 26h1v1h-1zM6 26h3v1h-3zM10 26h1v1h-1zM12 26h1v1h-1zM15 26h6v1h-6zM22 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h2v1h-2zM31 26h1v1h-1zM33 26h3v1h-3zM37 26h4v1h-4zM42 26h1v1h-1zM44 26h1v1h-1zM46 26h2v1h-2zM5 27h2v1h-2zM8 27h1v1h-1zM12 27h5v1h-5zM22 27h3v1h-3zM28 27h1v1h-1zM30 27h3v1h-3zM35 27h3v1h-3zM39 27h2v1h-2zM44 27h3v1h-3zM48 27h1v1h-1zM4 28h1v1h-1zM6 28h8v1h-8zM17 28h1v1h-1zM19 28h3v1h-3zM23 28h8v1h-8zM34 28h2v1h-2zM37 28h1v1h-1zM40 28h6v1h-6zM47 28h2v1h-2zM4 29h1v1h-1zM7 29h2v1h-2zM12 29h1v1h-1zM16 29h1v1h-1zM20 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1zM31 29h1v1h-1zM33 29h4v1h-4zM39 29h1v1h-1zM41 29h2v1h-2zM46 29h1v1h-1zM48 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM8 30h5v1h-5zM16 30h1v1h-1zM18 30h2v1h-2zM21 30h3v1h-3zM26 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM35 30h6v1h-6zM44 30h1v1h-1zM47 30h1v1h-1zM5 31h1v1h-1zM11 31h5v1h-5zM20 31h2v1h-2zM23 31h1v1h-1zM25 31h2v1h-2zM28 31h1v1h-1zM32 31h4v1h-4zM37 31h1v1h-1zM39 31h1v1h-1zM42 31h1v1h-1zM44 31h1v1h-1zM46 31h2v1h-2zM4 32h1v1h-1zM9 32h5v1h-5zM15 32h1v1h-1zM17 32h2v1h-2zM23 32h1v1h-1zM25 32h1v1h-1zM28 32h1v1h-1zM30 32h1v1h-1zM33 32h2v1h-2zM40 32h2v1h-2zM44 32h2v1h-2zM47 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM13 33h1v1h-1zM16 33h1v1h-1zM18 33h1v1h-1zM21 33h1v1h-1zM25 33h1v1h-1zM28 33h3v1h-3zM33 33h3v1h-3zM39 33h2v1h-2zM45 33h1v1h-1zM47 33h2v1h-2zM4 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM14 34h2v1h-2zM17 34h2v1h-2zM21 34h4v1h-4zM26 34h2v1h-2zM29 34h1v1h-1zM37 34h2v1h-2zM40 34h2v1h-2zM45 34h1v1h-1zM47 34h1v1h-1zM4 35h2v1h-2zM7 35h1v1h-1zM9 35h1v1h-1zM15 35h1v1h-1zM18 35h2v1h-2zM23 35h1v1h-1zM27 35h2v1h-2zM30 35h1v1h-1zM32 35h1v1h-1zM34 35h1v1h-1zM36 35h2v1h-2zM39 35h1v1h-1zM41 35h2v1h-2zM45 35h3v1h-3zM4 36h4v1h-4zM9 36h4v1h-4zM16 36h2v1h-2zM19 36h2v1h-2zM23 36h3v1h-3zM30 36h1v1h-1zM38 36h1v1h-1zM41 36h2v1h-2zM44 36h1v1h-1zM47 36h1v1h-1zM4 37h1v1h-1zM7 37h1v1h-1zM9 37h1v1h-1zM11 37h1v1h-1zM15 37h1v1h-1zM17 37h1v1h-1zM19 37h2v1h-2zM23 37h1v1h-1zM25 37h1v1h-1zM28 37h2v1h-2zM33 37h4v1h-4zM39 37h1v1h-1zM43 37h1v1h-1zM45 37h2v1h-2zM48 37h1v1h-1zM8 38h1v1h-1zM10 38h1v1h-1zM12 38h2v1h-2zM15 38h2v1h-2zM18 38h2v1h-2zM21 38h2v1h-2zM28 38h2v1h-2zM35 38h6v1h-6zM43 38h1v1h-1zM46 38h2v1h-2zM5 39h4v1h-4zM12 39h1v1h-1zM14 39h1v1h-1zM16 39h1v1h-1zM18 39h2v1h-2zM22 39h3v1h-3zM26 39h3v1h-3zM31 39h3v1h-3zM35 39h2v1h-2zM38 39h2v1h-2zM43 39h1v1h-1zM45 39h3v1h-3zM4 40h1v1h-1zM7 40h2v1h-2zM10 40h2v1h-2zM13 40h4v1h-4zM24 40h6v1h-6zM31 40h1v1h-1zM34 40h2v1h-2zM37 40h2v1h-2zM40 40h5v1h-5zM48 40h1v1h-1zM12 41h1v1h-1zM14 41h1v1h-1zM17 41h1v1h-1zM19 41h1v1h-1zM22 41h3v1h-3zM28 41h2v1h-2zM31 41h4v1h-4zM36 41h1v1h-1zM38 41h3v1h-3zM44 41h5v1h-5zM4 42h7v1h-7zM12 42h3v1h-3zM17 42h1v1h-1zM19 42h2v1h-2zM22 42h3v1h-3zM26 42h1v1h-1zM28 42h2v1h-2zM31 42h1v1h-1zM35 42h3v1h-3zM40 42h1v1h-1zM42 42h1v1h-1zM44 42h3v1h-3zM4 43h1v1h-1zM10 43h1v1h-1zM12 43h1v1h-1zM14 43h1v1h-1zM17 43h1v1h-1zM19 43h3v1h-3zM23 43h2v1h-2zM28 43h6v1h-6zM35 43h2v1h-2zM38 43h3v1h-3zM44 43h3v1h-3zM48 43h1v1h-1zM4 44h1v1h-1zM6 44h3v1h-3zM10 44h1v1h-1zM12 44h1v1h-1zM15 44h1v1h-1zM18 44h2v1h-2zM22 44h7v1h-7zM30 44h1v1h-1zM35 44h1v1h-1zM38 44h1v1h-1zM40 44h5v1h-5zM4 45h1v1h-1zM6 45h3v1h-3zM10 45h1v1h-1zM12 45h5v1h-5zM25 45h1v1h-1zM30 45h1v1h-1zM33 45h5v1h-5zM44 45h3v1h-3zM4 46h1v1h-1zM6 46h3v1h-3zM10 46h1v1h-1zM12 46h1v1h-1zM14 46h1v1h-1zM16 46h1v1h-1zM18 46h1v1h-1zM20 46h1v1h-1zM22 46h1v1h-1zM24 46h1v1h-1zM26 46h1v1h-1zM29 46h1v1h-1zM35 46h4v1h-4zM40 46h1v1h-1zM46 46h2v1h-2zM4 47h1v1h-1zM10 47h1v1h-1zM12 47h1v1h-1zM14 47h1v1h-1zM17 47h2v1h-2zM20 47h2v1h-2zM24 47h1v1h-1zM26 47h2v1h-2zM31 47h1v1h-1zM33 47h1v1h-1zM35 47h4v1h-4zM40 47h2v1h-2zM43 47h1v1h-1zM45 47h2v1h-2zM4 48h7v1h-7zM13 48h2v1h-2zM16 48h4v1h-4zM21 48h4v1h-4zM26 48h5v1h-5zM32 48h1v1h-1zM35 48h1v1h-1zM39 48h4v1h-4zM47 48h1v1h-1z"/>
+      </svg>
+      Abrir Plano vivo
+    </a>
+  </div>
+  <div class="setup" role="group" aria-label="Datos de la prueba">
+    <b>Equipo</b>
+    <label><input type="radio" name="equipo" value="MS235">MS235</label>
+    <label><input type="radio" name="equipo" value="ML642">ML642</label>
+    <label><input type="radio" name="equipo" value="Stick Pack">Stick Pack</label>
+    <label class="line date">Fecha <input type="text" maxlength="10"></label>
+  </div>
+  <div class="fields">
+    <label class="line">Sigla <input type="text" maxlength="16"></label>
+    <label class="line">Cable <input type="text" maxlength="16"></label>
+    <label class="line">Hoja <input type="text" maxlength="14"></label>
+  </div>
+  <table aria-label="Cinco pruebas del buscador eléctrico">
+    <colgroup><col><col><col><col></colgroup>
+    <thead>
+      <tr><th scope="col">Prueba</th><th scope="col">¿Coincide?</th><th scope="col">¿Se entiende?</th><th scope="col">¿Qué falta?</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><strong><span class="num">01</span>Buscar una sigla</strong>Copia una sigla visible en el tablero. Búscala y comprueba que el resultado identifica el mismo aparato.</th>
+        <td><div class="options" role="group" aria-label="Buscar una sigla · ¿Coincide?">
+          <label><input type="radio" name="p1-0" value="Sí">Sí</label>
+          <label><input type="radio" name="p1-0" value="No">No</label>
+          <label><input type="radio" name="p1-0" value="PC">PC</label>
+        </div></td>
+        <td><div class="options" role="group" aria-label="Buscar una sigla · ¿Se entiende?">
+          <label><input type="radio" name="p1-1" value="Sí">Sí</label>
+          <label><input type="radio" name="p1-1" value="No">No</label>
+          <label><input type="radio" name="p1-1" value="PC">PC</label>
+        </div></td>
+        <td class="note"><textarea maxlength="72" aria-label="Buscar una sigla · ¿Qué falta?"></textarea></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong><span class="num">02</span>Ubicar el aparato</strong>Abre «En el tablero». Compara su posición y los aparatos vecinos con los que tienes a la vista.</th>
+        <td><div class="options" role="group" aria-label="Ubicar el aparato · ¿Coincide?">
+          <label><input type="radio" name="p2-0" value="Sí">Sí</label>
+          <label><input type="radio" name="p2-0" value="No">No</label>
+          <label><input type="radio" name="p2-0" value="PC">PC</label>
+        </div></td>
+        <td><div class="options" role="group" aria-label="Ubicar el aparato · ¿Se entiende?">
+          <label><input type="radio" name="p2-1" value="Sí">Sí</label>
+          <label><input type="radio" name="p2-1" value="No">No</label>
+          <label><input type="radio" name="p2-1" value="PC">PC</label>
+        </div></td>
+        <td class="note"><textarea maxlength="72" aria-label="Ubicar el aparato · ¿Qué falta?"></textarea></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong><span class="num">03</span>Seguir un cable</strong>En «Sus cables», elige un número. Sigue el trazo en el plano y coteja los bornes que puedas ver.</th>
+        <td><div class="options" role="group" aria-label="Seguir un cable · ¿Coincide?">
+          <label><input type="radio" name="p3-0" value="Sí">Sí</label>
+          <label><input type="radio" name="p3-0" value="No">No</label>
+          <label><input type="radio" name="p3-0" value="PC">PC</label>
+        </div></td>
+        <td><div class="options" role="group" aria-label="Seguir un cable · ¿Se entiende?">
+          <label><input type="radio" name="p3-1" value="Sí">Sí</label>
+          <label><input type="radio" name="p3-1" value="No">No</label>
+          <label><input type="radio" name="p3-1" value="PC">PC</label>
+        </div></td>
+        <td class="note"><textarea maxlength="72" aria-label="Seguir un cable · ¿Qué falta?"></textarea></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong><span class="num">04</span>Revisar paso a paso</strong>Abre «Revisar paso a paso». Lee la secuencia sin intervenir el equipo. ¿Reconoces cada punto indicado?</th>
+        <td><div class="options" role="group" aria-label="Revisar paso a paso · ¿Coincide?">
+          <label><input type="radio" name="p4-0" value="Sí">Sí</label>
+          <label><input type="radio" name="p4-0" value="No">No</label>
+          <label><input type="radio" name="p4-0" value="PC">PC</label>
+        </div></td>
+        <td><div class="options" role="group" aria-label="Revisar paso a paso · ¿Se entiende?">
+          <label><input type="radio" name="p4-1" value="Sí">Sí</label>
+          <label><input type="radio" name="p4-1" value="No">No</label>
+          <label><input type="radio" name="p4-1" value="PC">PC</label>
+        </div></td>
+        <td class="note"><textarea maxlength="72" aria-label="Revisar paso a paso · ¿Qué falta?"></textarea></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong><span class="num">05</span>Leer el código del repuesto</strong>En «Para pedirlo», busca «Código del fabricante». Compáralo con la etiqueta visible del aparato.</th>
+        <td><div class="options" role="group" aria-label="Leer el código del repuesto · ¿Coincide?">
+          <label><input type="radio" name="p5-0" value="Sí">Sí</label>
+          <label><input type="radio" name="p5-0" value="No">No</label>
+          <label><input type="radio" name="p5-0" value="PC">PC</label>
+        </div></td>
+        <td><div class="options" role="group" aria-label="Leer el código del repuesto · ¿Se entiende?">
+          <label><input type="radio" name="p5-1" value="Sí">Sí</label>
+          <label><input type="radio" name="p5-1" value="No">No</label>
+          <label><input type="radio" name="p5-1" value="PC">PC</label>
+        </div></td>
+        <td class="note"><textarea maxlength="72" aria-label="Leer el código del repuesto · ¿Qué falta?"></textarea></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="fields">
+    <label class="line">Código del fabricante <input type="text" maxlength="26"></label>
+    <label class="line">Borne o paso por verificar <input type="text" maxlength="18"></label>
+  </div>
+  <footer>
+    <p>Si algo no coincide, anota qué indica el plano y qué ves en el tablero.</p>
+    <strong>Sin datos personales</strong>
+  </footer>
+</main>
+</body>
+</html>
