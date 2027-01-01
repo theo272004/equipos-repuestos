@@ -2,7 +2,7 @@
 
 [Abrir la presentación](https://theo272004.github.io/equipos-repuestos/presentacion/) · [Aplicación](https://theo272004.github.io/equipos-repuestos/) · [Guía 3D](https://theo272004.github.io/equipos-repuestos/manuales/gkf2600/guia/)
 
-Elige un idioma para los tres minutos. Las indicaciones en cursiva son para quien presenta. Antes de empezar, deja abierto un paso de la guía en otra pestaña. Las preguntas van después de la presentación.
+Elige un idioma para los tres minutos. Las indicaciones en cursiva son para quien presenta. Antes de empezar, pasa una vez hasta la lámina 3 para que la máquina 3D quede cargada, y vuelve a la primera. Las preguntas van después de la presentación.
 
 ## 1 · ¿Qué pasó con este equipo? · 0:00–0:35
 
@@ -42,7 +42,7 @@ What work did the team do? We can check the logbook. It has 30 detailed entries 
 
 ## 3 · BOSCH GKF 2600 · 1:25–2:25
 
-*En pantalla grande, señala el modelo de la lámina. En el celular, usa la imagen. Reserva unos 15 segundos para mostrar el paso elegido y volver a la presentación.*
+*En pantalla grande la máquina está en vivo dentro de la lámina: se gira arrastrando y se mueve con la rueda. En el celular sale una imagen. Reserva unos 15 segundos para mostrar el paso.*
 
 **Español**
 
@@ -50,7 +50,7 @@ Pasemos de la descripción a la máquina. Esta es la encapsuladora BOSCH GKF 260
 
 Mientras lo muestro, piensen en dos preguntas. ¿Se entiende lo que dice el paso? ¿Podrían identificar la pieza en la máquina?
 
-*Abre el paso, señala la pieza en el modelo y vuelve a la lámina.*
+*Arrastra para girar la máquina, desliza la rueda y señala los pistones naranjas. Si quieres otro paso, toca «Siguiente» dentro del recuadro.*
 
 Podemos llevar esas mismas preguntas a la planta. Si una explicación deja dudas, anotemos el paso exacto y qué falta para entenderlo.
 
@@ -60,7 +60,7 @@ Let’s look at the machine. This is the BOSCH GKF 2600. It fills capsules. The 
 
 As I show you the step, think about two questions. Is the step clear? Can you find this part on the machine?
 
-*Show the step, point to the part in the model and return to the slide.*
+*Drag to turn the machine, move the wheel and point to the orange pistons. For another step, press “Siguiente” inside the box.*
 
 We can ask the same questions next to the machine. If something is unclear, we can write down the step and say what is missing.
 

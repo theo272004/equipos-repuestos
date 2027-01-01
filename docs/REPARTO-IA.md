@@ -16,7 +16,8 @@ Carpetas y archivos: todo menos lo que se lista en la sección de ChatGPT.
 - [ ] Cargar el reporte del día cuando llegue.
 - [ ] Que la app abra más rápido la primera vez: separar los reportes viejos.
 - [ ] Guía 3D de la BOSCH GKF 2600: pendientes en `manuales/gkf2600/recorrido/PENDIENTES.md`.
-- [ ] Revisar y publicar la segunda entrega de ChatGPT (tareas 5 a 9).
+- [x] Revisar y publicar la segunda entrega de ChatGPT (tareas 5 a 8).
+- [x] La guía 3D muestra el número del paso, para poder llenar la hoja de prueba.
 
 ## ChatGPT
 
@@ -30,12 +31,12 @@ Primera entrega, publicada:
 - [x] **3.** Glosario de inglés.
 - [x] **4.** Revisión de textos de la guía. Se aplicaron 9 de 38: las que quitaban una duda real o una afirmación demasiado segura. El resto se dejó porque la guía habla sencillo a propósito.
 
-Segunda entrega:
+Segunda entrega, publicada menos la 9, que espera un video:
 
-- [ ] **5. Guion para presentar** (`presentacion/guion.md`): qué decir en cada una de las 4 láminas, 3 minutos en total. Español y debajo inglés sencillo (nivel A2 a B1). Al final, 6 preguntas que puede hacer la gerencia, con respuesta corta. Lo que no se sepa, "por confirmar".
-- [ ] **6. Afiche para la máquina** (`presentacion/afiche.html`): una hoja carta para imprimir, con un código QR grande a la guía 3D y tres líneas de uso. El QR va como SVG dentro del archivo y hay que leerlo con un lector antes de entregar.
-- [ ] **7. Frases de entrega de turno en inglés** (`docs/ingles/entrega-turno.md`): 30 frases y 3 diálogos cortos, con traducción. Inventados y marcados como ejercicio.
-- [ ] **8. Hoja de prueba para el técnico** (`presentacion/prueba-tecnico.html`): una hoja carta para probar la guía 3D junto a la máquina. Por paso: ¿se entiende?, ¿coincide con la máquina?, ¿qué falta? Con espacio para firma y fecha.
+- [x] **5. Guion para presentar** (`presentacion/guion.md`): qué decir en cada una de las 4 láminas, 3 minutos en total. Español y debajo inglés sencillo (nivel A2 a B1). Al final, 6 preguntas que puede hacer la gerencia, con respuesta corta. Lo que no se sepa, "por confirmar".
+- [x] **6. Afiche para la máquina** (`presentacion/afiche.html`): una hoja carta para imprimir, con un código QR grande a la guía 3D y tres líneas de uso. El QR va como SVG dentro del archivo y hay que leerlo con un lector antes de entregar.
+- [x] **7. Frases de entrega de turno en inglés** (`docs/ingles/entrega-turno.md`): 30 frases y 3 diálogos cortos, con traducción. Inventados y marcados como ejercicio.
+- [x] **8. Hoja de prueba para el técnico** (`presentacion/prueba-tecnico.html`): una hoja carta para probar la guía 3D junto a la máquina. Por paso: ¿se entiende?, ¿coincide con la máquina?, ¿qué falta? Con espacio para firma y fecha.
 - [ ] **9. Revisión de un video de la máquina** (`docs/revision-video.md`): solo si el dueño del repositorio le pasa el video. Tabla con tiempo, estación, qué se mueve, qué espera y si hay roce. Separar lo que se ve de lo que se supone. El video no se sube.
 
 ## Reglas para los dos

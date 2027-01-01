@@ -1,6 +1,6 @@
-import {crearMaquina} from './maquina.js?v=13'
-import {funciona,casos,montajes} from './pasos.js?v=13'
-import {fotos,paradas,fotoDe} from './fotos.js?v=13'
+import {crearMaquina} from './maquina.js?v=14'
+import {funciona,casos,montajes} from './pasos.js?v=14'
+import {fotos,paradas,fotoDe} from './fotos.js?v=14'
 const $=i=>document.getElementById(i),B=document.body
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
 const libro='<svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg>'
@@ -85,6 +85,7 @@ function pinta(id,i){
  $('previo').disabled=camino.length<2
  // El hilo muestra lo andado y lo que falta por la ruta más corta.
  const faltan=[];if(!p.opciones||id==='funciona'){let k=i,v=0;while(v++<30){const q=pasos[k];const s=q.opciones?null:q.ir?pasos.findIndex(z=>z.id===q.ir):k+1;if(s==null||s>=pasos.length||s<0)break;faltan.push(k=s)}}
+ $('numero').textContent='Paso '+(i+1)
  $('hilo').innerHTML=camino.map(()=>'<i class="ya"></i>').join('')+faltan.map(()=>'<i></i>').join('')
  $('corrido').hidden=!p.desfase&&!p.ajuste;$('corrido').className=p.ajuste?'altura'+(controles[p.ajuste].libre?' libre':''):'';malo=false;{const c=controles[p.ajuste]||{a:'A tiempo',b:'Corrido',dice:'Correr el disco'},[a,b]=$('corrido').querySelectorAll('span');a.textContent=c.a;b.textContent=c.b;$('corrido').querySelector('input').setAttribute('aria-label',c.dice)}
  $('rueda').hidden=!!p.fin&&p.fin!=='funciona'||['entera','panel'].includes(p.vista)||!!p.fuera&&p.modo!=='ciclo'&&!(p.conecta&&p.fijo==null&&p.hasta==null)
