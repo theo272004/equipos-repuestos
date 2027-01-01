@@ -1,11 +1,12 @@
-import { CASOS } from './datos.js?v=1';
-import { crearDibujo } from './dibujo.js?v=1';
+import { CASOS } from './datos.js?v=2';
+import { crearDibujo } from './dibujo.js?v=2';
 const $ = (q) => document.querySelector(q), panel = $('#panel'), dibujo = crearDibujo($('#dibujo'));
 const ic = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const FICHA = '../../../index.html?v=equipo&id=blister3';
 // Cada paso lleva un número fijo para poder decir «estoy en el 34».
 const numero = {}; let n = 0; for (const id in CASOS) CASOS[id].pasos.forEach((_, i) => { numero[`${id}/${i + 1}`] = ++n; });
+let zona; // undefined = formado · 's' = sellado
 let revisado = []; // lo que la persona marcó como revisado en esta visita
 
 const boton = (t, s, a, c = '') => `<button data-ir="${a}" class="${c}"><b>${t}</b><span>${s}</span></button>`;
@@ -14,11 +15,12 @@ function aviso(t) { const a = $('#aviso'); a.textContent = t; a.classList.add('v
 const visto = (x) => { if (x && !revisado.includes(x)) revisado.push(x); };
 
 function inicio() {
-  revisado = []; document.body.dataset.modo = 'inicio'; $('#donde').textContent = 'Ficha de la Blister 3'; $('#elige').hidden = true; dibujo.muestra({ foco: 'todo' });
-  const de = (f) => Object.entries(CASOS).filter(([, c]) => f(c)).map(([id, c]) => boton(c.n, c.s, id + '/1')).join('');
-  panel.innerHTML = `<div class="entra"><h1>¿Qué está pasando en el formado?</h1><p class="bajo">Blister 3, Uhlmann B 1240</p>
-<div class="lista">${de((c) => !c.oculto && !c.trabajo && !c.guia)}</div><p class="rotulo">Voy a hacer un trabajo</p><div class="lista">${de((c) => c.trabajo)}</div>
-<p class="rotulo">Quiero entenderla</p><div class="lista">${boton('Cómo funciona', 'Del rollo al alvéolo, en 7 pasos', 'funciona/1', 'fuerte')}</div>
+  revisado = []; document.body.dataset.modo = 'inicio'; $('#donde').textContent = 'Ficha de la Blister 3'; $('#elige').hidden = true; dibujo.muestra({ foco: zona ? 'sTodo' : 'todo' });
+  const de = (f, z) => Object.entries(CASOS).filter(([, c]) => c.zona === z && f(c)).map(([id, c]) => boton(c.n, c.s, id + '/1')).join('');
+  panel.innerHTML = `<div class="entra"><h1>¿Qué está pasando?</h1><p class="bajo">Blister 3, Uhlmann B 1240</p>
+<div class="zonas" role="group" aria-label="Estación"><button data-zona="" aria-pressed="${!zona}">Formado</button><button data-zona="s" aria-pressed="${!!zona}">Sellado</button></div>
+<div class="lista">${de((c) => !c.oculto && !c.trabajo && !c.guia, zona)}</div><p class="rotulo">Voy a hacer un trabajo</p><div class="lista">${de((c) => c.trabajo, zona)}</div>
+<p class="rotulo">Quiero entenderla</p><div class="lista">${zona ? boton('Cómo sella', 'Del aluminio al blíster cerrado, en 6 pasos', 'sella/1', 'fuerte') : boton('Cómo forma', 'Del rollo al alvéolo, en 7 pasos', 'funciona/1', 'fuerte')}</div>
 <p class="pie">Sale del manual de la máquina y de los reportes de turno de agosto a diciembre de 2026. El dibujo es un esquema, no está a escala. Solo para la Blister 3.</p></div>`;
 }
 
@@ -26,7 +28,7 @@ function paso(id, i) {
   const c = CASOS[id], p = c.pasos[i], ult = i === c.pasos.length - 1, clave = `${id}/${i + 1}`;
   document.body.dataset.modo = 'paso'; $('#donde').textContent = c.padre ? CASOS[c.padre].n : 'Todas las fallas'; dibujo.muestra(p);
   const el = $('#elige'); el.hidden = !p.elige;
-  if (p.elige) el.innerHTML = [['bien', 'Bien'], ['mal', 'Al revés'], ['rota', 'Partida']].map(([v, t]) => `<button data-col="${v}" aria-pressed="${v === p.arandelas}">${t}</button>`).join('');
+  if (p.elige) el.innerHTML = [0, 2, 4].map((k) => p.elige.slice(k, k + 2)).map(([v, t]) => `<button data-col="${v}" aria-pressed="${v === p.arandelas}">${t}</button>`).join('');
   const hojas = [p.pag, p.pag2].filter(Boolean).map((x) => `<button data-hoja="${x}">${ic}Manual, pág. ${x}</button>`).join('') + (p.ir ? `<button data-ir="${p.ir[1]}/1">${p.ir[0]}</button>` : '');
   const ops = (p.opciones || []).map(([t, s, a]) => boton(t, s, a === '>' ? `${id}/${i + 2}` : a[0] === '@' ? a : a + '/1')).join('');
   const previo = `<button class="previo" data-volver aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>`;
@@ -39,13 +41,13 @@ ${p.hist ? `<section class="planta"><b>Ya pasó en esta máquina</b><dl>${p.hist
 }
 
 function final(bien, id, i) {
-  const c = CASOS[id], p = c.pasos[i]; document.body.dataset.modo = 'paso'; $('#donde').textContent = 'Todas las fallas'; $('#elige').hidden = true; dibujo.muestra({ foco: 'todo' });
+  const c = CASOS[id], p = c.pasos[i]; document.body.dataset.modo = 'paso'; $('#donde').textContent = 'Todas las fallas'; $('#elige').hidden = true; dibujo.muestra({ foco: c.zona ? 'sTodo' : 'todo' });
   const antes = revisado.filter((x) => x !== p.hecho), mayus = (s) => s[0].toUpperCase() + s.slice(1);
-  const txt = c.trabajo || c.padre === 'tiempo' ? `Blister 3: ${c.rep}.${p.hecho ? ` Resultado: ${p.hecho}.` : ''} T: ___ min`
+  const txt = c.trabajo || CASOS[c.padre]?.trabajo ? `Blister 3: ${c.rep}.${p.hecho ? ` Resultado: ${p.hecho}.` : ''} T: ___ min`
     : `Blister 3: llamado por ${c.rep}.${antes.length ? ` Se revisó ${antes.join(', ')}.` : ''} ${bien ? `Se corrigió con: ${p.hecho || '___'}. Valor que quedó: ___. Queda operativa.` : 'No se resolvió. Queda pendiente: ___.'} T: ___ min`;
   panel.innerHTML = `<div class="entra"><h2 tabindex="-1">${bien ? 'Listo. Déjalo escrito' : 'Hasta aquí llega la guía'}</h2><p>${bien ? 'Así el próximo turno lo resuelve más rápido. Completa los espacios y cópialo.' : 'Avisa al líder con lo que ya revisaste. Eso ahorra repetir todo.'}</p>
 <textarea aria-label="Texto para el reporte">${esc(mayus(txt))}</textarea><div class="paginas"><button data-copiar>Copiar texto</button><a href="../../../reporte.html">Abrir el reporte</a></div>
-${bien ? '' : `<p class="rotulo">Lo que más ha aparecido al final</p><div class="lista">${boton('Revisar las arandelas', 'Partidas o mal puestas', 'arandelas/1')}${boton('Ver si está a tiempo', 'La marca del punto cero', 'tiempo/1')}</div>`}</div>
+${bien ? '' : `<p class="rotulo">Lo que más ha aparecido al final</p><div class="lista">${boton('Revisar las arandelas', 'Partidas o mal puestas', c.zona ? 'arandelasSello/1' : 'arandelas/1')}${boton('Ver si está a tiempo', 'La marca del punto cero', c.zona ? 'tiempoSello/1' : 'tiempo/1')}</div>`}</div>
 <nav><button class="previo" data-volver aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="sigue" data-ir="">Ver las fallas</button></nav>`;
 }
 
@@ -55,14 +57,16 @@ panel.addEventListener('scroll', asoma, { passive: true }); addEventListener('re
 
 function ruta() {
   const [id, k, f] = decodeURIComponent(location.hash.slice(1)).split('/'), c = Object.hasOwn(CASOS, id) && CASOS[id], i = Math.trunc(+k) - 1;
+  if (c) zona = c.zona;
   if (!c) { if (id) history.replaceState(null, '', location.pathname); inicio(); }
   else if (!c.pasos[i]) { location.replace(`#${id}/1`); return; }
   else if (c.rep && (f === 'listo' || f === 'pendiente')) final(f === 'listo', id, i); else paso(id, i);
-  document.title = (c ? c.n + ' · ' : '') + 'Blister 3 · Guía de formado'; panel.scrollTop = 0; asoma();
+  document.title = (c ? c.n + ' · ' : '') + 'Blister 3 · Guía de formado y sellado'; panel.scrollTop = 0; asoma();
   if (ruta.ya) panel.querySelector('h2,h1')?.focus({ preventScroll: true }); ruta.ya = 1;
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset, aqui = decodeURIComponent(location.hash.slice(1)).split('/');
+  if (d.zona !== undefined) { zona = d.zona || undefined; const y = panel.scrollTop; inicio(); panel.firstElementChild.classList.remove('entra'); panel.scrollTop = y; panel.querySelector(`[data-zona="${d.zona}"]`).focus({ preventScroll: true }); return; }
   if (d.visto !== undefined) visto(CASOS[aqui[0]]?.pasos[aqui[1] - 1]?.hecho);
   if (d.ir !== undefined) { if (d.ir === '@fin') ir(`${aqui[0]}/${aqui[1]}/listo`); else if (d.ir === '@sigue') ir(`${aqui[0]}/${aqui[1]}/pendiente`); else ir(d.ir); }
   else if (d.volver !== undefined) { const [id, k, f] = aqui; if (f) ir(`${id}/${k}`); else if (+k > 1) ir(`${id}/${k - 1}`); else ir(CASOS[id]?.padre ? CASOS[id].padre + '/1' : ''); }
