@@ -1,10 +1,10 @@
 import { es, plano, terminos } from './textos.js?v=2';
-import { TIPOS, clase, ruta } from './revisar.js?v=2';
+import { TIPOS, clase, ruta } from './revisar.js?v=3';
 
 // id: [nombre, fichas en la app, textos propios]. "ej" son ejemplos de búsqueda.
 const MAQ = {
   ms235: ['MS235', ['ms235'], {}], ml642: ['ML642', ['eq-125334003'], {}], stickpack: ['Stick Pack', ['eq-17334008'], {}],
-  blister3: ['Blister 3', ['blister3'], { ej: 'Q11, DI02 05 o DO06277', hojas: 'El número de la sigla es el grupo: +062-Q11 está en las hojas +062.', maq: ['Las tomas de la vía de llenado', 'Qué se conecta en cada una'], nota: 'Plano escaneado: los cables no llevan número y se siguen con la vista. Al PDF le faltan las hojas +1000 (asignación del PLC) y las listas de materiales S_1 y S_2.' }],
+  blister3: ['Blister 3', ['blister3'], { ej: 'Q11, DI02 05, DO06277 o el borne 062.01', hojas: 'El número de la sigla es el grupo: +062-Q11 está en las hojas +062.', maq: ['Las tomas de la vía de llenado', 'Qué se conecta en cada una'], nota: 'Plano escaneado: se pueden tocar las líneas que llegan a un borne con número; las demás se siguen con la vista. Al PDF le faltan las hojas +1000 (asignación del PLC) y las listas de materiales S_1 y S_2.' }],
   fx30: ['FX30', ['eq-16336008', 'eq-16336009'], { ej: 'SERV1, X5 o E1/2', hojas: 'Toca una hoja para verla completa.', nota: 'El fabricante no dibujó el tablero por dentro: los aparatos se ubican en el plano.' }],
 };
 const COLORES = { black: '#1d2729', blue: '#1c6ea4', orange: '#e8791c', yellow: '#7a9a2b', brown: '#7b4a2a', white: '#b9c0bd', grey: '#8b9496', red: '#b3261a', green: '#3b8a4b', violet: '#7a4fa0', pink: '#d77fa1' };
@@ -16,7 +16,7 @@ const datos = {};
 
 /* ───── Datos ───── */
 async function carga(id) {
-  if (!datos[id]) datos[id] = fetch(`datos/${id}.json?v=2`).then((r) => { if (!r.ok) throw Error(r.status); return r.json(); }).then(prepara).catch((e) => { delete datos[id]; throw e; });
+  if (!datos[id]) datos[id] = fetch(`datos/${id}.json?v=3`).then((r) => { if (!r.ok) throw Error(r.status); return r.json(); }).then(prepara).catch((e) => { delete datos[id]; throw e; });
   return datos[id];
 }
 function prepara(d) {
@@ -27,7 +27,7 @@ function prepara(d) {
   for (const e of d.plc) if (e.w) (d.ioHilo ??= {})[e.w] = e;
   const tab = (q) => d.hojas[q[0]].k === 'tablero'; // con varias vistas del tablero, primero la más ampliada
   for (const c of Object.values(d.comps)) if (c.cl) c.p = [...c.p.filter(tab).sort((a, b) => b[3] * b[4] - a[3] * a[4]), ...c.p.filter((q) => !tab(q))];
-  d.sinCable = !Object.keys(d.red).length;
+  d.sinCable = d.plc.every((e) => !e.w); // el plano no da número de cable: solo bornes
   d.ind = Object.entries(d.comps).map(([s, c]) => ({ s, c, a: limpia(s), e: limpia(base(s)), b: plano([s, ...(c.sim || []), ...(c.fns || []).flatMap((f) => [f, es(f)]), c.d, es(c.d), c.m].join(' ')), z: plano([c.t, c.c, ...(c.mas || []).flatMap((m) => [m.t, m.c, m.d])].join(' ')) }));
   return d;
 }
@@ -37,13 +37,14 @@ const esBorne = (s) => base(s).split('-').pop()[0] === 'X' && D.comps[s]?.cl !==
 const llave = (e) => e.led || e.pin || e.direccion;
 const grupo = (s) => { const g = s.match(/^\+\w+(?=-)/)?.[0]; return (g && D.hojas.find((h) => h.n.startsWith(`${g}/`) && h.k === 'circuito')) || null; };
 const tablero = () => { for (const k of ['tablero', 'mando', 'circuito']) { const i = D.hojas.findIndex((h) => h.k === k); if (i > -1) return i; } return 0; };
-const bus = (n) => /^(\d{1,2}|PE.*)$/.test(n) || D.id === 'fx30' && /^(L[+\-12]|24VDC)$/.test(n);
+const bus = (n) => /^(\d{1,2}|PE.*)$/.test(n) || D.id === 'fx30' && /^(L[+\-12]|24VDC)$/.test(n) || D.sinCable && /:(PE|ES|TA|UPS|L-|\d*(L[+\-\d]|N1))/.test(n);
+const corto = (n) => (D.sinCable ? n.split(':').pop() : n);
 const tipoH = (i) => D.hojas[i].k;
 const posiciones = (s, ...k) => (D.comps[s]?.p || []).filter((p) => k.includes(tipoH(p[0])));
 const ES_CIRC = ['circuito', 'libres'];
 const nombreHoja = (i) => { const h = D.hojas[i]; return ['circuito', 'libres'].includes(h.k) ? `Hoja ${h.n}` : { tablero: 'Tablero', maquina: 'Máquina', mando: 'Mandos', plc: 'PLC', bornes: 'Bornes', ayuda: 'Ayuda' }[h.k] || h.n; };
 const funcion = (s) => { const c = D.comps[s]; return es(c?.fn) || es(c?.d) || es(grupo(s)?.t) || ''; };
-const voltaje = (w, n) => /24V/i.test(w?.k || '') || D.id === 'fx30' && /^(L\+|24VDC)$/.test(n) ? '24 V' : /GND/i.test(w?.k || '') || D.id === 'fx30' && n === 'L-' ? '0 V' : '';
+const voltaje = (w, n) => /24V/i.test(w?.k || '') || D.id === 'fx30' && /^(L\+|24VDC)$/.test(n) || D.sinCable && /L\+/.test(n) ? '24 V' : D.id === 'fx30' && /^[12]$/.test(n) ? 'Ethernet' : /GND/i.test(w?.k || '') || D.id === 'fx30' && n === 'L-' || D.sinCable && /:L-/.test(n) ? '0 V' : '';
 const colorDe = (k) => COLORES[(k || '').toLowerCase().match(/[a-z]+/)?.[0]] || '';
 const nat = (a, b) => a.localeCompare(b, 'es', { numeric: true });
 
@@ -120,7 +121,7 @@ const centro = () => { const L = [...dedos.values()], x = L.reduce((a, d) => a +
 function acerca(f, x, y) { const k = Math.min(9, Math.max(entera().k * .8, vista.k * f)), r = k / vista.k; return limita({ k, x: x - (x - vista.x) * r, y: y - (y - vista.y) * r }); }
 lienzo.addEventListener('pointerdown', (e) => { if (!D) return; cancelAnimationFrame(anim); lienzo.setPointerCapture(e.pointerId); if (!dedos.size) arrastre = 0; dedos.set(e.pointerId, { x: e.clientX, y: e.clientY }); previo = centro(); });
 lienzo.addEventListener('pointermove', (e) => {
-  if (!D) return; if (!dedos.has(e.pointerId)) { const t = tocado(e); lienzo.classList.toggle('toca', !!t); lienzo.title = t ? (t.s ? `${t.s} · ${funcion(t.s)}` : t.h ? `Cable ${t.h}` : `Ir a la hoja ${t.ref}`) : ''; return; }
+  if (!D) return; if (!dedos.has(e.pointerId)) { const t = tocado(e); lienzo.classList.toggle('toca', !!t); lienzo.title = t ? (t.s ? `${t.s} · ${funcion(t.s)}` : t.h ? `${D.sinCable ? 'Borne' : 'Cable'} ${t.h}` : `Ir a la hoja ${t.ref}`) : ''; return; }
   dedos.set(e.pointerId, { x: e.clientX, y: e.clientY }); const c = centro(), b = caja(); arrastre += Math.hypot(c.x - previo.x, c.y - previo.y) + Math.abs(c.d - previo.d);
   if (arrastre < 5) return; lienzo.classList.add('mueve');
   vista.x += c.x - previo.x; vista.y += c.y - previo.y; if (c.d && previo.d) vista = acerca(c.d / previo.d, c.x - b.left, c.y - b.top); limita(vista); previo = c; pone();
@@ -175,7 +176,7 @@ function hojas() {
 function hoja(n) {
   const i = D.porHoja[n]; if (i === undefined) return inicio(); const h = D.hojas[i]; muestra(i);
   const L = Object.keys(D.comps).filter((s) => D.comps[s].p.some((p) => p[0] === i)).sort(nat), circ = h.k === 'circuito' || h.k === 'ayuda' || h.k === 'bornes' && MAQ[D.id][2].maq, C = D.hojas.filter((x) => x.k === h.k), j = C.indexOf(h);
-  pinta(`<button class="atras" data-ir="${circ ? 'hojas' : ''}">‹ ${circ ? 'Circuitos' : 'Inicio'}</button><h1>${esc(es(h.t))}</h1><p class="sub">${h.k === 'ayuda' ? `Hoja ${esc(h.n)}. Acércala para leerla.` : circ ? `Hoja ${esc(h.n)}. Toca ${D.sinCable ? '' : 'un cable para seguirlo o '}una sigla para abrirla.` : 'Toca una sigla en el dibujo o búscala aquí.'}</p>
+  pinta(`<button class="atras" data-ir="${circ ? 'hojas' : ''}">‹ ${circ ? 'Circuitos' : 'Inicio'}</button><h1>${esc(es(h.t))}</h1><p class="sub">${h.k === 'ayuda' ? `Hoja ${esc(h.n)}. Acércala para leerla.` : circ ? `Hoja ${esc(h.n)}. Toca ${D.sinCable ? 'una línea que llegue a un borne' : 'un cable para seguirlo'} o una sigla para abrirla.` : 'Toca una sigla en el dibujo o búscala aquí.'}</p>
 ${C.length > 1 ? `<div class="dos">${[[C[j - 1], '‹ Anterior'], [C[j + 1], 'Siguiente ›']].map(([x, t]) => (x ? fila(['hoja', x.n], t, esc(es(x.t))) : '<span></span>')).join('')}</div>` : ''}
 ${h.duda ? `<p class="nota">Por confirmar: ${esc(h.duda)}</p>` : ''}${L.length ? `<h2>${L.length} ${L.length === 1 ? 'aparato' : 'aparatos'} en esta hoja</h2><div class="lista">${L.map((s) => filaS(s)).join('')}</div>` : ''}`);
 }
@@ -192,8 +193,8 @@ ${!fis && lug.length && D.hojas.some((h) => h.k === 'tablero') ? '<p class="nota
 ${k !== 'otro' ? `<button class="ir" data-ir="${esc(dir(s, 'revisar', 'inicio'))}">Revisar paso a paso</button>` : ''}${c.ayuda ? `<div class="lista" style="margin-top:8px">${fila(['hoja', c.ayuda], 'Qué significan sus luces', 'Tabla de errores del fabricante')}</div>` : ''}
 ${io.length ? `<h2>${luces ? 'Su luz en el PLC' : 'Su señal en el PLC'}</h2><div class="lista">${io.map((e) => fila([e.mod, 'led', llave(e)], e.led ? `LED ${e.led} del módulo ${esc(e.mod)}` : `${e.io === 'S' ? 'Salida' : 'Entrada'} ${esc(llave(e))} de ${esc(e.mod)}`, e.led ? `${e.io === 'S' ? 'Salida' : 'Entrada'} ${esc([e.byte, e.bit].filter(Boolean).join('.'))} · pin ${esc(e.pin)} · cable ${esc(e.w)}` : [esc(es(e.d)), e.w && `cable ${esc(e.w)}`, e.simbolo && `símbolo ${esc(e.simbolo)}`].filter(Boolean).join(' · '))).join('')}</div>` : ''}
 ${mod.length ? `<h2>${luces ? 'Qué significa cada LED' : 'Qué llega a cada punto'}</h2><div class="lista">${mod.filter((e) => !libre(e)).map((e) => `<button class="fila" id="led${esc(llave(e))}" data-ir="${esc(D.comps[e.c] ? dir(e.c) : dir('hoja', D.hojas[e.h].n))}"><i>${e.led ? 'LED ' : ''}${esc(llave(e))}</i><span><b>${esc(es(e.d))}</b><small>${[esc(e.c) || `Hoja ${esc(D.hojas[e.h].n)}`, e.w && `cable ${esc(e.w)}`, esc(e.simbolo)].filter(Boolean).join(' · ')}</small></span></button>`).join('')}</div>${mod.some(libre) ? `<p class="nota" style="margin-top:8px">De reserva: ${mod.filter(libre).map((e) => esc(llave(e))).join(', ')}</p>` : ''}` : ''}
-${H.length ? `<h2>Sus cables</h2><div class="fichas">${H.map(({ n, w }) => `<button class="hilo" style="--color:${colorDe(w?.k) || '#8b9496'}" data-ir="${esc(dir('hilo', n))}">${esc(n)}${voltaje(w, n) ? `<small>${voltaje(w, n)}</small>` : ''}</button>`).join('')}</div>` : ''}
-${cerca2.length ? `<h2>Conectado con</h2><div class="fichas">${cerca2.map(chip).join('')}</div>` : ''}
+${H.length ? `<h2>${D.sinCable ? 'Sus bornes' : 'Sus cables'}</h2><div class="fichas">${H.map(({ n, w }) => `<button class="hilo" style="--color:${colorDe(w?.k) || '#8b9496'}" data-ir="${esc(dir('hilo', n))}">${esc(D.sinCable ? n.replace(':', ' · ') : n)}${voltaje(w, n) ? `<small>${voltaje(w, n)}</small>` : ''}</button>`).join('')}</div>` : ''}
+${c.rama ? `<h2>Alimenta a</h2><div class="fichas">${c.rama.map((v) => chip([v])).join('')}</div>` : ''}${cerca2.length ? `<h2>Conectado con</h2><div class="fichas">${cerca2.map(chip).join('')}</div>` : ''}
 ${resto.length ? `<h2>En la misma hoja</h2><div class="fichas">${resto.slice(0, 14).map(chip).join('')}</div>` : ''}
 ${c.d && (!c.cl || c.t || c.c) ? `<h2>Para pedirlo</h2><dl>${[['Qué es', es(c.d)], ['Marca', c.m], ['Referencia', c.t], ['Código del fabricante', c.c]].filter((x) => x[1]).map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>${(c.mas || []).map((x) => `<p class="nota" style="margin-top:8px">Con: ${esc([es(x.d), x.m, x.t, x.c].filter(Boolean).join(' · '))}</p>`).join('')}<button class="ir claro" data-copia="${esc(`${s} ${MAQ[D.id][0]}: ${[es(c.d), pedido(c)].filter(Boolean).join(', ')}`)}">Copiar para pedirlo</button>` : ''}
 ${m && D.porHoja[m[1]] !== undefined ? `<p class="nota">La sigla ya te dice dónde buscar: <b>${esc(s)}</b> es hoja ${esc(m[1])}, columna ${esc(m[2])}.</p>` : ''}${g ? `<h2>Su grupo</h2><div class="lista">${D.hojas.filter((h) => h.k === 'circuito' && h.n.startsWith(`${g.n.split('/')[0]}/`)).map((h) => fila(['hoja', h.n], esc(es(h.t)), '', h.n)).join('')}</div>` : ''}${[c.duda, ...io.map((e) => e.duda)].filter(Boolean).map((t) => `<p class="nota">Por confirmar: ${esc(t)}</p>`).join('')}`);
@@ -201,8 +202,8 @@ ${m && D.porHoja[m[1]] !== undefined ? `<p class="nota">La sigla ya te dice dón
 function hilo(n) {
   const en = verHilo(n, ultimaHoja); ultimaHoja = undefined; if (!en.length) return inicio();
   const R = (D.red[n] || []), io = D.ioHilo?.[n], C = [...new Set([...R.flatMap(([, w]) => w.c), ...(io ? [io.c, io.mod] : [])])].sort(nat), B = [...new Set(R.flatMap(([, w]) => w.b.filter((b) => b[1] === n || !/^\d+$/.test(b[1]) || bus(n)).map((b) => b.join(' : '))))].filter((b) => b.endsWith(` : ${n}`)), k = R.find(([, w]) => w.k)?.[1];
-  const txt = { '24 V': 'Alimentación de 24 V', '0 V': 'Retorno de 0 V' }[voltaje(k, n)] || (n.startsWith('PE') ? 'Cable de tierra' : io ? es(io.d) : /L\d|^[UVW] \(/.test(n) ? 'Cable de fuerza' : 'Cable de señal');
-  pinta(`<h1 class="sigla">Cable ${esc(n)}</h1><p class="grande">${esc(txt)}</p>${k?.k ? `<p class="sub">Color en el plano: ${esc(COLOR(k.k))}</p>` : ''}
+  const txt = { Ethernet: 'Cable de red entre el PLC y el accionamiento', '24 V': 'Alimentación de 24 V', '0 V': 'Retorno de 0 V' }[voltaje(k, n)] || (corto(n).startsWith('PE') ? 'Cable de tierra' : io ? es(io.d) : /L\d|^[UVW] \(/.test(n) ? 'Cable de fuerza' : D.sinCable ? 'Línea que pasa por este borne' : 'Cable de señal');
+  pinta(`<h1 class="sigla">${D.sinCable ? `Borne ${esc(corto(n))}` : `Cable ${esc(n)}`}</h1>${D.sinCable ? `<p class="sub">Regleta ${esc(n.split(':')[0])}</p>` : ''}<p class="grande">${esc(txt)}</p>${k?.k ? `<p class="sub">Color en el plano: ${esc(COLOR(k.k))}</p>` : ''}
 <h2>Aparece en</h2><div class="fichas">${en.map((i) => `<button data-hilo="${esc(n)}" data-h="${i}">${esc(nombreHoja(i))}${tipoH(i) === 'bornes' ? `<small>${esc(D.hojas[i].n.split('-')[0])}</small>` : ''}</button>`).join('')}</div>
 ${C.length ? `<h2>Une estos aparatos</h2><div class="lista">${C.filter((s) => D.comps[s]).slice(0, 40).map((s) => filaS(s)).join('')}</div>` : ''}
 ${B.length ? `<h2>Bornes donde puedes medirlo</h2><div class="fichas">${B.map((b) => `<button data-ir="${esc(dir(b.split(' ')[0]))}">${esc(b)}</button>`).join('')}</div>` : ''}
@@ -210,9 +211,9 @@ ${/^(24|0) V/.test(voltaje(k, n)) || /L\d/.test(n) ? '<p class="nota">Este cable
 }
 const COLOR = (k) => k.replace(/black/i, 'negro').replace(/blue/i, 'azul').replace(/orange/i, 'naranja').replace(/yellow/i, 'amarillo').replace(/green/i, 'verde').replace(/brown/i, 'marrón').replace(/white/i, 'blanco').replace(/gr[ea]y/i, 'gris').replace(/red/i, 'rojo').replace(/24Vdc/i, ' 24 V').replace(/GND/i, ' 0 V').replace(/\//g, ' ').replace(/\s+/g, ' ');
 function revisa(s, id) {
-  const c = D.comps[s], P = ruta(s, { D, c, plc: D.plc, vecinos: vecinos(s).map((v) => v[0]), en: (x, k) => posiciones(x, k).length > 0, pide: pedido(c) }), p = P?.[id]; if (!p) return aparato(s);
+  const c = D.comps[s], P = ruta(s, { D, c, plc: D.plc, vecinos: vecinos(s).map((v) => v[0]), unidos: vecinos(s).filter((v) => v[1] === 2).map((v) => v[0]), en: (x, k) => posiciones(x, k).length > 0, pide: pedido(c) }), p = P?.[id]; if (!p) return aparato(s);
   if (!verPaso(p.ver)) verSigla(s, 'circuito') || verSigla(s, 'tablero');
-  pinta(`<button class="atras" data-ir="${esc(dir(s))}">‹ ${esc(s)} · ${esc(funcion(s))}</button><div class="${p.fin ? 'fin' : ''}"><h1>${esc(p.t)}</h1>${p.d.split('\n').map((t) => `<p class="grande">${esc(t)}</p>`).join('')}</div>
+  pinta(`<button class="atras" data-ir="${esc(dir(s))}">‹ ${esc(s)} · ${esc([c.cl === 'valvula' && 'Electroválvula', funcion(s)].filter(Boolean).join(': '))}</button><div class="${p.fin ? 'fin' : ''}"><h1>${esc(p.t)}</h1>${p.d.split('\n').map((t) => `<p class="grande">${esc(t)}</p>`).join('')}</div>
 <div class="ops">${p.fin ? `<button class="ir" data-ir="${esc(dir(s))}">Ver ${esc(s)}</button><button class="ir claro" data-ir="${esc(dir(s, 'revisar', 'inicio'))}">Empezar otra vez</button>` : p.ops.map(([t, n], i) => `<button class="ir ${id === 'inicio' && !i ? '' : 'claro'}" data-ir="${esc(dir(s, 'revisar', n))}">${esc(t)}</button>`).join('')}</div>`);
 }
 
@@ -230,7 +231,7 @@ function busca(txt) {
   for (const o of D.ind) { let v = o.a === junto ? 120 : o.e === junto ? 115 + (o.c.fn || o.c.d ? 1 : 0) : /\d/.test(junto) && (o.a.startsWith(junto) || o.e.startsWith(junto)) ? 90 - o.a.length : 0;
     if (!v && T.length) { let p = 0; for (const alt of T) { const j = alt.findIndex((a) => new RegExp(`(^|[^a-z0-9])${a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(o.b)); const z = alt[0].length > 2 && o.z.includes(alt[0]); if (j < 0 && !z) { p = 0; break; } p += j === 0 ? 12 : j > 0 ? 8 : 9; } v = p && p + (o.c.fn ? 6 : 0) + (o.c.p.length ? 2 : 0) - ((o.c.cl ? esBorne(o.s) : /^[XW]/.test(o.s)) ? 8 : 0); }
     if (v > 0) R.push([v, 's', o.s]); }
-  for (const n of new Set([...Object.keys(D.hilos), ...Object.keys(D.red)])) if (plano(n) === exacto || junto.length > 1 && limpia(n) === junto) R.push([/^\d{3,}/.test(n) ? 130 : 60, 'h', n]); else if (junto.length > 2 && plano(n).startsWith(exacto)) R.push([20, 'h', n]);
+  for (const n of new Set([...Object.keys(D.hilos), ...Object.keys(D.red)])) if (plano(n) === exacto || junto.length > 1 && (limpia(n) === junto || limpia(corto(n)) === junto)) R.push([/^\d{3,}/.test(n) ? 130 : 60, 'h', n]); else if (junto.length > 2 && (plano(n).startsWith(exacto) || plano(corto(n)).startsWith(exacto))) R.push([20, 'h', n]);
   D.hojas.forEach((h) => { if (h.k !== 'circuito') return; const t = plano(`${h.t} ${es(h.t)}`); if (limpia(h.n) === junto) R.push([100, 'p', h.n]); else if (T.length && T.every((alt) => alt.some((a) => t.includes(a)))) R.push([13, 'p', h.n]); });
   const visto = new Set();
   return R.sort((a, b) => b[0] - a[0] || nat(`${a[2]}`, `${b[2]}`)).filter(([, k, x]) => !visto.has(k + x) && visto.add(k + x));
@@ -238,7 +239,7 @@ function busca(txt) {
 function resultados() {
   const t = q.value.trim(); document.body.classList.toggle('escribe', !!t && document.activeElement === q); if (!t) return pintaRuta(false);
   const R = busca(t), pal = plano(t), marca = (x) => { const i = plano(x).indexOf(pal); return i < 0 || plano(x).length !== x.length ? x : `${x.slice(0, i)}<mark>${x.slice(i, i + pal.length)}</mark>${x.slice(i + pal.length)}`; };
-  pinta(R.length ? `<h2 style="margin-top:0">${R.length > 40 ? 'Más de 40 resultados' : `${R.length} ${R.length === 1 ? 'resultado' : 'resultados'}`} en ${MAQ[D.id][0]}</h2><div class="lista">${R.slice(0, 40).map(([, k, x]) => (k === 's' ? filaS(x, marca) : k === 'e' ? fila([D.plc[x].mod, 'led', llave(D.plc[x])], marca(esc(es(D.plc[x].d))), `${D.plc[x].io === 'S' ? 'Salida' : 'Entrada'} ${esc(llave(D.plc[x]))} de ${esc(D.plc[x].mod)}`, 'PLC') : k === 'h' ? fila(['hilo', x], `Cable ${esc(x)}`, D.ioHilo?.[x] ? esc(es(D.ioHilo[x].d)) : '', 'Cable') : fila(['hoja', x], esc(es(D.hojas[D.porHoja[x]].t)), 'Circuito', `Hoja ${esc(x)}`))).join('')}</div>` : `<h1>No aparece «${esc(t)}»</h1><p class="sub">Prueba con ${esc(MAQ[D.id][2].ej || 'la sigla de la etiqueta (KM44.4), el número del cable (4407)')} o una palabra: puerta, resistencia, motor.</p><button class="ir claro" data-ir="">Ver las fallas</button>`, false);
+  pinta(R.length ? `<h2 style="margin-top:0">${R.length > 40 ? 'Más de 40 resultados' : `${R.length} ${R.length === 1 ? 'resultado' : 'resultados'}`} en ${MAQ[D.id][0]}</h2><div class="lista">${R.slice(0, 40).map(([, k, x]) => (k === 's' ? filaS(x, marca) : k === 'e' ? fila([D.plc[x].mod, 'led', llave(D.plc[x])], marca(esc(es(D.plc[x].d))), `${D.plc[x].io === 'S' ? 'Salida' : 'Entrada'} ${esc(llave(D.plc[x]))} de ${esc(D.plc[x].mod)}`, 'PLC') : k === 'h' ? fila(['hilo', x], `${D.sinCable ? 'Borne' : 'Cable'} ${esc(corto(x))}`, D.ioHilo?.[x] ? esc(es(D.ioHilo[x].d)) : D.sinCable ? `Regleta ${esc(x.split(':')[0])}` : '', D.sinCable ? 'Borne' : 'Cable') : fila(['hoja', x], esc(es(D.hojas[D.porHoja[x]].t)), 'Circuito', `Hoja ${esc(x)}`))).join('')}</div>` : `<h1>No aparece «${esc(t)}»</h1><p class="sub">Prueba con ${esc(MAQ[D.id][2].ej || 'la sigla de la etiqueta (KM44.4), el número del cable (4407)')} o una palabra: puerta, resistencia, motor.</p><button class="ir claro" data-ir="">Ver las fallas</button>`, false);
 }
 q.addEventListener('input', resultados); q.addEventListener('blur', () => setTimeout(() => document.body.classList.remove('escribe'), 120)); q.addEventListener('focus', () => q.value && resultados());
 $('#buscar').addEventListener('submit', (e) => { e.preventDefault(); const b = panel.querySelector('[data-ir]'); if (q.value.trim() && b) b.click(); q.blur(); });
@@ -260,7 +261,7 @@ async function pintaRuta(foco = true) {
   $('#maquina').value = id; $('#volver').href = `../../index.html?v=equipo&id=${MAQ[id][1].includes(desde) ? desde : MAQ[id][1][0]}`;
   try { const d = await carga(id); if (mismo !== pedidoN) return; if (D !== d) hojaAct = -1; D = d; } catch { panel.innerHTML = '<h1>No pude abrir el plano</h1><p class="sub">Revisa la conexión y vuelve a intentar.</p><button class="ir" onclick="location.reload()">Intentar otra vez</button>'; return; }
   if (q.value && (!a || a === 'hilo' || a === 'hoja' || a === 'hojas' || a === 'falla' || D.comps[a]) && foco !== false) q.value = '';
-  const casa = !a; document.body.classList.toggle('home', casa); document.title = `${a && a !== 'hojas' ? `${a === 'hilo' ? `Cable ${b}` : a === 'hoja' ? `Hoja ${b}` : TIPOS[b]?.t || a} · ` : ''}${MAQ[id][0]} · Plano vivo`;
+  const casa = !a; document.body.classList.toggle('home', casa); document.title = `${a && a !== 'hojas' ? `${a === 'hilo' ? `${D.sinCable ? 'Borne' : 'Cable'} ${b}` : a === 'hoja' ? `Hoja ${b}` : TIPOS[b]?.t || a} · ` : ''}${MAQ[id][0]} · Plano vivo`;
   if (casa) inicio(foco); else if (a === 'falla' && TIPOS[b]) falla(b); else if (a === 'hojas') hojas(); else if (a === 'hoja') hoja(b); else if (a === 'hilo') hilo(b);
   else if (D.comps[a]) { if (b === 'revisar') revisa(a, c); else { aparato(a); if (b === 'led') { const f = document.getElementById(`led${c}`); f?.classList.add('activa'); f?.scrollIntoView({ block: 'center' }); } } }
   else { q.value = a; resultados(); }

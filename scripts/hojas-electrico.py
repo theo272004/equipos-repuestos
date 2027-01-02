@@ -64,6 +64,9 @@ def main(mid, imagenes):
         for n, L in d['hilos'].items():
             for p in L: hilos.setdefault(fase(n, d['hojas'][p[0]]['n']), []).append(p)
         d['hilos'] = hilos
+    if mid == 'blister3':  # el número de borne solo es único dentro de su regleta: X1.2a 021.21 → «X1.2:021.21»
+        for h in d['hojas']:
+            for w in h.get('w') or []: w['b'] = [[re.sub(r'(?<=\d)[a-d]$', '', r), n] for r, n in w['b']]; w['n'] = list(dict.fromkeys(f'{r}:{n}' for r, n in w['b'])) or w['n']
     sal = RAIZ / f'manuales/electrico/datos/{mid}.json'
     sal.write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')))
     print(mid, len(d['hojas']), 'hojas', len(d['comps']), 'siglas', sal.stat().st_size // 1024, 'KB')
