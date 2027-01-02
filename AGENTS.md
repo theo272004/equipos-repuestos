@@ -28,6 +28,8 @@ Usa siempre el CLI (`npm run mtto`) o la bóveda `obsidian-mtto/` antes de abrir
   - `assets/js/zonas-mtto.js` y `assets/js/abastecimiento.js` — Motor de cobertura por zonas, alertas de stock bajo y consumo regular.
   - `manuales/electrico/` — Plano vivo: buscador eléctrico de MS235, ML642 y Stick Pack (aparatos, cables, tablero, LED del PLC y revisión paso a paso). `datos/` y `hojas/` salen del PDF con `scripts/extraer-electrico.py`: no editarlos a mano. Formato y enlaces directos en `manuales/electrico/FORMATO.md`.
   - `manuales/repuestos/` — Despiece navegable de Integra320 y Stick Pack: láminas del catálogo con cada código señalado, búsqueda y lista para pedir. `datos/`, `hojas/`, `mini/` y `pasos/` salen del PDF y de `docs/transcripcion/repuestos-*.json` con `scripts/despiece-repuestos.py`: no editarlos a mano. Enlace directo a una pieza: `index.html#integra320/p/CÓDIGO`.
+  - `manuales/integra320/guia/` — Guía 3D de la Integra320, hecha por código (`maquina.js`). `datos.js` tiene las estaciones y la tabla de revisiones; `pasos.js`, los pasos copiados del manual de calibrado. Enlaces: `index.html#est/sella`, `#revisa/600`, `#rev/PÁGINA`.
+  - `manuales/motor3d/` — Motor 3D compartido: `motor.js` (materiales, formas, cámara, letreros) y `sombra.js` (sombras de contacto, también en la Blister 3). Al cambiarlo, subir el `?v=` de quien lo importa.
 - **Exportaciones para Fracttal:**
   - `export-fracttal/activos-y-subequipos.csv`
   - `export-fracttal/repuestos-bom.csv`

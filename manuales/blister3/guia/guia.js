@@ -7,7 +7,7 @@ function vista() {
   const caja3 = $('#maquina'), plano = $('#dibujo'); let d2, d3, ult = {}, paro = matchMedia('(prefers-reduced-motion:reduce)').matches, sin = false;
   const pinta = () => { const col = !!ult.arandelas; caja3.hidden = sin || col; plano.hidden = !sin && !col; if (sin || col) { d2 ??= crearDibujo(plano); d2.muestra(EQUIV[ult.foco] ? { ...ult, foco: EQUIV[ult.foco], pieza: '' } : ult); d2.para(paro); } if (!col) { caja3.parentNode.classList.remove('columna'); d3?.muestra(ult); } };
   const falla = () => { sin = true; d3?.para(true); d3 = null; document.body.classList.remove('carga'); pinta(); };
-  document.body.classList.add('carga'); import('./maquina.js?v=2').then((m) => { d3 = m.crearMaquina(caja3); window.__maq = d3.mira; d3.para(paro); pinta(); document.body.classList.remove('carga'); }).catch((e) => { console.warn(e); falla(); });
+  document.body.classList.add('carga'); import('./maquina.js?v=3').then((m) => { d3 = m.crearMaquina(caja3); window.__maq = d3.mira; d3.para(paro); pinta(); document.body.classList.remove('carga'); }).catch((e) => { console.warn(e); falla(); });
   caja3.addEventListener('sin3d', falla);
   return { muestra(p) { ult = p; pinta(); }, para(v) { paro = v; d2?.para(v); d3?.para(v); }, parado: () => paro };
 }

@@ -5,6 +5,7 @@
 import * as T from 'three';
 import { OrbitControls } from 'orbit';
 import { mergeGeometries, toCreasedNormals } from 'utils';
+import { crearSombra } from '../../motor3d/sombra.js?v=1';
 
 const PI = Math.PI, X = (p) => (p - 960) * .3, Y = (p) => (784 - p) * .3125;
 const YF = 45, YS = 95, ZF = 17, ANCHO = 14, P = 12, NX = 4, NZ = 3, PX = 3, PZ = 4.2, MOLDE = X(782), SELLO = X(788), GIRO = 7000, XTROQ = SELLO + 84;
@@ -106,7 +107,7 @@ const VISTAS = { maquina: [[-6, 92, -6], [500, 196, 60], -36, 14], maquinaS: [[-
 export function crearMaquina(caja3) {
   const lienzo = document.createElement('canvas'); lienzo.setAttribute('aria-label', 'Modelo 3D de la Blister 3. Arrastra para girarla.'); lienzo.setAttribute('role', 'img');
   const ren = new T.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.02; ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFSoftShadowMap; materiales(ren);
+  ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.02; ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFSoftShadowMap; materiales(ren); const sombra = crearSombra(ren);
   caja3.append(lienzo); const marcas = document.createElement('div'); marcas.className = 'marcas3'; caja3.append(marcas); let puestas = [];
   const esc = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, 10, 4000), sol = new T.DirectionalLight('#fff6ea', 2.1); esc.add(sol, sol.target, new T.HemisphereLight('#ffffff', '#8d9694', .55)); sol.castShadow = true; sol.shadow.mapSize.set(1536, 1536); sol.shadow.bias = -.0006; sol.shadow.normalBias = .12;
   const mando = new OrbitControls(cam, lienzo); mando.enableDamping = true; mando.dampingFactor = .09; mando.enablePan = false; mando.maxPolarAngle = 1.72; mando.minPolarAngle = .35; mando.rotateSpeed = .75;
@@ -279,6 +280,12 @@ export function crearMaquina(caja3) {
 
   /* Impresora, pantalla y luces */
   pon('hapa', 'hapa', caja(X(1106) - X(972), 42, 46, 1), (X(1106) + X(972)) / 2, 177, -14); pon('hapa', 'naranja', caja(X(1210) - X(1106), 38, 50, 1), (X(1210) + X(1106)) / 2, 175.5, -12); pon('hapa', 'hapa', caja(27, 21, 2, .6), X(1152), 169, 14); pon('hapa', 'acero', caja(1, 12, 2, .3), X(1115), 169, 15.8); for (let i = 0; i < 9; i++) pon('hapa', 'oscuro', caja(30, .7, .4, .1), X(1030), 160 + i * 1.5, 9); pon('hapa', 'acero', caja(1.6, 9, .6, .3), X(986), 184, 9.2); for (const p of [988, 1040]) pon('hapa', 'alu', rodillo(1.7, 20), X(p), 157.4, 18); pon('hapa', 'hapa', caja(20, 15, 8, .8), X(1186), 165, 20);
+  // Relieve de la impresora (pág. 100): puerta con marco, cierres, rejillas abajo, pantalla propia y rejilla lateral
+  { const c = (X(1210) + X(1106)) / 2, w = X(1210) - X(1106); for (const [a, b, x, y] of [[w - 3, .5, c, 192.6], [w - 3, .5, c, 158.4], [.5, 34.6, c - w / 2 + 1.6, 175.5], [.5, 34.6, c + w / 2 - 1.6, 175.5]]) pon('hapa', 'oscuro', caja(a, b, .4, .1), x, y, 13.1); for (const y of [164, 187]) pon('hapa', 'acero', cil(.8, 5, 14), c - w / 2 + .2, y, 13.6); pon('hapa', 'negro', caja(1.6, 6.4, 1.6, .4), c - w / 2 + 4, 177, 13.6); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) pon('hapa', 'negro', caja(3, .45, .5, .1), c - 11 + i * 4.2, 160 + j * 1, 13.15);
+    pon('hapa', 'acero', eje(1.1, 9, 16), X(1186), 165, 13.5); pon('hapa', 'negro', caja(18, 13, .5, .3), X(1186), 165, 24.1); for (let i = 0; i < 3; i++) pon('hapa', ['verde', 'marca', 'hapa'][i], eje(.8, .7, 16), X(1186) + 6.6, 168.6 - i * 3.6, 24.5);
+    for (let i = 0; i < 12; i++) pon('hapa', 'oscuro', caja(.4, .8, 26, .1), X(972) - .1, 160 + i * 1.9, -12); pon('hapa', 'oscuro', caja(X(1106) - X(972) - 6, .3, 3, .1), (X(1106) + X(972)) / 2, 198.1, 2); pon('hapa', 'acero', caja(X(1106) - X(972) - 2, .5, .4, .1), (X(1106) + X(972)) / 2, 157.6, 9.1); }
+  // Transmisión de la banda de salida por correa dentada (pág. 111)
+  { const x0 = CIN1 - 9, x1 = CIN1 + 6, y = YC - 6, z = ZF - 14.4, rd = (x, r) => { const d = [eje(r, 2, 30)]; for (let i = 0; i < 20; i++) d.push(caja(.4, .5, 2, .08).translate(0, r + .1, 0).rotateZ(i / 20 * 2 * PI)); d.forEach((g) => pon('salida', 'acero', g, x, y, z)); pon('salida', 'oscuro', eje(1, 7, 14), x, y, z + 2.6); }; rd(x0, 3.6); rd(x1, 3.6); for (const k of [-1, 1]) pon('salida', 'negro', caja(x1 - x0, .5, 1.8, .1), (x0 + x1) / 2, y + k * 4.2, z); for (const [x, k] of [[x0, PI / 2], [x1, -PI / 2]]) pon('salida', 'negro', new T.TorusGeometry(4.2, .3, 5, 20, PI).scale(1, 1, 3).rotateZ(k), x, y, z); pon('salida', 'acero', caja(x1 - x0 + 4, 6, 1, .3), (x0 + x1) / 2, y, z + 2); }
   pon('panel', 'alu', caja(42, 37, 5, 1), X(1316), Y(264), 16); pon('panel', 'acero', caja(6, 6, 22, .6), X(1316), Y(264), 4); pon('panel', 'acero', cil(2, 30), X(1316), Y(345), -4); pon('luces', 'oscuro', cil(1.3, 9), X(1262), 176, -8);
   ['#c9302b', '#f0a21a', '#4c9a4f', '#2c5fb0'].forEach((c, i) => { M['luz' + i] = new T.MeshStandardMaterial({ color: c, roughness: .25, emissive: c, emissiveIntensity: i === 2 ? .8 : .12, envMap: M.inox.envMap }); pon('luces', 'luz' + i, cil(2, 4, 24), X(1262), 199 - i * 4.7, -8); pon('luces', 'negro', cil(2.05, .6, 24), X(1262), 196.7 - i * 4.7, -8); });
 
@@ -287,6 +294,7 @@ export function crearMaquina(caja3) {
   decal('sCalF', 7, 5, SELLO, YS + 6.6, ZB + .06, (g, w, h) => { g.fillStyle = '#f2c811'; g.fillRect(0, 0, w, h); g.strokeStyle = '#222'; g.lineWidth = .16; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(1 + i * .5, 4.3 - i * .35); g.bezierCurveTo(3, 3.3 - i * .35, 4, 5 - i * .35, 6 - i * .5, 4.1 - i * .35); g.stroke(); } g.font = '700 1.1px sans-serif'; g.fillStyle = '#222'; g.textAlign = 'center'; g.fillText('CALIENTE', w / 2, 1.6); });
   decal('placa', 42, 7, X(806), Y(560), .14, (g) => { g.fillStyle = '#1a74ad'; g.fillRect(1, 2.6, 3, 3); g.fillRect(5, 2.6, 3, 3); g.save(); g.translate(10.4, 3); g.rotate(PI / 4); g.fillStyle = '#20282b'; g.fillRect(-1.5, -1.5, 3, 3); g.restore(); g.fillStyle = '#1a74ad'; g.fillRect(13, 2.6, 3, 3); g.font = '700 5px sans-serif'; g.fillText('Uhlmann', 18, 5.8); });
   decal('puertas', 26, 9, X(1088), 46, 43.9, (g) => { g.fillStyle = '#1a74ad'; g.font = '700 8px sans-serif'; g.fillText('B 1240', 0, 7); });
+  decal('hapa', 12, 9.4, X(1186) - 2, 165, 24.42, (g, w, h) => { g.fillStyle = '#dfe8ea'; g.fillRect(0, 0, w, h); g.fillStyle = '#3c5a66'; g.fillRect(0, 0, w, 1.8); g.fillStyle = '#8fa6ae'; for (let i = 0; i < 3; i++) g.fillRect(1, 3 + i * 1.9, 7 - i, 1); g.fillStyle = '#4c9a4f'; g.fillRect(9, 3, 2, 4.8); });
   decal('hapa', 28, 8, X(1156), 186.6, 13.1, (g) => { g.fillStyle = '#2b3133'; g.font = 'italic 700 5.4px sans-serif'; g.fillText('easyFLEX', .6, 6, 26.6); });
 
   for (const n in lotes) for (const k in lotes[n]) { const m = new T.Mesh(mergeGeometries(lotes[n][k]), M[k]); m.userData.mat = M[k]; const v = M[k].transparent; m.castShadow = !v; m.receiveShadow = !v; if (v) m.renderOrder = 5; grupo(n).add(m); } for (const n in lotes) delete lotes[n];
@@ -412,10 +420,10 @@ export function crearMaquina(caja3) {
     if (destino) { destino.t = Math.min(1, destino.t + dt / 1100); const k = destino.t < .5 ? 4 * destino.t ** 3 : 1 - (-2 * destino.t + 2) ** 3 / 2; // gira alrededor de la máquina en vez de atravesarla
       esA.setFromVector3(salida.p); esB.setFromVector3(er.copy(destino.p).sub(destino.q)); mando.target.lerpVectors(salida.q, destino.q, k); let g = esB.theta - esA.theta; g -= Math.round(g / 2 / PI) * 2 * PI; cam.position.setFromSphericalCoords(Math.exp(mezcla(Math.log(esA.radius || 1), Math.log(esB.radius), k)), mezcla(esA.phi, esB.phi, k), esA.theta + g * k).add(mando.target); if (destino.t >= 1) destino = null; sucio = 2; cam.lookAt(mando.target); } else mando.update();
     if (!sucio) return; sucio--; const d = cam.position.distanceTo(mando.target); cam.near = Math.max(4, d * .25); cam.far = d * 4 + 400; cam.updateProjectionMatrix();
-    pinta(t0); ren.render(esc, cam);
+    pinta(t0); sombra.pinta(esc, cam, Math.min(9, Math.max(2.2, d * .03)));
     coloca();
     // Si el celular no alcanza, primero baja la nitidez y después las sombras.
-    if (!destino && cru > 42 && cru < 400) lentos++; else if (lentos) lentos -= .25; if (lentos > 24) { lentos = 0; if (baja > .55) { baja -= .22; ren.setPixelRatio(Math.min(2, devicePixelRatio || 1) * baja); ren.setSize(ancho, alto, false); } else if (sol.castShadow) sol.castShadow = false; ren.render(esc, cam); sucio = 2; } // cambiar el tamaño borra el lienzo: se vuelve a dibujar ya mismo
+    if (!destino && cru > 42 && cru < 400) lentos++; else if (lentos) lentos -= .25; if (lentos > 24) { lentos = 0; if (sombra.activa) sombra.suelta(); else if (baja > .55) { baja -= .22; ren.setPixelRatio(Math.min(2, devicePixelRatio || 1) * baja); ren.setSize(ancho, alto, false); } else if (sol.castShadow) sol.castShadow = false; sombra.pinta(esc, cam); sucio = 2; } // cambiar el tamaño borra el lienzo: se vuelve a dibujar ya mismo
   }
   // Prepara de una vez los materiales que aparecen después, para que ningún paso se quede en blanco.
   { const g = new T.Group(); for (const k of ['ambar', 'ambarC', 'ambarD', 'ambarT', 'fantasma']) { const m = new T.Mesh(new T.BoxGeometry(1, 1, 1), M[k]); m.receiveShadow = true; g.add(m, new T.InstancedMesh(m.geometry, M[k], 1)); } esc.add(g); ren.compile(esc, cam); esc.remove(g); }

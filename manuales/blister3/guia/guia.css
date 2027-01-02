@@ -80,5 +80,6 @@ dialog>div{flex:1;overflow:auto}dialog img{display:block;width:100%;min-width:62
  #vista:not(.lejos)>#maquina{-webkit-mask:linear-gradient(#0000,#000 22px),linear-gradient(90deg,#000 calc(100% - 46px),#0000);-webkit-mask-composite:source-in;mask:linear-gradient(#0000,#000 22px),linear-gradient(90deg,#000 calc(100% - 46px),#0000);mask-composite:intersect}
 }
 @media(min-width:900px) and (min-height:521px){#panel{padding:20px 40px 24px 24px;max-width:600px}nav{bottom:-24px;margin-bottom:-24px}h2{font-size:36px}body{font-size:19px}}
+@media(min-width:1100px) and (min-height:521px){[data-modo=inicio]{grid-template-columns:minmax(0,1.9fr) minmax(400px,1fr)}[data-modo=inicio] #panel{padding-left:10px;padding-right:28px}}
 @media(max-width:380px),(orientation:landscape) and (max-width:740px){nav button{padding:0 12px;font-size:16px}h2{font-size:25px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

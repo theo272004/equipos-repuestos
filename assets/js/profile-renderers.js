@@ -51,7 +51,7 @@ function dt(machine, campo) {
 
         detailTitle.textContent = machine.model;
         document.getElementById("capsuleTourLink")?.remove();
-        if (["gkf2600", "blister3"].includes(machine.id) && machine.gemelo) {
+        if (["gkf2600", "blister3", "integra320"].includes(machine.id) && machine.gemelo) {
           const tour = document.createElement("a");
           tour.id = "capsuleTourLink";
           tour.className = "ux-btn ux-btn--sm ux-btn--primary";

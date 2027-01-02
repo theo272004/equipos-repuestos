@@ -3109,6 +3109,8 @@ const initialMachines = [
           id: "integra320",
           equipoCod: "17332004",
           repuestos: "integra320",
+          gemelo: "manuales/integra320/guia/index.html",
+          gemeloLabel: "Ver por dentro en 3D",
           causaCod: "K8",
           causaDesc: "BLISTEADO 1 ULHMAN UPS300 (130699 - Blisteado y empaque)",
           name: "Blistera Marchesini Integra 320",
