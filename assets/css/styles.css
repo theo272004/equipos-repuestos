@@ -3258,10 +3258,6 @@
       /* ================================================================
          GEMELO 3D (pestaña de la ficha: visor de gemelo-ms235.html embebido)
          ================================================================ */
-      #detailView:has([data-profile-tab="gemelo3d"].is-active) #fichaActividad { display: none; }
-      #detailView:has([data-profile-tab="gemelo3d"].is-active) .detail-header { margin-bottom: 4px; padding-bottom: 4px; }
-      #detailView:has([data-profile-tab="gemelo3d"].is-active) .detail-header .eyebrow,
-      #detailView:has([data-profile-tab="gemelo3d"].is-active) #detailSubtitle { display: none; }
       .g3d-shell { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
       .g3d-shell.is-fullscreen { position: fixed; inset: 0; z-index: 9999; background: #f8fafc; padding: 14px; overflow-y: auto; margin: 0; }
       .g3d-badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }

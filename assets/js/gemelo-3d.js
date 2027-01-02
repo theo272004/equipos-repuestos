@@ -109,7 +109,10 @@
     if (btn) btn.click();
   };
 
+  const pagina = (machine) => GEMELOS[getTwinArchetype(machine)]?.pagina || "";
+
   window.GEMELO_3D = {
+    pagina,
     hasGemelo3D,
     getTwinArchetype,
     renderGemelo3DPanel,

@@ -139,7 +139,8 @@
 /* ------------------------------------------ ficha: actividad en planta -- */
 #fichaActividad:empty { display: none; }
 #fichaActividad { margin-bottom: 18px; }
-.fa-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.fa-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.fa-aviso { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-left: 4px; padding: 0 6px; border-radius: 10px; background: var(--warn-t, #fff3d6); color: var(--warn-d); font-size: 12px; font-weight: 700; }
 .fa-kpis button { display: grid; gap: 2px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); color: var(--mute); font: inherit; font-size: 12px; text-align: left; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
 .fa-kpis button:hover { border-color: var(--line-2); background: var(--panel); }
 .fa-kpis b { color: var(--ink); font-size: 20px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
@@ -149,4 +150,4 @@
 .fa-ult button { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; padding: 7px 8px; border: 0; border-radius: 9px; background: none; font: inherit; font-size: 13.5px; text-align: left; cursor: pointer; }
 .fa-ult button:hover { background: var(--panel-2); }
 .fa-ult button > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (max-width: 760px) { .fa-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fa-kpis button:last-child { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .fa-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

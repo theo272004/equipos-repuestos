@@ -18,8 +18,7 @@ function dt(machine, campo) {
         ];
 
         const technicalHighlights = [
-          { label: "Código de equipo", value: codigoEquipo },
-          ...baseSpecs.filter(s => s.label !== "Código de equipo")
+          ...baseSpecs.filter(s => s.label !== "Código de equipo" && s.value && s.value !== "Por registrar")
         ];
 
         // Estandarización unificada de las pestañas para todas las máquinas
@@ -34,12 +33,9 @@ function dt(machine, campo) {
           || (typeof MACHINE_PARTS !== "undefined" && MACHINE_PARTS[machine.id])
           || machine.repuestos;
         const hayGemelo3D = typeof window.GEMELO_3D !== "undefined" && window.GEMELO_3D.hasGemelo3D(machine);
-        if (typeof window.GEMELO_3D !== "undefined") {
-          window.GEMELO_3D.disposeActiveTwin();
-        }
         const tabs = [
           ["summary", "Resumen"],
-          ...(hayGemelo3D ? [["gemelo3d", "🧊 Gemelo 3D"]] : []),
+          ["activity", "Actividad"],
           ...(((machine.systems ?? []).length || machine.systemAtlas) ? [["systems", "Sistemas"]] : []),
           ["spares", "Repuestos"],
           ["maintenance", "Mantenimiento"],
@@ -50,35 +46,26 @@ function dt(machine, campo) {
         ];
 
         detailTitle.textContent = machine.model;
-        document.getElementById("capsuleTourLink")?.remove();
-        if (["gkf2600", "blister3", "integra320"].includes(machine.id) && machine.gemelo) {
-          const tour = document.createElement("a");
-          tour.id = "capsuleTourLink";
-          tour.className = "ux-btn ux-btn--sm ux-btn--primary";
-          tour.href = machine.gemelo;
-          tour.textContent = machine.gemeloLabel;
-          document.getElementById("editMachineBtn")?.before(tour);
-        }
-        document.getElementById("planoVivoLink")?.remove();
-        if (machine.electrico) {
-          const plano = document.createElement("a");
-          plano.id = "planoVivoLink";
-          plano.className = "ux-btn ux-btn--sm ux-btn--primary";
-          plano.href = `manuales/electrico/index.html?equipo=${encodeURIComponent(machine.id)}#${machine.electrico}`;
-          plano.textContent = "Buscador eléctrico";
-          document.getElementById("editMachineBtn")?.before(plano);
-        }
-        document.getElementById("despieceLink")?.remove();
-        if (machine.repuestos) {
-          const despiece = document.createElement("a");
-          despiece.id = "despieceLink";
-          despiece.className = "ux-btn ux-btn--sm ux-btn--primary";
-          despiece.href = `manuales/repuestos/index.html?equipo=${encodeURIComponent(machine.id)}#${machine.repuestos}`;
-          despiece.textContent = "Despiece y códigos";
-          document.getElementById("editMachineBtn")?.before(despiece);
-        }
-        const causaTxt = machine.causaCod ? ` · Causa: ${machine.causaCod}${machine.causaDesc ? ` — ${machine.causaDesc}` : ""}` : "";
-        detailSubtitle.textContent = `Código: ${codigoEquipo} · ${machine.name} · ${machine.area}${causaTxt}`;
+        // Arriba solo lo que lleva a otra parte: el 3D primero y, al lado, los buscadores.
+        const pagina3D = machine.gemelo || (hayGemelo3D ? window.GEMELO_3D.pagina(machine) : "");
+        const accesos = [
+          ["capsuleTourLink", pagina3D, "Ver en 3D", "ux-btn--primary"],
+          ["despieceLink", machine.repuestos && `manuales/repuestos/index.html?equipo=${encodeURIComponent(machine.id)}#${machine.repuestos}`, "Buscar pieza", ""],
+          ["planoVivoLink", machine.electrico && `manuales/electrico/index.html?equipo=${encodeURIComponent(machine.id)}#${machine.electrico}`, "Buscador eléctrico", ""]
+        ];
+        accesos.forEach(([id, href, texto, clase]) => {
+          document.getElementById(id)?.remove();
+          if (!href) return;
+          const a = document.createElement("a");
+          a.id = id; a.className = `ux-btn ux-btn--sm ${clase}`; a.href = href; a.textContent = texto;
+          document.getElementById("editMachineBtn")?.before(a);
+        });
+        const causaTxt = machine.causaCod ? `${machine.causaCod}${machine.causaDesc ? ` · ${machine.causaDesc}` : ""}` : "";
+        detailSubtitle.textContent = [machine.name !== machine.model && machine.name, codigoEquipo !== "—" && `Código ${codigoEquipo}`].filter(Boolean).join(" · ");
+        // Lo que nadie ha llenado no ocupa sitio en el resumen.
+        const celdas = (L) => L.filter(([, v]) => v && !/^(por registrar|pendiente|undefined|null)$/i.test(String(v).trim())).map(([k, v]) => `<div><span>${k}</span><strong>${v}</strong></div>`).join("");
+        const actividad = document.getElementById("fichaActividad"); // conserva lo pintado al volver a dibujar la ficha
+        actividad?.remove();
         guideTabs.innerHTML = tabs.map(([id, label], index) =>
           `<button class="profile-tab ${index === 0 ? "is-active" : ""}" type="button" data-profile-tab="${id}">${label}</button>`
         ).join("");
@@ -87,17 +74,10 @@ function dt(machine, campo) {
           <section class="profile-panel is-active" data-profile-panel="summary">
             <div class="summary-hero">
               <div class="summary-left-col">
-                <div class="summary-hero__image${(machine.gemelo || hayGemelo3D) ? " summary-hero__image--gemelo" : ""}">
-                  ${machine.gemelo ? `<a href="${machine.gemelo}" class="gemelo-cta" title="${machine.gemeloLabel || "Ver la máquina pieza por pieza: girarla, desarmarla y ver láminas, sensores, repuestos e historial de cada conjunto"}">` : ""}
+                <div class="summary-hero__image${pagina3D ? " summary-hero__image--gemelo" : ""}">
+                  ${pagina3D ? `<a href="${pagina3D}" class="gemelo-cta" title="Ver la máquina en 3D">` : ""}
                   ${machine.image ? `<img src="${machine.image}" alt="${machine.name}" />` : ""}
-                  ${machine.gemelo ? `<span class="gemelo-cta__boton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 16 9 5 9-5M3 12l9 5 9-5"/></svg>${machine.gemeloLabel || "Abrir gemelo 3D"}</span></a>` : ""}
-                  ${(!machine.gemelo && hayGemelo3D) ? `
-                    <div class="g3d-hero-launch">
-                      <button type="button" class="g3d-hero-launch__btn" onclick="window.g3dJumpToTab && window.g3dJumpToTab('gemelo3d')">
-                        <span>🧊</span> Abrir Gemelo Digital y Simulación 3D Interactiva
-                      </button>
-                    </div>
-                  ` : ""}
+                  ${pagina3D ? `<span class="gemelo-cta__boton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 16 9 5 9-5M3 12l9 5 9-5"/></svg>Ver en 3D</span></a>` : ""}
                 </div>
                 <div class="summary-card-under-img">
                   <h4>Datos técnicos clave</h4>
@@ -115,36 +95,28 @@ function dt(machine, campo) {
                 <div class="summary-section">
                   <h4>Identificación y estado</h4>
                   ${identidadMtto?.nota ? `<p>${planEsc(identidadMtto.nota)}</p>` : ""}
-                  <div class="summary-kv">
-                    <div><span>Código de equipo</span><strong>${codigoEquipo}${avisoCodigo(machine)}</strong></div>
-                    <div><span>Modelo</span><strong>${machine.model}</strong></div>
-                    <div><span>Área</span><strong>${machine.area}</strong></div>
-                    <div><span>Ubicación</span><strong>${machine.location}</strong></div>
-                    <div><span>Estado</span><strong>${machine.status}</strong></div>
-                    <div><span>Criticidad</span><strong>${machine.criticality}</strong></div>
-                    <div><span>Manual</span><strong>${(() => {
+                  <div class="summary-kv">${celdas([
+                    ["Código de equipo", `${codigoEquipo}${avisoCodigo(machine)}`], ["Área", machine.area], ["Ubicación", machine.location],
+                    ["Estado", machine.status], ["Criticidad", machine.criticality], ["Código de causa", causaTxt],
+                    ["Manual", (() => {
                       const doc = (machine.documents ?? []).find(d => d.file);
                       if (!doc) return machine.manual;
                       const href = doc.file.split("/").map(encodeURIComponent).join("/");
-                      return `<a href="${href}" target="_blank" rel="noopener" class="download-link" style="color:#000;text-decoration:underline;font-weight:600;display:inline-flex;align-items:center;gap:4px">${rowIcon('download')} ${machine.manual}</a>`;
-                    })()}</strong></div>
-                  </div>
+                      return `<a href="${href}" target="_blank" rel="noopener" class="download-link">${machine.manual}</a>`;
+                    })()]
+                  ])}</div>
                 </div>
                 <div class="summary-section">
                   <h4>Fabricante y trazabilidad</h4>
-                  <div class="summary-kv">
-                    <div><span>Fabricante</span><strong>${dt(machine, "manufacturer")}</strong></div>
-                    <div><span>Marca</span><strong>${dt(machine, "brand")}</strong></div>
-                    <div><span>Serie</span><strong>${dt(machine, "serialNumber")}</strong></div>
-                    <div><span>Año</span><strong>${dt(machine, "year")}</strong></div>
-                    <div><span>Voltaje</span><strong>${dt(machine, "voltage")}</strong></div>
-                    <div><span>Mantenimiento</span><strong>${machine.maintenance}</strong></div>
-                  </div>
+                  <div class="summary-kv">${celdas([
+                    ["Fabricante", dt(machine, "manufacturer")], ["Marca", dt(machine, "brand")], ["Serie", dt(machine, "serialNumber")],
+                    ["Año", dt(machine, "year")], ["Voltaje", dt(machine, "voltage")], ["Mantenimiento", machine.maintenance]
+                  ])}</div>
                 </div>
               </div>
             </div>
           </section>
-          ${hayGemelo3D ? `<section class="profile-panel" data-profile-panel="gemelo3d">${window.GEMELO_3D.renderGemelo3DPanel(machine)}</section>` : ""}
+          <section class="profile-panel" data-profile-panel="activity"></section>
           <section class="profile-panel" data-profile-panel="systems">${renderSystemsPanel(machine)}</section>
           <section class="profile-panel" data-profile-panel="spares">${renderSparesPanel(machine)}</section>
 
@@ -189,6 +161,7 @@ function dt(machine, campo) {
           </section>` : ""}
 
         `;
+        if (actividad) guidePanels.querySelector('[data-profile-panel="activity"]').append(actividad);
       }
 
       function renderEmptyState(query) {
@@ -2357,16 +2330,6 @@ function dt(machine, campo) {
           const tabId = tab.dataset.profileTab;
           guideTabs.querySelectorAll(".profile-tab").forEach((button) => { button.classList.toggle("is-active", button === tab); });
           guidePanels.querySelectorAll(".profile-panel").forEach((panel) => { panel.classList.toggle("is-active", panel.dataset.profilePanel === tabId); });
-          if (typeof window.GEMELO_3D !== "undefined") {
-            if (tabId === "gemelo3d") {
-              const curMachine = machines.find((m) => m.id === selectedId);
-              if (curMachine) {
-                requestAnimationFrame(() => window.GEMELO_3D.initGemelo3DForMachine(curMachine));
-              }
-            } else {
-              window.GEMELO_3D.disposeActiveTwin();
-            }
-          }
         }
       });
 

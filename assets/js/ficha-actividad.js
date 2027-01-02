@@ -54,20 +54,20 @@
     const eqNombre = eqs[0] ? eqs[0].eq : m.model || m.name;
     const titulo = window.REGLAS_PEND ? (r) => window.REGLAS_PEND.tituloDe(r.de, r.eq) : (r) => r.de;
     caja.innerHTML = `<section class="ux-card fa-card">
-      <div class="ux-card__head ux-card__head--tight"><div><h3 class="ux-card__title">${ic("reloj")}En planta <small>${eqs.length ? esc(eqs.map((e) => `${e.eq} · ${e.s}`).join(" · ")) : "sin registro diario"}</small></h3></div>
+      <div class="ux-card__head ux-card__head--tight"><div><h3 class="ux-card__title">${ic("reloj")}Lo que ha pasado <small>${eqs.length ? esc(eqs.map((e) => `${e.eq} · ${e.s}`).join(" · ")) : "sin registro diario"}</small></h3></div>
         <div class="ux-card__acts">
           <button class="ux-btn ux-btn--sm" type="button" data-fa="novedad">${ic("mas")}Anotar novedad</button>
           <button class="ux-btn ux-btn--sm" type="button" data-fa="pedir">${ic("almacen")}Pedir repuesto</button>
           ${cod ? `<button class="ux-btn ux-btn--sm" type="button" data-fa="inspeccionar" data-v="${esc(cod)}">${ic("insp")}Inspeccionar</button>` : ""}
         </div></div>
       ${identidad?.eq ? `<p class="ux-small ux-mute">${esc(identidad.nota)}${codigo === "17332008" ? " El historial se consulta sin asignar zonas a partir del alias." : ""}</p>` : ""}
-      <div class="fa-kpis">
-        <button type="button" data-fa="indicadores"><b>${codigo === "17332008" ? regs.length : ult30.length}</b><span>${codigo === "17332008" ? "novedades en el historial" : "novedades en 30 días"}</span></button>
-        <button type="button" data-fa="indicadores"><b class="${fallas.length >= 5 ? "is-bad" : ""}">${fallas.length}</b><span>fallas de máquina</span></button>
-        <button type="button" data-fa="pendientes"><b class="${pend.length ? "is-warn" : ""}">${pend.length}</b><span>pendientes abiertos</span></button>
-        <button type="button" data-fa="tareas"><b>${tareas.length}</b><span>tareas sin cerrar</span></button>
-        <button type="button" data-fa="presupuesto"><b>${esc(N.fmt.dineroCorto(gasto))}</b><span>gastado este año</span></button>
-      </div>
+      <div class="fa-kpis">${[
+        ["indicadores", codigo === "17332008" ? regs.length : ult30.length, codigo === "17332008" ? "novedades en el historial" : "novedades en 30 días", "", true],
+        ["indicadores", fallas.length, "fallas de máquina en 30 días", fallas.length >= 5 ? "is-bad" : "", true],
+        ["pendientes", pend.length, "pendientes abiertos", "is-warn"],
+        ["tareas", tareas.length, "tareas sin cerrar", ""],
+        ["presupuesto", gasto ? esc(N.fmt.dineroCorto(gasto)) : 0, "gastado este año", ""]
+      ].filter(([, n, , , siempre]) => siempre || n).map(([ir, n, t, c]) => `<button type="button" data-fa="${ir}"><b class="${c}">${n}</b><span>${t}</span></button>`).join("")}</div>
       ${trabajos.map((t) => `<button type="button" class="fa-trabajo" data-fa="seguimiento" data-id="${esc(t.i.id)}">
           <span class="sg-etapa is-${t.etapa}">${ETAPA[t.etapa]}</span>
           <span><b>Trabajo de la inspección del ${esc(N.fmt.corta(t.i.fecha))}</b><small>${t.hs.length - t.pend.length} de ${t.hs.length} hechos${t.i.programado ? ` · mantenimiento el ${esc(N.fmt.corta(t.i.programado))}` : ""}</small></span>
@@ -75,6 +75,9 @@
         </button>`).join("")}
       ${ultimas.length ? `<ul class="fa-ult">${ultimas.map((r) => `<li><button type="button" data-fa="reg" data-id="${esc(r.id)}"><span class="ux-mute ux-small">${esc(N.fmt.corta(r.f))}</span><span>${esc(titulo(r))}</span>${r.ef === "Pendiente" || r.frep ? `<span class="ux-pill ux-pill--warn"><i></i>pendiente</span>` : ""}</button></li>`).join("")}</ul>` : ""}
     </section>`;
+    // La pestaña avisa si hay algo abierto, sin tener que entrar
+    const tab = document.querySelector('#guideTabs [data-profile-tab="activity"]'), abiertos = pend.length + trabajos.length;
+    if (tab) tab.innerHTML = `Actividad${abiertos ? ` <span class="fa-aviso">${abiertos}</span>` : ""}`;
     caja.dataset.eq = eqNombre;
     caja.dataset.sede = eqs[0] ? eqs[0].s : "";
   }

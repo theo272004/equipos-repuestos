@@ -1,11 +1,12 @@
-import {crearMaquina} from './maquina.js?v=14'
-import {funciona,casos,montajes} from './pasos.js?v=14'
-import {fotos,paradas,fotoDe} from './fotos.js?v=14'
+import {crearMaquina} from './maquina.js?v=15'
+import {funciona,casos,montajes} from './pasos.js?v=15'
+import {fotos,paradas,fotoDe} from './fotos.js?v=15'
 const $=i=>document.getElementById(i),B=document.body
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
 const libro='<svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg>'
 const camara='<svg viewBox="0 0 24 24"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4zM12 16.500a3.500 3.500 0 100-7 3.500 3.500 0 000 7z"/></svg>'
-const marcar=(modo)=>{$('lamina').hidden=true;B.dataset.modo=modo;for(const k of ['inicio','casos','montaje','ficha','carga'])$(k).hidden=k!==modo;$('atras').hidden=modo==='inicio'||modo==='carga'}
+const marcar=(modo)=>{$('lamina').hidden=true;B.dataset.modo=modo;for(const k of ['inicio','casos','montaje','ficha','carga'])$(k).hidden=k!==modo;$('atras').hidden=modo==='carga'}
+const FICHA='../../../index.html?v=equipo&id=gkf2600'
 const ancha=()=>matchMedia('(min-width:900px) and (orientation:landscape),(orientation:landscape) and (max-height:520px)').matches
 
 let maq
@@ -114,7 +115,7 @@ $('opciones').onclick=e=>{const d=e.target.closest('button')?.dataset.ir;if(!d)r
  if(d==='@reporte')location.href='../../../reporte.html';else if(d[0]==='@')irA(d==='@funciona'?'funciona/1':d.slice(1))
  else irA(ruta+'/'+(lista(ruta).findIndex(z=>z.id===d)+1))}
 const dedonde=()=>montajes.some(c=>c.id===ruta)?'montaje':'casos'
-$('atras').onclick=()=>irA(ruta&&ruta!=='funciona'&&B.dataset.modo==='ficha'?dedonde():'')
+$('atras').onclick=()=>B.dataset.modo==='inicio'?location.href=FICHA:irA(ruta&&ruta!=='funciona'&&B.dataset.modo==='ficha'?dedonde():'')
 $('irFunciona').onclick=()=>irA('funciona/1');$('irCasos').onclick=()=>irA('casos');$('irMontaje').onclick=()=>irA('montaje')
 
 // ---- Buscador por número de alarma y lista de fallas
@@ -179,7 +180,7 @@ function encaminar(){
  if(lista(a)){const i=Math.max(0,(+b||1)-1);intro=false;return pinta(a,i)}
  ruta=null;camino=[]
  if(a==='casos'||a==='montaje'){marcar(a);$('donde').textContent='Inicio';intro=false;return}
- marcar('inicio');ajustar();$('voz').hidden=true
+ marcar('inicio');$('donde').textContent='Ficha de la Bosch';ajustar();$('voz').hidden=true
  if(intro){intro=false;maq.fase(.2);maq.mostrar({cam:[0,0,30,78,9.7,1.05],vista:'torreta'},0);setTimeout(()=>{if(B.dataset.modo==='inicio')maq.mostrar(vistaInicio,3400)},1300);$('inicio').classList.add('llega')}else maq.mostrar(vistaInicio,1600)
 }
 addEventListener('hashchange',encaminar);addEventListener('resize',()=>{ajustar()})
