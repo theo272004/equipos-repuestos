@@ -67,3 +67,72 @@ La portada avisa que no hay dibujo interior del tablero. Se cotejaron las hojas 
 ## Comprobación tras corregir
 
 Repetir primero SQ1 con «Cambia bien», SB0 con cambio de X3, +021-B1 con cambio de diagnóstico y +062-F1 con disparo. El resultado debe indicar qué se observó y qué sigue por confirmar. En +062-F1, solo A1 debe aparecer como placa alimentada por esa protección.
+
+## Segunda vuelta
+
+**Prioridad para la próxima revisión.** En las dos guardas, elegir «Solo verde» y luego «Sigue solo verde» lleva a «Cambia el aparato». La p. 96 también muestra solo verde con la puerta abierta. Ese estado por sí solo no demuestra avería. En la hoja, distinguir el borne individual de la regleta completa antes de usar la lista de aparatos.
+
+### Las respuestas de los 18 casos graves
+
+Repetí **Revisar paso a paso** en las dos portadas anteriores, a 360 × 780 y 1280 × 780. En cada pantalla elegí por turno todas las respuestas. Cuando dos opciones llegan a la misma pantalla comprobé una vez sus continuaciones por tamaño. Los textos de respuesta y los destinos coincidieron. La columna «Rutas» cuenta los caminos hasta un resultado por aparato, incluidos los que convergen (99 en total por tamaño). Comprobé el retorno de «Ya cambió la luz» a la pregunta de las luces y lo excluí del recuento, al igual que reiniciar o volver a la ficha. Prueba de interfaz con respuestas simuladas. Los mensajes citados no son instrucciones de intervención.
+
+| Blister 3 | PDF | Rutas | Resultado frente al hallazgo inicial y límites de las otras respuestas |
+|---|---|---:|---|
+| +024-B1 | 41 | 6 | A medias. Ahora compara manómetro y entrada. Si cambia, da la señal por buena. Si no, ofrece luz, alimentación y manguera, pero todavía aparece «Estaba sucio o corrido». Tensión presente y luz apagada acaban en recambio sin establecer el punto de conmutación de +2003-Z1.4.1. |
+| +065-M11 | 49 | 7 | A medias. Ya dice electroválvula. La ficha aún dice «Calefactor de contacto». Falta distinguir la apertura de calentamiento, DO07/02, +2003-K1.4. |
+| +070-M11 | 50 | 7 | A medias. Distingue falta de orden de falta de movimiento. La hoja vincula DO07/05 a +2003-V42. La existencia del botón y las condiciones para utilizarlo quedan por confirmar. |
+| +150-M11 | 63 | 7 | A medias. Conserva la vía 1 y separa la rama de aire. Falta vincular el resultado a +2003-K2.6, DO08/05. Compartir módulo no implica compartir salida. |
+| +062-A1-E1 | 47 | 2 | Resuelta la mezcla de ramas. A2-E1 solo aparece como comparación. «Mide bien» indica F1, Q11, Q1 y A1-F1. La otra respuesta agrupa abierta, distinta y a tierra en un único recambio. El criterio de «distinta» queda por confirmar. |
+| +062-Q1 | 47 | 5 | Resuelta la confusión de bobina. Identifica el relé electrónico, mando 3+ y 4, potencia 1 y 2. Distingue orden ausente, continuidad, paso a la carga y falta de salida. El resultado de tensión por sí solo no mide corriente. |
+| +020-S1 | 36 | 5 | Resuelta la conclusión sobre la parada. DI01/05 (DI02052) es aviso de consola. En «No cambia» falta distinguir el contacto de aviso de los demás contactos. |
+| +020-S2 | 36 | 5 | Resuelta la misma conclusión para DI01/06 (DI02055), puerta del armario. En la rama de continuidad aún se da por bueno el aparato completo. |
+| +021-B1 | 38, 96 | 12 | A medias. Distingue OUT de Y1 e Y2 al mirar la guarda derecha, DI06/04. Si hay continuidad, reaparece «El aparato y el cable están bien». |
+| +021-B2 | 38, 96 | 12 | A medias. Mismo límite para la izquierda, DI06/05. Las dos guardas ofrecen idénticos finales para verde persistente y roja fija. |
+| +062-F1 | 47 | 5 | Resuelta la lista de cargas. Disparada muestra Q11, Q1, Q2 y las dos resistencias de A1. Distingue repetición y observación. Arriba distingue entrada ausente, paso y falta de salida. El paso no demuestra la función de protección. |
+
+**Tres electroválvulas.** Sin orden, la guía busca una condición. Sin tensión en la bobina, separa cable abierto de posible salida del PLC. Con orden y sin movimiento ofrece tres caminos. Si a mano mueve, apunta a bobina o válvula. Si tampoco mueve, remite al aire. Sin botón, una resistencia muy distinta o infinita lleva a la primera conclusión y una parecida a la segunda. La hoja eléctrica no acredita una maniobra manual segura ni confirma el recambio.
+
+**Dos MZM100.** Verde y amarilla fijas ofrecen terminar o revisar el aviso. Amarilla intermitente distingue cierre sin bloqueo. Solo verde permite volver al selector o acabar en recambio. Sin luces se afirma ausencia de alimentación antes de verificarla. En rojo, 1 y 2 destellos distinguen Y1 e Y2 y 3 señala cruce. Coinciden los 30 min de la tabla. Para 5 (actuador), 10 (temperatura del imán) y roja fija (error interno) la columna de desconexión indica 0 min. La guía omite ese dato y en roja fija pasa directamente al cambio. La tabla también separa advertencia y error por el estado de las salidas.
+
+| FX30 | PDF | Rutas | Resultado frente al hallazgo inicial y límites de las otras respuestas |
+|---|---|---:|---|
+| KA4 | 7, 13, 19 | 6 | A medias. Separa orden Y9, bobina y contactos. Sin orden busca condición, sin tensión abre la revisión del cable. Con tensión sin actuación o sin paso acaba en la misma sugerencia de probar otro aparato. Falta identificar las dos líneas conmutadas. |
+| SB0 | 8, 10 | 5 | Resuelto el alcance de X3 cuando cambia. «Ya quedó» lleva al reset. Si no cambia, el contacto E1–E2 sigue sin diferenciarse en la comprobación. |
+| SQ1 | 8, 20 | 2 | Resuelto el falso «cable abierto». Si cambia menciona otros contactos en serie. Falta identificar el tramo L+ a E1/2. |
+| SQ2 | 8, 20 | 2 | Resuelta la misma conclusión. Falta localizar el tramo E1/2 a E1/1. |
+| SQ3 | 8, 10 | 2 | Resuelta la misma conclusión. Falta distinguir E1/1 a E1 de la indicación conjunta en X4. En los tres SQ «No cambia» aún lleva directamente a recambio. |
+| KE | 4, 5, 8, 19 | 4 | A medias. Separa ausencia de mando y falta de actuación, luego paso o bloqueo. Habla de contactos de potencia en general. No identifica bobina E3–L−, mantenimiento en paralelo con SH1 ni habilitaciones. |
+| SH1 | 8, 10, 13, 20 | 5 | A medias. Limita el resultado favorable a X7 y separa otras funciones de palabra. Si X7 no cambia, aún falta identificar el contacto que se evalúa, aparte de E2–E3 y de la lámpara Y6. |
+
+En S1, S2, SB0 y SH1 se probó también el final inmediato «Ya quedó». Si se continúa y la entrada no cambia, un contacto sin cambio lleva a sustitución. Si cambia, las dos respuestas de continuidad acaban en «Queda la entrada del PLC» o «El cable está abierto». El alcance de la prueba debe quedar limitado al tramo elegido.
+
+### Veinte bornes individuales de Blister 3
+
+En escritorio abrí cada hoja, pulsé sobre el dibujo y comprobé el número de la ficha. Superpuse el trazado iluminado sobre la página del PDF y cotejé por separado «Une estos aparatos». En la tabla, cada sigla hereda el prefijo de la hoja salvo que se escriba completo. N y PE indican el recorrido dibujado. No se ha comprobado continuidad física.
+
+| PDF · hoja | Borne | Recorrido observado frente al dibujo | Aparatos de la ficha y cotejo |
+|---|---|---|---|
+| 47 · +062/1 | 062.01 | X1.1a, Q1 hasta A1-F1 | Q1, X1, A1-F1. Coinciden hasta el térmico, antes de A1-E1. |
+| 47 · +062/1 | 062.02 | X1.1a, Q2 hasta A1-F2 | Q2, X1, A1-F2. Coinciden. |
+| 47 · +062/1 | 062.03 | X1.1, N común de A1 | X1, A1-E1, A1-E2. Coinciden las dos ramas. |
+| 47 · +062/1 | 062.04 | X1.1, PE de A1 | X1, A1. Coincide la carcasa. |
+| 47 · +062/1 | 062.05 | X1.1a, Q3 hasta A2-F1 | Q3, X2, A2-F1. Coinciden. |
+| 47 · +062/1 | 062.06 | X1.1a, Q4 hasta A2-F2 | Q4, X2, A2-F2. Coinciden. |
+| 47 · +062/1 | 062.07 | X1.1, N común de A2 | X2, A2-E1, A2-E2. Coinciden las dos ramas. |
+| 47 · +062/1 | 062.08 | X1.1, PE de A2 | X2, A2. Coincide la carcasa. |
+| 59 · +100/1 | 100.01 | X1.1a, Q1 hasta F3 | Q1, X1, F3. Coinciden. |
+| 59 · +100/1 | 100.02 | X1.1, retorno hacia tres resistencias | X1, E1, E2, E3. Coinciden los destinos. El color une los lados de las conexiones desmontables. |
+| 59 · +100/1 | 100.03 | X1.1, PE hasta tierra | X1. Coincide el conector, el extremo de tierra se ve en el dibujo. |
+| 36 · +020/3 | 020.31 | X1.2a a X1.2c, hasta S1 | S1. Coincide el destino, la referencia de origen se lee en la hoja. |
+| 36 · +020/3 | 020.32 | X1.2c a X1.2b entre pulsadores | S1, S2. Coinciden. |
+| 36 · +020/3 | 020.52 | X1.2c, aviso a entrada 05 | S1, +004-K10.DI01. Coinciden. |
+| 36 · +020/3 | 020.55 | X1.2b, aviso a entrada 06 | S2, +004-K10.DI01. Coinciden. |
+| 38 · +021/2 | 021.201 | X1.2c, Y1 de B1 a X1 de B2 | B1, B2. Coinciden, sin iluminar OUT. |
+| 38 · +021/2 | 021.301 | X1.2c, Y2 de B1 a X2 de B2 | B1, B2. Coinciden, canal distinto del anterior. |
+| 38 · +021/2 | 021.204 | X1.2c, Y1 de B4 al borde inferior | B4. Coincide el extremo visible. Destino fuera de hoja por confirmar. |
+| 45 · +053/1 | 053.01 | X1.1a, fase a U y derivación a V1 | Q11, V1, M1. Coinciden. |
+| 45 · +053/1 | 053.04 | X1.1a, PE de M1 | M1. Coincide el destino, separado de las fases. |
+
+**Dos problemas distintos al localizar un hilo.** La ficha abrevia X1.1a a X1.1 y agrupa X1.2a, b y c como X1.2. Conviene conservar el sufijo de cada extremo. En 020.32 hay dos sufijos en el mismo recorrido.
+
+En el primer barrido de 20 centros, 9 abrieron la regleta completa. Pulsar el conductor junto al círculo recuperó 062.01, 062.05, 062.06, 100.01, 020.55, 021.201 y 053.01. En 020.11 y 021.202 no conseguí aislar el hilo ni al reintentar. Quedan fuera de la tabla. Para completar las veinte fichas individuales usé 020.31 y 021.204. Al repetir, comprobar que aparece el número de hilo antes de atribuirle todos los aparatos de la regleta.
