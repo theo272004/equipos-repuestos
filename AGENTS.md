@@ -27,6 +27,7 @@ Usa siempre el CLI (`npm run mtto`) o la bóveda `obsidian-mtto/` antes de abrir
   - `assets/js/compras-data.js` — Histórico de requisiciones y órdenes de compra (RE355 / MiPortal).
   - `assets/js/zonas-mtto.js` y `assets/js/abastecimiento.js` — Motor de cobertura por zonas, alertas de stock bajo y consumo regular.
   - `manuales/electrico/` — Plano vivo: buscador eléctrico de MS235, ML642 y Stick Pack (aparatos, cables, tablero, LED del PLC y revisión paso a paso). `datos/` y `hojas/` salen del PDF con `scripts/extraer-electrico.py`: no editarlos a mano. Formato y enlaces directos en `manuales/electrico/FORMATO.md`.
+  - `manuales/repuestos/` — Despiece navegable de Integra320 y Stick Pack: láminas del catálogo con cada código señalado, búsqueda y lista para pedir. `datos/`, `hojas/`, `mini/` y `pasos/` salen del PDF y de `docs/transcripcion/repuestos-*.json` con `scripts/despiece-repuestos.py`: no editarlos a mano. Enlace directo a una pieza: `index.html#integra320/p/CÓDIGO`.
 - **Exportaciones para Fracttal:**
   - `export-fracttal/activos-y-subequipos.csv`
   - `export-fracttal/repuestos-bom.csv`

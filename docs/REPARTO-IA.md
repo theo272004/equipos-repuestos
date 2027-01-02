@@ -30,7 +30,7 @@ Carpetas y archivos: todo menos lo que se lista en la sección de ChatGPT.
 - [x] Corregir en el 3D de la Blister 3 las 13 diferencias graves de `docs/revision-blister3-3d.md` y parte de los detalles.
 - [x] Revisar la sexta entrega de ChatGPT (tareas 20 a 23): los trazos se pintaron sobre cuatro hojas y calzan, los QR abren y las hojas salen en una carta. Sus correcciones del Plano vivo ya están en la app.
 - [ ] Detalles que quedan en ese 3D: relieve de la puerta y el visor de la impresora (pág. 100), ranura del detector de junta (pág. 101) y vista del accionamiento de la cinta (pág. 111).
-- [ ] Mostrar en la ficha los despieces de la Integra320 y el Stick Pack con los archivos de la tarea 16.
+- [x] Despiece navegable de la Integra320 y el Stick Pack, con los archivos de la tarea 16: `manuales/repuestos/`, abierto desde la ficha.
 - [x] Revisar y publicar la segunda entrega de ChatGPT (tareas 5 a 8).
 - [x] La guía 3D muestra el número del paso, para poder llenar la hoja de prueba.
 
@@ -87,7 +87,7 @@ Séptima entrega. Rama nueva: `chatgpt/septima-entrega`, creada desde `master` a
 - [ ] **26. Mantenimiento de la Blister 3** (`docs/transcripcion/blister3-mantenimiento.json` y `.md`): sacar del manual de manejo todas las tareas de limpieza, mantenimiento y lubricación. Por tarea: `{ "p": página del PDF, "estacion", "que", "cada": "tal como lo escribe el manual", "con": "lubricante o herramienta", "seguridad" }`. Solo lo que diga el manual; lo que falte, `"duda"`. Cotejar 20 al azar contra el PDF.
 - [ ] **27. Inglés del tablero eléctrico** (`docs/ingles/tablero.md`): 40 palabras y 20 frases para hablar de sensores, relés, bornes y fallas, con traducción y pronunciación sencilla, y 2 diálogos cortos. Nivel A2 a B1, con el mismo formato de `docs/ingles/blister.md`. Diálogos inventados y marcados como ejercicio.
 
-`manuales/blister3/guia/` y `manuales/electrico/` las mantiene Claude: no tocar esas carpetas.
+`manuales/blister3/guia/`, `manuales/electrico/` y `manuales/repuestos/` las mantiene Claude: no tocar esas carpetas.
 
 ## Reglas para los dos
 

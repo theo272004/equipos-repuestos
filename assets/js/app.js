@@ -601,7 +601,7 @@ ${buildMachineContext(machine)}`;
           { k: "Repuestos", ok: !!(m.spareParts ?? []).length || !!(equipoDeMachine(m)?.r.length) },
           { k: "Mantenimiento", ok: !!(m.maintenanceTasks ?? []).length },
           { k: "Fallas", ok: !!(m.failureModes ?? []).length || !!m.alarms },
-          { k: "Despiece", ok: !!(typeof MACHINE_PARTS !== "undefined" && MACHINE_PARTS[m.id]) || !!(typeof MACHINE_TABLES !== "undefined" && MACHINE_TABLES[m.id]) },
+          { k: "Despiece", ok: !!(typeof MACHINE_PARTS !== "undefined" && MACHINE_PARTS[m.id]) || !!m.repuestos },
           { k: "Plano", ok: !!(m.schematic || m.schematicIndex) }
         ];
       }

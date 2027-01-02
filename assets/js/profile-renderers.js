@@ -32,7 +32,7 @@ function dt(machine, campo) {
         const hayMec = mecTiene(machine);
         const hayDespiece = hayMec
           || (typeof MACHINE_PARTS !== "undefined" && MACHINE_PARTS[machine.id])
-          || (typeof MACHINE_TABLES !== "undefined" && MACHINE_TABLES[machine.id]);
+          || machine.repuestos;
         const hayGemelo3D = typeof window.GEMELO_3D !== "undefined" && window.GEMELO_3D.hasGemelo3D(machine);
         if (typeof window.GEMELO_3D !== "undefined") {
           window.GEMELO_3D.disposeActiveTwin();
@@ -67,6 +67,15 @@ function dt(machine, campo) {
           plano.href = `manuales/electrico/index.html?equipo=${encodeURIComponent(machine.id)}#${machine.electrico}`;
           plano.textContent = "Buscador eléctrico";
           document.getElementById("editMachineBtn")?.before(plano);
+        }
+        document.getElementById("despieceLink")?.remove();
+        if (machine.repuestos) {
+          const despiece = document.createElement("a");
+          despiece.id = "despieceLink";
+          despiece.className = "ux-btn ux-btn--sm ux-btn--primary";
+          despiece.href = `manuales/repuestos/index.html?equipo=${encodeURIComponent(machine.id)}#${machine.repuestos}`;
+          despiece.textContent = "Despiece y códigos";
+          document.getElementById("editMachineBtn")?.before(despiece);
         }
         const causaTxt = machine.causaCod ? ` · Causa: ${machine.causaCod}${machine.causaDesc ? ` — ${machine.causaDesc}` : ""}` : "";
         detailSubtitle.textContent = `Código: ${codigoEquipo} · ${machine.name} · ${machine.area}${causaTxt}`;
@@ -175,8 +184,8 @@ function dt(machine, campo) {
           ${hayDespiece ? `<section class="profile-panel" data-profile-panel="partsmap">
             ${hayMec ? renderMecExplorer(machine) : ""}
             ${(typeof MACHINE_PARTS !== "undefined" && MACHINE_PARTS[machine.id]) ? renderPartsExplorer(machine) : ""}
-            ${(typeof MACHINE_PARTS !== "undefined" && MACHINE_PARTS[machine.id] && typeof MACHINE_TABLES !== "undefined" && MACHINE_TABLES[machine.id]) ? '<div class="panel-split"></div>' : ""}
-            ${(typeof MACHINE_TABLES !== "undefined" && MACHINE_TABLES[machine.id]) ? renderTablesExplorer(machine) : ""}
+            ${(typeof MACHINE_PARTS !== "undefined" && MACHINE_PARTS[machine.id] && machine.repuestos) ? '<div class="panel-split"></div>' : ""}
+            ${machine.repuestos ? renderDespieceNavegable(machine) : ""}
           </section>` : ""}
 
         `;
@@ -2647,6 +2656,22 @@ function dt(machine, campo) {
 
       const procVista = { q: "", zona: "" };
 
+      // Entrada al despiece navegable (manuales/repuestos/): máquina, búsqueda y dibujo
+      function renderDespieceNavegable(machine) {
+        const url = "manuales/repuestos/index.html";
+        return `
+          <div class="panel-header-clean">
+            <h3>Despiece del catálogo</h3>
+            <p>Escribe el código que trae la pieza, o abre la máquina y ve tocando hasta llegar a ella.</p>
+          </div>
+          <form class="px-search" action="${url}" onsubmit="location.href='${url}?equipo=${encodeURIComponent(machine.id)}&q=' + encodeURIComponent(this.q.value.trim()) + '#${planEsc(machine.repuestos)}'; return false;">
+            <input name="q" type="search" autocomplete="off" placeholder="Código o nombre de la pieza" aria-label="Código o nombre de la pieza">
+          </form>
+          <a href="${url}?equipo=${encodeURIComponent(machine.id)}#${planEsc(machine.repuestos)}" style="display:block;background:#fff;border-radius:14px;padding:14px;margin:14px 0" aria-label="Abrir el despiece">
+            <img src="manuales/repuestos/hojas/${planEsc(machine.repuestos)}/maquina.webp" alt="Vista general de la máquina en el catálogo" loading="lazy" style="display:block;width:100%;max-height:340px;object-fit:contain">
+          </a>
+          <a class="ux-btn ux-btn--primary" href="${url}?equipo=${encodeURIComponent(machine.id)}#${planEsc(machine.repuestos)}">Abrir el despiece</a>`;
+      }
       function procDe(machine) { return (window.PROC_DATA || {})[machine.id] || null; }
 
       function procBuscar(v) {

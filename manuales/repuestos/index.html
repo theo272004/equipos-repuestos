@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Despiece · Buscador de repuestos</title>
+<meta name="description" content="Toca la máquina, abre sus conjuntos y mira el código de cada pieza en el dibujo del catálogo.">
+<meta name="theme-color" content="#e6e9e5">
+<link rel="stylesheet" href="../electrico/electrico.css?v=2">
+<link rel="stylesheet" href="repuestos.css?v=1">
+</head>
+<body>
+<main>
+  <section id="vista" aria-label="Dibujo">
+    <div id="lienzo" tabindex="0" aria-label="Dibujo del catálogo. Arrastra para mover y pellizca para acercar."><div id="capa"><img id="hoja" alt=""><svg id="marcas" aria-hidden="true"></svg></div></div>
+    <p id="letrero"></p>
+    <div id="zoom"><button data-z="1.5" aria-label="Acercar">+</button><button data-z=".66" aria-label="Alejar">−</button><button data-z="0" aria-label="Ver el dibujo completo">⤢</button></div>
+  </section>
+  <section id="lado">
+    <header>
+      <a id="volver" href="../../index.html">‹ <span>Ficha</span></a>
+      <button id="lista" hidden></button>
+      <select id="maquina" aria-label="Máquina"></select>
+    </header>
+    <form id="buscar" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Código o nombre de la pieza" aria-label="Busca un código o el nombre de la pieza"></form>
+    <div id="panel" aria-live="polite"></div>
+  </section>
+</main>
+<script type="module" src="repuestos.js?v=1"></script>
+<noscript>Esta herramienta necesita JavaScript.</noscript>
+</body>
+</html>

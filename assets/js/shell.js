@@ -203,6 +203,17 @@
     if (v === "detail" && o.id && typeof openDetail === "function") { openDetail(o.id); return; }
     if (v === "registro") { window.goRegistro?.(o.fecha ? { fecha: o.fecha } : undefined); return; }
     if (v === "pendientes") { window.goPendientes?.(o.id ? { abrir: o.id } : undefined); return; }
+    if (v === "almacen" && p.get("pedir")) { // lista del despiece: 724001208x2,724001333x1
+      const lineas = p.get("pedir").split(",").map((t) => /^(\d{6,12})x(\d{1,3})$/.exec(t)).filter(Boolean).slice(0, 40).map((m) => ({ cod: m[1], cant: Number(m[2]) }));
+      if (lineas.length && window.almPedirVarias) {
+        const eq = (typeof machines !== "undefined" ? machines : []).find((m) => m.id === o.id);
+        const plan = ((window.EQUIPOS_PLAN && window.EQUIPOS_PLAN.equipos) || []).find((e) => e.mid === o.id);
+        const pasar = () => window.almPedirVarias({ lineas, destino: (plan && plan.n) || (eq && eq.name) || "" });
+        // Con el maestro cargado cada renglón lleva su descripción
+        Promise.resolve(window.MAESTRO?.cargar({ reintentar: true })).then(pasar, pasar);
+        return;
+      }
+    }
     if (v === "almacen") { window.goAlmacen?.(o.q ? { q: o.q } : undefined); return; }
     ir(v, o);
   }

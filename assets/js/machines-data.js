@@ -3108,6 +3108,7 @@ const initialMachines = [
         {
           id: "integra320",
           equipoCod: "17332004",
+          repuestos: "integra320",
           causaCod: "K8",
           causaDesc: "BLISTEADO 1 ULHMAN UPS300 (130699 - Blisteado y empaque)",
           name: "Blistera Marchesini Integra 320",
@@ -6188,6 +6189,7 @@ const initialMachines = [
         {
           "id": "eq-17334008",
           "electrico": "stickpack",
+          "repuestos": "stickpack",
           "equipoCod": "17334008",
           "name": "Encelofanadora Stick Pack Líquidos Schmucker MT1100",
           "model": "Schmucker MT1100 (S3240005)",
@@ -7735,13 +7737,8 @@ const initialMachines = [
           return;
         }
         if (u.tipo === "tb") {
-          spActivarPestana("partsmap");
-          setTimeout(() => {
-            const caja = document.getElementById("tbSearch");
-            if (caja) { caja.value = u.ref; tbSearch(machine.id); }
-            tbSelect(machine.id, u.i);
-            spDestacar(document.getElementById("tbPanel"));
-          }, 60);
+          // El despiece navegable abre la lámina con la pieza señalada
+          location.href = `manuales/repuestos/index.html?equipo=${encodeURIComponent(machine.id)}#${machine.repuestos}/p/${encodeURIComponent(u.ref.toUpperCase())}`;
           return;
         }
         if (u.tipo === "sensores") {
@@ -8865,91 +8862,6 @@ const initialMachines = [
           const row = document.getElementById("pxr-" + ref);
           if (row) { row.closest("details")?.setAttribute("open", ""); row.scrollIntoView({ behavior: "smooth", block: "center" }); }
         }, 60);
-      }
-
-      // ===== Despiece por tablas (catálogo Marchesini): buscar código -> tabla -> plano =====
-      const tbState = { sel: 0, q: "" };
-      function getTables(mid) { return (typeof MACHINE_TABLES !== "undefined" && MACHINE_TABLES[mid]) || null; }
-      function tbCardHtml(mid, i) {
-        const M = getTables(mid); const t = M.tablas[i]; if (!t) return "";
-        const codes = Object.keys(M.idx).filter(c => M.idx[c].includes(i)).sort();
-        const q = tbState.q;
-        return `<div class="tb-detail">
-          <div class="tb-head">
-            <div><span class="tb-id">${t.id}</span> ${t.r ? `<span class="tb-rev">rev. ${t.r}</span>` : ""} <span class="tb-pag">pág. ${t.p} del catálogo${t.f ? ` · ${t.f}` : ""}</span></div>
-            <span class="tb-n">${codes.length} códigos</span>
-          </div>
-          <figure class="px-fig" onclick="openLightbox('${t.img}','Tabla ${t.id} · pág. ${t.p} — catálogo Integra 320')">
-            <img src="${t.img}" alt="Despiece tabla ${t.id}" loading="lazy">
-            <figcaption>🔍 Plano de despiece — toca para ampliar</figcaption>
-          </figure>
-          <div class="tb-codes">${codes.map(c => `<button class="tb-code${q && c === q ? " is-hit" : ""}" type="button" onclick="tbSearchCode('${mid}','${c}')">${c}</button>`).join("")}</div>
-        </div>`;
-      }
-      function tbListHtml(mid, filter = "") {
-        const M = getTables(mid);
-        const f = normalize(filter);
-        const items = M.tablas.map((t, i) => ({ t, i })).filter(({ t }) => !f || normalize(t.id).includes(f));
-        return items.slice(0, 400).map(({ t, i }) => `
-          <button class="tb-item ${i === tbState.sel ? "is-sel" : ""}" type="button" onclick="tbSelect('${mid}',${i})">
-            <span class="tb-item__id">${t.id}</span>
-            <span class="tb-item__n">${t.n} pz · p.${t.p}</span>
-          </button>`).join("") || '<p style="padding:10px;color:var(--muted)">Sin tablas.</p>';
-      }
-      function renderTablesExplorer(machine) {
-        const M = getTables(machine.id); if (!M) return "";
-        return `
-          <div class="panel-header-clean">
-            <h3>Despiece del catálogo — ${M.tablas.length} tablas</h3>
-            <p>Busca un <strong>código de pieza</strong> y te muestro en qué tabla del catálogo está, con su plano. Catálogo ${M.ref} · ${Object.keys(M.idx).length} códigos indexados.</p>
-          </div>
-          <div class="px-search">
-            <input id="tbSearch" type="search" placeholder="Código de pieza (104100703, M4M11106140, V812004008) o nº de tabla…" oninput="tbSearch('${machine.id}')">
-          </div>
-          <div id="tbHits"></div>
-          <div class="tb-body">
-            <div class="tb-list" id="tbList">${tbListHtml(machine.id)}</div>
-            <div class="tb-panel" id="tbPanel">${tbCardHtml(machine.id, tbState.sel)}</div>
-          </div>`;
-      }
-      function tbSelect(mid, i) {
-        tbState.sel = i;
-        const p = document.getElementById("tbPanel"); if (p) p.innerHTML = tbCardHtml(mid, i);
-        const l = document.getElementById("tbList");
-        if (l) l.querySelectorAll(".tb-item").forEach((b, k) => b.classList.toggle("is-sel", b.querySelector(".tb-item__id")?.textContent === getTables(mid).tablas[i].id));
-        p?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
-      function tbSearch(mid) {
-        const M = getTables(mid);
-        const raw = (document.getElementById("tbSearch")?.value || "").trim().toUpperCase();
-        const box = document.getElementById("tbHits");
-        tbState.q = raw;
-        if (!raw) { if (box) box.innerHTML = ""; const l = document.getElementById("tbList"); if (l) l.innerHTML = tbListHtml(mid); return; }
-        const exact = M.idx[raw];
-        const partial = Object.keys(M.idx).filter(c => c !== raw && c.includes(raw)).slice(0, 24);
-        let html = "";
-        if (exact) {
-          html += `<p class="tb-found">✅ <strong>${raw}</strong> está en ${exact.length} tabla${exact.length === 1 ? "" : "s"}:</p><div class="px-hits">` +
-            exact.map(i => `<button class="px-hit" type="button" onclick="tbSelect('${mid}',${i})">
-              <span class="px-ref">${M.tablas[i].id}</span>
-              <span class="px-hit__d">${M.tablas[i].n} códigos en esta tabla</span>
-              <span class="px-hit__st">📄 pág. ${M.tablas[i].p}</span></button>`).join("") + `</div>`;
-          tbSelect(mid, exact[0]);
-        }
-        if (partial.length) {
-          html += `<p class="tb-found" style="margin-top:8px">Parecidos: ${partial.map(c => `<button class="tb-code" type="button" onclick="tbSearchCode('${mid}','${c}')">${c}</button>`).join(" ")}</p>`;
-        }
-        if (!exact && !partial.length) {
-          const tabs = M.tablas.map((t, i) => ({ t, i })).filter(({ t }) => t.id.toUpperCase().includes(raw));
-          html = tabs.length
-            ? `<p class="tb-found">Tablas que coinciden:</p><div class="px-hits">${tabs.slice(0, 12).map(({ t, i }) => `<button class="px-hit" type="button" onclick="tbSelect('${mid}',${i})"><span class="px-ref">${t.id}</span><span class="px-hit__st">📄 pág. ${t.p}</span></button>`).join("")}</div>`
-            : '<p class="tk-empty">No encontré ese código en el catálogo. Revisa el número o búscalo en el PDF de piezas de recambio.</p>';
-        }
-        if (box) box.innerHTML = html;
-      }
-      function tbSearchCode(mid, code) {
-        const inp = document.getElementById("tbSearch");
-        if (inp) { inp.value = code; tbSearch(mid); }
       }
 
       // ===== Alarmas del HMI: buscador por código o texto =====

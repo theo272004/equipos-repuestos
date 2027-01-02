@@ -2344,26 +2344,6 @@
       .insp-go { border: 1px solid var(--line-strong); background: #ffffff; color: var(--text); border-radius: 7px; padding: 2px 9px; font: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
       .insp-go:hover { border-color: var(--blue); color: var(--blue); background: #f5f9ff; }
 
-      /* ===== Despiece por tablas (Marchesini) ===== */
-      .tb-body { display: grid; grid-template-columns: 250px 1fr; gap: 16px; align-items: start; }
-      @media (max-width: 860px) { .tb-body { grid-template-columns: 1fr; } }
-      .tb-list { border: 1px solid var(--line); border-radius: 12px; background: var(--soft); padding: 6px; max-height: 620px; overflow: auto; }
-      .tb-item { display: grid; width: 100%; text-align: left; border: 1px solid transparent; border-radius: 8px; background: #ffffff; padding: 7px 9px; margin: 3px 0; cursor: pointer; font: inherit; }
-      .tb-item:hover { border-color: var(--line-strong); }
-      .tb-item.is-sel { border-color: var(--blue); background: var(--blue-soft); }
-      .tb-item__id { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 800; font-size: 0.82rem; }
-      .tb-item__n { font-size: 0.72rem; color: var(--muted); }
-      .tb-detail { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 12px 14px; box-shadow: var(--shadow-card); }
-      .tb-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-      .tb-id { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.05rem; font-weight: 800; }
-      .tb-rev { font-size: 0.72rem; background: var(--soft); color: var(--muted); border-radius: 6px; padding: 2px 7px; font-weight: 700; }
-      .tb-pag { font-size: 0.76rem; color: var(--muted); }
-      .tb-n { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
-      .tb-codes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-      .tb-code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.76rem; font-weight: 700; border: 1px solid var(--line-strong); background: #ffffff; color: var(--text); border-radius: 6px; padding: 3px 8px; cursor: pointer; }
-      .tb-code:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
-      .tb-code.is-hit { background: #eef4ff; border-color: #1849a9; color: #1849a9; }
-      .tb-found { font-size: 0.86rem; margin: 0 0 8px; }
       .guide-accordion summary {
         display: flex;
         align-items: center;
