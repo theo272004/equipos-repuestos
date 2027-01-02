@@ -17,7 +17,7 @@ export function crearLibre({ esc, PARTES }) {
         if (!id || (modo === 'normal' && !marca)) return;
         const mia = dueno(m) === id;
         if (modo === 'sola' && !mia || modo === 'oculta' && mia) { if (m.visible) { m.visible = false; m.userData.fuera = 1; } }
-        else if (modo === 'tras' && !mia && !m.isInstancedMesh) { if (m.userData.letra || m.material.map) { m.visible = false; m.userData.fuera = 1; } else m.material = M.fantasma; }
+        else if (modo === 'tras' && !mia) { if (m.isInstancedMesh || m.userData.letra || m.material.map) { m.visible = false; m.userData.fuera = 1; } else m.material = M.fantasma; }
       });
       if (modo === 'sola' || modo === 'tras') for (let n of PARTES[id]) esc.traverse((o) => { if (o.name === n) for (let p = o; p && p !== esc; p = p.parent) p.visible = true; });
     }

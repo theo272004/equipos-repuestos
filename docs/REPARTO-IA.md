@@ -32,6 +32,7 @@ Carpetas y archivos: todo menos lo que se lista en la sección de ChatGPT.
 - [ ] Detalles que quedan en ese 3D: relieve de la puerta y el visor de la impresora (pág. 100), ranura del detector de junta (pág. 101) y vista del accionamiento de la cinta (pág. 111).
 - [x] Despiece navegable de la Integra320 y el Stick Pack, con los archivos de la tarea 16: `manuales/repuestos/`, abierto desde la ficha.
 - [x] Guía 3D de la Integra320: `manuales/integra320/guia/` (recorrido, revisiones por horas con el punto marcado, estaciones). Por confirmar en la máquina: el cruce de la película por debajo, el lazo antes del corte, la posición de las ventosas, dónde está el filtro de aire y las medidas generales. El manual se contradice en la grasa de las págs. 123, 124 y 175.
+- [x] Guía 3D de la MS235: `manuales/ms235/guia/` (buscador por parte, historial, repuesto y recorrido de 11 paradas). Aproximado: tamaños y tiempos del movimiento. El gemelo anterior sigue para desarmar, medir y seguir cables.
 - [x] 3D de la Blister 3 con sombras de contacto, inicio más grande, relieve de la impresora y transmisión de la banda. Falta el sensor de juntas del aluminio (pág. 101): el manual no dice en qué punto del camino va.
 - [x] Revisar y publicar la segunda entrega de ChatGPT (tareas 5 a 8).
 - [x] La guía 3D muestra el número del paso, para poder llenar la hoja de prueba.
@@ -89,7 +90,7 @@ Séptima entrega. Rama nueva: `chatgpt/septima-entrega`, creada desde `master` a
 - [ ] **26. Mantenimiento de la Blister 3** (`docs/transcripcion/blister3-mantenimiento.json` y `.md`): sacar del manual de manejo todas las tareas de limpieza, mantenimiento y lubricación. Por tarea: `{ "p": página del PDF, "estacion", "que", "cada": "tal como lo escribe el manual", "con": "lubricante o herramienta", "seguridad" }`. Solo lo que diga el manual; lo que falte, `"duda"`. Cotejar 20 al azar contra el PDF.
 - [ ] **27. Inglés del tablero eléctrico** (`docs/ingles/tablero.md`): 40 palabras y 20 frases para hablar de sensores, relés, bornes y fallas, con traducción y pronunciación sencilla, y 2 diálogos cortos. Nivel A2 a B1, con el mismo formato de `docs/ingles/blister.md`. Diálogos inventados y marcados como ejercicio.
 
-`manuales/blister3/guia/`, `manuales/integra320/guia/`, `manuales/motor3d/`, `manuales/electrico/` y `manuales/repuestos/` las mantiene Claude: no tocar esas carpetas.
+`manuales/blister3/guia/`, `manuales/integra320/guia/`, `manuales/ms235/guia/`, `manuales/motor3d/`, `manuales/electrico/` y `manuales/repuestos/` las mantiene Claude: no tocar esas carpetas.
 
 ## Reglas para los dos
 

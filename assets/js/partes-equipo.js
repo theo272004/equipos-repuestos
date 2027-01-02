@@ -48,7 +48,7 @@
       { id: "elevador", n: "Elevador de producto", kw: /elevador|columna/, r: /elevador|columna/, foco: 0, fuera3d: "El elevador es un equipo aparte y no está en el 3D." },
       { id: "electrico", n: "Eléctrico, sensores y pantalla", kw: new RegExp(ELEC.source + "|circuito no cerrado|alarmas? en el equipo"), r: /sensor/, foco: 0, g: [["No arranca o la pantalla falla", "arranque/1"]] }
     ] },
-    ms235: { c: "17334017", n: "Encelofanadora Marchesini MS235", guia: "gemelo-ms235.html", partes: [
+    ms235: { c: "17334017", n: "Encelofanadora Marchesini MS235", guia: "manuales/ms235/guia/index.html", partes: [
       { id: "bobina", n: "Rollo de laminado y empalme", kw: /bobina|empalme|desbobin|rollo del? lamin|soporte del rollo/, r: /foil/, foco: "bobina" },
       { id: "fotocelula", n: "Centrado y fotocelda", kw: /fotoc|muesca|descentr|centrado|arruga/, r: /fotoc/, foco: "fotocelula" },
       { id: "arrastre", n: "Arrastre del laminado", kw: /arrastre|rodillo|rulo/, r: /arrastre/, foco: "arrastre" },
