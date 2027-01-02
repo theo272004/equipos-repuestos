@@ -58,3 +58,42 @@
 Las figuras de las páginas 79–82 muestran el puesto de mando, componentes auxiliares y el accionamiento principal. Las tres guías no ofrecen primeros planos equivalentes para verificar su montaje. Queda **por confirmar**. Tampoco se deducen de las figuras los recorridos dentro de la impresora, el molde o las planchas.
 
 Para repetir la prueba en móvil, comprobar especialmente R3, R7, R9, F5 y S2. El rótulo debe dejar a la vista la pieza señalada y su unión con el elemento siguiente sin necesidad de girar el modelo.
+
+## Segunda vuelta
+
+Recorrí de nuevo las tres guías publicadas en los enlaces del inicio con **Siguiente** y la cámara inicial de cada paso. Comprobé R1–14, F1–7 y S1–7 en Chromium con WebGL, a 1280 × 800 y en emulación táctil a 360 × 780. Comparé primero las vistas detenidas y después activé **Mover** en el canal y en la salida. La primera columna conserva los números de la revisión anterior para poder localizar las trece graves aunque cambie el recorrido.
+
+| Antes · motivo | Ahora | PDF | Estado | Evidencia en escritorio y a 360 px |
+|---|---|---|---|---|
+| R3 · Péndulo | R3 | 89 | resuelta | Quedan en metal las dos desviaciones. Se sigue el brazo hasta su rueda naranja en ambos tamaños. La llamada se aparta del brazo. |
+| R4 · Tolva y canal | R4–5 | 91–93 | a medias | En escritorio se sigue la salida inferior, el canal rectangular y la bajada cubierta. En móvil los rótulos del canal y la resbaladera se juntan sobre la descarga. En R5 se recupera la vista de la caja. |
+| R4–6 · Vía de llenado | R5–7 | 75, 90, 95–98 | resuelta | En ambos tamaños se pasa de los cepillos de la caja a la tapa y al cepillo inclinado con dos mangueras. La torre cruza la vía y el control de avance tiene llamada propia en el borde, muy cerca del texto inferior en móvil. |
+| R7 · Perforación | R10 | 106 | resuelta | La perforadora ocupa el centro, con columnas y placas a dos alturas. En móvil el rótulo ocupa parte del bloque, pero ya se reconoce antes de ver el troquel. |
+| R8 · Residuos | R12 | 109 | resuelta | Se ven disco entero, manilla y rodillos de retorno incluso en móvil. La tira de subida aún se lee como líneas muy finas. |
+| R8–9 · Separador | R13 | 110 | resuelta | Guías, separador y cilindros se identifican por separado antes de la transferencia. En móvil se ven también los tubos que llegan a los cilindros. |
+| R9 · Rechazo | R14 | 76, 111–112 | a medias | Las dos salidas, el accionamiento y la pala son reconocibles en ambos tamaños. El tramo de descarga (3) parece un bloque opaco separado del borde. Se pierde el blíster al bajar. |
+| F5 · Soplado | F5 | 86–87 | resuelta | El racor sale en oblicuo por delante del cuerpo inferior. El rótulo queda debajo de la unión incluso en móvil. Aparecen los dos accesos al manual, incluida la figura 86. |
+| F7 · Avance | F7 | 88 | a medias | A ambos anchos se distinguen las dos pinzas, el motor y la correa inferior por transparencia. El apoyo superior y la unión de la pinza móvil con el carro se pierden sobre el fondo claro, sobre todo en móvil. |
+| S1 · Vuelta del PVC | S1 | 75, 89 | a medias | Ahora se sitúan la subida a la izquierda, el llenado y el sellado en la misma vista. El giro queda cortado por el borde izquierdo en ambos tamaños. En móvil la llamada inferior cubre parte de lo que queda. |
+| S2 · Cubierta | S2 | 76, 99, 102 | resuelta | Cabe la fila superior de rodillos en los dos tamaños. El descenso conserva el naranja hasta el rodillo inferior. En móvil la llamada cruza la tira, pero se ve a ambos lados. Recorrido oculto por la impresora por confirmar. |
+| S3 · Herramientas | S3–4 | 103–104 | a medias | El frente precede al corte y se ven juntos los dos racores. En escritorio se distinguen los extremos, pero no se siguen los dos tubos de la foto. En móvil «Plancha de abajo» y «Racores de agua» dejan muy poco espacio entre sí. |
+| S6 · Avance | S7 | 105 | resuelta | Motor y correa lateral entran en el encuadre, con llamadas distintas para ambas pinzas. En móvil se amontonan sobre la pinza izquierda. La propia guía declara aproximada la posición del motor. |
+
+**Balance de la observación original** — 8 resueltas y 5 a medias. Se califica la posibilidad de identificar cada conjunto y su relación con los vecinos. Las vistas no acreditan cotas ni recorridos internos.
+
+### Qué se ve al pulsar Mover
+
+- [R4 · Canal vibrador](https://theo272004.github.io/equipos-repuestos/manuales/blister3/guia/index.html#recorre/4). En escritorio se aprecia cómo cambia la posición de las unidades claras en la pendiente bajo la cubierta. El lateral naranja oculta el producto en el tramo recto. A 360 px apenas queda una ventana entre las llamadas para seguirlo hasta la caja. No pude distinguir una oscilación del canal respecto al soporte. Conviene ofrecer una vista elevada con las llamadas fuera de la pendiente y una referencia fija en el bastidor.
+- [R14 · Pala y colector](https://theo272004.github.io/equipos-repuestos/manuales/blister3/guia/index.html#recorre/14). En los dos tamaños el blíster rojo avanza bajo las guías hasta la pala. En la secuencia larga a 360 px queda primero junto al canto naranja, pasa por debajo y se detiene a su derecha. Después el brazo gira hacia arriba y el rojo se desplaza hacia el observador, se inclina sobre la cara gris y desaparece. La pala retorna. Las unidades claras permanecen en la vía recta.
+- **Punto de contacto por confirmar.** Al empezar el desplazamiento lateral del rojo se aprecia un hueco con el brazo levantado. No se distingue qué superficie lo empuja, cuándo lo retiene la tapa ni cuándo interviene el aire. La p. 112 asigna la expulsión a la pala (1), la detención a la tapa (2) y la caída al aire comprimido hacia el colector (3). La revisión anterior llamaba «pala» a (2). Conviene repetir ese instante desde el extremo de la cinta, con el colector transparente y las tres llamadas de la figura. La proyección no permite deducir una colisión, la presión de aire ni el tiempo real del ciclo.
+
+### Otros detalles frente a las figuras
+
+| Paso | Comparación y comprobación propuesta |
+|---|---|
+| R4 · pp. 91–92 | La tolva aparece abierta. La figura 91 muestra una tapa (3) con asa. Indicar si se oculta para mostrar la alimentación. En la foto 92 hay una caja lateral saliente con un tubo oblicuo. Desde esta cámara se reconoce mejor el tubo corto inferior que la caja. |
+| R5 · p. 93 | Se entiende el cepillado interior, pero no se localizan las dos tomas de aspiración inclinadas del frente (5). Mostrar brevemente el frente completo antes de transparentarlo. |
+| R8 · pp. 100–101 | Se distinguen el marco, las rejillas y la pantalla de la impresora. Falta poder identificar la ranura del detector de junta de la p. 101. Su posición exacta en la ruta del aluminio queda por confirmar. |
+| R13–14 · pp. 110–112 | Desde el lado del rechazo se ve la cinta. Cuesta seguir la correa dentada (2) de la p. 111 y distinguirla del accionamiento de la pala de la página siguiente. Dar una vista desde el extremo motriz. |
+
+El recorrido completo y la captura en movimiento corresponden a la publicación de `7916a39`. Al actualizarse la guía durante la revisión repetí R4, R8, R14, F7, S1 y S3 en los dos tamaños sobre la publicación de `425da24`. Esta añade sombras, relieve en la impresora y transmisión de la cinta. Los comentarios sobre esas piezas corresponden a la segunda publicación.
