@@ -28,6 +28,8 @@ const jsFiles = readdirSync(join(RAIZ, "assets/js"))
 const mjsFiles = [
   "scripts/agente-mtto.mjs",
   "scripts/generar-obsidian.mjs",
+  "scripts/generar-partes.mjs",
+  "scripts/lib/partes.mjs",
   "scripts/bump-assets.mjs",
   "scripts/sync-entorno.mjs"
 ];
@@ -40,6 +42,7 @@ for (const rel of [...jsFiles, ...mjsFiles]) {
 console.log(`✅ Sintaxis verificada (${verificados} archivos JS/MJS sin errores).`);
 
 if (!soloCheck) {
+  execFileSync("node", [join(RAIZ, "scripts/generar-partes.mjs")], { stdio: "inherit" });
   execFileSync("node", [join(RAIZ, "scripts/generar-obsidian.mjs")], { stdio: "inherit" });
   execFileSync("node", [join(RAIZ, "scripts/bump-assets.mjs")], { stdio: "inherit" });
 }

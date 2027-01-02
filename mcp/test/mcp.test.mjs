@@ -85,6 +85,15 @@ test("lectura: equipo y cambios de piezas de la Blister 3", async () => {
   await c.close();
 });
 
+test("lectura: consultar_parte dice qué ha pasado, qué se hace y el repuesto", async () => {
+  const c = await conectar(), r = await c.callTool({ name: "consultar_parte", arguments: { equipo: "blister 3", que_pasa: "suena duro el formado" } });
+  assert.ok(!r.isError);
+  const t = r.content[0].text, d = JSON.parse(t.slice(t.indexOf("{")));
+  assert.match(t, /Estación de formado/); assert.ok(d.reportes > 10); assert.ok(d.repuestos.some((x) => x.codigo === "724001037"));
+  assert.doesNotMatch(t, /\bpu\b|"tec"/);
+  await c.close();
+});
+
 test("lectura: equipos a atacar y repuesto con existencia", async () => {
   const c = await conectar();
   const e = await c.callTool({ name: "equipos_a_atacar", arguments: { periodo: "mes", limite: 3 } });

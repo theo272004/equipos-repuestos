@@ -265,6 +265,7 @@ if (cmd === "ayuda" || cmd === "help" || opts.help) {
 Comandos:
   buscar <texto>                       Busca equipos por código, nombre, sede o área
   ficha <codigo_o_nombre> [--json]     Muestra el expediente unificado del equipo
+  parte <equipo> "<lo que molesta>"     Qué ha pasado en esa parte, qué se hace, repuesto y existencia
   registrar                            Registra una nueva intervención / reparación
     --eq <cod_o_nombre>                Código interno o nombre del equipo (obligatorio)
     --zona "<estacion>"                Zona, estación o eje intervenido (obligatorio)
@@ -345,6 +346,24 @@ if (cmd === "ficha") {
   console.log(`  Repuestos en plan: ${f.repuestos.total} | En stock 0: ${f.repuestos.agotadosCount}`);
   f.repuestos.agotados.slice(0, 6).forEach((r) => console.log(`    · [${r.cod}] ${r.desc} (${r.est || "sin estación"})`));
   console.log(`  Manuales PDF: ${f.manuales.length ? f.manuales.join(", ") : "Pendiente"}`);
+  process.exit(0);
+}
+
+if (cmd === "parte") {
+  const { cargarPartes } = await import("./lib/partes.mjs"), { P, expediente } = cargarPartes();
+  const res = pos[1] ? buscarEquipos(pos[1]) : [], e = P.de(pos[1]) || (res.length === 1 ? P.de(res[0].c) : null), txt = pos.slice(2).join(" ");
+  if (!e) { console.error(`Uso: npm run mtto -- parte <equipo> "<lo que molesta>"\nEquipos con partes: ${Object.entries(P.EQUIPOS).map(([id, x]) => `${id} (${x.n})`).join(", ")}`); process.exit(1); }
+  const x = expediente(e.id), h = txt ? P.buscar(e.id, txt) : [];
+  if (!h.length) { console.log(`${x.n}. ${txt ? `No reconocí «${txt}». ` : ""}Partes: ${x.partes.map((p) => p.n).join(" · ")}`); process.exit(0); }
+  const p = x.partes.find((q) => q.id === h[0].parte.id);
+  if (opts.json) { console.log(JSON.stringify({ equipo: x.n, codigo: x.c, desde: x.desde, hasta: x.hasta, corteAlmacen: x.corte, ...p }, null, 2)); process.exit(0); }
+  console.log(`\n=== ${x.n} · ${p.n} ===\n${p.consejo}`);
+  console.log(`\nReportes: ${p.veces} (${x.desde} a ${x.hasta})${p.hace.length ? `. Lo que se hizo: ${p.hace.map(([t, n]) => `${t.toLowerCase()} ${n}`).join(", ")}` : ""}`);
+  if (p.cosas.length) console.log(`Lo que más se ha cambiado: ${p.cosas.map(([t, n]) => `${t} (${n})`).join(", ")}`);
+  if (p.pend.length) console.log(`\nPendiente:\n${p.pend.map((q) => `  - ${q.f} ${q.t}`).join("\n")}`);
+  console.log(`\nRepuestos (almacén con corte ${x.corte}; confirma la existencia antes de ir):\n${p.rep.length ? p.rep.map((r) => `  - [${r.cod}] ${r.d}: ${r.e > 0 ? `hay ${r.e}${r.ub ? ` en ${r.ub}` : ""}` : "no hay"}${r.propia ? "" : " (sin estación en el plan: confirma que sea de aquí)"}`).join("\n") : "  El plan no tiene repuestos de esta parte."}`);
+  console.log(`\nLo último:\n${p.ult.map((u) => `  - ${u.f} ${u.t}`).join("\n") || "  Sin reportes."}`);
+  if (h[1] && h[1].n > h[0].n * .6) console.log(`\nTambién podría ser: ${h.slice(1, 3).map((q) => q.parte.n).join(" o ")}.`);
   process.exit(0);
 }
 

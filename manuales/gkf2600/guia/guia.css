@@ -118,3 +118,13 @@ dialog>div{flex:1;overflow:auto}dialog img{display:block;width:100%;height:auto}
  #ficha{display:block;padding-bottom:0}#rueda{height:50px;margin:0}#rueda i{inset:6px 0 24px}#corrido{margin-top:0}
  nav{position:sticky;bottom:0;margin-top:6px;padding:8px 0 calc(10px + var(--aba));background:linear-gradient(#e5e6e300,#e5e6e3 14px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Inicio y ficha de parte: la máquina arriba y el buscador o la ficha abajo, con su propio desplazamiento. */
+#inicio{display:block;box-sizing:border-box;max-width:none;height:54dvh;overflow:auto;overscroll-behavior:contain;padding:24px max(18px,calc(50vw - 290px)) calc(18px + var(--aba));background:linear-gradient(#e3e4e100,#e3e4e1f7 22px,#e3e4e1fa);-webkit-overflow-scrolling:touch}#inicio:before{display:none}#inicio:focus{outline:0}
+#inicio h2{font-size:28px;margin-bottom:7px}#inicio svg{width:22px;height:22px}[data-modo=parte] #inicio{height:60dvh}
+body>#xpuertas{position:fixed;z-index:4;left:12px;right:auto;bottom:calc(54dvh + 8px)}
+@media(min-width:900px) and (orientation:landscape){
+ #inicio,[data-modo=parte] #inicio{height:auto;width:min(460px,40vw);left:0;padding:84px 24px 30px max(28px,3vw);background:#e6e7e4}#inicio h2{font-size:36px}
+ body>#xpuertas{left:calc(min(460px,40vw) + 24px);bottom:24px}
+}
+@media(orientation:landscape) and (max-height:520px){#inicio,[data-modo=parte] #inicio{height:auto;top:0;left:0;right:auto;width:50vw;padding:66px 16px 14px max(16px,env(safe-area-inset-left));background:#e6e7e4}body>#xpuertas{left:calc(50vw + 12px);bottom:10px}}

@@ -10,8 +10,8 @@ import { fileURLToPath } from "node:url";
 import { config } from "./config.mjs";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const DATOS = ["assets/js/mtto-data.js", "assets/js/mtto-lector.js", "assets/js/reportes-data.js", "assets/js/turnos-data.js", "assets/js/centros-costo.js", "assets/js/reglas-pendientes.js", "assets/equipos.js", "assets/js/compras-data.js", "assets/js/componentes-registro.js", "assets/js/inspecciones-registro.js"];
-const LOGICA = ["assets/js/compras.js", "assets/js/cambios-piezas.js"];
+const DATOS = ["assets/js/mtto-data.js", "assets/js/mtto-lector.js", "assets/js/reportes-data.js", "assets/js/turnos-data.js", "assets/js/centros-costo.js", "assets/js/reglas-pendientes.js", "assets/equipos.js", "assets/js/compras-data.js", "assets/js/componentes-registro.js", "assets/js/inspecciones-registro.js", "assets/js/identidad-mtto.js"];
+const LOGICA = ["assets/js/compras.js", "assets/js/cambios-piezas.js", "assets/js/partes-equipo.js"];
 
 const CO = 5 * 3600e3;
 export const hoyCO = () => process.env.MCP_HOY || new Date(Date.now() - CO).toISOString().slice(0, 10);

@@ -49,6 +49,8 @@ Prefiere siempre estos comandos deterministas antes de editar archivos de datos 
   `npm run mtto -- buscar <texto>`
 - **Ver expediente completo de un equipo (zonas, reparaciones, pendientes, repuestos, manuales, Fracttal):**
   `npm run mtto -- ficha <codigo_o_nombre> [--json]`
+- **Algo está molestando en una parte (qué ha pasado, qué se hace normalmente, repuesto, código y si hay en almacén):**
+  `npm run mtto -- parte <equipo> "<lo que molesta>" [--json]` · Equipos con partes: Blister 3, Integra320, Bosch GKF 2600 y Schmucker MS235. Las partes se definen en `assets/js/partes-equipo.js`; `npm run sync` genera `assets/data/partes/*.json`, que leen las guías 3D. Por MCP: `consultar_parte`.
 - **Registrar una intervención / reparación (y actualizar web + Obsidian + CSVs Fracttal):**
   `npm run mtto -- registrar --eq <codigo> --fecha AAAA-MM-DD --tipo <parada|correctiva|rutina|arranque> --quien "<nombre>" --zona "<estacion>" --hecho "<que hicimos para repararlo>" [--pendiente "<texto>"] [--repuesto "cod:desc:cant"] [--ot-fracttal "<OT>"]`
 - **Ver cola de intervenciones por legalizar en Fracttal:**

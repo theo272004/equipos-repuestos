@@ -1,11 +1,12 @@
-import {crearMaquina} from './maquina.js?v=15'
+import {crearMaquina} from './maquina.js?v=16'
 import {funciona,casos,montajes} from './pasos.js?v=15'
+import {crearExplora,unToque} from '../../motor3d/explora.js?v=1'
 import {fotos,paradas,fotoDe} from './fotos.js?v=15'
 const $=i=>document.getElementById(i),B=document.body
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
 const libro='<svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg>'
 const camara='<svg viewBox="0 0 24 24"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4zM12 16.500a3.500 3.500 0 100-7 3.500 3.500 0 000 7z"/></svg>'
-const marcar=(modo)=>{$('lamina').hidden=true;B.dataset.modo=modo;for(const k of ['inicio','casos','montaje','ficha','carga'])$(k).hidden=k!==modo;$('atras').hidden=modo==='carga'}
+const marcar=(modo)=>{$('lamina').hidden=true;B.dataset.modo=modo;for(const k of ['inicio','casos','montaje','ficha','carga'])$(k).hidden=k!==(modo==='parte'?'inicio':modo);$('xpuertas').hidden=modo!=='inicio'||!!maq?.sinVista;$('atras').hidden=modo==='carga'}
 const FICHA='../../../index.html?v=equipo&id=gkf2600'
 const ancha=()=>matchMedia('(min-width:900px) and (orientation:landscape),(orientation:landscape) and (max-height:520px)').matches
 
@@ -13,15 +14,23 @@ let maq
 try{
  maq=await crearMaquina($('escena'),p=>{$('carga').querySelector('i').style.transform='scaleX('+Math.min(1,p)+')'})
 }catch(e){console.error(e);$('carga').innerHTML='<p>Este equipo no puede mostrar el 3D.<br>La guía sigue funcionando con texto.</p>'
- maq={mostrar(){},tocar(){},empujar(){},margenes(){},situar(){},fase(){},n:0,sinVista:true};await new Promise(r=>setTimeout(r,1500))}
+ maq={ver(){},puertas(){},aislable:()=>false,mostrar(){},tocar(){},empujar(){},margenes(){},situar(){},fase(){},n:0,sinVista:true};await new Promise(r=>setTimeout(r,1500))}
 
 const vistaInicio={cam:[0,0,70,470,9.7,.36,0],vista:'inicio',ronda:1}
 function ajustar(){
- const f=B.dataset.modo==='inicio'?$('inicio'):$('ficha')
+ const f=['inicio','parte'].includes(B.dataset.modo)?$('inicio'):$('ficha')
  if(f.hidden)return
  const r=f.getBoundingClientRect()
- maq.margenes(ancha()?{abajo:0,izq:r.right}:{abajo:innerHeight-r.top-(B.dataset.modo==='ficha'?26:0),izq:0})
+ maq.margenes(ancha()?{abajo:0,izq:r.right}:{abajo:innerHeight-r.top-(B.dataset.modo==='ficha'?26:20),izq:0})
 }
+// ---- Buscar lo que molesta y abrir la ficha de esa parte
+const LUGAR={
+ separa:funciona.findIndex(p=>p.est===1),entrada:{cam:[1,110,58,56,1.9,.42],sin:/Vástago/},dosifica:funciona.findIndex(p=>p.est===5),rechazo:funciona.findIndex(p=>p.est===7),cierre:funciona.findIndex(p=>p.est===9),salida:funciona.findIndex(p=>p.est===10),
+ torreta:{cam:[0,0,30,150,7.4,.85],vista:'torreta'},motriz:{cam:[0,0,-20,230,5.6,.3],vista:'motor'},electrico:{cam:[0,215,330,300,8.25,.22,-105],vista:'panel'}}
+const vistaDe=id=>{const k=LUGAR[id];if(k===undefined)return vistaInicio;const p=typeof k==='number'?{...funciona[k],luz:undefined,nombre:undefined}:k;return {...p,libre:id,ronda:0}}
+const X=crearExplora({equipo:'gkf2600',panel:$('inicio'),ver:id=>{ajustar();maq.mostrar(vistaDe(id),1500)},modo:(id,m)=>maq.ver(m),modos:id=>!maq.sinVista&&maq.aislable(id),aviso:t=>avisar(esc(t))})
+const GUIAS='<div class="xguias"><button data-xir="funciona/1">Cómo funciona, en 9 pasos</button><button data-xir="casos">Me pasó algo o salió una alarma</button><button data-xir="montaje">Montar y desmontar</button><button data-foto="general">Fotos reales</button><a href="../recorrido/index.html">Planos, piezas y video</a></div>'
+$('xpuertas').onclick=e=>{const b=e.currentTarget,q=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',q);b.textContent=q?'Poner puertas':'Quitar puertas';maq.puertas(!q)}
 
 // ---- Voz: lee exactamente lo que dice la pantalla, sin archivos ni internet.
 let hablar=false;const puede='speechSynthesis' in window
@@ -116,7 +125,6 @@ $('opciones').onclick=e=>{const d=e.target.closest('button')?.dataset.ir;if(!d)r
  else irA(ruta+'/'+(lista(ruta).findIndex(z=>z.id===d)+1))}
 const dedonde=()=>montajes.some(c=>c.id===ruta)?'montaje':'casos'
 $('atras').onclick=()=>B.dataset.modo==='inicio'?location.href=FICHA:irA(ruta&&ruta!=='funciona'&&B.dataset.modo==='ficha'?dedonde():'')
-$('irFunciona').onclick=()=>irA('funciona/1');$('irCasos').onclick=()=>irA('casos');$('irMontaje').onclick=()=>irA('montaje')
 
 // ---- Buscador por número de alarma y lista de fallas
 const filas=a=>a.map(c=>'<li><button data-caso="'+(c.salta||c.id)+'"><b>'+esc(c.t)+'</b><span>'+esc(c.s)+'</span></button></li>').join('')
@@ -146,11 +154,13 @@ rueda.onpointerup=rueda.onpointercancel=()=>{xr=null;let v=imp;const f=()=>{if(x
 rueda.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.stopPropagation();e.preventDefault();maq.empujar(d*.05)}}
 
 // ---- Tocar una pieza y deslizar la ficha
+const alaParte=unToque(k=>irA('parte/'+k))
 let dn=null
 $('escena').addEventListener('pointerdown',e=>{dn=[e.clientX,e.clientY,e.timeStamp]})
 $('escena').addEventListener('pointerup',e=>{
  if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>8||e.timeStamp-dn[2]>450)return
  const r=maq.tocar(e.clientX,e.clientY);if(!r)return
+ if(['inicio','parte'].includes(B.dataset.modo)){avisar(esc(r.label)+(r.ref?' · '+esc(r.ref):''));if(r.parte)alaParte(r.parte);return}
  const k=funciona.findIndex(p=>p.est===r.est||r.est===2&&p.est===1||r.est===11&&p.est===10)
  avisar(esc(r.label)+(r.ref?' · '+esc(r.ref):''),B.dataset.modo==='inicio'&&r.est>0&&k>0?['Ver',()=>irA('funciona/'+(k+1))]:null)
 })
@@ -178,9 +188,10 @@ function encaminar(){
  speechSynthesis?.cancel?.();$('aviso').classList.remove('ver')
  $('voz').hidden=!puede||!lista(a)
  if(lista(a)){const i=Math.max(0,(+b||1)-1);intro=false;return pinta(a,i)}
- ruta=null;camino=[]
+ ruta=null;camino=[];X.cierra();B.classList.toggle('xabre',false)
+ if(a==='parte'&&b){marcar('parte');$('donde').textContent='Bosch GKF 2600';intro=false;$('voz').hidden=true;X.ficha(b);X.existe(b).then(s=>{s?ajustar():irA('')}).catch(()=>{});return}
  if(a==='casos'||a==='montaje'){marcar(a);$('donde').textContent='Inicio';intro=false;return}
- marcar('inicio');$('donde').textContent='Ficha de la Bosch';ajustar();$('voz').hidden=true
+ marcar('inicio');$('inicio').innerHTML='<div>'+X.casa({guias:GUIAS})+'</div>';$('inicio').scrollTop=0;X.prende();$('donde').textContent='Ficha de la Bosch';ajustar();$('voz').hidden=true
  if(intro){intro=false;maq.fase(.2);maq.mostrar({cam:[0,0,30,78,9.7,1.05],vista:'torreta'},0);setTimeout(()=>{if(B.dataset.modo==='inicio')maq.mostrar(vistaInicio,3400)},1300);$('inicio').classList.add('llega')}else maq.mostrar(vistaInicio,1600)
 }
 addEventListener('hashchange',encaminar);addEventListener('resize',()=>{ajustar()})

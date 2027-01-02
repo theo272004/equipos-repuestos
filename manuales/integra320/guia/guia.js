@@ -1,4 +1,5 @@
 import { EST, RECORRE, REV, CADA, ACEITE, CHOCA } from './datos.js?v=1';
+import { crearExplora, unToque } from '../../motor3d/explora.js?v=1';
 import { PASOS } from './pasos.js?v=1';
 const $ = (q) => document.querySelector(q), panel = $('#panel'), caja = $('#maquina'), DESP = '../../repuestos/index.html?equipo=integra320#integra320', HOJAS = '../../repuestos/pasos/integra320/', FICHA = '../../../index.html?v=equipo&id=integra320';
 const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -10,9 +11,9 @@ const atrasB = '<button class="previo" data-volver aria-label="Volver"><svg view
 let M3, ult = { foco: 'maquina' }, paro = quieto, paseo = 0;
 const muestra = (p) => { ult = p; M3?.muestra(p); };
 document.body.classList.add('carga');
-import('./maquina.js?v=1').then((m) => {
+import('./maquina.js?v=2').then((m) => {
   M3 = m.crearMaquina(caja); window.__maq = M3.mira; M3.para(paro); M3.muestra({ ...ult, dura: 1 }); document.body.classList.remove('carga');
-  M3.toca((e) => { if (e) ir(`est/${e}`); }); M3.alTocar(() => { clearInterval(paseo); $('#pista').classList.add('ya'); }); pasea();
+  M3.toca(unToque((e) => { if (!e) return; const p = ['inicio', 'parte'].includes(document.body.dataset.modo) && M3.parte(e); ir(p ? `parte/${p}` : `est/${e}`); })); M3.alTocar(() => { clearInterval(paseo); $('#pista').classList.add('ya'); }); pasea();
 }).catch((e) => { console.warn(e); falla(); });
 function falla() { document.body.classList.remove('carga'); M3 = null; clearInterval(paseo); caja.hidden = true; $('#pausa').hidden = true; $('#pista').hidden = true; const p = $('#espera'); p.style.display = 'grid'; p.textContent = 'Este equipo no puede mostrar el 3D. La guía sigue funcionando.'; }
 caja.addEventListener('sin3d', falla);
@@ -22,13 +23,16 @@ function pasea() { clearInterval(paseo); if (quieto || paro || document.body.dat
 const ir = (h) => { location.hash = h; }, cada = (h) => (h === 'M6' ? '6 meses' : `${h} horas`);
 const boton = (t, s, a, c = '') => `<button data-ir="${a}" class="${c}"><b>${t}</b><span>${s}</span></button>`;
 function aviso(t) { const a = $('#aviso'); a.textContent = t; a.classList.add('ver'); clearTimeout(aviso.r); aviso.r = setTimeout(() => a.classList.remove('ver'), 2600); }
+// Qué estaciones y qué revisiones del manual van con cada parte de la ficha.
+const ESTP = { rollos: ['rollos', 'empalme'], precalienta: ['precalienta'], forma: ['forma'], avance: ['avance', 'arrastre', 'arco'], alimenta: ['alimenta', 'cepillos', 'enrasa'], camara: ['camara'], aluminio: ['aluminio'], sella: ['sella'], corta: ['corta'], ventosas: ['ventosas'], cinta: ['cinta', 'rechazo'], electrico: ['armario', 'pantalla'] };
+const lugar = (id) => window.PARTES_EQUIPO?.EQUIPOS.integra320.partes.find((p) => p.id === id)?.foco || 'maquina';
+const X = crearExplora({ equipo: 'integra320', panel, aviso, ver: (id) => muestra({ foco: lugar(id), libre: 1 }), modo: (id, m) => M3?.libre(id, m), modos: (id) => !M3 || M3.aislable(id),
+  extra: (id) => (ESTP[id] || []).map((k) => `<button data-xir="est/${k}">${EST[k].n}: cómo es y qué revisar</button>${EST[k].cod ? `<a href="${DESP}/c/${EST[k].cod}">${icP}Despiece y códigos</a>` : ''}`).join('') });
 const duda = (t) => (t ? `<p class="nota"><b>Por confirmar.</b> ${t}</p>` : '');
 
 function inicio() {
   document.body.dataset.modo = 'inicio'; $('#donde').textContent = 'Ficha de la Integra320'; muestra({ foco: 'maquina' });
-  panel.innerHTML = `<div class="entra"><div class="cabeza"><h1>Integra320</h1><p class="bajo">Una máquina de dos caras: atrás forma el blíster, adelante lo llena, lo sella y lo corta.</p></div>
-<div class="lista">${boton('Cómo trabaja', `Del rollo al blíster, en ${RECORRE.length} paradas`, 'recorre/1', 'fuerte')}${boton('Qué revisar', 'Cada cuántas horas y en qué punto', 'revisa')}${boton('Las estaciones', 'Elige una y mírala de cerca', 'est')}<button data-salta="${DESP}"><b>Buscar una pieza</b><span>Despiece y códigos</span></button></div>
-<p class="pie">El 3D sale de las láminas del catálogo y del manual de calibrado. Las medidas y los movimientos son aproximados y el blíster es un ejemplo. Las puertas se quitan al acercarte.</p></div>`;
+  panel.innerHTML = `<div class="entra">${X.casa({ guias: `<div class="lista">${boton('Cómo trabaja', `Del rollo al blíster, en ${RECORRE.length} paradas`, 'recorre/1', 'fuerte')}${boton('Qué revisar', 'Cada cuántas horas y en qué punto', 'revisa')}${boton('Las estaciones', 'Elige una y mírala de cerca', 'est')}<button data-salta="${DESP}"><b>Buscar una pieza</b><span>Despiece y códigos</span></button></div>`, pie: 'El 3D sale de las láminas del catálogo y del manual de calibrado. Las medidas y los movimientos son aproximados y el blíster es un ejemplo. Las puertas se quitan al acercarte.' })}</div>`; X.prende();
   pasea();
 }
 function enlaces(id) { const e = EST[id]; return `<div class="enlaces">${e.paso ? `<button data-hoja="${e.paso}">${ic}${e.pt}<small>pág. ${e.paso}</small></button>` : ''}${e.pag ? `<button data-hoja="${e.pag}">${ic}${e.pagT}<small>pág. ${e.pag}</small></button>` : ''}${e.cod ? `<a href="${DESP}/c/${e.cod}">${icP}Piezas de esta estación</a>` : ''}${e.cod2 ? `<a href="${DESP}/c/${e.cod2[0]}">${icP}Piezas: ${e.cod2[1].toLowerCase()}</a>` : ''}</div>`; }
@@ -62,9 +66,9 @@ function revision(r) {
 }
 
 function ruta() {
-  const [a, b] = decodeURIComponent(location.hash.slice(1)).split('/'), r = a === 'rev' && REV.find((x) => x[0] === +b); clearInterval(paseo); let t = 'Integra320 · Guía en 3D';
-  if (a === 'recorre' && RECORRE[b - 1]) { parada(b - 1); t = EST[RECORRE[b - 1]].n; } else if (a === 'est' && Object.hasOwn(EST, b ?? '')) { estacion(b); t = EST[b].n; } else if (a === 'est') estaciones(); else if (r) { revision(r); t = r[3]; } else if (a === 'revisa') revisa(b === 'M6' ? b : CADA.includes(+b) ? +b : 300); else { if (a) history.replaceState(null, '', location.pathname); inicio(); }
-  document.title = t.startsWith('Integra') ? t : `${t} · Integra320`; panel.scrollTop = 0; if (ruta.ya) panel.querySelector('h2,h1')?.focus({ preventScroll: true }); ruta.ya = 1;
+  const [a, b] = decodeURIComponent(location.hash.slice(1)).split('/'), r = a === 'rev' && REV.find((x) => x[0] === +b); clearInterval(paseo); X.cierra(); let t = 'Integra320 · Guía en 3D';
+  if (a === 'parte' && b) { document.body.dataset.modo = 'parte'; $('#donde').textContent = 'Integra320'; X.ficha(b); X.existe(b).then((s) => { if (!s) ir(''); }).catch(() => {}); } else if (a === 'recorre' && RECORRE[b - 1]) { parada(b - 1); t = EST[RECORRE[b - 1]].n; } else if (a === 'est' && Object.hasOwn(EST, b ?? '')) { estacion(b); t = EST[b].n; } else if (a === 'est') estaciones(); else if (r) { revision(r); t = r[3]; } else if (a === 'revisa') revisa(b === 'M6' ? b : CADA.includes(+b) ? +b : 300); else { if (a) history.replaceState(null, '', location.pathname); inicio(); }
+  $('#xpuertas').hidden = document.body.dataset.modo !== 'inicio' || caja.hidden; document.title = t.startsWith('Integra') ? t : `${t} · Integra320`; panel.scrollTop = 0; if (ruta.ya) panel.querySelector('h2,h1')?.focus({ preventScroll: true }); ruta.ya = 1;
 }
 const arriba = () => { const [a, b] = decodeURIComponent(location.hash.slice(1)).split('/'); if (!a) return null; if (a === 'rev') { const r = REV.find((x) => x[0] === +b); return `revisa/${r[1]}`; } if (a === 'est' && b) return 'est'; return ''; };
 document.addEventListener('click', (e) => {
@@ -81,3 +85,5 @@ pausa.onclick = () => { paro = !paro; M3?.para(paro); pinta(); pasea(); }; pinta
 $('#hoja button').onclick = () => $('#hoja').close(); $('#hoja').onclick = (e) => { if (e.target === e.currentTarget) e.target.close(); };
 addEventListener('hashchange', ruta); ruta();
 window.__guia = { EST, RECORRE, REV, CADA, PASOS };
+
+{ const b = $('#xpuertas'); b.onclick = () => { const q = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', q); b.textContent = q ? 'Poner puertas' : 'Quitar puertas'; M3?.puertas(!q); }; }

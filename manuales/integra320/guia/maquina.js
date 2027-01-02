@@ -2,7 +2,8 @@
 // Unidades: centímetros. La distribución sale de la vista de planta del catálogo (págs. 18 y 19) y la forma de cada estación, de sus
 // láminas. El manual no da medidas generales: los tamaños son aproximados. El cruce de atrás hacia adelante y el lazo antes del corte
 // son la lectura más probable de las láminas; falta confirmarlos en la máquina. Los alvéolos son un ejemplo.
-import { T, M, PI, lim, suave, mezcla, azar, mergeGeometries, limpia, caja, cil, eje, torno, tubo, perilla, rodillo, loft, forma, perfil, camino, crearEscena } from '../../motor3d/motor.js?v=1';
+import { T, M, PI, lim, suave, mezcla, azar, mergeGeometries, limpia, caja, cil, eje, torno, tubo, perilla, rodillo, loft, forma, perfil, camino, crearEscena } from '../../motor3d/motor.js?v=2';
+import { crearLibre, acercar } from '../../motor3d/libre.js?v=1';
 
 const ZF = 20, ZT = -66, YV = 105, AN = 14, P = 6, N = 3, XF = 197, XD = 247, YB = 32, XI = 10; // película adelante, atrás, vía, ancho, paso de blíster, blísteres por golpe
 const XS = 306, XR = 350, XC = 391, YC = 78, XV = 409, YCIN = 96, XFIN = 650; // sellado, arrastre, corte, ventosas, cinta
@@ -243,21 +244,26 @@ export function crearMaquina(caja3) {
   const centro = (n) => { const b = new T.Box3(), L = []; esc.updateMatrixWorld(true); [].concat(n).forEach((k) => G[k]?.traverse((m) => { if (m.isMesh && !m.userData.letra && !m.userData.detras) { b.expandByObject(m); L.push(m); } })); const c = b.getCenter(V3()); c.z += (ATRAS.includes(E.foco) ? -1 : 1) * b.getSize(V3()).z * .4; let d = 1e9; const r = c.clone(); for (const m of L) { const a = m.geometry.attributes.position; for (let i = 0; i < a.count; i += 3) { v.fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld); const e = v.distanceTo(c); if (e < d) { d = e; r.copy(v); } } } return r.toArray(); };
   // Lo que queda tapado por otra pieza se ve en ámbar a través de ella.
   const rayosX = M.ambar.clone(); Object.assign(rayosX, { transparent: true, opacity: .5, depthWrite: false, depthFunc: T.GreaterDepth }); let sobre = [];
+  // Estaciones del 3D que forman cada parte de la ficha.
+  const DEP = { rollos: 'rollos', empalme: 'rollos', precalienta: 'precalienta', forma: 'forma', arco: 'avance', avance: 'avance', cruce: 'avance', alimenta: 'alimenta', cepillos: 'alimenta', enrasa: 'alimenta', camara: 'camara', pantalla: 'electrico', aluminio: 'aluminio', sella: 'sella', arrastre: 'avance', corta: 'corta', ventosas: 'ventosas', cinta: 'cinta', rechazo: 'cinta', armario: 'electrico' }, PARTES = {};
+  for (const g in DE) if (DEP[DE[g]]) (PARTES[DEP[DE[g]]] ??= []).push(g);
+  const libre = crearLibre({ esc, PARTES }); let conPuertas = true; acercar({ lienzo: E.lienzo, cam: E.cam, mando: E.mando, esc, sucio: () => { E.sucio = 2; } });
   function arregla() {
     const f = E.foco, at = ATRAS.includes(f), lejos = /^(maquina|paseo|planta)/.test(f), ver = (n, x) => { G[n].visible = x; };
-    for (const n in G) G[n].visible = true; ver('guardas', lejos && f !== 'paseo4' && f !== 'planta'); ver('guardasT', lejos && f !== 'planta'); ver('frio', f === 'frio' || f === 'planta' ); ver('pantalla', lejos || f === 'pantalla' || f === 'todoF'); ver('granos', !at);
+    for (const n in G) G[n].visible = true; ver('guardas', conPuertas && lejos && f !== 'paseo4' && f !== 'planta'); ver('guardasT', conPuertas && lejos && f !== 'planta'); ver('frio', f === 'frio' || f === 'planta' ); ver('pantalla', lejos || f === 'pantalla' || f === 'todoF'); ver('granos', !at);
     esc.traverse((m) => { if (m.isMesh && m.userData.mat) m.material = m.userData.mat; });
     if (f === 'cruce') for (const n of ['cuerpo', 'armario']) G[n].traverse((m) => { if (m.isMesh && !m.userData.letra) m.material = M.fantasma; else if (m.userData.letra) m.visible = false; }); else G.cuerpo.children.forEach((m) => { m.visible = true; });
     if (f === 'cruce') ver('armario', false);
     for (const n of pieza ? [].concat(pieza) : []) G[n]?.traverse((m) => { if (m.isMesh && m.userData.mat && !m.userData.letra) m.material = m.userData.mat.transparent ? M.ambarT : m.userData.mat.side === T.DoubleSide ? M.ambarD : M.ambar; });
     sobre.forEach((m) => m.removeFromParent()); sobre = []; for (const n of [].concat(pieza || [])) G[n]?.children.slice().forEach((m) => { if (!m.isMesh || m.userData.letra || m.userData.mat.transparent) return; const s = new T.Mesh(m.geometry, rayosX); s.renderOrder = 9; s.userData.detras = 1; m.parent.add(s); sobre.push(s); });
-    E.rotula(punto ? [[punto, centro(pieza), [46, -70]]] : (LLAMA[f] || []).filter((_, i) => f !== 'planta' || innerWidth > 700 || ![0, 4].includes(i)).filter((_, i) => f !== 'maquina' || innerWidth > 340 || i < 3));
+    libre.aplica(); E.rotula(punto ? [[punto, centro(pieza), [46, -70]]] : (LLAMA[f] || []).filter((_, i) => f !== 'planta' || innerWidth > 700 || ![0, 4].includes(i)).filter((_, i) => f !== 'maquina' || innerWidth > 340 || i < 3));
   }
   E.arranca(); arregla();
   return {
     // foco: zona · pieza: grupo o grupos en ámbar · punto: nombre de lo marcado
-    muestra(p) { const f = VISTAS[p.foco] ? p.foco : 'maquina', cambia = f !== E.foco; E.foco = f; pieza = p.pieza || ''; punto = p.punto || ''; arregla(); caja3.parentNode.classList.toggle('lejos', /^(maquina|paseo|planta)/.test(f)); E.vuela(false, p.dura); void cambia; },
+    libre(id, m) { libre.pon(id, m); arregla(); E.sucio = 2; }, aislable: (id) => !!PARTES[id], puertas(v) { conPuertas = v; arregla(); E.sucio = 2; }, parte: (est) => DEP[est],
+    muestra(p) { if (!p.libre) libre.pon(null); const f = VISTAS[p.foco] ? p.foco : 'maquina', cambia = f !== E.foco; E.foco = f; pieza = p.pieza || ''; punto = p.punto || ''; arregla(); caja3.parentNode.classList.toggle('lejos', /^(maquina|paseo|planta)/.test(f)); E.vuela(false, p.dura); void cambia; },
     para(x) { E.paro = x; E.sucio = 2; }, parado: () => E.paro, toca(fn) { E.toca = (n) => fn(n && n.map((k) => DE[k]).find(Boolean)); }, alTocar(fn) { E.toco = fn; },
-    mira: { E, G, VISTAS, DE, LLAMA, pon: (t) => { E.t = t; E.sucio = 2; } }
+    mira: { ver: (f) => { E.foco = f; arregla(); E.vuela(true); }, E, G, VISTAS, DE, LLAMA, pon: (t) => { E.t = t; E.sucio = 2; } }
   };
 }

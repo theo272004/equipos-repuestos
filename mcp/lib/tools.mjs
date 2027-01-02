@@ -98,6 +98,26 @@ export function registrarHerramientas(server, quien) {
     return salida(`Cambios de piezas · ${r.eq.nombre}`, { equipo: D.resumenEquipo(r.eq), familias: p });
   });
 
+  reg("consultar_parte", {
+    title: "Me está molestando tal parte",
+    description: "Úsala cuando alguien diga que una parte de un equipo está molestando o fallando (p. ej. 'el formado de la Blister 3 suena duro', 'la Bosch no expulsa'). Trae de una vez: cuántas veces ha pasado, qué se hizo normalmente (ajustar, limpiar, cambiar…), qué piezas se han cambiado más, lo que quedó pendiente, los repuestos con su código y si hay en almacén, lo último que pasó y el enlace a la guía 3D. Equipos: Blister 3, Integra320, Bosch GKF 2600 y MS235. El consejo sale de contar reportes: preséntalo como orientación, no como diagnóstico.",
+    inputSchema: { equipo: z.string().min(1), que_pasa: z.string().min(1).describe("La parte o el síntoma, como lo dijo la persona") }, annotations: L,
+  }, async ({ equipo, que_pasa }) => {
+    const c = await D.contexto(), P = c.W.PARTES_EQUIPO, e = P.de(equipo) || P.de(D.resolverEquipo(c.W, equipo, 1)[0]?.cod);
+    if (!e) return falla(`Por partes solo están: ${Object.values(P.EQUIPOS).map((x) => x.n).join(", ")}. Para otro equipo usa historial_equipo y plan_mantenimiento.`);
+    const h = P.buscar(e.id, que_pasa);
+    if (!h.length) return salida(`${e.n}: no reconocí la parte`, { partes: e.partes.map((p) => p.n) });
+    const x = P.expedientes(e.id, { registros: c.regs, inspecciones: c.W.INSPECCIONES_REGISTRO, plan: c.W.EQUIPOS_PLAN.equipos.find((y) => y.c === e.c), corte: c.W.EQUIPOS_PLAN.corte, coincide: P.coincide });
+    const p = x.partes.find((y) => y.id === h[0].parte.id);
+    return salida(`${x.n} · ${p.n}`, {
+      consejo: p.consejo, reportes: p.veces, enElUltimoMes: p.mes, periodo: `${x.desde} a ${x.hasta}`, loQueSeHizo: Object.fromEntries(p.hace), masCambiado: Object.fromEntries(p.cosas), ultimoCambio: p.cambio || null,
+      quedoPendiente: p.pend.map((y) => ({ fecha: y.f, que: y.t })),
+      repuestos: p.rep.map((y) => { const v = c.W.INVENTARIO?.de(y.cod); return { codigo: y.cod, descripcion: y.d, hay: v?.exist ?? y.e, ubicacion: v?.ub || y.ub || null, dato: v ? "almacén al momento" : `plan con corte ${x.corte}`, esDeEstaParte: y.propia ? "sí" : "por confirmar" }; }),
+      loUltimo: p.ult.map((y) => ({ fecha: y.f, que: y.t })), tambienPodriaSer: h.slice(1, 3).map((y) => y.parte.n),
+      guia3d: `${config.datosUrl}${e.guia}#parte/${p.id}`,
+    });
+  });
+
   reg("historial_equipo", {
     title: "Historial de un equipo",
     description: "Novedades registradas de un equipo (reportes de turno y registro diario) de los últimos días, de la más reciente a la más antigua.",

@@ -1,17 +1,10 @@
 /* Solo lo que cambia frente a la guía de la Blister 3: inicio a todo el ancho, filtro por horas y fichas. */
 #pista{position:absolute;left:0;right:0;top:0;text-align:center;font-size:15px;color:var(--suave);pointer-events:none;transition:opacity .4s}body:not([data-modo=inicio]) #pista,#pista.ya{opacity:0}
-[data-modo=inicio]{grid-template-rows:auto minmax(190px,46dvh) minmax(0,1fr)}
+@media(max-width:899px) and (orientation:portrait){[data-modo=inicio]{grid-template-rows:auto minmax(190px,46dvh) minmax(0,1fr)}}
 #maquina canvas{touch-action:none}.enlaces svg{width:22px;height:22px;flex:none}
 .horas{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 14px}.horas button{min-height:44px;padding:0 14px;border-radius:22px;background:var(--placa);font-weight:600;font-size:16px}.horas [aria-pressed=true]{background:var(--tinta);color:#fff}
 h3{font-size:17px;margin:20px 0 8px;letter-spacing:-.01em}
 .haz li{overflow-wrap:anywhere}
 .lista+.pie{margin-top:16px}
 .enlaces{display:grid;gap:8px;margin-top:16px}.enlaces a,.enlaces button{min-height:48px;padding:0 18px;border-radius:24px;background:var(--placa);color:inherit;text-decoration:none;font-weight:600;font-size:16px;display:flex;align-items:center;gap:10px;text-align:left}.enlaces small{margin-left:auto;color:var(--suave);font-weight:400;font-size:14px;white-space:nowrap}
-@media(min-width:900px) and (min-height:521px){
- [data-modo=inicio]{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
- [data-modo=inicio]>header{grid-column:1}
- [data-modo=inicio] #panel{max-width:1180px;margin:0 auto;padding:0 40px 30px;overflow:visible}
- [data-modo=inicio] .cabeza{display:grid;grid-template-columns:auto 1fr;gap:4px 28px;align-items:end;margin-bottom:16px}[data-modo=inicio] .cabeza .bajo{margin:0 0 5px}
- [data-modo=inicio] .lista{grid-template-columns:1.25fr 1fr 1fr 1fr}[data-modo=inicio] .pie{margin-top:12px}
-}
 @media(orientation:landscape) and (max-height:520px){[data-modo=inicio]{grid-template:auto minmax(0,1fr)/minmax(0,1.15fr) minmax(310px,1fr)}}

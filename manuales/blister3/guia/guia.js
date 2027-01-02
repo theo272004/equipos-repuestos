@@ -1,4 +1,5 @@
 import { CASOS } from './datos.js?v=4';
+import { crearExplora, unToque } from '../../motor3d/explora.js?v=1';
 import { crearDibujo } from './dibujo.js?v=3';
 const EQUIV = { maquina: 'todo', maquinaF: 'todo', soplo: 'formado', selloF: 'sello', alto: 'sTodo', cubierta: 'sTodo', vuelta: 'salida', tolva: 'sTodo', llenado: 'sTodo', limpia: 'sTodo', revisa: 'sTodo', impresion: 'sTodo', perfora: 'sAvance', troquel: 'sAvance', sobrante: 'sAvance', separa: 'sAvance', pala: 'sAvance' }; // el dibujo no tiene esas zonas
 const $ = (q) => document.querySelector(q), panel = $('#panel'), dibujo = vista();
@@ -7,9 +8,9 @@ function vista() {
   const caja3 = $('#maquina'), plano = $('#dibujo'); let d2, d3, ult = {}, paro = matchMedia('(prefers-reduced-motion:reduce)').matches, sin = false;
   const pinta = () => { const col = !!ult.arandelas; caja3.hidden = sin || col; plano.hidden = !sin && !col; if (sin || col) { d2 ??= crearDibujo(plano); d2.muestra(EQUIV[ult.foco] ? { ...ult, foco: EQUIV[ult.foco], pieza: '' } : ult); d2.para(paro); } if (!col) { caja3.parentNode.classList.remove('columna'); d3?.muestra(ult); } };
   const falla = () => { sin = true; d3?.para(true); d3 = null; document.body.classList.remove('carga'); pinta(); };
-  document.body.classList.add('carga'); import('./maquina.js?v=3').then((m) => { d3 = m.crearMaquina(caja3); window.__maq = d3.mira; d3.para(paro); pinta(); document.body.classList.remove('carga'); }).catch((e) => { console.warn(e); falla(); });
+  document.body.classList.add('carga'); import('./maquina.js?v=4').then((m) => { d3 = m.crearMaquina(caja3); window.__maq = d3.mira; d3.para(paro); d3.toca(unToque((id) => { if (id && ['inicio', 'parte'].includes(document.body.dataset.modo)) ir(`parte/${id}`); })); pinta(); document.body.classList.remove('carga'); }).catch((e) => { console.warn(e); falla(); });
   caja3.addEventListener('sin3d', falla);
-  return { muestra(p) { ult = p; pinta(); }, para(v) { paro = v; d2?.para(v); d3?.para(v); }, parado: () => paro };
+  return { muestra(p) { ult = p; pinta(); }, libre(id, m) { d3?.libre(id, m); }, aislable: (id) => !d3 || d3.aislable(id), puertas(v) { d3?.puertas(v); }, hay: () => !sin, para(v) { paro = v; d2?.para(v); d3?.para(v); }, parado: () => paro };
 }
 const ic = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -22,16 +23,16 @@ let revisado = []; // lo que la persona marcó como revisado en esta visita
 const boton = (t, s, a, c = '') => `<button data-ir="${a}" class="${c}"><b>${t}</b><span>${s}</span></button>`;
 const ir = (h) => { location.hash = h; };
 function aviso(t) { const a = $('#aviso'); a.textContent = t; a.classList.add('ver'); clearTimeout(aviso.r); aviso.r = setTimeout(() => a.classList.remove('ver'), 2600); }
+const lugar = (id) => window.PARTES_EQUIPO?.EQUIPOS.blister3.partes.find((p) => p.id === id)?.foco || 'maquina';
+const X = crearExplora({ equipo: 'blister3', panel, aviso, ver: (id) => dibujo.muestra({ foco: lugar(id), libre: 1 }), modo: (id, m) => dibujo.libre(id, m), modos: (id) => dibujo.aislable(id) });
 const visto = (x) => { if (x && !revisado.includes(x)) revisado.push(x); };
 
 function inicio() {
-  revisado = []; document.body.dataset.modo = 'inicio'; $('#donde').textContent = 'Ficha de la Blister 3'; $('#elige').hidden = true; dibujo.muestra({ foco: zona ? 'sTodo' : 'todo', inicio: zona || 'f' });
+  revisado = []; document.body.dataset.modo = 'inicio'; $('#donde').textContent = 'Ficha de la Blister 3'; $('#elige').hidden = true; dibujo.muestra({ foco: 'maquina', inicio: zona || 'f' });
   const de = (f, z) => Object.entries(CASOS).filter(([, c]) => c.zona === z && f(c)).map(([id, c]) => boton(c.n, c.s, id + '/1')).join('');
-  panel.innerHTML = `<div class="entra"><h1>¿Qué está pasando?</h1><p class="bajo">Toca lo que está fallando en la Blister 3 y te digo qué revisar, en orden y con el punto marcado.</p>
-<div class="zonas" role="group" aria-label="Estación"><button data-zona="" aria-pressed="${!zona}">Formado</button><button data-zona="s" aria-pressed="${!!zona}">Sellado</button></div>
+  panel.innerHTML = `<div class="entra">${X.casa({ abre: inicio.abre, guias: `<div class="zonas" role="group" aria-label="Estación"><button data-zona="" aria-pressed="${!zona}">Formado</button><button data-zona="s" aria-pressed="${!!zona}">Sellado</button></div>
 <div class="lista">${de((c) => !c.oculto && !c.trabajo && !c.guia, zona)}</div><p class="rotulo">Voy a hacer un trabajo</p><div class="lista">${de((c) => c.trabajo, zona)}</div>
-<p class="rotulo">Quiero entenderla</p><div class="lista">${zona ? boton('Cómo sella', 'Del aluminio al blíster cerrado, en 7 pasos', 'sella/1', 'fuerte') : boton('Cómo forma', 'Del rollo al alvéolo, en 7 pasos', 'funciona/1', 'fuerte')}${boton('Recorrer la máquina completa', 'Del rollo al blíster cortado, en 14 paradas', 'recorre/1')}</div>
-<p class="pie">Sale del manual de la máquina y de los reportes de turno de agosto a diciembre de 2026. El 3D sigue las medidas y las figuras del manual; las piezas internas y los movimientos son aproximados. Solo para la Blister 3.</p></div>`;
+<p class="rotulo">Quiero entenderla</p><div class="lista">${zona ? boton('Cómo sella', 'Del aluminio al blíster cerrado, en 7 pasos', 'sella/1', 'fuerte') : boton('Cómo forma', 'Del rollo al alvéolo, en 7 pasos', 'funciona/1', 'fuerte')}${boton('Recorrer la máquina completa', 'Del rollo al blíster cortado, en 14 paradas', 'recorre/1')}</div>`, pie: 'Sale del manual de la máquina y de los reportes de turno de agosto a diciembre de 2026. El 3D sigue las medidas y las figuras del manual; las piezas internas y los movimientos son aproximados. Solo para la Blister 3.' })}</div>`; X.prende();
 }
 
 function paso(id, i) {
@@ -68,15 +69,17 @@ panel.addEventListener('scroll', asoma, { passive: true }); addEventListener('re
 function ruta() {
   const [id, k, f] = decodeURIComponent(location.hash.slice(1)).split('/'), c = Object.hasOwn(CASOS, id) && CASOS[id], i = Math.trunc(+k) - 1;
   if (c) zona = c.zona;
-  if (!c) { if (id) history.replaceState(null, '', location.pathname); inicio(); }
+  X.cierra();
+  if (id === 'parte' && k) { zona = undefined; document.body.dataset.modo = 'parte'; $('#donde').textContent = 'Blister 3'; $('#elige').hidden = true; X.ficha(k); X.existe(k).then((s) => { if (!s) ir(''); }).catch(() => {}); }
+  else if (!c) { if (id) history.replaceState(null, '', location.pathname); inicio(); }
   else if (!c.pasos[i]) { location.replace(`#${id}/1`); return; }
   else if (c.rep && (f === 'listo' || f === 'pendiente')) final(f === 'listo', id, i); else paso(id, i);
   document.title = (c ? c.n + ' · ' : '') + 'Blister 3 · Guía de formado y sellado'; panel.scrollTop = 0; asoma();
-  if (ruta.ya) panel.querySelector('h2,h1')?.focus({ preventScroll: true }); ruta.ya = 1;
+  document.querySelector('#xpuertas').hidden = document.body.dataset.modo !== 'inicio' || !dibujo.hay(); if (ruta.ya) panel.querySelector('h2,h1')?.focus({ preventScroll: true }); ruta.ya = 1;
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset, aqui = decodeURIComponent(location.hash.slice(1)).split('/');
-  if (d.zona !== undefined) { zona = d.zona || undefined; const y = panel.scrollTop; inicio(); panel.firstElementChild.classList.remove('entra'); panel.scrollTop = y; panel.querySelector(`[data-zona="${d.zona}"]`).focus({ preventScroll: true }); return; }
+  if (d.zona !== undefined) { zona = d.zona || undefined; inicio.abre = true; const y = panel.scrollTop; inicio(); panel.firstElementChild.classList.remove('entra'); panel.scrollTop = y; panel.querySelector(`[data-zona="${d.zona}"]`).focus({ preventScroll: true }); return; }
   if (d.visto !== undefined) visto(CASOS[aqui[0]]?.pasos[aqui[1] - 1]?.hecho);
   if (d.ir !== undefined) { if (d.ir === '@fin') ir(`${aqui[0]}/${aqui[1]}/listo`); else if (d.ir === '@sigue') ir(`${aqui[0]}/${aqui[1]}/pendiente`); else ir(d.ir); }
   else if (d.volver !== undefined) { const [id, k, f] = aqui; if (f) ir(`${id}/${k}`); else if (+k > 1) ir(`${id}/${k - 1}`); else ir(CASOS[id]?.padre ? CASOS[id].padre + '/1' : ''); }
@@ -91,3 +94,5 @@ pausa.onclick = () => { dibujo.para(!dibujo.parado()); pintaPausa(); }; pintaPau
 $('#hoja button').onclick = () => $('#hoja').close(); $('#hoja').onclick = (e) => { if (e.target === e.currentTarget) e.target.close(); };
 addEventListener('hashchange', ruta); ruta();
 window.__guia = { CASOS, numero };
+
+{ const b = document.querySelector('#xpuertas'); b.onclick = () => { const q = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', q); b.textContent = q ? 'Poner puertas' : 'Quitar puertas'; dibujo.puertas(!q); }; }

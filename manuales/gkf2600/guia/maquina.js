@@ -119,7 +119,7 @@ export async function crearMaquina(lienzo,avance){
  // La mesa va a 45° de los ejes de la cabina. Dosificación atrás, salida de cápsulas al frente (manual, pág. 51; catálogo, C94).
  const giro=new T.Quaternion().setFromAxisAngle(ARRIBA,5*PI/12)
  mesa.quaternion.copy(giro);mesa.position.set(-4,0,45);escena.add(mesa);mesa.updateMatrixWorld()
- const orb=new OrbitControls(cam,lienzo);orb.enableDamping=true;orb.dampingFactor=.09;orb.rotateSpeed=.75;orb.enablePan=false;orb.minPolarAngle=.12;orb.maxPolarAngle=1.95
+ const orb=new OrbitControls(cam,lienzo);orb.enableDamping=true;orb.dampingFactor=.09;orb.rotateSpeed=.75;orb.screenSpacePanning=true;orb.zoomToCursor=true;orb.minDistance=30;orb.maxDistance=5600;orb.minPolarAngle=.12;orb.maxPolarAngle=1.95
  const cargador=new GLTFLoader();cargador.setMeshoptDecoder(MeshoptDecoder)
  const gltf=await new Promise((ok,mal)=>cargador.load('maquina.glb?v=1',ok,e=>avance(e.loaded/3989024),mal))
  for(const m of comoEnPlanta())gltf.scene.add(m)
@@ -280,8 +280,25 @@ export async function crearMaquina(lienzo,avance){
   }
  }
 
+ // Explorar libre: una parte sola, a través de las demás u oculta.
+ const PARTES={
+  entrada:g=>[1,2].includes(g.est)&&!/^(upper|lower|vac)$/.test(g.mov||''),separa:g=>g.mov==='vac',
+  dosifica:g=>g.est===5&&!/^(upper|lower)$/.test(g.mov||'')&&!/Accionamiento · (correa|embrague|polea|reductor|rueda)/.test(g.label),
+  rechazo:g=>g.est===7&&!/^(upper|lower)$/.test(g.mov||''),cierre:g=>g.est===9&&!/^(upper|lower)$/.test(g.mov||''),
+  salida:g=>[10,11].includes(g.est)&&!/^(upper|lower)$/.test(g.mov||''),torreta:g=>/^(upper|lower|torre)$/.test(g.mov||''),
+  motriz:g=>[13,14].includes(g.est)&&g.mov!=='torre'||/Accionamiento · (correa|embrague|polea|reductor|rueda)/.test(g.label),
+  electrico:g=>g.est===0&&/Panel|Armario/.test(g.label)}
+ const parteDe=u=>Object.keys(PARTES).find(k=>PARTES[k](u))||null
+ let conPuertas=true
  // Qué se ve en cada paso
  function metaDe(g){
+  const b=metaBase(g)
+  if(!conPuertas&&paso.vista==='inicio'&&g.u.est===0&&/Protecciones|Marcos/.test(g.u.label))return 0
+  const q=paso.libre&&paso.modoVer;if(!q||q==='normal'||['opcional','flecha','pasador','tornillo'].includes(g.u.mov)||g.u.label==='Vástago sin identificar')return b
+  const mia=PARTES[paso.libre](g.u)
+  return q==='sola'?(mia?1:0):q==='tras'?(mia?1:Math.min(b,.12)):mia?0:b
+ }
+ function metaBase(g){
   const {est,mov,label}=g.u,k=g.clave,v=paso.vista,turno=['upper','lower','torre'].includes(mov)
   if(label==='Vástago sin identificar')return 0
   if(mov==='pasador')return paso.pasadores?1:0
@@ -419,12 +436,19 @@ export async function crearMaquina(lienzo,avance){
   const g=h.object.userData.pieza,{est,mov,label,ref}=g.u
   const S=['upper','lower'].includes(mov)?mod12(est+Math.floor(n)):est
   const tono=g.tono;g.tono='ambar';vestir(g);setTimeout(()=>{g.tono=tono===g.tono?tono:tono;vestir(g)},1400)
-  return {est:S,label,ref}
+  return {est:S,label,ref,parte:parteDe(g.u),libre:paso.libre}
  }
+ // Doble toque: se acerca al punto tocado.
+ let ult=null
+ lienzo.addEventListener('pointerup',e=>{const a=ult;ult=[e.clientX,e.clientY,e.timeStamp];if(!a||e.timeStamp-a[2]>340||Math.hypot(e.clientX-a[0],e.clientY-a[1])>24)return;ult=null
+  rayo.setFromCamera({x:e.clientX/ancho*2-1,y:1-e.clientY/alto*2},cam);const h=rayo.intersectObjects(piezas.filter(g=>g.visible&&g.alfa>.3&&!g.vidrio).flatMap(g=>g.mallas),false)[0];if(!h)return
+  const d=cam.position.clone().sub(orb.target),l=d.length();d.normalize();vuelo={ini:{centro:orb.target.clone(),dir:d,dist:l},fin:{centro:h.point.clone(),dir:d.clone(),dist:Math.max(45,l*.5)},t:0,ms:quieto?1:650};orb.enabled=false})
+ // Cambia lo que se ve sin mover la cámara.
+ const revisa=()=>{for(const g of piezas){g.meta=metaDe(g);if(g.meta>.01&&g.alfa<.02)g.alfa=.02;vestir(g)}}
  medir();new ResizeObserver(()=>{medir();if(paso.cam&&!vuelo)volar(paso.cam,0)}).observe(lienzo)
  for(const g of piezas)vestir(g)
  requestAnimationFrame(cuadro)
- return {mostrar,tocar,volar,piezas,
+ return {mostrar,tocar,volar,piezas,aislable:k=>!!PARTES[k],ver(m){paso={...paso,modoVer:m};revisa()},puertas(v){conPuertas=v;revisa()},
   empujar(d){arrastre+=d},pausa(x){marcha=x??!marcha;return marcha},
   fase(x){n=x},get n(){return n},
   set desfase(x){desfase=x},set abre(x){abre=x},set alza(x){alza=x},set ajuste(x){ajuste=x},set vacio(x){vacio=x},get choca(){return choca},

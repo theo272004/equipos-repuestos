@@ -15,6 +15,11 @@ Usa el CLI del entorno y la bóveda `obsidian-mtto/` en lugar de leer archivos d
    ```bash
    npm run mtto -- buscar "<nombre o codigo>"
    ```
+   Si la persona dice qué le molesta («suena duro el sellado de la Blister 3»), ve directo a la parte:
+   ```bash
+   npm run mtto -- parte "blister 3" "suena duro el sellado"
+   ```
+   Responde en este orden: si hay repuesto y dónde, qué ha pasado, qué se hace normalmente, código. Da la fecha del corte de almacén.
 2. Obtén el expediente unificado del equipo (zonas atacadas, zonas por revisar, reparaciones con fecha, componentes seguidos, repuestos en stock 0 y manuales):
    ```bash
    npm run mtto -- ficha "<codigo_o_nombre>"

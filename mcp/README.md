@@ -112,7 +112,7 @@ Usa el transporte local `mcp/stdio.mjs`. En `~/.config/Claude/claude_desktop_con
   }
 }
 ```
-Reinicia Claude Desktop y ya aparecen las 24 herramientas (lectura + escritura directa en Firestore).
+Reinicia Claude Desktop y ya aparecen las 25 herramientas (lectura + escritura directa en Firestore).
 
 ### 2. Claude Code (terminal)
 ```bash
@@ -133,4 +133,4 @@ Luego en **ChatGPT → Configuración → Conectores (Apps / Developer Mode) →
 
 ## Cómo está hecho
 
-`stdio.mjs` (local para Claude Desktop / Claude Code) o `server.mjs` (HTTP con llaves y límite) → `lib/tools.mjs` (24 herramientas con vista previa y confirmación) → `lib/dominio.mjs` (consultas, mantenimientos, reportes y centros de costo) → `lib/repo.mjs` (datos del repositorio ejecutados en un contexto aislado, con `compras.js` y `cambios-piezas.js` de la app) y `lib/nube.mjs` (Firestore con caché; reutiliza `scripts/lib/firestore-rest.mjs` del bot).
+`stdio.mjs` (local para Claude Desktop / Claude Code) o `server.mjs` (HTTP con llaves y límite) → `lib/tools.mjs` (25 herramientas con vista previa y confirmación) → `lib/dominio.mjs` (consultas, mantenimientos, reportes y centros de costo) → `lib/repo.mjs` (datos del repositorio ejecutados en un contexto aislado, con `compras.js` y `cambios-piezas.js` de la app) y `lib/nube.mjs` (Firestore con caché; reutiliza `scripts/lib/firestore-rest.mjs` del bot).
