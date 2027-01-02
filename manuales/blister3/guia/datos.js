@@ -139,12 +139,12 @@ export const CASOS = {
   // ——— Cómo funciona ———
   funciona: { guia: 1, n: 'Cómo forma', pasos: [
     { t: 'Todo es un baile de cuatro', d: 'Abre, avanza, cierra, sopla. En cada golpe el PVC camina un paso. Parado al frente, el rollo te queda a la derecha y el PVC va hacia la izquierda.', foco: 'todo', pag: 75, pag2: 77 },
-    { t: 'El rollo suelta PVC', d: 'Un péndulo siente cuánto falta y le avisa al motor. Si llega al tope, la máquina se para.', foco: 'rollo', pieza: 'rollo', pag: 77 },
+    { t: 'El rollo suelta PVC', d: 'Un péndulo siente cuánto falta y le avisa al motor. Si llega al tope, la máquina se para.', foco: 'rollo', pieza: 'rollo', pag: 83 },
     { t: 'El túnel lo ablanda', d: 'Dos placas calientes lo aprietan un momento y se abren. Si la máquina se para, se separan solas para no quemarlo.', foco: 'tunel', pieza: 'tunel', pag: 85, pag2: 86 },
     { t: 'El molde lo agarra', d: 'Una leva sube la mesa. Las arandelas cóncavas dan la fuerza para que quede bien apretado.', foco: 'formado', pieza: 'resortes', pag: 86, pag2: 87 },
-    { t: 'El aire lo sopla', d: 'El aire entra por abajo y mete el PVC en los huecos del molde de arriba. Ahí nace el alvéolo.', foco: 'formado', pieza: 'aire', pag: 87 },
+    { t: 'El aire lo sopla', d: 'El aire entra por abajo y mete el PVC en los huecos del molde de arriba. Ahí nace el alvéolo.', foco: 'soplo', pieza: 'aire', pag: 86, pag2: 87 },
     { t: 'El agua lo deja firme', d: 'El molde y la placa guía enfrían el alvéolo para que no se devuelva.', foco: 'salida', pieza: 'agua', pag: 87 },
-    { t: 'Las pinzas lo llevan', d: 'Están a la izquierda, después del molde. Una agarra y camina un paso. La otra lo sostiene mientras la primera se devuelve.', foco: 'avance', pieza: 'avance', pag: 88, fin: 2 }] },
+    { t: 'Las pinzas lo llevan', d: 'Están a la izquierda, después del molde. El motor mueve la correa y la correa lleva una pinza, que agarra y camina un paso. La otra no se mueve de sitio: sostiene el PVC mientras la primera se devuelve.', foco: 'avance', pieza: 'avance', pag: 88, fin: 2 }] },
 
   // ——— Sellado (van al final para no correr los números de los pasos de arriba) ———
   filtra: { zona: 's', n: 'El blíster filtra', s: 'No pasa la prueba de filtración', rep: 'filtración en el blíster', pasos: [
@@ -222,22 +222,28 @@ export const CASOS = {
     { t: 'Busca por qué y no lo cuadres a ojo', d: 'Algo patinó o tiene juego. El manual manda llamar a Uhlmann si la marca no queda vertical.', haz: ['Revisa tuercas de la polea, cuña y correa', 'Tómale foto a la marca en 0°', 'Avisa al líder antes de mover la polea'], foco: 'sello', pieza: 'sLeva', pag: 339, fin: 1, hecho: 'punto cero: la marca NO quedó vertical, se avisó', hist: [['26 sep', 'Se montó la estación. Quedó pendiente apretar las tuercas de las poleas y ubicar los tiempos.', 'H20260926-1292']] }] },
 
   sella: { guia: 1, zona: 's', n: 'Cómo sella', pasos: [
-    { t: 'El PVC da la vuelta', d: 'Los alvéolos quedan boca arriba y se llenan. Luego la cinta pasa por encima del formado, ahora de izquierda a derecha.', foco: 'sTodo', pag: 75 },
-    { t: 'Baja el aluminio', d: 'El aluminio viene de su rollo y tapa los alvéolos llenos.', foco: 'sTodo', pieza: 'sFoil', pag: 77 },
-    { t: 'Calor arriba, frío abajo', d: 'La plancha de arriba calienta el barniz del aluminio. La de abajo lleva agua para no dañar el alvéolo.', foco: 'sello', pieza: 'sPlanchas', pag: 103 },
+    { t: 'El PVC da la vuelta', d: 'Sube por la punta izquierda y los alvéolos quedan boca arriba. Se llenan y la cinta sigue por encima del formado, ahora de izquierda a derecha.', foco: 'alto', pieza: 'cinta', pag: 75, pag2: 89 },
+    { t: 'Baja el aluminio', d: 'El aluminio viene de su rollo y tapa los alvéolos llenos.', foco: 'cubierta', pieza: 'sFoil', pag: 99, pag2: 102 },
+    { t: 'Así se ve la estación', d: 'Arriba, la plancha caliente. Abajo, la plancha que sube. Por el frente le entran dos mangueras de agua.', foco: 'selloF', pieza: 'sEstacion', pag: 103, pag2: 104 },
+    { t: 'Calor arriba, frío abajo', d: 'Así es por dentro. La plancha de arriba calienta el barniz del aluminio. La de abajo lleva agua para no dañar el alvéolo.', foco: 'sello', pieza: 'sPlanchas', pag: 103 },
     { t: 'Las arandelas aprietan', d: 'Una leva sube la mesa y las arandelas cóncavas dan la presión. Calor, presión y tiempo: si falta uno, filtra.', foco: 'sello', pieza: 'sResortes', pag: 103 },
     { t: 'Se enfría', d: 'Dos placas con agua lo dejan plano y firme. Si la máquina se para, un soplido separa la cinta de la plancha caliente.', foco: 'sFrio', pieza: 'sFrio', pag: 104 },
-    { t: 'Las pinzas lo jalan', d: 'Una agarra y avanza. La otra sostiene mientras la primera se devuelve.', foco: 'sAvance', pieza: 'sAvance', pag: 105, fin: 2 }] },
+    { t: 'Las pinzas lo jalan', d: 'Un motor con correa mueve una pinza: agarra y avanza. La otra sostiene mientras la primera se devuelve.', nota: 'El motor va detrás de la placa. Su sitio exacto aquí es aproximado.', foco: 'sAvance', pieza: 'sAvance', pag: 105, fin: 2 }] },
 
   // ——— La máquina completa (al final, para no correr los números) ———
   recorre: { guia: 1, n: 'La máquina completa', pasos: [
-    { t: 'De un rollo a blísteres', d: 'El PVC sale del rollo de la derecha, se forma y va hacia la izquierda. Allá sube, se llena y vuelve por arriba hacia la derecha: se sella y se corta.', foco: 'maquina', pag: 75, pag2: 77 },
+    { t: 'De un rollo a blísteres', d: 'El PVC sale del rollo de la derecha, se forma y va hacia la izquierda. Allá sube, se llena y vuelve por arriba hacia la derecha: se sella y se corta.', foco: 'maquinaF', pieza: 'cinta', pag: 75, pag2: 76 },
     { t: 'Se forma el alvéolo', d: 'Rollo, túnel caliente y molde. Los alvéolos salen boca abajo de la estación de formado.', foco: 'todo', pag: 77 },
     { t: 'El PVC da la vuelta', d: 'Al subir quedan boca arriba, listos para llenar. El péndulo blanco mantiene el PVC templado.', foco: 'vuelta', pieza: 'vuelta', pag: 89 },
-    { t: 'Se llenan los alvéolos', d: 'El producto baja de la tolva y vibra hasta la caja. Las paletas y dos cepillos redondos lo van metiendo en los alvéolos.', foco: 'llenado', pieza: 'llenado', pag: 91, pag2: 93 },
+    { t: 'Baja el producto', d: 'Cae de la tolva al canal vibrador, que lo trae hacia el frente. Por la resbaladera entra a la caja.', foco: 'tolva', pieza: 'tolva', pag: 91, pag2: 92 },
+    { t: 'Se llenan los alvéolos', d: 'Dentro de la caja, las paletas y dos cepillos redondos van metiendo el producto en los alvéolos. Dos tomas de aire se llevan el polvo.', foco: 'llenado', pieza: 'llenado', pag: 93 },
+    { t: 'Se limpia la cinta', d: 'Si un producto quedó salido, levanta la tapa de seguridad y la máquina se para. El cepillo inclinado quita el polvo antes de sellar.', foco: 'limpia', pieza: 'limpia', pag: 96, pag2: 95 },
+    { t: 'Se revisa el llenado', d: 'La torre mira que cada alvéolo esté lleno. En el borde, un láser mira dónde va el alvéolo para ajustar el avance.', foco: 'revisa', pieza: 'revisa', pag: 97, pag2: 98 },
     { t: 'El aluminio se imprime', d: 'La impresora easyFLEX va encima de la máquina. Le pone el texto al aluminio antes del sellado.', nota: 'El manual no muestra el camino del aluminio por dentro de la impresora, por eso aquí no se dibuja.', foco: 'impresion', pieza: 'impresora', pag: 100 },
-    { t: 'Se sella y se enfría', d: 'Plancha caliente arriba, plancha con agua abajo. Después, dos placas lo enfrían y las pinzas lo jalan.', foco: 'sTodo', pieza: 'sPlanchas', pag: 103, pag2: 104 },
-    { t: 'Se perfora', d: 'Aquí se marcan las líneas para partir el blíster con la mano.', foco: 'troquel', pieza: 'perfora', pag: 106 },
-    { t: 'El troquel corta', d: 'Corta los blísteres y los deja en la cinta verde. Lo que sobra sube y se enrolla aparte.', foco: 'troquel', pieza: 'troquel', pag: 108, pag2: 109 },
-    { t: 'Salen los blísteres', d: 'La cinta los lleva a la salida. Una pala saca los malos antes de la siguiente máquina.', foco: 'salida2', pieza: 'salida', pag: 110, pag2: 112, fin: 2 }] }
+    { t: 'Se sella y se enfría', d: 'Plancha caliente arriba, plancha con agua abajo. Después, dos placas lo enfrían y las pinzas lo jalan.', foco: 'sTodo', pieza: 'sGrupo', pag: 103, pag2: 104 },
+    { t: 'Se perfora', d: 'Aquí se marcan las líneas para partir el blíster con la mano.', foco: 'perfora', pieza: 'perfora', pag: 106 },
+    { t: 'El troquel corta', d: 'Corta los blísteres. Arriba, un cilindro con ventosas los sostiene y los baja a la cinta verde.', foco: 'troquel', pieza: 'troquel', pag: 107, pag2: 108 },
+    { t: 'El sobrante se enrolla', d: 'La tira que queda después del corte sube y se enrolla en este disco.', foco: 'sobrante', pieza: 'residuo', pag: 109 },
+    { t: 'Se separan', d: 'Las guías llevan los blísteres derechos. Los cilindros los detienen y los sueltan uno tras otro.', foco: 'separa', pieza: 'separa', pag: 110 },
+    { t: 'Salen los buenos', d: 'Los buenos siguen derecho. Al malo lo saca la pala, la tapa lo detiene y el aire lo tira al colector.', nota: 'En el dibujo, el malo va en rojo.', foco: 'pala', pieza: 'salida', pag: 111, pag2: 112, fin: 2 }] }
 };
