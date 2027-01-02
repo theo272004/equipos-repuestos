@@ -1,0 +1,1618 @@
+[
+  {
+    "p": 256,
+    "estacion": "Estación de sellado",
+    "que": "Lubricación de paquetes de resorte de disco (cantidad del plan: 4). Desmontar los paquetes, limpiar, lubricar ligeramente y montar.",
+    "cada": "según las necesidades",
+    "con": "Tipo 10 · Elkalub GLS 595 / N2, Productos de limpieza indicados en el POE del cliente",
+    "seguridad": "Seguir la guía de cambio de resortes de disco. Se recomienda anotar su disposición."
+  },
+  {
+    "p": 257,
+    "estacion": "Estación de perforación",
+    "que": "Lubricación de jaulas de bolas (cantidad del plan: 4). Limpiar, lubricar la superficie y eliminar el lubricante restante.",
+    "cada": "Horas de servicio: 50",
+    "con": "Tipo 2 · Klübersynth UH 1 14-151, nafta o acetona para la limpieza",
+    "seguridad": "Herramienta desmontada. Ensamblar después."
+  },
+  {
+    "p": 258,
+    "estacion": "Estación de corte",
+    "que": "Lubricación de jaulas de bolas (cantidad del plan: 4). Limpiar, lubricar la superficie y eliminar el lubricante restante.",
+    "cada": "Horas de servicio: 50",
+    "con": "Tipo 2 · Klübersynth UH 1 14-151, nafta o acetona para la limpieza",
+    "seguridad": "Herramienta desmontada. Ensamblar después."
+  },
+  {
+    "p": 258,
+    "estacion": "Estación de sellado",
+    "que": "Lubricación de guía de estación (cantidad del plan: 1). Rociar las guías.",
+    "cada": "Horas de servicio: 500",
+    "con": "Tipo 3 · Klüberoil 4 UH 1-1500",
+    "seguridad": "duda"
+  },
+  {
+    "p": 259,
+    "estacion": "Estación de perforación",
+    "que": "Lubricación de guías de estación (cantidad del plan: 1). Rociar las guías.",
+    "cada": "Horas de servicio: 500",
+    "con": "Tipo 3 · Klüberoil 4 UH 1-1500",
+    "seguridad": "duda"
+  },
+  {
+    "p": 260,
+    "estacion": "Estación de corte",
+    "que": "Lubricación de guía de estación (cantidad del plan: 1). Rociar las guías.",
+    "cada": "Horas de servicio: 500",
+    "con": "Tipo 3 · Klüberoil 4 UH 1-1500",
+    "seguridad": "duda"
+  },
+  {
+    "p": 260,
+    "estacion": "Alojamiento del rollo de película de moldeo - árbol tensor mecánico",
+    "que": "Lubricación de ruedas dentadas (cantidad del plan: 2). Retirar antes el lubricante usado.",
+    "cada": "Horas de servicio: 1000",
+    "con": "Tipo 2 · Klübersynth UH 1 14-151, pincel",
+    "seguridad": "duda"
+  },
+  {
+    "p": 261,
+    "estacion": "Estación de moldeo con preestiramiento",
+    "que": "Lubricación de rodillo de levas (cantidad del plan: 1). Eliminar el exceso del engrasador.",
+    "cada": "Horas de servicio: 1000",
+    "con": "Tipo 2 · Klübersynth UH 1 14-151, pistola de engrasar",
+    "seguridad": "duda"
+  },
+  {
+    "p": 261,
+    "estacion": "Estación de moldeo con preestiramiento",
+    "que": "Lubricación de rodamiento de rodillos cilíndricos (cantidad del plan: 2). Eliminar el exceso del engrasador.",
+    "cada": "Horas de servicio: 1000",
+    "con": "Tipo 2 · Klübersynth UH 1 14-151, pistola de engrasar",
+    "seguridad": "duda"
+  },
+  {
+    "p": 262,
+    "estacion": "Estación de sellado",
+    "que": "Lubricación de muelle de compresión (cantidad del plan: 1).",
+    "cada": "Horas de servicio: 1000",
+    "con": "Tipo 2 · Klübersynth UH 1 14-151, brocha",
+    "seguridad": "Herramientas de sellado desmontadas. Volver a montar la cubierta de protección."
+  },
+  {
+    "p": 262,
+    "estacion": "Estación de sellado",
+    "que": "Lubricación de rodamiento de rodillos cilíndricos (cantidad del plan: 2). Eliminar el exceso del engrasador.",
+    "cada": "Horas de servicio: 1000",
+    "con": "Tipo 2 · Klübersynth UH 1 14-151, pistola de engrasar",
+    "seguridad": "duda"
+  },
+  {
+    "p": 263,
+    "estacion": "Estación de sellado",
+    "que": "Lubricación de rodillo de levas (cantidad del plan: 1). Eliminar el exceso del engrasador.",
+    "cada": "Horas de servicio: 1000",
+    "con": "Tipo 2 · Klübersynth UH 1 14-151, pistola de engrasar",
+    "seguridad": "duda"
+  },
+  {
+    "p": 263,
+    "estacion": "Avance posterior al sellado",
+    "que": "Lubricación de guía lineal del carro guía (cantidad del plan: 4). Eliminar el exceso del engrasador.",
+    "cada": "Horas de servicio: 1000",
+    "con": "Modelo 2 · Klübersynth UH 1 14-151, pistola de engrasar",
+    "seguridad": "Cerrar la guarda de protección al acabar."
+  },
+  {
+    "p": 264,
+    "estacion": "Estación de perforación",
+    "que": "Lubricación de muelle de compresión (cantidad del plan: 1).",
+    "cada": "Horas de servicio: 1000",
+    "con": "Tipo 2 · Klübersynth UH 1 14-151, brocha",
+    "seguridad": "Volver a montar la cubierta de protección."
+  },
+  {
+    "p": 264,
+    "estacion": "Estación de perforación",
+    "que": "Lubricación de rodamiento de rodillos cilíndricos (cantidad del plan: 1). Eliminar el exceso del engrasador.",
+    "cada": "Horas de servicio: 1000",
+    "con": "Tipo 2 · Klübersynth UH 1 14-151, pistola de engrasar",
+    "seguridad": "duda"
+  },
+  {
+    "p": 265,
+    "estacion": "Estación de perforación",
+    "que": "Lubricación de rodillo de levas (cantidad del plan: 1). Eliminar el exceso del engrasador.",
+    "cada": "Horas de servicio: 1000",
+    "con": "Tipo 2 · Klübersynth UH 1 14-151, pistola de engrasar",
+    "seguridad": "duda"
+  },
+  {
+    "p": 265,
+    "estacion": "Estación de corte",
+    "que": "Lubricación de muelle de compresión (cantidad del plan: 1).",
+    "cada": "Horas de servicio: 1000",
+    "con": "Tipo 2 · Klübersynth UH 1 14-151, pincel",
+    "seguridad": "Volver a montar la cubierta de protección."
+  },
+  {
+    "p": 266,
+    "estacion": "Estación de corte",
+    "que": "Lubricación de rodamiento de rodillos cilíndricos (cantidad del plan: 1). Eliminar el exceso del engrasador.",
+    "cada": "Horas de servicio: 1000",
+    "con": "Tipo 2 · Klübersynth UH 1 14-151, pistola de engrasar",
+    "seguridad": "duda"
+  },
+  {
+    "p": 266,
+    "estacion": "Estación de corte",
+    "que": "Lubricación de rodillo de levas (cantidad del plan: 1). Eliminar el exceso del engrasador.",
+    "cada": "Horas de servicio: 1000",
+    "con": "Tipo 2 · Klübersynth UH 1 14-151, pistola de engrasar",
+    "seguridad": "duda"
+  },
+  {
+    "p": 267,
+    "estacion": "Bobinadora de residuos",
+    "que": "Lubricación de ruedas dentadas (cantidad del plan: 2). Retirar antes el lubricante usado. Eliminar las impurezas.",
+    "cada": "Horas de servicio: 1000",
+    "con": "Tipo 2 · Klübersynth UH 1 14-151, brocha",
+    "seguridad": "duda"
+  },
+  {
+    "p": 302,
+    "estacion": "Estación de moldeo con preestiramiento",
+    "que": "Comprobación de los moldes (daños o desgaste por roce). En caso necesario, contactar con el servicio técnico de Uhlmann.",
+    "cada": "Cambio de formato",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 303,
+    "estacion": "Estación de moldeo con preestiramiento",
+    "que": "Comprobación de las mangueras y conexiones neumáticas. Comprobar fugas y cambiar las mangueras no estancas si es necesario.",
+    "cada": "Cambio de formato",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 303,
+    "estacion": "Estación de moldeo con preestiramiento",
+    "que": "Comprobación de las mangueras y conexiones del agua de refrigeración. Comprobar fugas y cambiar las mangueras no estancas si es necesario.",
+    "cada": "Cambio de formato",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 304,
+    "estacion": "Avance posterior al moldeo",
+    "que": "Comprobación de las mangueras y conexiones neumáticas. Comprobar fugas y cambiar las mangueras no estancas si es necesario.",
+    "cada": "Cambio de formato",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 304,
+    "estacion": "Estación de sellado",
+    "que": "Comprobación de las mangueras y conexiones del agua de refrigeración. Comprobar fugas y cambiar las mangueras no estancas si es necesario.",
+    "cada": "Cambio de formato",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 304,
+    "estacion": "Estación de refrigeración",
+    "que": "Comprobación de las mangueras y conexiones de agua de refrigeración. Comprobar fugas y cambiar las mangueras no estancas si es necesario.",
+    "cada": "Cambio de formato",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 304,
+    "estacion": "Avance posterior al sellado",
+    "que": "Comprobación de las mangueras y conexiones neumáticas. Comprobar fugas y cambiar las mangueras no estancas si es necesario.",
+    "cada": "Cambio de formato",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 300,
+    "estacion": "Estación de perforación",
+    "que": "Comprobación del estado de la herramienta de perforación (daños y desgaste). En caso necesario, contactar con el servicio técnico de Uhlmann.",
+    "cada": "Cambio de formato",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 300,
+    "estacion": "Estación de perforación",
+    "que": "Comprobación del estado de las guías de columna (daños y desgaste). En caso necesario, contactar con el servicio técnico de Uhlmann.",
+    "cada": "Cambio de formato",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 301,
+    "estacion": "Estación de perforación",
+    "que": "Comprobación del estado de los resortes del pisador de la herramienta (desgaste). En caso necesario, contactar con el servicio técnico de Uhlmann.",
+    "cada": "Cambio de formato",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 303,
+    "estacion": "Mecanismo de hundimiento/expulsión",
+    "que": "Comprobación del aspirador de vacío (daños). En caso necesario, contactar con el servicio técnico de Uhlmann.",
+    "cada": "Cambio de formato",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 305,
+    "estacion": "Estación de corte",
+    "que": "Comprobación de las mangueras y conexiones de aire comprimido. Comprobar fugas y cambiar las mangueras no estancas si es necesario.",
+    "cada": "Cambio de formato",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 305,
+    "estacion": "Estación de corte",
+    "que": "Comprobación de la herramienta de corte (daños y desgaste). En caso necesario, contactar con el servicio técnico de Uhlmann.",
+    "cada": "Cambio de formato",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 305,
+    "estacion": "Separación de blísteres",
+    "que": "Comprobación de las mangueras y conexiones neumáticas. Comprobar fugas y cambiar las mangueras no estancas si es necesario.",
+    "cada": "Cambio de formato",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 273,
+    "estacion": "Accionamiento principal",
+    "que": "Sustitución de la correa dentada del accionamiento principal. Contactar con el servicio técnico de Uhlmann.",
+    "cada": "según las necesidades",
+    "con": "duda",
+    "seguridad": "Peligro de aplastamiento. Interruptor principal en 0 y asegurado con candado."
+  },
+  {
+    "p": 274,
+    "estacion": "Estación de moldeo con preestiramiento",
+    "que": "Cambio de la correa de accionamiento de la estación de moldeo. Contactar con el servicio técnico de Uhlmann.",
+    "cada": "según las necesidades",
+    "con": "duda",
+    "seguridad": "Peligro de aplastamiento. Interruptor principal en 0 y asegurado con candado."
+  },
+  {
+    "p": 274,
+    "estacion": "Estación de moldeo con preestiramiento",
+    "que": "Cambio de los resortes de disco. Limpiar y lubricar ligeramente los resortes de disco.",
+    "cada": "según las necesidades",
+    "con": "Productos de limpieza indicados en el POE del cliente, tipo 10 · Elkalub GLS 595 / N2, película de moldeo de 250 µm",
+    "seguridad": "Moldes desmontados. Interponer la película entre los moldes para evitar daños al cerrar."
+  },
+  {
+    "p": 277,
+    "estacion": "Avance posterior al moldeo",
+    "que": "Tensado de la correa dentada de la pinza de avance",
+    "cada": "según las necesidades",
+    "con": "Llave macho hexagonal",
+    "seguridad": "Volver a montar la cubierta de protección."
+  },
+  {
+    "p": 277,
+    "estacion": "Avance posterior al moldeo",
+    "que": "Cambio de la correa dentada de la pinza de avance. Contactar con el servicio técnico de Uhlmann.",
+    "cada": "según las necesidades",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 278,
+    "estacion": "Avance posterior al moldeo",
+    "que": "Tensado de la correa dentada del servomotor",
+    "cada": "según las necesidades",
+    "con": "duda",
+    "seguridad": "Volver a montar la cubierta de protección."
+  },
+  {
+    "p": 278,
+    "estacion": "Avance posterior al moldeo",
+    "que": "Cambio de la correa dentada del servomotor. Contactar con el servicio técnico de Uhlmann.",
+    "cada": "según las necesidades",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 279,
+    "estacion": "Cepillo inclinado",
+    "que": "Cambio del cepillo redondo",
+    "cada": "según las necesidades",
+    "con": "duda",
+    "seguridad": "Volver a montar la cubierta de protección."
+  },
+  {
+    "p": 280,
+    "estacion": "Estación de sellado",
+    "que": "Tensado de la correa dentada de la estación de sellado",
+    "cada": "según las necesidades",
+    "con": "duda",
+    "seguridad": "Peligro de aplastamiento. Interruptor principal en 0 y asegurado con candado. Cerrar las puertas de mantenimiento al terminar."
+  },
+  {
+    "p": 281,
+    "estacion": "Estación de sellado",
+    "que": "Sustitución de la correa dentada de la estación de sellado",
+    "cada": "según las necesidades",
+    "con": "duda",
+    "seguridad": "Peligro de aplastamiento. Interruptor principal en 0 y asegurado con candado. Cerrar las puertas de mantenimiento al terminar."
+  },
+  {
+    "p": 282,
+    "estacion": "Estación de sellado",
+    "que": "Cambio del cartucho calentador defectuoso. Contactar con el servicio técnico de Uhlmann.",
+    "cada": "según las necesidades",
+    "con": "duda",
+    "seguridad": "Dejar enfriar y desenchufar la conexión eléctrica de sellado. Solicitar personal técnico electricista."
+  },
+  {
+    "p": 282,
+    "estacion": "Estación de sellado",
+    "que": "Cambio de los resortes de disco. Limpiar y lubricar ligeramente los resortes de disco.",
+    "cada": "según las necesidades",
+    "con": "Productos de limpieza indicados en el POE del cliente, tipo 10 · Elkalub GLS 595 / N2, película de moldeo de 250 µm",
+    "seguridad": "Herramientas desmontadas. Dejar enfriar y desenchufar la conexión eléctrica de sellado. Proteger el estriado con la película."
+  },
+  {
+    "p": 285,
+    "estacion": "Estación de sellado",
+    "que": "Cambio del protector térmico y nueva lubricación de los juegos de resortes de disco. Limpiar y lubricar ligeramente los resortes de disco.",
+    "cada": "según las necesidades",
+    "con": "Productos de limpieza indicados en el POE del cliente, tipo 10 · Elkalub GLS 595 / N2, película de moldeo de 250 µm",
+    "seguridad": "Herramientas desmontadas. Dejar enfriar y desenchufar la conexión eléctrica de sellado. Proteger el estriado con la película. Interruptor principal en 0 con candado. Personal técnico electricista."
+  },
+  {
+    "p": 289,
+    "estacion": "Avance posterior al sellado",
+    "que": "Tensado de la correa dentada del servomotor",
+    "cada": "según las necesidades",
+    "con": "duda",
+    "seguridad": "Peligro de aplastamiento. Interruptor principal en 0 y asegurado con candado. Cerrar la guarda de protección al terminar."
+  },
+  {
+    "p": 290,
+    "estacion": "Avance posterior al sellado",
+    "que": "Cambio de la correa dentada del servomotor",
+    "cada": "según las necesidades",
+    "con": "duda",
+    "seguridad": "Peligro de aplastamiento. Interruptor principal en 0 y asegurado con candado. Cerrar la guarda de protección al terminar."
+  },
+  {
+    "p": 291,
+    "estacion": "Avance posterior al sellado",
+    "que": "Tensado de la correa dentada de la pinza de avance",
+    "cada": "según las necesidades",
+    "con": "duda",
+    "seguridad": "Peligro de aplastamiento. Interruptor principal en 0 y asegurado con candado. Cerrar la guarda de protección al terminar."
+  },
+  {
+    "p": 292,
+    "estacion": "Avance posterior al sellado",
+    "que": "Cambio de la correa dentada de la pinza de avance. Contactar con el servicio técnico de Uhlmann.",
+    "cada": "según las necesidades",
+    "con": "duda",
+    "seguridad": "Peligro de aplastamiento. Interruptor principal en 0 y asegurado con candado."
+  },
+  {
+    "p": 293,
+    "estacion": "Estación de perforación",
+    "que": "Cambio de una cuchilla de perforación desgastada. Retirar los restos de película. El canto superior del manguito de sujeción no debe sobresalir.",
+    "cada": "según las necesidades",
+    "con": "Herramienta de elevación suministrada",
+    "seguridad": "Herramienta de perforación desmontada."
+  },
+  {
+    "p": 294,
+    "estacion": "Estación de perforación",
+    "que": "Cambio de la correa de accionamiento de la estación de perforación",
+    "cada": "según las necesidades",
+    "con": "Clavija de detención",
+    "seguridad": "Peligro de aplastamiento. Interruptor principal en 0 y asegurado con candado. Asegurar el rodillo tensor con la clavija. Cerrar las puertas de mantenimiento al terminar."
+  },
+  {
+    "p": 295,
+    "estacion": "Mecanismo de hundimiento/expulsión",
+    "que": "Cambio del aspirador de vacío defectuoso",
+    "cada": "según las necesidades",
+    "con": "duda",
+    "seguridad": "Herramienta de corte desmontada. Dejar insertado el mecanismo de seguridad de transporte por peligro de aplastamiento."
+  },
+  {
+    "p": 295,
+    "estacion": "Estación de corte",
+    "que": "Cambio de la correa de accionamiento de la estación de corte",
+    "cada": "según las necesidades",
+    "con": "Clavija de detención",
+    "seguridad": "Peligro de aplastamiento. Interruptor principal en 0 y asegurado con candado. Asegurar el rodillo tensor con la clavija. Cerrar las puertas de mantenimiento al terminar."
+  },
+  {
+    "p": 296,
+    "estacion": "Cinta de evacuación",
+    "que": "Tensado de la correa de accionamiento de la cinta de evacuación",
+    "cada": "según las necesidades",
+    "con": "duda",
+    "seguridad": "Peligro de aplastamiento. Interruptor principal en 0 y asegurado con candado. Cerrar las puertas de mantenimiento al terminar."
+  },
+  {
+    "p": 297,
+    "estacion": "Cinta de evacuación",
+    "que": "Cambio de la correa de accionamiento de la cinta de evacuación",
+    "cada": "según las necesidades",
+    "con": "duda",
+    "seguridad": "Peligro de aplastamiento. Interruptor principal en 0 y asegurado con candado. Cerrar las puertas de mantenimiento al terminar."
+  },
+  {
+    "p": 298,
+    "estacion": "Cinta de transferencia",
+    "que": "Tensado de la cinta transportadora y ajuste de la dirección de avance",
+    "cada": "según las necesidades",
+    "con": "duda",
+    "seguridad": "Peligro de aplastamiento. No tocar la cinta transportadora."
+  },
+  {
+    "p": 299,
+    "estacion": "Cinta de transferencia",
+    "que": "Tensado de la correa dentada del accionamiento de la cinta de transferencia",
+    "cada": "según las necesidades",
+    "con": "duda",
+    "seguridad": "Peligro de aprisionamiento y aplastamiento. Modo Ajuste y perímetro de seguridad suficiente. Volver a montar la cubierta de protección."
+  },
+  {
+    "p": 300,
+    "estacion": "Cinta de transferencia",
+    "que": "Cambio de la correa dentada del accionamiento de la cinta de transferencia",
+    "cada": "según las necesidades",
+    "con": "duda",
+    "seguridad": "Peligro de aprisionamiento y aplastamiento. Modo Ajuste y perímetro de seguridad suficiente. Volver a montar la cubierta de protección."
+  },
+  {
+    "p": 300,
+    "estacion": "Estación de perforación",
+    "que": "Comprobación del estado de la herramienta de perforación (daños y desgaste). En caso necesario, contactar con el servicio técnico de Uhlmann.",
+    "cada": "Horas de servicio: 10",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 300,
+    "estacion": "Estación de perforación",
+    "que": "Comprobación del estado de las guías de columna (daños y desgaste). En caso necesario, contactar con el servicio técnico de Uhlmann.",
+    "cada": "Horas de servicio: 10",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 301,
+    "estacion": "Estación de perforación",
+    "que": "Comprobación del estado de los resortes del pisador de la herramienta (desgaste). En caso necesario, contactar con el servicio técnico de Uhlmann.",
+    "cada": "Horas de servicio: 10",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 301,
+    "estacion": "Estación de calentamiento con aspiración de vapores de calentamiento",
+    "que": "Comprobación del revestimiento de las placas de calentamiento. Cambiar las placas de inmediato al mínimo daño superficial visible.",
+    "cada": "Horas de servicio: 40",
+    "con": "duda",
+    "seguridad": "Riesgo de desprendimientos con revestimiento Rhenolease MK IV y película de moldeo de PVDC."
+  },
+  {
+    "p": 302,
+    "estacion": "Sistema neumático",
+    "que": "Purga del agua condensada",
+    "cada": "Horas de servicio: 50",
+    "con": "Manguera",
+    "seguridad": "Peligro de electrocución. Evacuar el agua fuera de la máquina con la manguera. Sale a presión."
+  },
+  {
+    "p": 302,
+    "estacion": "Estación de moldeo con preestiramiento",
+    "que": "Comprobación de los moldes (daños o desgaste por roce). En caso necesario, contactar con el servicio técnico de Uhlmann.",
+    "cada": "Horas de servicio: 50",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 303,
+    "estacion": "Cinta de transferencia",
+    "que": "Comprobación de la cinta transportadora (tensión, desgaste y dirección de avance)",
+    "cada": "Horas de servicio: 50",
+    "con": "duda",
+    "seguridad": "Peligro de aplastamiento. No tocar la cinta transportadora."
+  },
+  {
+    "p": 303,
+    "estacion": "Mecanismo de hundimiento/expulsión",
+    "que": "Comprobación del aspirador de vacío (daños). En caso necesario, contactar con el servicio técnico de Uhlmann.",
+    "cada": "Horas de servicio: 200",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 303,
+    "estacion": "Estación de moldeo con preestiramiento",
+    "que": "Comprobación de las mangueras y conexiones neumáticas. Comprobar fugas y cambiar las mangueras no estancas si es necesario.",
+    "cada": "Horas de servicio: 500",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 303,
+    "estacion": "Estación de moldeo con preestiramiento",
+    "que": "Comprobación de las mangueras y conexiones del agua de refrigeración. Comprobar fugas y cambiar las mangueras no estancas si es necesario.",
+    "cada": "Horas de servicio: 500",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 304,
+    "estacion": "Avance posterior al moldeo",
+    "que": "Comprobación del cilindro de membrana (desgaste y estanqueidad). En caso necesario, contactar con el servicio técnico de Uhlmann.",
+    "cada": "Horas de servicio: 500",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 304,
+    "estacion": "Avance posterior al moldeo",
+    "que": "Comprobación de las mangueras y conexiones neumáticas. Comprobar fugas y cambiar las mangueras no estancas si es necesario.",
+    "cada": "Horas de servicio: 500",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 304,
+    "estacion": "Estación de sellado",
+    "que": "Comprobación de las mangueras y conexiones del agua de refrigeración. Comprobar fugas y cambiar las mangueras no estancas si es necesario.",
+    "cada": "Horas de servicio: 500",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 304,
+    "estacion": "Estación de refrigeración",
+    "que": "Comprobación de las mangueras y conexiones de agua de refrigeración. Comprobar fugas y cambiar las mangueras no estancas si es necesario.",
+    "cada": "Horas de servicio: 500",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 304,
+    "estacion": "Avance posterior al sellado",
+    "que": "Comprobación de las mangueras y conexiones neumáticas. Comprobar fugas y cambiar las mangueras no estancas si es necesario.",
+    "cada": "Horas de servicio: 500",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 305,
+    "estacion": "Avance posterior al sellado",
+    "que": "Comprobación del cilindro neumático (desgaste y estanqueidad). En caso necesario, contactar con el servicio técnico de Uhlmann.",
+    "cada": "Horas de servicio: 500",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 305,
+    "estacion": "Mecanismo de hundimiento/expulsión",
+    "que": "Comprobación del cilindro neumático (estanqueidad). En caso necesario, contactar con el servicio técnico de Uhlmann.",
+    "cada": "Horas de servicio: 500",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 305,
+    "estacion": "Estación de corte",
+    "que": "Comprobación de las mangueras y conexiones de aire comprimido. Comprobar fugas y cambiar las mangueras no estancas si es necesario.",
+    "cada": "Horas de servicio: 500",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 305,
+    "estacion": "Estación de corte",
+    "que": "Comprobación de la herramienta de corte (daños y desgaste). En caso necesario, contactar con el servicio técnico de Uhlmann.",
+    "cada": "Horas de servicio: 500",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 305,
+    "estacion": "Separación de blísteres",
+    "que": "Comprobación de las mangueras y conexiones neumáticas. Comprobar fugas y cambiar las mangueras no estancas si es necesario.",
+    "cada": "Horas de servicio: 500",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 306,
+    "estacion": "Accionamiento principal",
+    "que": "Comprobación de la correa dentada del accionamiento principal (tensión y desgaste)",
+    "cada": "Horas de servicio: 1000",
+    "con": "duda",
+    "seguridad": "Peligro de aplastamiento. Interruptor principal en 0 y asegurado con candado. Cerrar la guarda de protección al terminar."
+  },
+  {
+    "p": 307,
+    "estacion": "Estación de moldeo con preestiramiento",
+    "que": "Comprobación de la correa de accionamiento de la estación de moldeo (tensión y desgaste)",
+    "cada": "Horas de servicio: 1000",
+    "con": "duda",
+    "seguridad": "Peligro de aplastamiento. Interruptor principal en 0 y asegurado con candado. Cerrar las puertas de mantenimiento al terminar."
+  },
+  {
+    "p": 307,
+    "estacion": "Avance posterior al moldeo",
+    "que": "Comprobación de la correa dentada de la pinza de avance (tensión y desgaste)",
+    "cada": "Horas de servicio: 1000",
+    "con": "duda",
+    "seguridad": "Volver a montar la cubierta de protección."
+  },
+  {
+    "p": 308,
+    "estacion": "Avance posterior al moldeo",
+    "que": "Comprobación de la correa dentada del servomotor (tensión y desgaste)",
+    "cada": "Horas de servicio: 1000",
+    "con": "duda",
+    "seguridad": "Volver a montar la cubierta de protección."
+  },
+  {
+    "p": 308,
+    "estacion": "Estación de sellado",
+    "que": "Comprobación de la correa dentada de la estación de sellado (tensión y desgaste)",
+    "cada": "Horas de servicio: 1000",
+    "con": "duda",
+    "seguridad": "Peligro de aplastamiento. Interruptor principal en 0 y asegurado con candado. Cerrar las puertas de mantenimiento al terminar."
+  },
+  {
+    "p": 309,
+    "estacion": "Avance posterior al sellado",
+    "que": "Comprobación de la correa dentada del servomotor (tensión y desgaste)",
+    "cada": "Horas de servicio: 1000",
+    "con": "duda",
+    "seguridad": "Peligro de aplastamiento. Interruptor principal en 0 y asegurado con candado. Cerrar la guarda de protección al terminar."
+  },
+  {
+    "p": 310,
+    "estacion": "Avance posterior al sellado",
+    "que": "Comprobación de la correa dentada de la pinza de avance (tensión y desgaste)",
+    "cada": "Horas de servicio: 1000",
+    "con": "duda",
+    "seguridad": "Peligro de aplastamiento. Interruptor principal en 0 y asegurado con candado. Cerrar la guarda de protección al terminar."
+  },
+  {
+    "p": 311,
+    "estacion": "Estación de perforación",
+    "que": "Comprobación del estado de la correa de accionamiento de la estación de perforación (tensión y desgaste)",
+    "cada": "Horas de servicio: 1000",
+    "con": "duda",
+    "seguridad": "Peligro de aplastamiento. Interruptor principal en 0 y asegurado con candado. Cerrar las puertas de mantenimiento al terminar."
+  },
+  {
+    "p": 312,
+    "estacion": "Estación de corte",
+    "que": "Comprobación de la correa de accionamiento de la estación de corte (tensión y desgaste)",
+    "cada": "Horas de servicio: 1000",
+    "con": "duda",
+    "seguridad": "Peligro de aplastamiento. Interruptor principal en 0 y asegurado con candado. Cerrar las puertas de mantenimiento al terminar."
+  },
+  {
+    "p": 313,
+    "estacion": "Cinta de evacuación",
+    "que": "Comprobación de la correa de accionamiento de la cinta de evacuación (tensión y desgaste)",
+    "cada": "Horas de servicio: 1000",
+    "con": "duda",
+    "seguridad": "Peligro de aplastamiento. Interruptor principal en 0 y asegurado con candado. Cerrar las puertas de mantenimiento al terminar."
+  },
+  {
+    "p": 314,
+    "estacion": "Cinta de transferencia",
+    "que": "Comprobar la correa dentada del accionamiento de la cinta de transferencia (tensión y desgaste)",
+    "cada": "Horas de servicio: 1000",
+    "con": "duda",
+    "seguridad": "Peligro de aprisionamiento y aplastamiento. Modo Ajuste y perímetro de seguridad suficiente. Volver a montar la cubierta de protección."
+  },
+  {
+    "p": 315,
+    "estacion": "Sistema neumático",
+    "que": "Sustitución de los cartuchos de filtro",
+    "cada": "Horas de servicio: 2000",
+    "con": "duda",
+    "seguridad": "Agua condensada y equipo neumático purgados."
+  },
+  {
+    "p": 315,
+    "estacion": "Estación de calentamiento con aspiración de vapores de calentamiento",
+    "que": "Sustitución de las placas de calentamiento. Contactar con el servicio técnico de Uhlmann.",
+    "cada": "Horas de servicio: 2000",
+    "con": "duda",
+    "seguridad": "Riesgo de desprendimientos con revestimiento Rhenolease MK IV y película de moldeo de PVDC."
+  },
+  {
+    "p": 316,
+    "estacion": "Estación de moldeo con preestiramiento",
+    "que": "Comprobación de los resortes de disco. Controlar la distancia entre placa de apoyo y contratuerca en las cuatro columnas. Cambiar los resortes si hay desviación.",
+    "cada": "Horas de servicio: 2000",
+    "con": "Película de moldeo de 250 µm y calibre explorador de 0,2 mm",
+    "seguridad": "Interponer la película para evitar daños al cerrar. Avanzar paso a paso en modo Ajuste."
+  },
+  {
+    "p": 317,
+    "estacion": "Alimentación por cepillado",
+    "que": "Sustitución de las palas del agitador defectuosas. Contactar con el servicio técnico de Uhlmann.",
+    "cada": "Horas de servicio: 2000",
+    "con": "duda",
+    "seguridad": "La reparación de las palas corresponde a Uhlmann."
+  },
+  {
+    "p": 317,
+    "estacion": "Alimentación por cepillado",
+    "que": "Sustitución del cepillo de distribución",
+    "cada": "Horas de servicio: 2000",
+    "con": "duda",
+    "seguridad": "Los tornillos prisioneros del cepillo de distribución tienen rosca izquierda."
+  },
+  {
+    "p": 318,
+    "estacion": "Alimentación por cepillado",
+    "que": "Sustitución del cepillo de enrase",
+    "cada": "Horas de servicio: 2000",
+    "con": "duda",
+    "seguridad": "Tener en cuenta la rosca izquierda del tornillo prisionero."
+  },
+  {
+    "p": 319,
+    "estacion": "Estación de sellado",
+    "que": "Comprobación de los resortes de disco. Controlar la distancia entre placa de apoyo y contratuerca en las cuatro columnas. Cambiar los resortes si hay desviación.",
+    "cada": "Horas de servicio: 2000",
+    "con": "Película de moldeo de 250 µm y calibre explorador de 0,2 mm",
+    "seguridad": "Interponer la película para evitar daños al cerrar. Avanzar paso a paso en modo Ajuste."
+  },
+  {
+    "p": 323,
+    "estacion": "Tolva de llenado",
+    "que": "Limpieza de la tolva de llenado y su tapa",
+    "cada": "Cambio de producto",
+    "con": "Productos de limpieza indicados en el POE del cliente",
+    "seguridad": "Tolva desmontada."
+  },
+  {
+    "p": 327,
+    "estacion": "Alimentación por cepillado",
+    "que": "Limpieza de los cepillos",
+    "cada": "Cambio de producto",
+    "con": "Jabón lavavajillas convencional para lavado manual y agua limpia o desmineralizada",
+    "seguridad": "Bloques de agitadores y caja de cepillado desmontados. Secar y almacenar en vertical. Evitar carga mecánica excesiva y aire directo sobre las fibras. Respetar la resistencia térmica de −20 °C a +80 °C."
+  },
+  {
+    "p": 328,
+    "estacion": "Estación de sellado",
+    "que": "Comprobación de las herramientas de sellado. Limpiar si el estriado está sucio.",
+    "cada": "Cambio de producto",
+    "con": "duda",
+    "seguridad": "No tocar la herramienta superior caliente. Riesgo de quemaduras."
+  },
+  {
+    "p": 325,
+    "estacion": "Estación de sellado",
+    "que": "Limpieza de las herramientas de sellado de acero",
+    "cada": "Cambio de producto",
+    "con": "Cepillo metálico 906689. Para suciedad persistente, SIDOL Backofen & Grill 938466 durante 20 minutos y paño",
+    "seguridad": "Herramientas desmontadas y frías. Cepillar en dirección del estriado y en paralelo a la superficie, sin círculos ni bordes. No usar polvos para fregar ni materiales duros. No pulverizar sobre pintura, plástico ni aluminio. Seguir las instrucciones del fabricante."
+  },
+  {
+    "p": 326,
+    "estacion": "Estación de sellado",
+    "que": "Limpieza de las herramientas de sellado de aluminio",
+    "cada": "Cambio de producto",
+    "con": "Cepillo de latón 912559",
+    "seguridad": "Herramientas desmontadas y frías. Cepillar en dirección del estriado y en paralelo a la superficie, sin círculos ni bordes. No usar polvos para fregar ni materiales duros. Presión ligera. No aplicar productos de limpieza. Ver advertencia de la p. 326 sobre cepillos metálicos."
+  },
+  {
+    "p": 329,
+    "estacion": "Detección de juntas de la película de moldeo",
+    "que": "Limpieza del sensor para la detección de juntas de la película de moldeo",
+    "cada": "Cambio de formato",
+    "con": "Paño seco, suave y sin pelusa",
+    "seguridad": "duda"
+  },
+  {
+    "p": 333,
+    "estacion": "Estación de calentamiento con aspiración de vapores de calentamiento",
+    "que": "Limpieza de las placas de calentamiento",
+    "cada": "Cambio de formato",
+    "con": "Alcohol o isopropanol con paño o esponja. Estropajo para suciedad persistente, rascador de plástico para incrustaciones y agua para enjuagar",
+    "seguridad": "Placas desmontadas. Evitar presión excesiva. No usar disolventes fuertes como DMF, NMP o DMSO, cepillos o rascadores de metal ni agua a alta presión."
+  },
+  {
+    "p": 329,
+    "estacion": "Estación de moldeo con preestiramiento",
+    "que": "Limpieza de los moldes",
+    "cada": "Cambio de formato",
+    "con": "Productos de limpieza indicados en el POE del cliente y, por ejemplo, una aguja para los orificios de ventilación",
+    "seguridad": "Moldes desmontados."
+  },
+  {
+    "p": 329,
+    "estacion": "Avance posterior al moldeo",
+    "que": "Limpieza del interruptor de seguridad y del accionador",
+    "cada": "Cambio de formato",
+    "con": "Paño seco y sin pelusa",
+    "seguridad": "duda"
+  },
+  {
+    "p": 323,
+    "estacion": "Tolva de llenado",
+    "que": "Limpieza de la tolva de llenado y su tapa",
+    "cada": "Cambio de formato",
+    "con": "Productos de limpieza indicados en el POE del cliente",
+    "seguridad": "Tolva desmontada."
+  },
+  {
+    "p": 334,
+    "estacion": "Alimentación por cepillado",
+    "que": "Limpieza del colector de desechos. Vaciar antes de limpiar.",
+    "cada": "Cambio de formato",
+    "con": "Productos de limpieza indicados en el POE del cliente",
+    "seguridad": "Colector desmontado."
+  },
+  {
+    "p": 327,
+    "estacion": "Alimentación por cepillado",
+    "que": "Limpieza de los cepillos",
+    "cada": "Cambio de formato",
+    "con": "Jabón lavavajillas convencional para lavado manual y agua limpia o desmineralizada",
+    "seguridad": "Bloques de agitadores y caja de cepillado desmontados. Secar y almacenar en vertical. Evitar carga mecánica excesiva y aire directo sobre las fibras. Respetar la resistencia térmica de −20 °C a +80 °C."
+  },
+  {
+    "p": 334,
+    "estacion": "Alimentación por cepillado",
+    "que": "Limpieza de las palas del agitador",
+    "cada": "Cambio de formato",
+    "con": "Productos de limpieza indicados en el POE del cliente",
+    "seguridad": "Agitador desmontado."
+  },
+  {
+    "p": 323,
+    "estacion": "Cepillo inclinado",
+    "que": "Limpieza del cepillo redondo",
+    "cada": "Cambio de formato",
+    "con": "Agua jabonosa caliente",
+    "seguridad": "Sin productos agresivos. Secar y almacenar en vertical. Montar en orden inverso."
+  },
+  {
+    "p": 330,
+    "estacion": "Control de avance",
+    "que": "Limpieza del reflector",
+    "cada": "Cambio de formato",
+    "con": "Paño seco y sin pelusa",
+    "seguridad": "duda"
+  },
+  {
+    "p": 330,
+    "estacion": "Detección de juntas de pegado, película de cubierta",
+    "que": "Limpieza del sensor",
+    "cada": "Cambio de formato",
+    "con": "Paño seco, suave y sin pelusa",
+    "seguridad": "duda"
+  },
+  {
+    "p": 330,
+    "estacion": "Control de imágenes de impresión con estiramiento de película de cubierta",
+    "que": "Limpieza del sensor para detección de marcas de impresión",
+    "cada": "Cambio de formato",
+    "con": "Paño seco, suave y sin pelusa",
+    "seguridad": "duda"
+  },
+  {
+    "p": 328,
+    "estacion": "Estación de sellado",
+    "que": "Comprobación de las herramientas de sellado. Limpiar si el estriado está sucio.",
+    "cada": "Cambio de formato",
+    "con": "duda",
+    "seguridad": "No tocar la herramienta superior caliente. Riesgo de quemaduras."
+  },
+  {
+    "p": 325,
+    "estacion": "Estación de sellado",
+    "que": "Limpieza de las herramientas de sellado de acero",
+    "cada": "Cambio de formato",
+    "con": "Cepillo metálico 906689. Para suciedad persistente, SIDOL Backofen & Grill 938466 durante 20 minutos y paño",
+    "seguridad": "Herramientas desmontadas y frías. Cepillar en dirección del estriado y en paralelo a la superficie, sin círculos ni bordes. No usar polvos para fregar ni materiales duros. No pulverizar sobre pintura, plástico ni aluminio. Seguir las instrucciones del fabricante."
+  },
+  {
+    "p": 326,
+    "estacion": "Estación de sellado",
+    "que": "Limpieza de las herramientas de sellado de aluminio",
+    "cada": "Cambio de formato",
+    "con": "Cepillo de latón 912559",
+    "seguridad": "Herramientas desmontadas y frías. Cepillar en dirección del estriado y en paralelo a la superficie, sin círculos ni bordes. No usar polvos para fregar ni materiales duros. Presión ligera. No aplicar productos de limpieza. Ver advertencia de la p. 326 sobre cepillos metálicos."
+  },
+  {
+    "p": 328,
+    "estacion": "Estación de perforación",
+    "que": "Limpieza de la herramienta de perforación",
+    "cada": "Cambio de formato",
+    "con": "Útil adecuado para las ranuras, p. ej. cuchilla de perforación nueva o usada. Aire a presión sin aceite",
+    "seguridad": "Herramienta desmontada. Cuchilla afilada, peligro de corte en manos y dedos."
+  },
+  {
+    "p": 329,
+    "estacion": "Estación de corte",
+    "que": "Limpieza de la herramienta de corte",
+    "cada": "Cambio de formato",
+    "con": "Productos de limpieza indicados en el POE del cliente",
+    "seguridad": "Herramienta de corte desmontada."
+  },
+  {
+    "p": 330,
+    "estacion": "Pala mecánica de blísteres válidos",
+    "que": "Limpieza del sensor",
+    "cada": "Cambio de formato",
+    "con": "Paño seco, suave y sin pelusa",
+    "seguridad": "duda"
+  },
+  {
+    "p": 323,
+    "estacion": "Tolva de llenado",
+    "que": "Limpieza de la tolva de llenado y su tapa",
+    "cada": "según las necesidades",
+    "con": "Productos de limpieza indicados en el POE del cliente",
+    "seguridad": "Tolva desmontada."
+  },
+  {
+    "p": 323,
+    "estacion": "Cepillo inclinado",
+    "que": "Limpieza del cepillo redondo",
+    "cada": "según las necesidades",
+    "con": "Agua jabonosa caliente",
+    "seguridad": "Sin productos agresivos. Secar y almacenar en vertical. Montar en orden inverso."
+  },
+  {
+    "p": 325,
+    "estacion": "Estación de sellado",
+    "que": "Limpieza de las herramientas de sellado de acero",
+    "cada": "según las necesidades",
+    "con": "Cepillo metálico 906689. Para suciedad persistente, SIDOL Backofen & Grill 938466 durante 20 minutos y paño",
+    "seguridad": "Herramientas desmontadas y frías. Cepillar en dirección del estriado y en paralelo a la superficie, sin círculos ni bordes. No usar polvos para fregar ni materiales duros. No pulverizar sobre pintura, plástico ni aluminio. Seguir las instrucciones del fabricante."
+  },
+  {
+    "p": 326,
+    "estacion": "Estación de sellado",
+    "que": "Limpieza de las herramientas de sellado de aluminio",
+    "cada": "según las necesidades",
+    "con": "Cepillo de latón 912559",
+    "seguridad": "Herramientas desmontadas y frías. Cepillar en dirección del estriado y en paralelo a la superficie, sin círculos ni bordes. No usar polvos para fregar ni materiales duros. Presión ligera. No aplicar productos de limpieza. Ver advertencia de la p. 326 sobre cepillos metálicos."
+  },
+  {
+    "p": 326,
+    "estacion": "Cinta de transferencia",
+    "que": "Limpieza de la cinta transportadora",
+    "cada": "según las necesidades",
+    "con": "Productos de limpieza indicados en el POE del cliente",
+    "seguridad": "duda"
+  },
+  {
+    "p": 327,
+    "estacion": "Alimentación por cepillado",
+    "que": "Limpieza de los cepillos",
+    "cada": "Horas de servicio: 10",
+    "con": "Jabón lavavajillas convencional para lavado manual y agua limpia o desmineralizada",
+    "seguridad": "Bloques de agitadores y caja de cepillado desmontados. Secar y almacenar en vertical. Evitar carga mecánica excesiva y aire directo sobre las fibras. Respetar la resistencia térmica de −20 °C a +80 °C."
+  },
+  {
+    "p": 328,
+    "estacion": "Estación de sellado",
+    "que": "Comprobación de las herramientas de sellado. Limpiar si el estriado está sucio.",
+    "cada": "Horas de servicio: 10",
+    "con": "duda",
+    "seguridad": "No tocar la herramienta superior caliente. Riesgo de quemaduras."
+  },
+  {
+    "p": 328,
+    "estacion": "Estación de perforación",
+    "que": "Limpieza de la herramienta de perforación",
+    "cada": "Horas de servicio: 10",
+    "con": "Útil adecuado para las ranuras, p. ej. cuchilla de perforación nueva o usada. Aire a presión sin aceite",
+    "seguridad": "Herramienta desmontada. Cuchilla afilada, peligro de corte en manos y dedos."
+  },
+  {
+    "p": 329,
+    "estacion": "Estación de corte",
+    "que": "Limpieza de la herramienta de corte",
+    "cada": "Horas de servicio: 10",
+    "con": "Productos de limpieza indicados en el POE del cliente",
+    "seguridad": "Herramienta de corte desmontada."
+  },
+  {
+    "p": 329,
+    "estacion": "Detección de juntas de la película de moldeo",
+    "que": "Limpieza del sensor para la detección de juntas de la película de moldeo",
+    "cada": "Horas de servicio: 50",
+    "con": "Paño seco, suave y sin pelusa",
+    "seguridad": "duda"
+  },
+  {
+    "p": 329,
+    "estacion": "Estación de moldeo con preestiramiento",
+    "que": "Limpieza de los moldes",
+    "cada": "Horas de servicio: 50",
+    "con": "Productos de limpieza indicados en el POE del cliente y, por ejemplo, una aguja para los orificios de ventilación",
+    "seguridad": "Moldes desmontados."
+  },
+  {
+    "p": 329,
+    "estacion": "Avance posterior al moldeo",
+    "que": "Limpieza del interruptor de seguridad y del accionador",
+    "cada": "Horas de servicio: 50",
+    "con": "Paño seco y sin pelusa",
+    "seguridad": "duda"
+  },
+  {
+    "p": 330,
+    "estacion": "Control de avance",
+    "que": "Limpieza del reflector",
+    "cada": "Horas de servicio: 50",
+    "con": "Paño seco y sin pelusa",
+    "seguridad": "duda"
+  },
+  {
+    "p": 330,
+    "estacion": "Detección de juntas de pegado, película de cubierta",
+    "que": "Limpieza del sensor",
+    "cada": "Horas de servicio: 50",
+    "con": "Paño seco, suave y sin pelusa",
+    "seguridad": "duda"
+  },
+  {
+    "p": 330,
+    "estacion": "Control de imágenes de impresión con estiramiento de película de cubierta",
+    "que": "Limpieza del sensor para detección de marcas de impresión",
+    "cada": "Horas de servicio: 50",
+    "con": "Paño seco, suave y sin pelusa",
+    "seguridad": "duda"
+  },
+  {
+    "p": 330,
+    "estacion": "Pala mecánica de blísteres válidos",
+    "que": "Limpieza del sensor",
+    "cada": "Horas de servicio: 50",
+    "con": "Paño seco, suave y sin pelusa",
+    "seguridad": "duda"
+  },
+  {
+    "p": 331,
+    "estacion": "Armario de distribución",
+    "que": "Limpiar la estera del filtro de entrada",
+    "cada": "Horas de servicio: 50",
+    "con": "Sacudir, aspirar, soplar con aire comprimido o limpiar con agua templada",
+    "seguridad": "Volver a colocar la estera y cerrar la cubierta."
+  },
+  {
+    "p": 332,
+    "estacion": "Armario de distribución",
+    "que": "Limpiar la estera del filtro de salida",
+    "cada": "Horas de servicio: 50",
+    "con": "Sacudir, aspirar, soplar con aire comprimido o limpiar con agua templada",
+    "seguridad": "Volver a colocar la estera y cerrar la cubierta."
+  },
+  {
+    "p": 333,
+    "estacion": "Estación de calentamiento con aspiración de vapores de calentamiento",
+    "que": "Limpieza de las placas de calentamiento",
+    "cada": "Horas de servicio: 100",
+    "con": "Alcohol o isopropanol con paño o esponja. Estropajo para suciedad persistente, rascador de plástico para incrustaciones y agua para enjuagar",
+    "seguridad": "Placas desmontadas. Evitar presión excesiva. No usar disolventes fuertes como DMF, NMP o DMSO, cepillos o rascadores de metal ni agua a alta presión."
+  },
+  {
+    "p": 333,
+    "estacion": "Canal vibrador",
+    "que": "Limpieza del canal vibrador",
+    "cada": "Horas de servicio: 500",
+    "con": "Productos de limpieza indicados en el POE del cliente",
+    "seguridad": "Todas las cubiertas desmontadas."
+  },
+  {
+    "p": 334,
+    "estacion": "Canal vibrador",
+    "que": "Limpieza del anillo dosificador",
+    "cada": "Horas de servicio: 500",
+    "con": "Productos de limpieza indicados en el POE del cliente",
+    "seguridad": "Anillo dosificador desmontado."
+  },
+  {
+    "p": 334,
+    "estacion": "Alimentación por cepillado",
+    "que": "Limpieza del colector de desechos. Vaciar antes de limpiar.",
+    "cada": "Horas de servicio: 500",
+    "con": "Productos de limpieza indicados en el POE del cliente",
+    "seguridad": "Colector desmontado."
+  },
+  {
+    "p": 334,
+    "estacion": "Alimentación por cepillado",
+    "que": "Limpieza de las palas del agitador",
+    "cada": "Horas de servicio: 500",
+    "con": "Productos de limpieza indicados en el POE del cliente",
+    "seguridad": "Agitador desmontado."
+  },
+  {
+    "p": 334,
+    "estacion": "Estación de refrigeración",
+    "que": "Limpieza de la regleta de soplado",
+    "cada": "Horas de servicio: 1000",
+    "con": "Hilo fino para los orificios de aire",
+    "seguridad": "Placa guía desmontada."
+  },
+  {
+    "p": 335,
+    "estacion": "Sistema de operación",
+    "que": "Limpieza del tablero de mando",
+    "cada": "Horas de servicio: 2000",
+    "con": "Paño sin pelusa humedecido, unas gotas de detergente suave para manchas difíciles y paño suave para secar",
+    "seguridad": "duda"
+  },
+  {
+    "p": 18,
+    "estacion": "Dispositivos de seguridad",
+    "que": "Reparar las averías cuanto antes. Solicitar asistencia especializada o de Uhlmann si es necesario.",
+    "cada": "En caso de fallos de funcionamiento en los dispositivos de seguridad",
+    "con": "duda",
+    "seguridad": "Parar de inmediato y bloquear para impedir el uso."
+  },
+  {
+    "p": 21,
+    "estacion": "Rótulos de advertencia",
+    "que": "Comprobar presencia y legibilidad. Sustituir los rótulos dañados o ausentes.",
+    "cada": "inmediatamente",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 69,
+    "estacion": "Máquina",
+    "que": "Conservar la máquina para el almacenamiento.",
+    "cada": "duda",
+    "con": "Embalaje adecuado, protección anticorrosiva y secante",
+    "seguridad": "Desconectar todas las entradas de energía externa. Trabajos eléctricos solo por personal técnico electricista."
+  },
+  {
+    "p": 70,
+    "estacion": "Máquina",
+    "que": "Retirar restos de embalaje y suciedad. Eliminar la protección anticorrosiva.",
+    "cada": "tras su instalación",
+    "con": "Productos de limpieza adecuados",
+    "seguridad": "duda"
+  },
+  {
+    "p": 71,
+    "estacion": "Máquina",
+    "que": "Quitar el polvo y limpiar la protección anticorrosiva.",
+    "cada": "después de haber estado almacenada",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 71,
+    "estacion": "Máquina",
+    "que": "Comprobar si hay daños por corrosión.",
+    "cada": "después de haber estado almacenada",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 71,
+    "estacion": "Máquina",
+    "que": "Realizar todas las tareas de mantenimiento.",
+    "cada": "después de haber estado almacenada",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 71,
+    "estacion": "Dispositivos de protección",
+    "que": "Comprobar su funcionamiento y cambiar de inmediato las piezas dañadas.",
+    "cada": "después de haber estado almacenada",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 104,
+    "estacion": "Estación de sellado",
+    "que": "Cambiar el protector térmico del alojamiento superior y sustituir el lubricante de los paquetes de resortes de disco.",
+    "cada": "Tras activarse el protector térmico",
+    "con": "Productos de limpieza indicados en el POE del cliente, tipo 10 · Elkalub GLS 595 / N2, película de moldeo de 250 µm",
+    "seguridad": "Herramientas desmontadas. Dejar enfriar y desenchufar la conexión eléctrica de sellado. Proteger el estriado con la película. Interruptor principal en 0 con candado. Personal técnico electricista."
+  },
+  {
+    "p": 156,
+    "estacion": "Piezas de formato",
+    "que": "Limpiar todas las piezas y controlar el desgaste.",
+    "cada": "Antes del almacenamiento",
+    "con": "Productos de limpieza indicados en el POE del cliente",
+    "seguridad": "Guardar en lugar seco y limpio. No apilar ni amontonar."
+  },
+  {
+    "p": 156,
+    "estacion": "Piezas de formato",
+    "que": "Aplicar la lista de mantenimiento a las piezas de acero con piezas adosadas.",
+    "cada": "Antes de almacenarlas",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 156,
+    "estacion": "Aspiradores de goma",
+    "que": "Limpiar y comprobar desgaste y estanqueidad.",
+    "cada": "antes de almacenarlos",
+    "con": "Productos de limpieza indicados en el POE del cliente",
+    "seguridad": "duda"
+  },
+  {
+    "p": 156,
+    "estacion": "Piezas de formato",
+    "que": "Volver a ensamblar los conjuntos desmontados para su limpieza.",
+    "cada": "antes de guardarlos",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 156,
+    "estacion": "Piezas de formato",
+    "que": "Evacuar toda el agua de refrigeración de las piezas en contacto con ella.",
+    "cada": "antes de guardarlas",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 156,
+    "estacion": "Piezas de formato",
+    "que": "Guardar las herramientas suministradas con red de protección con su misma red.",
+    "cada": "duda",
+    "con": "Red de protección",
+    "seguridad": "No apoyar las herramientas sobre el estriado. Almacenar verticalmente las placas guía y las herramientas con estriado."
+  },
+  {
+    "p": 244,
+    "estacion": "Máquina",
+    "que": "Limpiar la máquina y quitar restos de aceite, grasa o producto de limpieza.",
+    "cada": "Al principio y al final de cada mantenimiento",
+    "con": "Trapos que no desprendan pelusas",
+    "seguridad": "No emplear productos de limpieza agresivos."
+  },
+  {
+    "p": 245,
+    "estacion": "Máquina",
+    "que": "Eliminar suciedad, lubricante o medio de conservación antiguo, sobre todo en conexiones y atornilladuras.",
+    "cada": "Antes de iniciar el mantenimiento",
+    "con": "Trapos que no desprendan pelusas",
+    "seguridad": "No utilizar productos de limpieza agresivos."
+  },
+  {
+    "p": 245,
+    "estacion": "Máquina",
+    "que": "Eliminar los restos de productos de limpieza y lubricante.",
+    "cada": "Después del mantenimiento",
+    "con": "Trapos que no desprendan pelusas",
+    "seguridad": "No utilizar productos de limpieza agresivos."
+  },
+  {
+    "p": 245,
+    "estacion": "Máquina",
+    "que": "Apretar de nuevo las atornilladuras sueltas.",
+    "cada": "Después del mantenimiento",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 245,
+    "estacion": "Dispositivos de protección",
+    "que": "Volver a montar los dispositivos desmontados y cerrar las puertas de protección.",
+    "cada": "Después del mantenimiento",
+    "con": "duda",
+    "seguridad": "Comprobar los dispositivos de seguridad y el desarrollo funcional antes de la puesta en funcionamiento."
+  },
+  {
+    "p": 302,
+    "estacion": "Sistema neumático",
+    "que": "Purgar el agua condensada.",
+    "cada": "Al alcanzar un nivel de agua condensada de aprox. 10 mm por debajo del elemento filtrante",
+    "con": "Manguera",
+    "seguridad": "Peligro de electrocución. Evacuar el agua fuera de la máquina con la manguera. Sale a presión."
+  },
+  {
+    "p": 327,
+    "estacion": "Alimentación por cepillado",
+    "que": "Limpiar los cepillos nuevos.",
+    "cada": "antes de usarlos por primera vez",
+    "con": "Jabón lavavajillas convencional para lavado manual y agua limpia o desmineralizada",
+    "seguridad": "Bloques de agitadores y caja de cepillado desmontados. Secar y almacenar en vertical. Evitar carga mecánica excesiva y aire directo sobre las fibras. Respetar la resistencia térmica de −20 °C a +80 °C."
+  },
+  {
+    "p": 231,
+    "estacion": "Estación de sellado",
+    "que": "Limpiar las herramientas de sellado si el sellado es irregular por impurezas.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 231,
+    "estacion": "Estación de sellado",
+    "que": "Controlar los resortes de disco si la presión de sellado es insuficiente.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 231,
+    "estacion": "Estación de sellado",
+    "que": "Montar una herramienta selladora nueva si el estriado superior es demasiado plano o está desgastado para el grosor de la película de cubierta.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 231,
+    "estacion": "Estampado",
+    "que": "Cambiar el resorte de disco roto de la pieza de presión del soporte de tipos.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 231,
+    "estacion": "Estampado",
+    "que": "Colocar tipos de estampado nuevos si presentan distintos niveles de desgaste.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 231,
+    "estacion": "Estación de perforación",
+    "que": "Cambiar las cuchillas dañadas cuando la perforación sea incorrecta por desgaste.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 232,
+    "estacion": "Cubierta de protección",
+    "que": "Comprobar las lengüetas de cierre dobladas y cambiar las piezas defectuosas.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 232,
+    "estacion": "Sujeción de la película",
+    "que": "Si la sujeción no abre, comprobar el cilindro de sujeción y cambiarlo si es necesario.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 233,
+    "estacion": "Estación de calentamiento",
+    "que": "Limpiar las placas cuando se pegue la película en la estación de calentamiento.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 233,
+    "estacion": "Calefactor de contacto",
+    "que": "Comprobar el cilindro neumático y cambiarlo si es necesario.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 233,
+    "estacion": "Control de expulsión",
+    "que": "Limpiar la tecla de luz por reflexión sucia.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 233,
+    "estacion": "Control de expulsión",
+    "que": "Cambiar la tecla de luz por reflexión defectuosa.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 235,
+    "estacion": "Estación de calentamiento",
+    "que": "Comprobar las zonas de las placas defectuosas y cambiarlas si es necesario.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 235,
+    "estacion": "Estación de calentamiento",
+    "que": "Limpiar las placas de calentamiento sucias.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "Dejar enfriar las placas."
+  },
+  {
+    "p": 235,
+    "estacion": "Estación de calentamiento",
+    "que": "Comprobar el cilindro neumático defectuoso y cambiarlo si es necesario.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 236,
+    "estacion": "Estación de moldeo",
+    "que": "Comprobar las zonas de las placas de calentamiento defectuosas y cambiarlas si es necesario.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 236,
+    "estacion": "Estación de moldeo",
+    "que": "Si la refrigeración es insuficiente, comprobar el grupo frigorífico, la temperatura y la presión de entrada del agua.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 236,
+    "estacion": "Estación de moldeo",
+    "que": "Limpiar el molde si los orificios de ventilación están sucios.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 236,
+    "estacion": "Estación de moldeo",
+    "que": "Si sale aire con la herramienta cerrada, comprobar el paralelismo de la mesa elevadora y el travesaño. Contactar con Uhlmann si es necesario.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 236,
+    "estacion": "Estación de moldeo",
+    "que": "Sustituir la herramienta dañada o corroída.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 237,
+    "estacion": "Estación de calentamiento",
+    "que": "Si se pega la película, comprobar el revestimiento de las placas y limpiarlo si es necesario.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 237,
+    "estacion": "Estación de moldeo",
+    "que": "Si se pega la película en el molde, comprobar las superficies y limpiarlas si es necesario.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 237,
+    "estacion": "Estación de moldeo",
+    "que": "Comprobar la espiga de elevación defectuosa y cambiarla si es necesario.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 237,
+    "estacion": "Avance posterior al moldeo",
+    "que": "Controlar la espiga de elevación.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 237,
+    "estacion": "Avance posterior al moldeo",
+    "que": "Cambiar el cilindro de membrana dañado.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 239,
+    "estacion": "Control de imágenes de impresión con estiramiento de película de cubierta",
+    "que": "Limpiar o cambiar el sensor de marcas de impresión sucio o defectuoso.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 239,
+    "estacion": "Estación de sellado",
+    "que": "Controlar los resortes de disco ante presión de sellado insuficiente y cambiarlos si es necesario.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 239,
+    "estacion": "Estación de sellado",
+    "que": "Sustituir el rodillo de levas defectuoso. Contactar con el servicio técnico de Uhlmann.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 239,
+    "estacion": "Estación de refrigeración",
+    "que": "Comprobar la conexión de agua si el caudal de refrigeración es insuficiente.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 240,
+    "estacion": "Estación de corte",
+    "que": "Cambiar la herramienta de corte desafilada. Contactar con el servicio técnico de Uhlmann.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 240,
+    "estacion": "Bobinadora de residuos",
+    "que": "Si el motor no arranca, comprobar el sensor del péndulo y cambiarlo si es necesario.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 240,
+    "estacion": "Expulsión de blísteres defectuosos",
+    "que": "Controlar el sistema neumático de expulsión si se reduce el funcionamiento de la regleta de soplado.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  },
+  {
+    "p": 240,
+    "estacion": "Expulsión de blísteres defectuosos",
+    "que": "Comprobar la presión de aire según la hoja de ajuste y ajustar si es necesario.",
+    "cada": "duda",
+    "con": "Hoja de ajuste",
+    "seguridad": "duda"
+  },
+  {
+    "p": 240,
+    "estacion": "Expulsión de blísteres defectuosos",
+    "que": "Comprobar la válvula de soplado defectuosa y cambiarla si es necesario.",
+    "cada": "duda",
+    "con": "duda",
+    "seguridad": "duda"
+  }
+]
